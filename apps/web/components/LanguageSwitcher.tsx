@@ -27,13 +27,15 @@ export function LanguageSwitcher() {
   }
 
   return (
-    <label>
-      {t("language.label")}:{" "}
+    <label className="inline-flex min-h-touch items-center gap-2 text-body">
+      <span className="hidden sm:inline">{t("language.label")}:</span>
       <select
         value={current}
         disabled={pending}
         onChange={(e) => choose(e.target.value as Locale)}
         data-testid="language-switcher"
+        aria-label={t("language.label")}
+        className="min-h-touch rounded-md border border-border bg-background px-2 text-foreground"
       >
         {LOCALES.map((l) => (
           <option key={l} value={l}>

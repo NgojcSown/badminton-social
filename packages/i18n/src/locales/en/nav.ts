@@ -4,6 +4,12 @@ import type { nav as vi } from "../vi/nav";
 export const nav: Widen<typeof vi> = {
   home: "Home",
   feed: "Feed",
+  findPartners: "Find partners",
+  clubs: "Clubs",
+  courts: "Courts",
+  messages: "Messages",
+  menu: "Menu",
+  mainNav: "Main navigation",
   profile: "Profile",
   settings: "Settings",
 };

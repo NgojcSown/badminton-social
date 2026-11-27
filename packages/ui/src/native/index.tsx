@@ -1,0 +1,158 @@
+import {
+  ActivityIndicator,
+  Pressable,
+  Text as RNText,
+  TextInput as RNTextInput,
+  View,
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import {
+  initials,
+  type AvatarProps,
+  type ButtonProps,
+  type EmptyStateProps,
+  type HeadingProps,
+  type ScreenProps,
+  type TextInputProps,
+  type TextProps,
+} from "../types";
+
+export type * from "../types";
+
+const buttonStyles = {
+  primary: { box: "bg-primary", text: "text-primary-foreground" },
+  secondary: { box: "bg-secondary", text: "text-secondary-foreground" },
+  ghost: { box: "bg-transparent", text: "text-primary" },
+} as const;
+
+export function Button({
+  variant = "primary",
+  loading = false,
+  disabled = false,
+  onPress,
+  accessibilityLabel,
+  loadingLabel,
+  testID,
+  children,
+}: ButtonProps) {
+  const inactive = disabled || loading;
+  const s = buttonStyles[variant];
+  return (
+    <Pressable
+      onPress={onPress}
+      disabled={inactive}
+      testID={testID}
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel}
+      accessibilityState={{ disabled: inactive, busy: loading }}
+      className={`min-h-touch min-w-touch flex-row items-center justify-center gap-2 rounded-md px-4 ${s.box} ${inactive ? "opacity-50" : ""}`}
+    >
+      {loading ? <ActivityIndicator accessibilityLabel={loadingLabel} /> : null}
+      {typeof children === "string" ? (
+        <RNText className={`text-body font-semibold ${s.text}`}>{children}</RNText>
+      ) : (
+        children
+      )}
+    </Pressable>
+  );
+}
+
+export function TextInput({
+  label,
+  value,
+  onChangeText,
+  placeholder,
+  error,
+  disabled,
+  secureTextEntry,
+  testID,
+}: TextInputProps) {
+  return (
+    <View className="gap-1">
+      <RNText className="text-body font-medium text-foreground">{label}</RNText>
+      <RNTextInput
+        testID={testID}
+        accessibilityLabel={label}
+        value={value}
+        onChangeText={onChangeText}
+        placeholder={placeholder}
+        editable={!disabled}
+        secureTextEntry={secureTextEntry}
+        className={`min-h-touch rounded-md border bg-background px-3 text-body text-foreground ${error ? "border-danger" : "border-border"} ${disabled ? "opacity-50" : ""}`}
+      />
+      {error ? (
+        <RNText accessibilityRole="alert" className="text-caption text-danger">
+          {error}
+        </RNText>
+      ) : null}
+    </View>
+  );
+}
+
+const textStyles = {
+  body: "text-body text-foreground",
+  lead: "text-lead text-foreground",
+  muted: "text-body text-muted",
+  caption: "text-caption text-muted",
+} as const;
+
+export function Text({ variant = "body", children }: TextProps) {
+  return <RNText className={textStyles[variant]}>{children}</RNText>;
+}
+
+const headingStyles = { 1: "text-h1", 2: "text-h2", 3: "text-h3" } as const;
+
+export function Heading({ level = 1, children }: HeadingProps) {
+  return (
+    <RNText
+      accessibilityRole="header"
+      className={`${headingStyles[level]} font-bold text-foreground`}
+    >
+      {children}
+    </RNText>
+  );
+}
+
+/** Edges: the tab/stack header already handles the top inset, so only horizontal + bottom here. */
+export function Screen({ children }: ScreenProps) {
+  return (
+    <SafeAreaView edges={["left", "right"]} className="flex-1 bg-background">
+      <View className="flex-1 gap-4 p-4">{children}</View>
+    </SafeAreaView>
+  );
+}
+
+const avatarSizes = {
+  sm: { box: "h-8 w-8", text: "text-caption" },
+  md: { box: "h-11 w-11", text: "text-body" },
+  lg: { box: "h-16 w-16", text: "text-h3" },
+} as const;
+
+export function Avatar({ name, size = "md" }: AvatarProps) {
+  const s = avatarSizes[size];
+  return (
+    <View
+      accessibilityRole="image"
+      accessibilityLabel={name}
+      className={`items-center justify-center rounded-full bg-secondary ${s.box}`}
+    >
+      <RNText className={`font-semibold text-secondary-foreground ${s.text}`}>
+        {initials(name)}
+      </RNText>
+    </View>
+  );
+}
+
+export function EmptyState({ title, description, action }: EmptyStateProps) {
+  return (
+    <View className="items-center gap-2 rounded-lg border border-dashed border-border p-8">
+      <RNText accessibilityRole="header" className="text-center text-h3 font-bold text-foreground">
+        {title}
+      </RNText>
+      {description ? (
+        <RNText className="text-center text-body text-muted">{description}</RNText>
+      ) : null}
+      {action ? <View className="mt-2">{action}</View> : null}
+    </View>
+  );
+}

@@ -1,4 +1,5 @@
 {
   "extends": "@bsn/config/tsconfig.base.json",
-  "include": ["src", "*.ts"]
+  "compilerOptions": { "jsx": "react-jsx", "lib": ["dom", "ES2022"] },
+  "include": ["src", "test", "*.ts"]
 }
