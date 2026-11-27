@@ -28,7 +28,7 @@ Shared packages export TypeScript source directly (no build step); Next.js uses 
 
 - Node.js 24 (`.nvmrc`; `engines.node >=22`)
 - pnpm 12.23.0 (pinned in `packageManager`)
-- Docker (not needed yet, used for local Postgres in later milestones)
+- Docker Desktop (runs the local Supabase stack; give it at least 3 GB RAM)
 - For mobile: Expo Go on a device, or Xcode iOS Simulator / Android Studio emulator
 
 pnpm install: `corepack enable` is the normal route. If corepack cannot download pnpm (e.g. sandboxed agents), use
@@ -41,6 +41,34 @@ pnpm install
 pnpm dev                    # all apps via turbo
 pnpm --filter web dev       # http://localhost:3000
 pnpm --filter mobile start  # Metro; press i / a, or scan the QR code with Expo Go
+```
+
+### Local database
+
+Supabase runs entirely locally (Supabase CLI from `devDependencies` + Docker); no cloud account and no `supabase login`.
+
+```bash
+pnpm db:start    # start the stack (first run pulls images)
+pnpm db:reset    # drop DB, apply supabase/migrations/*, load supabase/seed.sql
+pnpm db:test     # pgTAP tests in supabase/tests/
+pnpm db:types    # regenerate packages/core/src/db/types.ts from the local DB
+pnpm db:types:check  # fails if the committed types are stale (needs the stack running)
+pnpm db:stop
+pnpm exec supabase status   # URLs and keys to copy into .env.local
+```
+
+- API `http://127.0.0.1:54321`, Studio `http://127.0.0.1:54323`, Mailpit (all auth emails) `http://127.0.0.1:54324`, Postgres `127.0.0.1:54322`.
+- Copy `ANON_KEY` from `supabase status` into `NEXT_PUBLIC_SUPABASE_ANON_KEY` / `EXPO_PUBLIC_SUPABASE_ANON_KEY`. Never use the service role key in client code.
+- Low on RAM? `pnpm exec supabase start -x studio,imgproxy,edge-runtime,logflare,vector`.
+- `supabase/seed.sql` has one section per area (regions now; users, courts, clubs are appended by later tasks).
+- Regions: 52 districts (Hà Nội 30, TP.HCM 22) from the GSO administrative codes, pre-2025 district level.
+
+Try signup (creates one `profiles` row; locale comes from `data.locale`, default `vi`):
+
+```bash
+curl -X POST http://127.0.0.1:54321/auth/v1/signup \
+  -H "apikey: $ANON_KEY" -H 'Content-Type: application/json' \
+  -d '{"email":"me@example.com","password":"password123","data":{"locale":"en","display_name":"Me"}}'
 ```
 
 ### Checks

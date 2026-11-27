@@ -4,3 +4,5 @@ node_modules
 dist
 .expo
 pnpm-lock.yaml
+packages/core/src/db/types.ts
+supabase/config.jsonc
