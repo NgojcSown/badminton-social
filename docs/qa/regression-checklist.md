@@ -1,5 +1,7 @@
 # Regression / smoke checklist (reuse for every task after M1)
 
+Used also by the end-to-end QC tasks ITA-32 (R1), ITA-35 (R2) and ITA-38 (final, all 8 features), together with `evidence-template.md`.
+
 Run on a clean clone of the commit under review. Record each line as PASS / FAIL / NOT RUN (+ reason) in the
 review comment (`evidence-template.md`). Skip a section only if the task cannot affect it, and say so.
 
@@ -35,7 +37,8 @@ Setup: Node 24 (`.nvmrc`), pnpm at the version in `packageManager` (corepack dow
 - [ ] Android emulator: same (NOT RUN if unavailable; see `environment.md`).
 
 ## 5. Auth (needed once ITA-11 has landed; always for auth/RLS/profile changes)
-- [ ] Sign up (both checkboxes) → email in Mailpit → confirm → signed in; profile + 3 consents rows.
+- [ ] Seeded test accounts (README table) sign in right after `pnpm db:reset`.
+- [ ] Sign up → confirmation email in local Supabase mail inbox → confirm → signed in; profile row exists.
 - [ ] Sign out → redirected; protected route redirects to sign-in; sign back in → return to original route.
 - [ ] Wrong password → translated error (vi + en).
 - [ ] Mobile: sign in, kill + relaunch → still signed in; sign out works.
@@ -46,7 +49,14 @@ Setup: Node 24 (`.nvmrc`), pnpm at the version in `packageManager` (corepack dow
 - [ ] New env vars documented in `.env.example` with no real values.
 - [ ] No new paid/external service, account, or deployment introduced (board constraint).
 
-## 7. Wrap-up
+## 7. Fresh-clone Quickstart (run at every release QC task: ITA-32, ITA-35, ITA-38; optional per task)
+- [ ] `git clone` to an empty directory (not the working tree); follow the README Quickstart verbatim (`pnpm i`, `pnpm db:start`, `pnpm db:reset`, `pnpm dev`).
+- [ ] App runs with seed data (courts, clubs, sessions, etc. for released features) and every documented test account signs in.
+- [ ] Any step you had to improvise = defect against the README.
+- [ ] Mobile via Expo Go on the same Wi-Fi (LAN IP) works as documented, or NOT RUN with reason (needs physical device).
+- [ ] Mail inbox (confirmation/reset) reachable at the documented URL.
+
+## 8. Wrap-up
 - [ ] Task-specific cases from the test plan (`m1-test-plan.md` or the task's own plan) all recorded.
 - [ ] Stop services you started: `pnpm db:stop`, kill dev servers, `git checkout -- . && git clean -fd` in scratch copies.
 - [ ] Post comment using `evidence-template.md`; verdict PASS or FAIL with numbered defects.

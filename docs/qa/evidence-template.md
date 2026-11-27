@@ -18,7 +18,7 @@ reference them by file name.
 
 Acceptance criteria coverage: AC1 ✔ / AC2 ✔ / AC3 ✘ (defect D1) …
 Negative cases run: <ids> (≥ 2 required).
-Regression checklist: sections run <1–7>, skipped <…> because <…>.
+Regression checklist: sections run <1–8>, skipped <…> because <…>.
 
 ### 2. Commands and outputs
 ```

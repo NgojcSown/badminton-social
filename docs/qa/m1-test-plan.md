@@ -2,7 +2,7 @@
 
 Scope: ITA-6 (M1-01 monorepo), ITA-7 (M1-02 Supabase/DB/RLS), ITA-8 (M1-03 i18n),
 ITA-9 (M1-05 UI + shells), ITA-10 (M1-04 CI), ITA-11 (M1-06 Auth).
-Source of truth for acceptance criteria (AC): the task descriptions. Source plan: `r1-tech-plan` on ITA-5.
+Source of truth for acceptance criteria (AC): the task descriptions, as rescoped by the CTO on 2026-11-28 (plan `r1-tech-plan` rev 3: local-only goal; consents/age-16 and Google/Apple OAuth removed; seeded test accounts, local mail inbox and Expo Go over LAN added). If a task's AC numbering changes again, re-map via the coverage table before reviewing. Source plan: `r1-tech-plan` on ITA-5.
 Evidence format: see `evidence-template.md`. Smoke steps: see `regression-checklist.md`. Environment: see
 `environment.md` (setup + known gaps).
 
@@ -44,7 +44,7 @@ Preconditions for all: Docker engine healthy (`docker info` exit 0), ITA-6 merge
 | T7-02 | 1 | `pnpm db:reset` | Migrations + `seed.sql` applied, exit 0, no ERROR lines | Output tail |
 | T7-03 | 1 | `pnpm db:reset` a second time | Idempotent: exit 0 again | Output |
 | T7-04 | 2 | `pnpm db:test` | pgTAP: all tests pass, summary `Result: PASS` | Full pgTAP summary |
-| T7-05 | 2 | Review `supabase/tests/*.sql` vs policies | Each policy (profiles select/update, consents select/insert, regions select) has ≥1 allowed and ≥1 denied assertion | Policy → test mapping table in the review comment |
+| T7-05 | 2 | Review `supabase/tests/*.sql` vs policies | Each policy (profiles select/update, regions select) has ≥1 allowed and ≥1 denied assertion | Policy → test mapping table in the review comment |
 | T7-06 | 3 | `curl -X POST <API>/auth/v1/signup -H "apikey: <anon>" -H 'Content-Type: application/json' -d '{"email":"qc1@example.test","password":"Passw0rd!","data":{"display_name":"QC One","locale":"en"}}'` then `psql` select | Exactly 1 `profiles` row, `locale='en'`, `display_name='QC One'` | curl output + SQL result |
 | T7-07 | 3 | Same signup without `locale` metadata | `locale='vi'` | SQL result |
 | T7-08 | 4 | `pnpm db:types && git diff --exit-code packages/core/src/db/types.ts && pnpm typecheck` | No diff, typecheck exit 0 | Output |
@@ -53,9 +53,9 @@ Preconditions for all: Docker engine healthy (`docker info` exit 0), ITA-6 merge
 | T7-11 | 6 | `grep -RIn service_role apps packages/*/src` | No service-role key in client code or `.env.example` values | grep output |
 | T7-12 | 3 | Count `profiles` after signup of 2 users | Trigger fires once per user (no duplicate rows) | SQL |
 | T7-N1 **NEG** RLS | 2 | As user A (JWT via signin), `update profiles set display_name='x' where id=<B>` | 0 rows updated (denied) | SQL/REST response |
-| T7-N2 **NEG** RLS | 2 | Unauthenticated (anon key only) `select * from profiles` and `insert into consents` | Select returns 0 rows/denied; insert denied | REST responses |
-| T7-N3 **NEG** consent immutability | 2 | As owner `update consents set version='x'` and `delete from consents` | Both denied/0 rows | Output |
-| T7-N4 **NEG** consent ownership | 2 | As user A insert a `consents` row with `user_id=<B>` | Rejected by RLS | Output |
+| T7-N2 **NEG** RLS anon | 2 | Unauthenticated (anon key only) `select * from profiles`; `insert into profiles` | Select returns 0 rows/denied; insert denied | REST responses |
+| T7-N3 **NEG** RLS regions | 2 | As authenticated user and as anon: `insert/update/delete` on `regions` | All denied (public read only) | Output |
+| T7-N4 **NEG** RLS profiles | 2 | As user A: `insert into profiles` with `id=<B>`; `update profiles set id=<B>` on own row | Both rejected by RLS | Output |
 | T7-N5 **NEG** types stale | 4 | Scratch: add a column in a new migration, `pnpm db:reset`, don't regen types, run the staleness check | Check exits non-zero | Output, then revert |
 | T7-N6 **NEG** pgTAP breaks | 2 | Scratch: flip one assertion → `pnpm db:test` | Non-zero exit, failing test named | Output, then revert |
 | T7-N7 **NEG** invalid locale | 3 | Signup with `locale:"fr"` | Rejected or coerced to `vi` per spec (record behaviour; must not store `fr`) | SQL |
@@ -137,12 +137,10 @@ Use throw-away emails `qc+<timestamp>@example.test`.
 
 | ID | AC | Steps | Expected | Evidence |
 |---|---|---|---|---|
-| T11-01 | 1 | Web sign-up with all fields, locale en | "Check your email" state; mail appears in `<MAIL>` | Screenshot of form + Mailpit |
+| T11-01 | 1 | Web sign-up (display name, email, password ≥ 8, locale) with locale en | "Check your email" state; mail appears in local Supabase mail inbox (`<MAIL>`) | Screenshot of form + inbox |
 | T11-02 | 1 | Click confirmation link from Mailpit | Lands signed in on Feed placeholder | Screenshot, URL |
-| T11-03 | 1 | `select display_name, locale from profiles where id=…; select kind, version from consents where user_id=…` | locale `en`; exactly 3 consents `terms`, `privacy`, `age_16_plus` with the version constant | SQL result |
+| T11-03 | 1 | `select display_name, locale from profiles where id=…` | Row exists with chosen display name and locale `en` (no consent rows: consents were removed from scope) | SQL result |
 | T11-04 | 1 | Same flow with UI language vi | Locale prefilled `vi`; profile `vi`; email content in expected language (record) | SQL, screenshot |
-| T11-05 | 2 | Sign-up form: leave each checkbox unchecked (3 combos) | Submit blocked client-side with translated error | Screenshots |
-| T11-06 | 2 | Bypass client: call `/auth/v1/signup` directly without consent metadata, then try to finish consent | Server rejects (trigger/RPC) or no confirmed profile without consents; pgTAP/integration test for it exists and passes | curl output, test output |
 | T11-07 | 3 | Sign in with correct credentials | Success → Feed | Screenshot |
 | T11-08 | 3 | Wrong password (vi and en) | Translated error in each locale; no raw key / English leakage in vi | 2 screenshots |
 | T11-09 | 3 | Forgot password → open Mailpit mail → reset link → set new password → sign in with new, old fails | New works, old rejected | Screenshots, Mailpit |
@@ -156,23 +154,27 @@ Use throw-away emails `qc+<timestamp>@example.test`.
 | T11-17 | 5 | Sign out | Returns to auth stack; relaunch stays signed out | Recording |
 | T11-18 | 5 | Android emulator repeat | Same | Recording or "NOT RUN" reported |
 | T11-19 | scope | Signed in with profile locale `en` on a fresh browser | UI switches to English on sign-in; switching language updates `profiles.locale` | SQL before/after |
-| T11-20 | 6 | `authGoogle`/`authApple` default (false) | No OAuth buttons on web or mobile | Screenshots |
-| T11-21 | 6 | Run unit tests with flags true + dummy env | Buttons render, click calls `signInWithOAuth` (mock asserted) | Test output |
-| T11-22 | 6/scope | `config.toml` | `[auth.external.google|apple]` disabled, env placeholders only; no phone OTP UI | grep |
 | T11-23 | 7 | `pnpm e2e` (local stack up) | Playwright covers sign-up+confirm via Mailpit API, sign-in, sign-out, reset; all pass; documented in `docs/ci.md` | Output, report |
 | T11-24 | 7 | Run `pnpm e2e` twice in a row | Repeatable (unique emails, no leftover state) | Two outputs |
 | T11-25 | 8 | `pnpm verify && pnpm verify:db` | Both exit 0 | Output |
 | T11-26 | 8 | `pnpm --filter web build && grep -R "service_role" apps/web/.next/static apps/mobile/dist 2>/dev/null; grep -Rl "<local service role key>" …` | No service-role key (string or JWT) in client bundles | grep output (empty) |
 | T11-27 | scope | Review `docs` for rate-limit documentation and local deep-link docs | Present | Quotes |
+| T11-S1 | seed | `pnpm db:reset`, then sign in on web with each seeded test account listed in README (no email confirmation step) | Every documented account signs in immediately, lands on Feed, profile shows expected name/locale | Screenshot per account, README account table |
+| T11-S2 | seed | Cross-check README account table against `select email from auth.users` | Table matches DB exactly (emails, shared password); no undocumented accounts needed | SQL result |
+| T11-S3 | seed | `pnpm db:reset` twice, sign in again | Accounts still work after repeated reset (idempotent seed) | Output |
+| T11-M1 | mail | Trigger confirmation, forgot-password and resend mails for a new user | All three readable in local Supabase mail inbox (Mailpit/Inbucket) with working links, correct language | Inbox screenshots |
+| T11-X1 | expo-go | Phone/device on same Wi-Fi as host: find LAN IP (`ipconfig getifaddr en0`), set `EXPO_PUBLIC_SUPABASE_URL=http://<LAN-IP>:54321`, `pnpm --filter mobile start`, scan QR in Expo Go | App loads in Expo Go, sign-in with a seeded account works against local Supabase over LAN | Screenshot/recording, env line (no keys). NOT RUN if no physical device (note to CTO) |
+| T11-X2 | expo-go | README documents the LAN-IP/Expo Go steps; follow them verbatim | Works as written; confirmation/reset deep links behaviour documented | Doc excerpt |
+| T11-X3 | expo-go | Same as T11-X1 but `localhost`/`127.0.0.1` Supabase URL on device | Fails with a clear message (documented limitation), not a hang/crash | Screenshot (NEG) |
 | T11-N1 **NEG** wrong password | 3 | See T11-08; also unknown email sign-in | Generic translated error, no "user not found" distinction | Screenshots |
-| T11-N2 **NEG** missing consent | 2 | See T11-05/06 | Rejected client + server | – |
+| T11-N2 **NEG** seeded account wrong password | 3 | Seeded account email + wrong password | Translated error, no session | Screenshot |
+| T11-N9 **NEG** unlisted account | seed | Sign in with an email not in README table | Generic translated error | Screenshot |
 | T11-N3 **NEG** weak password | 1 | Password of 7 chars; empty display name; malformed email | Zod errors, translated, no request sent for client-side failures | Screenshots, Network tab |
 | T11-N4 **NEG** duplicate email | 1 | Sign up again with a registered email | No account enumeration leak beyond Supabase default; no second profile | SQL, screenshot |
 | T11-N5 **NEG** expired/used link | 1/3 | Re-click an already used confirmation/reset link | Translated error with way to resend/re-request, no crash | Screenshot |
 | T11-N6 **NEG** unauthenticated access | 4 | `curl <WEB>/feed -I` without cookie; direct REST read of `profiles` with anon key | 307/redirect; REST returns nothing | Output |
 | T11-N7 **NEG** unconfirmed sign-in | 1 | Sign in before clicking confirmation link | Blocked with translated "confirm your email" message | Screenshot |
 | T11-N8 **NEG** tampered return URL | 4 | `?next=https://evil.example` or `//evil.example` | Not followed (open redirect blocked), goes to Feed | URL after login |
-| T11-N9 **NEG** OAuth flags | 6 | Flags false but inspect DOM | Buttons absent from DOM (not only hidden via CSS) | DOM snapshot |
 
 ---
 
@@ -211,16 +213,16 @@ Use throw-away emails `qc+<timestamp>@example.test`.
 | ITA-10 | 4 | second run cached | T10-05, T10-N7 |
 | ITA-10 | 5 | pre-push hook + SKIP_VERIFY | T10-06, T10-07 |
 | ITA-10 | 6 | docs/ci.md matches scripts | T10-08, T10-09 |
-| ITA-11 | 1 | sign-up → Mailpit → confirm → Feed; 3 consents | T11-01…T11-04, T11-N3, T11-N4, T11-N5, T11-N7 |
-| ITA-11 | 2 | impossible without both checkboxes (client+server) | T11-05, T11-06, T11-N2 |
-| ITA-11 | 3 | wrong password translated; reset flow | T11-07…T11-11, T11-N1 |
+| ITA-11 | 1 | sign-up → local mail inbox → confirm → Feed; profile row | T11-01…T11-04, T11-M1, T11-N3, T11-N4, T11-N5, T11-N7 |
+| ITA-11 | 2 | sign-up form validation / seeded accounts (consent checkboxes removed) | T11-S1, T11-S2, T11-S3, T11-N3, T11-N9 |
+| ITA-11 | 3 | wrong password translated; reset flow | T11-07…T11-11, T11-N1, T11-N2 |
 | ITA-11 | 4 | protected routes + return | T11-12, T11-13, T11-14, T11-N6, T11-N8 |
 | ITA-11 | 5 | mobile sign-up/in/persist/out | T11-15…T11-18 |
-| ITA-11 | 6 | OAuth flags | T11-20, T11-21, T11-22, T11-N9 |
+| ITA-11 | 6 | mobile on Expo Go via LAN IP (OAuth removed) | T11-X1, T11-X2, T11-X3 |
 | ITA-11 | 7 | Playwright e2e via `pnpm e2e` | T11-23, T11-24 |
 | ITA-11 | 8 | verify + verify:db; no service-role key in bundles | T11-25, T11-26 |
 
-Negative-case count per task: ITA-6: 4, ITA-7: 7, ITA-8: 5, ITA-9: 4, ITA-10: 7, ITA-11: 9 (all ≥ 2).
+Negative-case count per task: ITA-6: 4, ITA-7: 7, ITA-8: 5, ITA-9: 4, ITA-10: 7, ITA-11: 8 (all ≥ 2).
 
 ## Pass/fail rules
 - A review PASSES only when every test ID for the task is PASS or has an explicitly accepted exception (CTO) in the comment.

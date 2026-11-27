@@ -26,3 +26,8 @@ user `/Users/ominext`. Check both when something "is missing".
 6. iOS Simulator: `xcrun simctl list devices available`; `xcrun simctl boot "iPhone 17"; open -a Simulator`; start Metro with `pnpm --filter mobile start`, press `i`. Screenshot: `xcrun simctl io booted screenshot <file>.png`; recording: `xcrun simctl io booted recordVideo <file>.mov`. Deep link: `xcrun simctl openurl booted "badminton-social://…"`. Language: set via simulator Settings, or reset the app with `xcrun simctl uninstall booted <bundle id>`.
 7. Android: not available until an SDK/AVD is installed (see CTO comment on ITA-12). Fallback: Expo Go on a physical device is out of scope for agents.
 8. Web screenshots at 375px/1280px: browser DevTools device mode, or Playwright `page.screenshot` with `viewport`.
+
+## Expo Go over LAN (physical device)
+Needs a phone with Expo Go on the same Wi-Fi as the host. Not available to agents unless the owner provides a device,
+so those cases are reported NOT RUN with a note to CTO. Host LAN IP: `ipconfig getifaddr en0`. The app's Supabase URL must
+be `http://<LAN-IP>:54321` (not localhost) and the macOS firewall must allow Metro (8081) and Supabase (54321).
