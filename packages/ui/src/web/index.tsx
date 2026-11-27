@@ -28,12 +28,13 @@ export function Button({
   accessibilityLabel,
   loadingLabel,
   testID,
+  submit = false,
   children,
 }: ButtonProps) {
   const inactive = disabled || loading;
   return (
     <button
-      type="button"
+      type={submit ? "submit" : "button"}
       onClick={onPress}
       disabled={inactive}
       aria-busy={loading || undefined}
@@ -61,6 +62,8 @@ export function TextInput({
   error,
   disabled,
   secureTextEntry,
+  inputType = "text",
+  autoComplete,
   testID,
 }: TextInputProps) {
   const id = testID ?? `input-${label.replace(/\W+/g, "-").toLowerCase()}`;
@@ -73,7 +76,8 @@ export function TextInput({
       <input
         id={id}
         data-testid={testID}
-        type={secureTextEntry ? "password" : "text"}
+        type={secureTextEntry ? "password" : inputType}
+        autoComplete={autoComplete}
         value={value}
         onChange={(e) => onChangeText?.(e.target.value)}
         placeholder={placeholder}

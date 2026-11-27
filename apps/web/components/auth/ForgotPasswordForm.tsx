@@ -1,0 +1,66 @@
+"use client";
+
+import Link from "next/link";
+import { useState, type FormEvent } from "react";
+import { Button, TextInput } from "@bsn/ui/web";
+import { authErrorKey, fieldErrors, forgotPasswordSchema } from "@bsn/core";
+import { getBrowserClient } from "../../lib/supabase/browser";
+import { FormMessage, linkClass } from "./AuthCard";
+import { useAuthI18n } from "./useAuthI18n";
+
+export function ForgotPasswordForm() {
+  const { t, validation, error: errorText } = useAuthI18n();
+  const [email, setEmail] = useState("");
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [formError, setFormError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [sent, setSent] = useState(false);
+
+  async function onSubmit(e: FormEvent) {
+    e.preventDefault();
+    setFormError(null);
+    const parsed = forgotPasswordSchema.safeParse({ email });
+    if (!parsed.success) return setErrors(fieldErrors(parsed.error));
+    setErrors({});
+    setBusy(true);
+    const { error } = await getBrowserClient().auth.resetPasswordForEmail(parsed.data.email, {
+      redirectTo: `${window.location.origin}/auth/confirm`,
+    });
+    setBusy(false);
+    // Only surface rate-limit/network problems. Never reveal whether the email is registered.
+    const key = error ? authErrorKey(error) : null;
+    if (key === "rateLimited" || key === "network") return setFormError(errorText(key));
+    setSent(true);
+  }
+
+  return (
+    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4" data-testid="forgot-form">
+      <p className="text-body text-muted">{t("forgotHint")}</p>
+      {formError ? (
+        <FormMessage kind="error" testID="form-error">
+          {formError}
+        </FormMessage>
+      ) : null}
+      {sent ? (
+        <FormMessage kind="success" testID="forgot-sent">
+          {t("forgotSent")}
+        </FormMessage>
+      ) : null}
+      <TextInput
+        testID="email"
+        label={t("email")}
+        value={email}
+        onChangeText={setEmail}
+        inputType="email"
+        autoComplete="email"
+        error={errors.email ? validation(errors.email) : undefined}
+      />
+      <Button submit loading={busy} loadingLabel={t("sendResetLink")} testID="submit">
+        {t("sendResetLink")}
+      </Button>
+      <Link href="/sign-in" className={linkClass}>
+        {t("backToSignIn")}
+      </Link>
+    </form>
+  );
+}

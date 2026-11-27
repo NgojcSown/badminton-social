@@ -1,11 +1,19 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { getServerI18n } from "../lib/i18n-server";
+import { getServerClient } from "../lib/supabase/server";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { MainNav } from "./MainNav";
+import { ProfileLocaleSync } from "./ProfileLocaleSync";
+import { SignOutButton } from "./SignOutButton";
 
 export async function AppShell({ children }: { children: ReactNode }) {
   const { t } = await getServerI18n();
+  const supabase = await getServerClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  const name = (user?.user_metadata?.display_name as string | undefined) ?? user?.email ?? "";
   return (
     <div className="flex min-h-screen flex-col">
       <header className="border-b border-border bg-surface">
@@ -16,24 +24,28 @@ export async function AppShell({ children }: { children: ReactNode }) {
           >
             {t("common:appName")}
           </Link>
-          <MainNav
-            menuLabel={t("nav:menu")}
-            navLabel={t("nav:mainNav")}
-            items={[
-              { href: "/feed", label: t("nav:feed") },
-              { href: "/partners", label: t("nav:findPartners") },
-              { href: "/clubs", label: t("nav:clubs") },
-              { href: "/courts", label: t("nav:courts") },
-              { href: "/messages", label: t("nav:messages") },
-              { href: "/profile", label: t("nav:profile") },
-            ]}
-          />
+          {user ? (
+            <MainNav
+              menuLabel={t("nav:menu")}
+              navLabel={t("nav:mainNav")}
+              items={[
+                { href: "/feed", label: t("nav:feed") },
+                { href: "/partners", label: t("nav:findPartners") },
+                { href: "/clubs", label: t("nav:clubs") },
+                { href: "/courts", label: t("nav:courts") },
+                { href: "/messages", label: t("nav:messages") },
+                { href: "/profile", label: t("nav:profile") },
+              ]}
+            />
+          ) : null}
           {/* Language switcher slot */}
-          <div className="ml-auto" data-slot="language-switcher">
+          <div className="ml-auto flex items-center gap-3" data-slot="language-switcher">
             <LanguageSwitcher />
+            {user ? <SignOutButton name={name} /> : null}
           </div>
         </div>
       </header>
+      <ProfileLocaleSync />
       <main className="flex-1">{children}</main>
     </div>
   );

@@ -22,7 +22,8 @@
     "verify": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build",
     "verify:db": "pnpm db:reset && pnpm db:test && pnpm db:types:check",
     "lint:ci": "docker run --rm -v \"$PWD:/repo\" -w /repo rhysd/actionlint:1.7.7 -color",
-    "prepare": "simple-git-hooks"
+    "prepare": "simple-git-hooks",
+    "e2e": "pnpm --filter web e2e"
   },
   "devDependencies": {
     "@bsn/config": "workspace:*",

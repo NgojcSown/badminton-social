@@ -15,6 +15,16 @@ Mobile has no build step: `expo export` needs no accounts but is slow, so its `t
 
 A second `pnpm verify` is served from the Turborepo cache (`FULL TURBO`).
 
+## End-to-end tests (Playwright)
+
+`pnpm e2e` runs the web flows (sign-up + email confirmation through the Mailpit API, wrong password in vi and en, protected
+routes and redirect back, sign-out, forgot/reset password, seeded test accounts, locale sync) in Chromium.
+
+Prerequisites: `pnpm db:start` and `pnpm db:reset` (seeded accounts), `apps/web/.env.local` with the Supabase URL and anon key
+(see `.env.example`), and once `pnpm --filter web exec playwright install chromium`.
+`playwright.config.ts` builds and starts the web app itself (`pnpm build && pnpm start`) unless it is already running on port 3000.
+The suite is not part of `pnpm verify` (it needs the Supabase stack and a browser); run it before merging auth changes.
+
 ## Pre-push hook
 
 `simple-git-hooks` installs `.git/hooks/pre-push` on `pnpm install` (via `prepare`). It runs `pnpm verify`.

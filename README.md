@@ -71,10 +71,66 @@ curl -X POST http://127.0.0.1:54321/auth/v1/signup \
   -d '{"email":"me@example.com","password":"password123","data":{"locale":"en","display_name":"Me"}}'
 ```
 
+### Test accounts
+
+`pnpm db:reset` (and `supabase start` on a fresh DB) seeds three pre-confirmed users. Password for all: `Password123!`
+
+| Email                | Role  | Locale |
+| -------------------- | ----- | ------ |
+| `player1@test.local` | user  | vi     |
+| `player2@test.local` | user  | en     |
+| `admin@test.local`   | admin | vi     |
+
+They work on web and mobile. The seed lives in `supabase/seed.sql` (section "users / profiles").
+`profiles.role` (`user` | `admin`) cannot be changed by the user themselves.
+
+### Local mail inbox (confirmation and reset emails)
+
+Sign-up needs email confirmation and no real email is ever sent: every auth email lands in **Mailpit** at
+`http://127.0.0.1:54324` (the `MAILPIT_URL` line of `pnpm exec supabase status`; its JSON API is `/api/v1/messages`).
+Open the message and click the link. Links point to the app, not to Supabase:
+
+- Web: `http://127.0.0.1:3000/auth/confirm?token_hash=...&type=signup|recovery` (sets the session, then goes to `/feed` or `/reset-password`).
+- Mobile: `badminton-social://auth/confirm?token_hash=...&type=...` (development builds), or
+  `exp://<LAN-IP>:8081/--/auth/confirm?...` when running in Expo Go. The app passes the right `redirectTo` itself
+  (`Linking.createURL`). Mailpit is on your computer, so to follow a link on a simulator/emulator:
+  `xcrun simctl openurl booted "<link>"` (iOS) or `adb shell am start -a android.intent.action.VIEW -d "<link>"` (Android).
+  On a phone, open Mailpit in the phone's browser (`http://<LAN-IP>:54324`) and tap the link.
+- Email templates are in `supabase/templates/` (bilingual vi/en).
+
+### Mobile on a real phone (Expo Go, same Wi-Fi)
+
+The phone cannot reach `127.0.0.1` of your computer. Use the computer's LAN IP (e.g. `ipconfig getifaddr en0`) in `apps/mobile/.env.local`:
+
+```bash
+EXPO_PUBLIC_SUPABASE_URL=http://192.168.1.23:54321   # your LAN IP
+EXPO_PUBLIC_SUPABASE_ANON_KEY=<ANON_KEY from supabase status>
+```
+
+Then `pnpm --filter mobile start` and scan the QR code with Expo Go. Restart Metro after editing `.env.local` (`--clear`).
+The Supabase API listens on all interfaces by default (Docker publishes `54321`); allow it through the macOS firewall if the phone
+times out. iOS Simulator and Android emulator: `127.0.0.1` works for iOS; the Android emulator needs `http://10.0.2.2:54321`.
+Email links are opened from Mailpit as described above. Expo Go URLs (`exp://`) are allowed in `additional_redirect_urls`.
+
+### Auth
+
+- Web: `@supabase/ssr` cookie session, `apps/web/proxy.ts` (Next 16 "proxy", formerly middleware) refreshes it and redirects signed-out
+  visitors of every route except `/sign-in`, `/sign-up`, `/forgot-password`, `/reset-password`, `/auth/*` (and `/dev/*`) to
+  `/sign-in?next=<route>`; after sign-in the user returns to `next` (same-origin paths only).
+- Mobile: session persisted in `expo-secure-store` (chunked), expo-router `Stack.Protected` switches between the `(auth)` stack and the app tabs.
+- Forms validate with the shared zod schemas in `packages/core/src/auth.ts` (password min 8). Error text is translated
+  (`auth:errors.*`, `auth:validation.*`). The reset form never reveals whether an email is registered; sign-up shows
+  the same "check your email" screen for an already registered address.
+- Not in this phase: age/terms consents, phone OTP, Google/Apple sign-in.
+- Rate limits (Supabase defaults, `supabase/config.jsonc` `auth.rate_limit`): sign-in/sign-up 30 per 5 min per IP, token verifications 30 per 5 min,
+  token refresh 150 per 5 min, `max_frequency` 1s between emails to the same address. The **emails per hour** limit (default 2) is raised to 1000 for local
+  development and e2e only; production defaults apply on a hosted project.
+
 ### Checks
 
 ```bash
 pnpm build && pnpm lint && pnpm typecheck && pnpm test
+pnpm e2e            # Playwright against the local stack (see docs/ci.md)
 pnpm format         # write
 pnpm format:check   # verify
 ```
@@ -98,4 +154,5 @@ Locale choice: web stores it in the `bsn_locale` cookie (no URL prefix; first vi
 (first launch uses `expo-localization`). Anything other than `en*` resolves to `vi`. Formatters (`formatDate`, `formatDateTime`,
 `formatRelative`, `formatNumber`, `formatCurrencyVND`) use `Intl` with timezone `Asia/Ho_Chi_Minh`.
 `formatCurrencyVND(150000, "vi")` → `150.000 ₫`; `"en"` → `₫150,000` (en-US layout).
-Syncing the choice to `profiles.locale` is a TODO for M1-06 (`syncLocaleToProfile` in `@bsn/i18n`).
+Signed-in users: the choice is also written to `profiles.locale` (`syncLocaleToProfile` calls the handler each app registers via
+`registerProfileLocaleSync`), and the saved locale is applied on sign-in.

@@ -1,5 +1,7 @@
 import { Redirect } from "expo-router";
+import { useSession } from "../lib/auth";
 
 export default function Index() {
-  return <Redirect href="/feed" />;
+  const session = useSession();
+  return <Redirect href={session ? "/feed" : "/sign-in"} />;
 }

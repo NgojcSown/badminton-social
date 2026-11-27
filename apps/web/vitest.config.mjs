@@ -3,5 +3,10 @@ import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   plugins: [react()],
-  test: { environment: "jsdom", setupFiles: ["./test/setup.ts"], css: false },
+  test: {
+    exclude: ["e2e/**", "node_modules/**"],
+    environment: "jsdom",
+    setupFiles: ["./test/setup.ts"],
+    css: false,
+  },
 });

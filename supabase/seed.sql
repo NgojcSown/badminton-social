@@ -58,7 +58,38 @@ insert into public.regions (province_code, province_name_vi, province_name_en, d
   ('79', 'Thành phố Hồ Chí Minh', 'Ho Chi Minh City', '787', 'Cần Giờ', 'Can Gio District')
 on conflict (district_code) do nothing;
 
--- ===== users / profiles (added by later tasks) =====
+-- ===== users / profiles: local test accounts =====
+-- Pre-confirmed users for local testing. Password for all of them: Password123!
+-- The on_auth_user_created trigger creates the matching profiles rows.
+insert into auth.users (
+  id, instance_id, aud, role, email, encrypted_password, email_confirmed_at,
+  raw_app_meta_data, raw_user_meta_data, created_at, updated_at,
+  confirmation_token, recovery_token, email_change_token_new, email_change, email_change_token_current,
+  phone_change, phone_change_token, reauthentication_token
+) values
+  ('11111111-1111-4111-8111-111111111111', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated',
+   'player1@test.local', crypt('Password123!', gen_salt('bf')), now(),
+   '{"provider":"email","providers":["email"]}', '{"display_name":"Player One","locale":"vi"}', now(), now(),
+   '', '', '', '', '', '', '', ''),
+  ('22222222-2222-4222-8222-222222222222', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated',
+   'player2@test.local', crypt('Password123!', gen_salt('bf')), now(),
+   '{"provider":"email","providers":["email"]}', '{"display_name":"Player Two","locale":"en"}', now(), now(),
+   '', '', '', '', '', '', '', ''),
+  ('33333333-3333-4333-8333-333333333333', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated',
+   'admin@test.local', crypt('Password123!', gen_salt('bf')), now(),
+   '{"provider":"email","providers":["email"]}', '{"display_name":"Admin","locale":"vi"}', now(), now(),
+   '', '', '', '', '', '', '', '')
+on conflict (id) do nothing;
+
+insert into auth.identities (id, user_id, provider_id, provider, identity_data, last_sign_in_at, created_at, updated_at)
+select u.id, u.id, u.id::text, 'email',
+       jsonb_build_object('sub', u.id::text, 'email', u.email, 'email_verified', true, 'phone_verified', false),
+       now(), now(), now()
+from auth.users u
+where u.email in ('player1@test.local', 'player2@test.local', 'admin@test.local')
+on conflict do nothing;
+
+update public.profiles set role = 'admin' where id = '33333333-3333-4333-8333-333333333333';
 
 -- ===== courts (added by later tasks) =====
 

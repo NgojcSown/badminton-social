@@ -23,10 +23,15 @@ async function resolveInitialLocale(): Promise<Locale> {
   return detectLocale(getLocales().map((l) => l.languageTag));
 }
 
-export async function setAppLocale(i18n: I18nInstance, locale: Locale): Promise<void> {
+/** `syncProfile` is false when the locale came from the profile itself (nothing to write back). */
+export async function setAppLocale(
+  i18n: I18nInstance,
+  locale: Locale,
+  syncProfile = true,
+): Promise<void> {
   await i18n.changeLanguage(locale);
   await AsyncStorage.setItem(LOCALE_STORAGE_KEY, locale);
-  void syncLocaleToProfile(locale);
+  if (syncProfile) void syncLocaleToProfile(locale);
 }
 
 export function AppI18nProvider({ children }: { children: ReactNode }) {

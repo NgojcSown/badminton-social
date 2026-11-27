@@ -13,6 +13,8 @@ export interface ButtonProps {
   /** Announced while loading. */
   loadingLabel?: string;
   testID?: string;
+  /** Web: renders `type="submit"` so the button submits its form. No-op on native. */
+  submit?: boolean;
   children: ReactNode;
 }
 
@@ -24,6 +26,10 @@ export interface TextInputProps {
   error?: string;
   disabled?: boolean;
   secureTextEntry?: boolean;
+  /** Keyboard / input type for non-secret fields. */
+  inputType?: "text" | "email";
+  /** Maps to `autocomplete` (web) and `autoComplete` (native), e.g. "email", "new-password". */
+  autoComplete?: string;
   testID?: string;
 }
 

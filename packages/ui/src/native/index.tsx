@@ -65,6 +65,8 @@ export function TextInput({
   error,
   disabled,
   secureTextEntry,
+  inputType = "text",
+  autoComplete,
   testID,
 }: TextInputProps) {
   return (
@@ -78,6 +80,10 @@ export function TextInput({
         placeholder={placeholder}
         editable={!disabled}
         secureTextEntry={secureTextEntry}
+        keyboardType={inputType === "email" ? "email-address" : "default"}
+        autoCapitalize={inputType === "email" || secureTextEntry ? "none" : "sentences"}
+        autoCorrect={false}
+        autoComplete={autoComplete as never}
         className={`min-h-touch rounded-md border bg-background px-3 text-body text-foreground ${error ? "border-danger" : "border-border"} ${disabled ? "opacity-50" : ""}`}
       />
       {error ? (

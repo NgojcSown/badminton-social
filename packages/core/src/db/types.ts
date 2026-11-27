@@ -25,14 +25,14 @@ export type Database = {
           Tables: {
             "profiles": {
                   Row: {
-                    "avatar_path": string | null,"created_at": string,"display_name": string | null,"district_code": string | null,"id": string,"locale": string,"province_code": string | null,"updated_at": string
+                    "avatar_path": string | null,"created_at": string,"display_name": string | null,"district_code": string | null,"id": string,"locale": string,"province_code": string | null,"role": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "avatar_path"?: string | null,"created_at"?: string,"display_name"?: string | null,"district_code"?: string | null,"id": string,"locale"?: string,"province_code"?: string | null,"updated_at"?: string
+                    "avatar_path"?: string | null,"created_at"?: string,"display_name"?: string | null,"district_code"?: string | null,"id": string,"locale"?: string,"province_code"?: string | null,"role"?: string,"updated_at"?: string
                   }
                   Update: {
-                    "avatar_path"?: string | null,"created_at"?: string,"display_name"?: string | null,"district_code"?: string | null,"id"?: string,"locale"?: string,"province_code"?: string | null,"updated_at"?: string
+                    "avatar_path"?: string | null,"created_at"?: string,"display_name"?: string | null,"district_code"?: string | null,"id"?: string,"locale"?: string,"province_code"?: string | null,"role"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     {
