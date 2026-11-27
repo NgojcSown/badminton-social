@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "Badminton Social",
+    "slug": "badminton-social",
+    "version": "0.0.0",
+    "scheme": "badminton-social",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "plugins": ["expo-router"],
+    "experiments": { "typedRoutes": true }
+  }
+}
