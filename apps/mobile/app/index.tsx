@@ -1,14 +1,17 @@
-import { appInfo, isFeatureEnabled } from "@bsn/core";
+import { isFeatureEnabled } from "@bsn/core";
 import { StyleSheet, Text, View } from "react-native";
+import { useTranslation } from "@bsn/i18n";
+import { LanguageSwitcher } from "../components/LanguageSwitcher";
 
 export default function HomeScreen() {
-  const message = `${appInfo.name} | shared flag: ${String(isFeatureEnabled("sharedFlagsDemo"))}`;
-  console.log(`[mobile] ${message}`);
+  const { t } = useTranslation("common");
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>{appInfo.name}</Text>
-      <Text>{appInfo.tagline}</Text>
-      <Text>shared flag: {String(isFeatureEnabled("sharedFlagsDemo"))}</Text>
+      <Text style={styles.title}>{t("appName")}</Text>
+      <Text>{t("tagline")}</Text>
+      <Text>{t("welcome")}</Text>
+      <Text>{t("sharedFlag", { value: String(isFeatureEnabled("sharedFlagsDemo")) })}</Text>
+      <LanguageSwitcher />
     </View>
   );
 }

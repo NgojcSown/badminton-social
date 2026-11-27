@@ -15,8 +15,14 @@
   },
   "devDependencies": {
     "@bsn/config": "workspace:*",
+    "@types/react": "^19.3.3",
     "eslint": "^10.0.0",
+    "react": "^19.3.0",
     "typescript": "^5.9.3",
     "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "i18next": "^27.2.9",
+    "react-i18next": "^18.0.3"
   }
 }

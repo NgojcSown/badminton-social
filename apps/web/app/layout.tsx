@@ -1,11 +1,20 @@
+import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { I18nProvider } from "../components/I18nProvider";
+import { getServerI18n } from "../lib/i18n-server";
 
-export const metadata = { title: "Badminton Social Network" };
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getServerI18n();
+  return { title: t("common:appName"), description: t("common:tagline") };
+}
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const { locale } = await getServerI18n();
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang={locale}>
+      <body>
+        <I18nProvider locale={locale}>{children}</I18nProvider>
+      </body>
     </html>
   );
 }

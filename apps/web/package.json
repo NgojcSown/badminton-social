@@ -12,9 +12,12 @@
   },
   "dependencies": {
     "@bsn/core": "workspace:*",
+    "@bsn/i18n": "workspace:*",
+    "i18next": "^27.2.9",
     "next": "^16.4.6",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "react-i18next": "^18.0.3"
   },
   "devDependencies": {
     "@bsn/config": "workspace:*",

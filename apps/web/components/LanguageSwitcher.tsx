@@ -1,0 +1,46 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useTransition } from "react";
+import {
+  LOCALES,
+  LOCALE_COOKIE,
+  isLocale,
+  syncLocaleToProfile,
+  useTranslation,
+  type Locale,
+} from "@bsn/i18n";
+
+const ONE_YEAR = 60 * 60 * 24 * 365;
+
+export function LanguageSwitcher() {
+  const { t, i18n } = useTranslation("common");
+  const router = useRouter();
+  const [pending, startTransition] = useTransition();
+  const current = isLocale(i18n.language) ? i18n.language : "vi";
+
+  function choose(locale: Locale) {
+    document.cookie = `${LOCALE_COOKIE}=${locale}; path=/; max-age=${ONE_YEAR}; samesite=lax`;
+    void syncLocaleToProfile(locale);
+    // Re-renders server components with the new cookie, no full page reload.
+    startTransition(() => router.refresh());
+  }
+
+  return (
+    <label>
+      {t("language.label")}:{" "}
+      <select
+        value={current}
+        disabled={pending}
+        onChange={(e) => choose(e.target.value as Locale)}
+        data-testid="language-switcher"
+      >
+        {LOCALES.map((l) => (
+          <option key={l} value={l}>
+            {t(`language.${l}`)}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}
