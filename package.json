@@ -18,12 +18,20 @@
     "db:reset": "supabase db reset",
     "db:types": "node scripts/db-types.mjs",
     "db:types:check": "node scripts/db-types.mjs --check",
-    "db:test": "supabase test db"
+    "db:test": "supabase test db",
+    "verify": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build",
+    "verify:db": "pnpm db:reset && pnpm db:test && pnpm db:types:check",
+    "lint:ci": "docker run --rm -v \"$PWD:/repo\" -w /repo rhysd/actionlint:1.7.7 -color",
+    "prepare": "simple-git-hooks"
   },
   "devDependencies": {
     "@bsn/config": "workspace:*",
     "prettier": "^3.10.1",
+    "simple-git-hooks": "^2.14.0",
     "supabase": "^3.4.0",
     "turbo": "^2.11.13"
+  },
+  "simple-git-hooks": {
+    "pre-push": "[ \"$SKIP_VERIFY\" = \"1\" ] && echo \"SKIP_VERIFY=1: skipping pnpm verify\" || pnpm verify"
   }
 }

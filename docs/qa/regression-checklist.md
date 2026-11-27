@@ -9,6 +9,7 @@ Setup: Node 24 (`.nvmrc`), pnpm at the version in `packageManager` (corepack dow
 `npx pnpm@<version>` or `npm i -g pnpm@<version>`), Docker engine healthy. See `environment.md`.
 
 ## 1. Install and static checks
+
 - [ ] `git status --short` is clean; `git log -1 --oneline` recorded (commit under review).
 - [ ] `git clean -fdx && pnpm install --frozen-lockfile` → exit 0, lockfile unchanged.
 - [ ] `pnpm verify` → exit 0 (format:check, lint, typecheck, test, build). Note whether turbo cache hit.
@@ -16,12 +17,14 @@ Setup: Node 24 (`.nvmrc`), pnpm at the version in `packageManager` (corepack dow
 - [ ] No product-scope creep: `git show --stat HEAD` only touches files the task describes.
 
 ## 2. Database (needed if the task touches `supabase/`, `packages/core/src/db`, or auth)
+
 - [ ] `docker info` exit 0.
 - [ ] `pnpm db:start` → healthy; `pnpm exec supabase status` recorded.
 - [ ] `pnpm verify:db` → exit 0 (reset, pgTAP, types not stale). Paste the pgTAP summary line.
 - [ ] New table/policy in the task? Each has allowed + denied pgTAP cases, RLS enabled (`select relname from pg_class where relrowsecurity` includes it).
 
 ## 3. Web
+
 - [ ] `pnpm --filter web dev` boots; `curl -sI http://localhost:3000` → 200.
 - [ ] Fresh browser profile, vi browser language: UI in Vietnamese, `<html lang="vi">`.
 - [ ] Switch to English: UI English without reload; persists after reload.
@@ -31,12 +34,14 @@ Setup: Node 24 (`.nvmrc`), pnpm at the version in `packageManager` (corepack dow
 - [ ] Production build starts: `pnpm --filter web build && pnpm --filter web start` → 200 on `/`.
 
 ## 4. Mobile
+
 - [ ] `pnpm --filter mobile start` → Metro starts without errors.
 - [ ] iOS Simulator (iPhone 17 present): app opens, home screen renders, no red box / yellow-box errors on touched screens.
 - [ ] vi default, switch to en, kill + relaunch → choice persisted.
 - [ ] Android emulator: same (NOT RUN if unavailable; see `environment.md`).
 
 ## 5. Auth (needed once ITA-11 has landed; always for auth/RLS/profile changes)
+
 - [ ] Seeded test accounts (README table) sign in right after `pnpm db:reset`.
 - [ ] Sign up → confirmation email in local Supabase mail inbox → confirm → signed in; profile row exists.
 - [ ] Sign out → redirected; protected route redirects to sign-in; sign back in → return to original route.
@@ -45,11 +50,13 @@ Setup: Node 24 (`.nvmrc`), pnpm at the version in `packageManager` (corepack dow
 - [ ] `pnpm e2e` → pass (once it exists).
 
 ## 6. Security quick scan
+
 - [ ] `grep -RIn service_role apps packages/*/src` → none; built output has no service-role key.
 - [ ] New env vars documented in `.env.example` with no real values.
 - [ ] No new paid/external service, account, or deployment introduced (board constraint).
 
 ## 7. Fresh-clone Quickstart (run at every release QC task: ITA-32, ITA-35, ITA-38; optional per task)
+
 - [ ] `git clone` to an empty directory (not the working tree); follow the README Quickstart verbatim (`pnpm i`, `pnpm db:start`, `pnpm db:reset`, `pnpm dev`).
 - [ ] App runs with seed data (courts, clubs, sessions, etc. for released features) and every documented test account signs in.
 - [ ] Any step you had to improvise = defect against the README.
@@ -57,6 +64,7 @@ Setup: Node 24 (`.nvmrc`), pnpm at the version in `packageManager` (corepack dow
 - [ ] Mail inbox (confirmation/reset) reachable at the documented URL.
 
 ## 8. Wrap-up
+
 - [ ] Task-specific cases from the test plan (`m1-test-plan.md` or the task's own plan) all recorded.
 - [ ] Stop services you started: `pnpm db:stop`, kill dev servers, `git checkout -- . && git clean -fd` in scratch copies.
 - [ ] Post comment using `evidence-template.md`; verdict PASS or FAIL with numbered defects.
