@@ -1,63 +1,220 @@
-import { useEffect, useState } from "react";
-import { Text, View } from "react-native";
-import { Button, EmptyState, Screen } from "@bsn/ui/native";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
-  fetchNotifications,
+  ActivityIndicator,
+  Image,
+  Pressable,
+  RefreshControl,
+  SectionList,
+  Text,
+  View,
+} from "react-native";
+import { useRouter, type Href } from "expo-router";
+import { Avatar, Button, EmptyState } from "@bsn/ui/native";
+import {
+  fetchNotificationPage,
+  groupNotifications,
   markNotificationsRead,
   subscribeToNotifications,
-  type NotificationRow,
+  upsertNotification,
+  type NotificationGroup,
+  type NotificationItem,
 } from "@bsn/core";
-import { useTranslation } from "@bsn/i18n";
+import { formatDate, formatRelative, normalizeLocale, useTranslation } from "@bsn/i18n";
 import { useSession } from "../lib/auth";
 import { applyMarkAllRead } from "../lib/mark-all-read";
 import { emitUnreadChanged } from "../lib/nav-badge";
+import { mobileNotificationRoute } from "../lib/notification-route";
 import { supabase } from "../lib/supabase";
 
 export default function NotificationsScreen() {
-  const { t } = useTranslation("safety");
+  const { t, i18n } = useTranslation(["notifications", "safety"]);
+  const locale = normalizeLocale(i18n.language);
+  const router = useRouter();
   const session = useSession();
   const userId = session?.user.id;
-  const [items, setItems] = useState<NotificationRow[]>([]);
+  const [items, setItems] = useState<NotificationItem[] | null>(null);
+  const [hasMore, setHasMore] = useState(false);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
+
+  const reload = useCallback(async () => {
+    const page = await fetchNotificationPage(supabase);
+    setItems((prev) => page.items.reduce(upsertNotification, prev ?? []));
+  }, []);
 
   useEffect(() => {
     if (!userId) return;
-    void fetchNotifications(supabase).then(setItems);
-    return subscribeToNotifications(supabase, userId, (row) =>
-      setItems((prev) => [row, ...prev.filter((n) => n.id !== row.id)]),
+    void fetchNotificationPage(supabase).then((page) => {
+      setItems(page.items);
+      setHasMore(page.hasMore);
+    });
+    return subscribeToNotifications(supabase, userId, (row, event) => {
+      if (event === "UPDATE") {
+        setItems((prev) =>
+          (prev ?? []).map((n) => (n.id === row.id ? { ...n, read_at: row.read_at } : n)),
+        );
+        return;
+      }
+      void reload();
+    });
+  }, [userId, reload]);
+
+  const days = useMemo(
+    () => groupNotifications(items ?? [], new Date(), t("safety:unknownUser")),
+    [items, t],
+  );
+  const unread = (items ?? []).filter((n) => !n.read_at).length;
+
+  const markRead = useCallback((ids: string[]) => {
+    if (ids.length === 0) return;
+    const now = new Date().toISOString();
+    setItems((prev) =>
+      (prev ?? []).map((n) => (ids.includes(n.id) ? { ...n, read_at: n.read_at ?? now } : n)),
     );
-  }, [userId]);
+    void markNotificationsRead(supabase, ids).then(() => emitUnreadChanged());
+  }, []);
 
   async function markAll() {
-    const next = await applyMarkAllRead(items, () => markNotificationsRead(supabase));
+    const next = await applyMarkAllRead(items ?? [], () => markNotificationsRead(supabase));
     if (next) {
       setItems(next);
       emitUnreadChanged();
     }
   }
 
+  async function loadMore() {
+    const last = items?.[items.length - 1];
+    if (!last || loadingMore || !hasMore) return;
+    setLoadingMore(true);
+    const page = await fetchNotificationPage(supabase, { before: last.created_at });
+    setItems((prev) => page.items.reduce(upsertNotification, prev ?? []));
+    setHasMore(page.hasMore);
+    setLoadingMore(false);
+  }
+
+  async function refresh() {
+    setRefreshing(true);
+    const page = await fetchNotificationPage(supabase);
+    setItems((prev) => page.items.reduce(upsertNotification, prev ?? []));
+    setRefreshing(false);
+  }
+
+  const dayLabel = (day: string, bucket: "today" | "yesterday" | "earlier") =>
+    bucket === "earlier"
+      ? formatDate(`${day}T12:00:00+07:00`, locale)
+      : t(`notifications:${bucket}`);
+
+  if (items === null) {
+    return (
+      <View className="flex-1 items-center justify-center bg-background">
+        <ActivityIndicator />
+      </View>
+    );
+  }
+
   return (
-    <Screen>
-      {items.length === 0 ? (
-        <EmptyState title={t("notificationsEmpty")} />
-      ) : (
-        <>
-          {items.some((n) => !n.read_at) ? (
-            <Button variant="secondary" onPress={() => void markAll()} testID="mark-all-read">
-              {t("markAllRead")}
-            </Button>
-          ) : null}
-          <View testID="notification-list">
-            {items.map((n) => (
-              <Text
-                key={n.id}
-                className={`py-2 text-body ${n.read_at ? "text-muted" : "font-semibold text-foreground"}`}
-              >
-                {t(`type.${n.type}` as "type.invite")}
-              </Text>
-            ))}
-          </View>
-        </>
+    <SectionList
+      className="flex-1 bg-background"
+      contentContainerClassName="gap-2 p-4"
+      testID="notification-list"
+      sections={days.map((d) => ({ title: dayLabel(d.day, d.bucket), data: d.groups }))}
+      keyExtractor={(g) => g.key}
+      stickySectionHeadersEnabled={false}
+      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => void refresh()} />}
+      onEndReached={() => void loadMore()}
+      onEndReachedThreshold={0.4}
+      ListHeaderComponent={
+        unread > 0 ? (
+          <Button variant="secondary" onPress={() => void markAll()} testID="mark-all-read">
+            {t("safety:markAllRead")}
+          </Button>
+        ) : undefined
+      }
+      ListEmptyComponent={<EmptyState title={t("safety:notificationsEmpty")} />}
+      renderSectionHeader={({ section }) => (
+        <Text
+          accessibilityRole="header"
+          className="pb-1 pt-3 text-caption font-semibold uppercase text-muted"
+        >
+          {section.title}
+        </Text>
       )}
-    </Screen>
+      renderItem={({ item }) => (
+        <Row
+          group={item}
+          locale={locale}
+          onPress={() => {
+            markRead(item.unreadIds);
+            const route = mobileNotificationRoute(item.display.href);
+            if (route) router.push(route as Href);
+          }}
+        />
+      )}
+      ListFooterComponent={
+        hasMore ? (
+          <Button
+            variant="secondary"
+            onPress={() => void loadMore()}
+            loading={loadingMore}
+            testID="notifications-load-more"
+          >
+            {t("notifications:loadMore")}
+          </Button>
+        ) : undefined
+      }
+    />
+  );
+}
+
+function Row({
+  group,
+  locale,
+  onPress,
+}: {
+  group: NotificationGroup;
+  locale: "vi" | "en";
+  onPress: () => void;
+}) {
+  const { t } = useTranslation(["notifications", "safety"]);
+  const { display, latest, unread } = group;
+  const actor = group.actors[0] ?? null;
+  const name = actor?.name || t("safety:unknownUser");
+  const tx = t as unknown as (k: string, o?: Record<string, unknown>) => string;
+  const text = tx(display.textKey, { ...display.params, defaultValue: tx(display.fallbackKey) });
+  const time = formatRelative(latest.created_at, locale);
+  const label = [unread ? t("notifications:unreadDot") : null, text, display.title, time]
+    .filter(Boolean)
+    .join(", ");
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      onPress={onPress}
+      testID="notification-row"
+      className={`min-h-touch flex-row items-center gap-3 rounded-md border border-border p-3 ${unread ? "bg-secondary" : "bg-background"}`}
+    >
+      {actor?.avatarUrl ? (
+        <Image
+          source={{ uri: actor.avatarUrl }}
+          accessibilityLabel={name}
+          className="h-11 w-11 rounded-full"
+        />
+      ) : (
+        <Avatar name={name} />
+      )}
+      <View className="min-w-0 flex-1">
+        <Text
+          numberOfLines={2}
+          className={unread ? "text-body font-semibold text-foreground" : "text-body text-muted"}
+        >
+          {text}
+          {display.title ? (
+            <Text className="font-normal text-muted"> · {display.title}</Text>
+          ) : null}
+        </Text>
+        <Text className="text-caption text-muted">{time}</Text>
+      </View>
+      {unread ? <View testID="unread-dot" className="h-2.5 w-2.5 rounded-full bg-primary" /> : null}
+    </Pressable>
   );
 }
