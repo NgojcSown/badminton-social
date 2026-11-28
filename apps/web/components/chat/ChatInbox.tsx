@@ -40,7 +40,7 @@ export function ChatInbox({ userId }: { userId: string }) {
                 <Link
                   href={`/messages/${c.id}`}
                   data-testid="conversation-item"
-                  className="flex min-h-touch items-center gap-3 rounded-md border border-border p-3"
+                  className="flex min-h-touch items-center gap-3 rounded-card border border-border bg-card p-3 shadow-e1"
                 >
                   {src ? (
                     <img src={src} alt="" className="h-11 w-11 rounded-full object-cover" />

@@ -57,10 +57,10 @@ export function FeedView({ userId }: { userId: string }) {
             aria-selected={tab === k}
             data-testid={`tab-${k}`}
             onClick={() => setTab(k)}
-            className={`min-h-touch rounded-md px-4 text-body font-semibold ${
+            className={`min-h-touch rounded-full border px-4 text-label font-semibold transition-colors duration-m-fast focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
               tab === k
-                ? "bg-primary text-primary-foreground"
-                : "bg-secondary text-secondary-foreground"
+                ? "border-primary bg-primary text-primary-foreground"
+                : "border-border bg-card text-foreground"
             }`}
           >
             {t(k === "following" ? "tabFollowing" : "tabNear")}

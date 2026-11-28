@@ -30,6 +30,7 @@ import { newId } from "@bsn/core";
 import { Button, Heading, Screen } from "@bsn/ui/web";
 import { useTranslation } from "@bsn/i18n";
 import { ConfirmDialog } from "../ui/ConfirmDialog";
+import { GlassSurface } from "../ui/GlassSurface";
 import { getBrowserClient } from "../../lib/supabase/browser";
 import { resizePostImage } from "../../lib/resize-image";
 
@@ -264,7 +265,7 @@ export function ChatThread({ conversationId, userId }: { conversationId: string;
         </p>
       ) : null}
       <div
-        className="flex min-h-[50vh] flex-col gap-2 rounded-md border border-border p-3"
+        className="flex min-h-[50vh] flex-col gap-2 rounded-card border border-border bg-card p-4 shadow-e1"
         data-testid="message-list"
       >
         {more ? (
@@ -320,7 +321,12 @@ export function ChatThread({ conversationId, userId }: { conversationId: string;
         </p>
       ) : null}
       {blocked ? <p className="text-body text-muted">{t("blockedBanner")}</p> : null}
-      <form onSubmit={(e) => void onSend(e)} className="flex items-end gap-2">
+      <GlassSurface
+        as="form"
+        level="regular"
+        onSubmit={(e: React.FormEvent) => void onSend(e)}
+        className="flex items-end gap-2 rounded-panel p-2"
+      >
         <input
           ref={fileInput}
           type="file"
@@ -358,7 +364,7 @@ export function ChatThread({ conversationId, userId }: { conversationId: string;
         <Button submit testID="chat-send" disabled={!text.trim()}>
           {t("send")}
         </Button>
-      </form>
+      </GlassSurface>
     </Screen>
   );
 }

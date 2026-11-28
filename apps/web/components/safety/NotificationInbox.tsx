@@ -175,13 +175,15 @@ function NotificationRowItem({
           role="img"
           aria-label={t("notifications:unreadDot")}
           data-testid="unread-dot"
-          className="h-2.5 w-2.5 shrink-0 rounded-full bg-primary"
-        />
+          className="shrink-0 self-start rounded-full border border-primary bg-card px-2 text-caption font-semibold text-primary"
+        >
+          {t("notifications:unreadNew")}
+        </span>
       ) : null}
     </>
   );
   const cls =
-    "flex min-h-touch w-full items-center gap-3 rounded-md border border-border p-3 text-left text-body hover:bg-secondary";
+    "flex min-h-touch w-full items-center gap-3 rounded-card border border-border bg-card p-4 text-left text-body shadow-e1 hover:bg-secondary";
   return (
     <li data-unread={unread ? "true" : "false"} data-testid="notification-row">
       {display.href ? (

@@ -4,6 +4,7 @@ export const notifications = {
   loadMore: "Xem thêm",
   loading: "Đang tải…",
   unreadDot: "Chưa đọc",
+  unreadNew: "Mới",
   text: {
     like: {
       one: "{{name}} đã thích bài của bạn",

@@ -7,6 +7,7 @@ export const notifications: Widen<typeof vi> = {
   loadMore: "Load more",
   loading: "Loading…",
   unreadDot: "Unread",
+  unreadNew: "New",
   text: {
     like: {
       one: "{{name}} liked your post",
