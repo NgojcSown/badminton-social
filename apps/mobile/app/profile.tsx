@@ -6,6 +6,7 @@ import { deleteAccount, DELETE_ACCOUNT_CONFIRMATION } from "@bsn/core";
 import { useTranslation } from "@bsn/i18n";
 import { ProfileEditor } from "../components/profile/ProfileEditor";
 import { LanguageSwitcher } from "../components/LanguageSwitcher";
+import { RatingSection } from "../components/RatingSection";
 import { useSession } from "../lib/auth";
 import { supabase } from "../lib/supabase";
 
@@ -45,6 +46,7 @@ export default function ProfileScreen() {
       mode="edit"
       footer={
         <>
+          {session ? <RatingSection userId={session.user.id} /> : null}
           <Text testID="user-name" className="text-body text-foreground">
             {t("signedInAs", { name })}
           </Text>

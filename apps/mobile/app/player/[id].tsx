@@ -15,6 +15,7 @@ import {
   type PlayerProfile,
 } from "@bsn/core";
 import { useTranslation } from "@bsn/i18n";
+import { RatingSection } from "../../components/RatingSection";
 import { useSession } from "../../lib/auth";
 import { supabase } from "../../lib/supabase";
 
@@ -161,6 +162,7 @@ export default function PlayerScreen() {
           </Button>
         </View>
       ) : null}
+      <RatingSection userId={profile.id!} provinceCode={profile.province_code} />
       {message ? <Text className="text-body text-muted">{message}</Text> : null}
     </ScrollView>
   );
