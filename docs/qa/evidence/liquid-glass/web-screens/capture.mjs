@@ -1,9 +1,9 @@
-// Usage (from apps/web): BASE=http://127.0.0.1:3200 node ../../docs/qa/evidence/liquid-glass/web-screens/capture.mjs
+// Needs 2 unread notifications for player1 (see README). Usage (from apps/web, OUT=<dir> because imports resolve there): BASE=http://127.0.0.1:3200 node ../../docs/qa/evidence/liquid-glass/web-screens/capture.mjs
 import { chromium } from "@playwright/test";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const out = dirname(fileURLToPath(import.meta.url));
+const out = process.env.OUT ?? dirname(fileURLToPath(import.meta.url));
 const BASE = process.env.BASE ?? "http://127.0.0.1:3200";
 const browser = await chromium.launch();
 
@@ -13,6 +13,8 @@ async function open(locale, scheme, width, reduce) {
     colorScheme: scheme,
     viewport: { width, height: width > 600 ? 800 : 812 },
   });
+  // The app reads the locale from this cookie first; the browser locale alone is not enough.
+  await c.addCookies([{ name: "bsn_locale", value: locale, url: BASE }]);
   const page = await c.newPage();
   await page.goto(`${BASE}/sign-in`);
   await page.waitForLoadState("networkidle");
@@ -20,6 +22,8 @@ async function open(locale, scheme, width, reduce) {
   await page.locator('input[type="password"]').fill("Password123!");
   await page.locator('button[type="submit"]').click();
   await page.waitForURL(/\/feed/);
+  // Sign-in applies profiles.locale (vi) to the cookie; set it again after.
+  await c.addCookies([{ name: "bsn_locale", value: locale, url: BASE }]);
   if (reduce) await page.evaluate(() => localStorage.setItem("bsn_reduce_transparency", "1"));
   return page;
 }
@@ -56,3 +60,5 @@ for (const locale of ["vi", "en"]) {
   }
 }
 await browser.close();
+// Seed note: mark two of player1's notifications unread first (update notifications set read_at = null where id in (...)),
+// then mark them read again afterwards.
