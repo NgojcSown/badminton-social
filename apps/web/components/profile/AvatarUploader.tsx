@@ -63,7 +63,7 @@ export function AvatarUploader({
             disabled={busy}
             onChange={(e) => void onPick(e.target.files?.[0])}
             data-testid="avatar-input"
-            className="block text-body"
+            className="block w-full min-w-0 max-w-full text-body"
           />
         </label>
         <span className="text-caption text-muted">{t("avatarHint")}</span>

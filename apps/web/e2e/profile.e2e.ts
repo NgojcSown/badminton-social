@@ -175,3 +175,15 @@ test("seeded users can open their own profile (vi labels)", async ({ page }) => 
   await open(page, "/profile");
   await expect(page.getByTestId("profile-level")).toHaveValue("4");
 });
+
+test("/profile fits a 375 px viewport without horizontal scroll", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await signInAndWait(page, "player1@test.local", SEED_PASSWORD);
+  await open(page, "/profile");
+  await expect(page.getByTestId("avatar-input")).toBeVisible();
+  const { scrollWidth, clientWidth } = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    clientWidth: document.documentElement.clientWidth,
+  }));
+  expect(scrollWidth).toBeLessThanOrEqual(clientWidth);
+});
