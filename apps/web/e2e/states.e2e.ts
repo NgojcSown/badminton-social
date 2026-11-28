@@ -34,7 +34,13 @@ for (const [locale, route] of [
       await new Promise((res) => setTimeout(res, 2500));
       await r.continue();
     });
-    await page.evaluate((to) => (window as any).next.router.push(`/${to}`), route);
+    await page.evaluate(
+      (to) =>
+        (window as unknown as { next: { router: { push(u: string): void } } }).next.router.push(
+          `/${to}`,
+        ),
+      route,
+    );
     await expect(page.getByTestId(`loading-${route}`)).toBeVisible();
     await page.screenshot({
       path: `../../docs/qa/evidence/ITA-89/skeleton-${route}-${locale}.png`,
