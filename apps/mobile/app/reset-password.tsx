@@ -28,7 +28,7 @@ export default function ResetPasswordScreen() {
     const { error } = await supabase.auth.updateUser({ password: parsed.data.password });
     setBusy(false);
     if (error) return setFormError(errorText(authErrorKey(error)));
-    router.replace("/feed");
+    router.replace("/");
   }
 
   if (!session) {

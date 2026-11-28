@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Text } from "react-native";
 import type { EmailOtpType } from "@bsn/core";
 import { AuthScreen, FormMessage } from "../../components/AuthScreen";
-import { useSession } from "../../lib/auth";
+import { useHomeRoute } from "../../lib/useHomeRoute";
 import { supabase } from "../../lib/supabase";
 import { useAuthI18n } from "../../lib/useAuthI18n";
 
@@ -15,7 +15,7 @@ const TYPES: readonly string[] = ["signup", "recovery", "email", "email_change",
  */
 export default function ConfirmScreen() {
   const { t } = useAuthI18n();
-  const session = useSession();
+  const home = useHomeRoute();
   const { token_hash, type } = useLocalSearchParams<{ token_hash?: string; type?: string }>();
   const [failed, setFailed] = useState(false);
   const [done, setDone] = useState<"app" | "reset" | null>(null);
@@ -32,7 +32,7 @@ export default function ConfirmScreen() {
   }, [token_hash, type]);
 
   if (done === "reset") return <Redirect href="/reset-password" />;
-  if (done === "app" && session) return <Redirect href="/feed" />;
+  if (done === "app" && home && home !== "/sign-in") return <Redirect href={home} />;
   if (failed) {
     return (
       <AuthScreen title={t("signIn")}>
