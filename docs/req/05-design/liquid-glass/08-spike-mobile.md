@@ -1,6 +1,6 @@
 # 08. Mobile spike (Liquid Glass Phase 0, ITA-130)
 
-Replaces the "from memory" facts in `06-feasibility.md` §2–3 for mobile. Prototype lived in a scratch Expo project outside the repo (`/tmp/glass-spike`, Expo `~58.1.0`, RN `0.88.1`, expo-router `~58.0.33`, `react-native-maps 1.29.11`). Nothing was installed in or committed to the repo's product code. Run in **Expo Go 58.0.7** on the **iPhone 17 simulator, iOS 26.2**, Metro on port 8082. Screenshots: `spike/`.
+Replaces the "from memory" facts in `06-feasibility.md` §2–3 for mobile. Prototype lived in a scratch Expo project (also an Android 34 emulator from a downloaded SDK, kept in `/tmp`) outside the repo (`/tmp/glass-spike`, Expo `~58.1.0`, RN `0.88.1`, expo-router `~58.0.33`, `react-native-maps 1.29.11`). Nothing was installed in or committed to the repo's product code. Run in **Expo Go 58.0.7** on the **iPhone 17 simulator, iOS 26.2**, Metro on port 8082. Screenshots: `spike/`.
 
 ## Answers
 
@@ -21,13 +21,17 @@ Everything above ran in **Expo Go**, with no dev build and no config plugin. `ex
 - **iOS 26+ (`isLiquidGlassAvailable()`):** `GlassView` for floating chrome (tab capsule, header pill, sheet), always with a solid inner text layer. Hold the 3-layer cap.
 - **iOS below 26:** `BlurView` with `systemThin*Material{Light,Dark}`, intensity about 60 to 70.
 - **iOS with Reduce Transparency on** (read through `useA11yFlags`) **or over the map:** solid `card-rt` / opaque strong tint, no blur.
-- **Android (and web view of RN):** solid fallback by default. Revisit only after an emulator or device test of `BlurTargetView` + `dimezisBlurViewSdk31Plus`.
+- **Android (and web view of RN):** solid fallback by default. Blur works (`BlurTargetView` + `dimezisBlurViewSdk31Plus`) but needs a `BlurTargetView` per screen and a real-device frame-rate check before it can be enabled.
 - **Dependencies to add in the build task** (not installed here): `npx expo install expo-blur expo-glass-effect`. Both are `~58.0.6` for SDK 58.
 - Build a single `GlassSurface` native component that picks the branch above, so screens do not branch themselves.
 
+## `pnpm verify`
+
+Run on the shared checkout after the commit (no product code touched): `lint`, `typecheck` and `test` pass, and `build` passes. `format:check` **fails on other agents' untracked files** (`docs/qa/smoke-sweep-scripts/*.mjs`, `docs/req/05-design/liquid-glass/review/A-web-shell/capture.mjs` and `measurements.json`), none of which are part of this task, so `pnpm verify` is not green on this checkout until their owners run Prettier. My files pass Prettier.
+
 ## Gaps to report honestly
 
-1. No Android evidence at all (no SDK on this machine).
-2. Reduce Transparency flag not seen firing (reduce motion was).
-3. Frame rate is a JS rAF count on a simulator, not the Perf monitor on a device.
-4. While setting up I briefly shut down and rebooted the iPhone Air and iPhone 16e simulators (they came back booted, but any in-progress session on them was reset).
+1. Frame rate: iOS is a JS rAF count on a simulator, not the Perf monitor on a device. Android is not measurable: the emulator is software-rendered (~1 fps).
+2. Reduce Transparency was verified through the underlying preference, not by tapping the Settings screen.
+3. No real-device run for either platform.
+4. While setting up I briefly shut down and rebooted the iPhone Air and iPhone 16e simulators (they came back booted, but any session on them was reset).
