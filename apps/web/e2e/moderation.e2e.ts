@@ -1,0 +1,66 @@
+import { expect, test, type Browser, type Page } from "@playwright/test";
+import { SEED_PASSWORD, open, signInAndWait } from "./helpers";
+
+test.describe.configure({ timeout: 150_000 });
+
+async function loginAs(browser: Browser, email: string): Promise<Page> {
+  const ctx = await browser.newContext({ locale: "en-US" });
+  const page = await ctx.newPage();
+  await signInAndWait(page, email, SEED_PASSWORD);
+  await open(page, "/feed");
+  return page;
+}
+
+test("a player does not see the Admin entry", async ({ browser }) => {
+  const player = await loginAs(browser, "player1@test.local");
+  await expect(player.getByRole("link", { name: /^(Admin|Quản trị)/ })).toHaveCount(0);
+  await player.context().close();
+});
+
+test("admin reaches the report queue from the nav, hides a reported post, and gates destructive actions", async ({
+  browser,
+}) => {
+  const text = `E2E moderation ${Date.now()}`;
+  const author = await loginAs(browser, "seed1@test.local");
+  await author.getByTestId("composer-body").fill(text);
+  await author.getByTestId("composer-submit").click({ force: true });
+  const card = author.getByTestId("post-card").filter({ hasText: text });
+  await expect(card).toBeVisible();
+
+  const reporter = await loginAs(browser, "player1@test.local");
+  const rcard = reporter.getByTestId("post-card").filter({ hasText: text });
+  await rcard.getByTestId("report-post").click({ force: true });
+  await reporter.getByTestId("report-post-reason").selectOption("spam");
+  await expect(reporter.getByTestId("report-post-sent")).toBeVisible();
+
+  const admin = await loginAs(browser, "admin@test.local");
+  await admin.getByRole("link", { name: /^(Admin|Quản trị)/ }).click();
+  await expect(admin.getByTestId("admin-links")).toBeVisible();
+  await expect(admin.locator('a[href="/admin/courts"]')).toBeVisible();
+  await expect(admin.locator('a[href="/admin/court-submissions"]')).toBeVisible();
+  await admin.locator('a[href="/admin/reports"]').click();
+  await admin.waitForURL(/\/admin\/reports/);
+
+  const item = admin.getByTestId("report-item").filter({ hasText: text });
+  await expect(item).toBeVisible();
+  await expect(item.getByTestId("report-meta")).toContainText(/Reported by|Người báo cáo/);
+
+  // Destructive action needs a reason before it can be confirmed.
+  await item.getByTestId(/^remove_content-/).click();
+  await expect(item.getByTestId("confirm-action")).toBeDisabled();
+  await item.getByRole("button", { name: /Cancel|Hủy/ }).click();
+
+  await item.getByTestId(/^hide_content-/).click();
+  await expect(item).toHaveCount(0);
+
+  await admin.getByTestId("tab-done").click();
+  await admin.waitForURL(/tab=done/);
+  await expect(admin.getByTestId("report-item").filter({ hasText: text })).toBeVisible();
+
+  await author
+    .getByTestId("post-card")
+    .filter({ hasText: text })
+    .getByTestId("delete-post")
+    .click({ force: true });
+  for (const p of [author, reporter, admin]) await p.context().close();
+});

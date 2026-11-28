@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { countOpenReports, fetchIsModerator } from "@bsn/core";
 import type { ReactNode } from "react";
 import { getServerI18n } from "../lib/i18n-server";
 import { getServerClient } from "../lib/supabase/server";
@@ -21,6 +22,8 @@ export async function AppShell({ children }: { children: ReactNode }) {
         .select("id", { count: "exact", head: true })
         .eq("owner_id", user.id)
     : { count: 0 };
+  const isModerator = user ? await fetchIsModerator(supabase) : false;
+  const openReports = isModerator ? await countOpenReports(supabase) : 0;
   const name = (user?.user_metadata?.display_name as string | undefined) ?? user?.email ?? "";
   return (
     <div className="flex min-h-screen flex-col">
@@ -47,6 +50,9 @@ export async function AppShell({ children }: { children: ReactNode }) {
                 ...((ownedCourts ?? 0) > 0 ? [{ href: "/owner", label: t("nav:owner") }] : []),
                 { href: "/messages", label: t("nav:messages") },
                 { href: "/profile", label: t("nav:profile") },
+                ...(isModerator
+                  ? [{ href: "/admin", label: t("nav:admin"), badge: openReports }]
+                  : []),
               ]}
             />
           ) : null}

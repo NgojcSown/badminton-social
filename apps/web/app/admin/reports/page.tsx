@@ -1,10 +1,11 @@
-import { fetchIsModerator, fetchOpenReports } from "@bsn/core";
+import Link from "next/link";
+import { fetchIsModerator, fetchReportCards } from "@bsn/core";
 import { EmptyState, Heading, Screen } from "@bsn/ui/web";
 import { ReportQueue } from "../../../components/safety/ReportQueue";
 import { getServerI18n } from "../../../lib/i18n-server";
 import { getServerClient } from "../../../lib/supabase/server";
 
-export default async function Page() {
+export default async function Page({ searchParams }: { searchParams: Promise<{ tab?: string }> }) {
   const { t } = await getServerI18n();
   const client = await getServerClient();
   // Authorization is enforced by the database (RLS + moderate()); this check only shapes the UI.
@@ -15,10 +16,28 @@ export default async function Page() {
       </Screen>
     );
   }
+  const tab = (await searchParams).tab === "done" ? "done" : "open";
+  const tabs = [
+    { key: "open", href: "/admin/reports", label: t("safety:tabOpen") },
+    { key: "done", href: "/admin/reports?tab=done", label: t("safety:tabDone") },
+  ] as const;
   return (
     <Screen>
       <Heading level={1}>{t("safety:adminReports")}</Heading>
-      <ReportQueue initial={await fetchOpenReports(client)} />
+      <nav aria-label={t("safety:tabsLabel")} className="flex gap-2">
+        {tabs.map((x) => (
+          <Link
+            key={x.key}
+            href={x.href}
+            data-testid={`tab-${x.key}`}
+            aria-current={tab === x.key ? "page" : undefined}
+            className={`inline-flex min-h-touch items-center rounded-md px-4 text-body font-semibold ${tab === x.key ? "bg-primary text-primary-foreground" : "bg-secondary text-secondary-foreground"}`}
+          >
+            {x.label}
+          </Link>
+        ))}
+      </nav>
+      <ReportQueue key={tab} tab={tab} initial={await fetchReportCards(client, tab)} />
     </Screen>
   );
 }

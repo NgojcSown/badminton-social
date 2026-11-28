@@ -121,6 +121,121 @@ export async function fetchOpenReports(client: Client): Promise<ReportRow[]> {
   return data ?? [];
 }
 
+export async function countOpenReports(client: Client): Promise<number> {
+  const { count } = await client
+    .from("reports")
+    .select("id", { count: "exact", head: true })
+    .eq("status", "open");
+  return count ?? 0;
+}
+
+export interface ReportPerson {
+  id: string;
+  name: string;
+}
+
+export interface ReportCard {
+  report: ReportRow;
+  /** Text of the reported post/comment; null for other targets or when it no longer exists. */
+  excerpt: string | null;
+  /** First image of a reported post, if any (storage path). */
+  image: string | null;
+  /** Author of the reported item (or the reported user). */
+  author: ReportPerson | null;
+  reporter: ReportPerson | null;
+  /** Reports on the same item in this list, including this one. */
+  sameItemCount: number;
+  /** In-app link to the item, if it has a page. */
+  href: string | null;
+}
+
+export const EXCERPT_LENGTH = 200;
+
+export function excerptOf(text: string | null | undefined, max = EXCERPT_LENGTH): string | null {
+  const t = (text ?? "").replace(/\s+/g, " ").trim();
+  if (!t) return null;
+  return t.length > max ? `${t.slice(0, max).trimEnd()}…` : t;
+}
+
+export function reportHref(r: Pick<ReportRow, "target_type" | "target_id">): string | null {
+  switch (r.target_type) {
+    case "user":
+      return `/players/${r.target_id}`;
+    case "post":
+    case "comment":
+      return "/feed";
+    default:
+      return null;
+  }
+}
+
+/** Joins reports with their targets and people. Pure, so it is unit-tested without a database. */
+export function buildReportCards(
+  reports: ReportRow[],
+  posts: { id: string; body: string; images: string[] }[],
+  comments: { id: string; body: string }[],
+  people: { id: string; display_name: string | null }[],
+): ReportCard[] {
+  const postById = new Map(posts.map((p) => [p.id, p]));
+  const commentById = new Map(comments.map((c) => [c.id, c]));
+  const nameById = new Map(people.map((p) => [p.id, p.display_name ?? ""]));
+  const counts = new Map<string, number>();
+  for (const r of reports) {
+    const key = `${r.target_type}:${r.target_id}`;
+    counts.set(key, (counts.get(key) ?? 0) + 1);
+  }
+  const person = (id: string | null): ReportPerson | null =>
+    id ? { id, name: nameById.get(id) || "" } : null;
+  return reports.map((r) => {
+    const post = r.target_type === "post" ? postById.get(r.target_id) : undefined;
+    const comment = r.target_type === "comment" ? commentById.get(r.target_id) : undefined;
+    return {
+      report: r,
+      excerpt: excerptOf(post?.body ?? comment?.body ?? null),
+      image: post?.images[0] ?? null,
+      author: person(r.target_user_id ?? (r.target_type === "user" ? r.target_id : null)),
+      reporter: person(r.reporter_id),
+      sameItemCount: counts.get(`${r.target_type}:${r.target_id}`) ?? 1,
+      href: reportHref(r),
+    };
+  });
+}
+
+/** Reports for the moderation queue: "open" oldest first, "done" (actioned/dismissed) newest first. */
+export async function fetchReportCards(
+  client: Client,
+  tab: "open" | "done",
+): Promise<ReportCard[]> {
+  const base = client.from("reports").select("*");
+  const { data } =
+    tab === "open"
+      ? await base.eq("status", "open").order("created_at", { ascending: true })
+      : await base
+          .neq("status", "open")
+          .order("handled_at", { ascending: false, nullsFirst: false })
+          .limit(100);
+  const reports = data ?? [];
+  const ids = (type: ReportTargetType) =>
+    reports.filter((r) => r.target_type === type).map((r) => r.target_id);
+  const personIds = [
+    ...new Set(
+      reports.flatMap((r) => [r.reporter_id, r.target_user_id].filter((x): x is string => !!x)),
+    ),
+  ];
+  const [posts, comments, people] = await Promise.all([
+    ids("post").length
+      ? client.from("posts").select("id, body, images").in("id", ids("post"))
+      : { data: [] },
+    ids("comment").length
+      ? client.from("post_comments").select("id, body").in("id", ids("comment"))
+      : { data: [] },
+    personIds.length
+      ? client.from("profiles").select("id, display_name").in("id", personIds)
+      : { data: [] },
+  ]);
+  return buildReportCards(reports, posts.data ?? [], comments.data ?? [], people.data ?? []);
+}
+
 export async function moderate(
   client: Client,
   action: ModerationAction,
