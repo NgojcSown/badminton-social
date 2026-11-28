@@ -2,6 +2,15 @@ import { expect, test } from "@playwright/test";
 import { SEED_PASSWORD, open, signInAndWait } from "./helpers";
 import type { Page } from "@playwright/test";
 
+/** Courts on the map: single markers plus the counts of clusters (72 seeded courts are clustered at the default zoom). */
+async function mapCourtCount(page: Page): Promise<number> {
+  const markers = await page.getByTestId("map-marker").count();
+  const counts = await page
+    .getByTestId("map-cluster")
+    .evaluateAll((els) => els.map((e) => Number(e.getAttribute("data-count"))));
+  return markers + counts.reduce((a, b) => a + b, 0);
+}
+
 const login = (page: Page, email: string) => signInAndWait(page, email, SEED_PASSWORD);
 
 test("map shows seeded courts as markers with no API key, and filters narrow the list", async ({
@@ -16,8 +25,16 @@ test("map shows seeded courts as markers with no API key, and filters narrow the
 
   await page.getByTestId("view-map").click();
   await expect(page.getByTestId("court-map")).toBeVisible();
-  await expect(page.getByTestId("map-marker").first()).toBeVisible();
-  expect(await page.getByTestId("map-marker").count()).toBe(total);
+  await expect(
+    page.getByTestId("map-marker").or(page.getByTestId("map-cluster")).first(),
+  ).toBeVisible();
+  await expect.poll(() => mapCourtCount(page)).toBe(total);
+  // Clicking a cluster zooms in; every court stays accounted for (as markers or smaller clusters).
+  const cluster = page.getByTestId("map-cluster").first();
+  if (await cluster.isVisible()) {
+    await cluster.click({ force: true });
+    await expect.poll(() => mapCourtCount(page)).toBe(total);
+  }
   // Attribution for the default keyless OSM tiles is shown.
   await expect(page.getByText("OpenStreetMap contributors").first()).toBeVisible();
 
@@ -26,7 +43,7 @@ test("map shows seeded courts as markers with no API key, and filters narrow the
   const filtered = await page.getByTestId("court-item").count();
   expect(filtered).toBeGreaterThan(0);
   expect(filtered).toBeLessThan(total);
-  expect(await page.getByTestId("map-marker").count()).toBe(filtered);
+  await expect.poll(() => mapCourtCount(page)).toBe(filtered);
 
   await page.getByTestId("filter-price").selectOption({ index: 1 });
   await page.getByTestId("filter-open-now").check();
