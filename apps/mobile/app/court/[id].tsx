@@ -5,6 +5,7 @@ import * as ImagePicker from "expo-image-picker";
 import {
   DAYS,
   MAX_REVIEW_PHOTOS,
+  POST_IMAGE_MAX_PX,
   deleteReview,
   fetchCourt,
   fetchReviews,
@@ -15,6 +16,7 @@ import {
   saveReview,
   telUrl,
   uploadReviewPhoto,
+  validatePostImageFile,
   validateReview,
   zaloUrl,
   type CourtRow,
@@ -24,6 +26,7 @@ import {
 import { Button } from "@bsn/ui/native";
 import { useTranslation } from "@bsn/i18n";
 import { useSession } from "../../lib/auth";
+import { photoToJpeg } from "../../lib/photo-to-jpeg";
 import { supabase } from "../../lib/supabase";
 
 /** tel: opens the dialer; Zalo opens https://zalo.me/<number>, which hands over to the Zalo app. */
@@ -84,15 +87,15 @@ export default function CourtScreen() {
     });
     const asset = res.canceled ? null : res.assets[0];
     if (!asset) return;
-    const blob = await (await fetch(asset.uri)).blob();
-    const ext = asset.uri.split(".").pop()?.toLowerCase() ?? "jpg";
-    const path = await uploadReviewPhoto(
-      supabase,
-      userId,
-      blob,
-      ext,
-      asset.mimeType ?? "image/jpeg",
-    );
+    const jpeg = await photoToJpeg(asset, POST_IMAGE_MAX_PX);
+    if (
+      typeof jpeg === "string" ||
+      validatePostImageFile({ size: jpeg.size, type: "image/jpeg" })
+    ) {
+      setMessage(t("reviewFailed"));
+      return;
+    }
+    const path = await uploadReviewPhoto(supabase, userId, jpeg.body, "jpg", "image/jpeg");
     if (path) setPhotos((p) => [...p, path]);
     else setMessage(t("reviewFailed"));
   }

@@ -1,0 +1,6 @@
+✔ HEIC/HEIF and common photo types are converted to JPEG (0.37775ms)
+✔ missing mime type is treated as a photo (0.050959ms)
+✔ gif and non-image types are rejected (0.051ms)
+ℹ tests 3
+ℹ pass 3
+ℹ fail 0
