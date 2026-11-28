@@ -44,7 +44,7 @@ export function ReportButton({
         aria-label={t("reportReason")}
         defaultValue=""
         data-testid={`${testId}-reason`}
-        className="min-h-touch rounded-md border border-border bg-background px-1 text-caption"
+        className="min-h-touch rounded-md border border-control bg-background px-1 text-caption"
         onChange={async (e) => {
           const reason = e.target.value as ReportReason;
           if (!reason) return;

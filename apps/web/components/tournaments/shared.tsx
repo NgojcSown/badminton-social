@@ -77,7 +77,7 @@ function ScoreForm({
               inputMode="numeric"
               aria-label={`${t("game", { n: i + 1 })} ${side === 0 ? "A" : "B"}`}
               data-testid={`score-${i + 1}-${side === 0 ? "a" : "b"}`}
-              className="min-h-touch w-20 rounded-md border border-border bg-background px-2 text-body"
+              className="min-h-touch w-20 rounded-md border border-control bg-background px-2 text-body"
               value={v[side]}
               onChange={(e) =>
                 setVals((prev) =>
@@ -147,7 +147,7 @@ function ScheduleForm({ match, onDone, t }: { match: TournamentMatch; onDone: ()
           value={at}
           data-testid="schedule-at"
           onChange={(e) => setAt(e.target.value)}
-          className="min-h-touch rounded-md border border-border bg-background px-3 text-body"
+          className="min-h-touch rounded-md border border-control bg-background px-3 text-body"
         />
       </label>
       <Button submit testID="schedule-submit">

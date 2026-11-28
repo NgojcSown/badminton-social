@@ -101,7 +101,7 @@ export function SuggestCourtForm({ regions }: { regions: RegionRow[] }) {
           value={district}
           onChange={(e) => setDistrict(e.target.value)}
           data-testid="suggest-district"
-          className="min-h-touch rounded-md border border-border bg-background px-2 text-body"
+          className="min-h-touch rounded-md border border-control bg-background px-2 text-body"
         >
           <option value="" />
           {regions.map((r) => (

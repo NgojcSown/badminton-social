@@ -110,7 +110,7 @@ export function SignUpForm() {
           data-testid="locale"
           value={locale}
           onChange={(e) => isLocale(e.target.value) && setLocale(e.target.value)}
-          className="min-h-touch rounded-md border border-border bg-background px-2 font-normal text-foreground"
+          className="min-h-touch rounded-md border border-control bg-background px-2 font-normal text-foreground"
         >
           {LOCALES.map((l) => (
             <option key={l} value={l}>

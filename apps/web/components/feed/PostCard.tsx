@@ -104,7 +104,7 @@ export function PostCard({
             onChange={(e) => setDraft(e.target.value)}
             aria-label={t("composerLabel")}
             data-testid="edit-body"
-            className="rounded-md border border-border bg-background p-2 text-body"
+            className="rounded-md border border-control bg-background p-2 text-body"
           />
           {isFlagged(draft) ? <p className="text-caption text-muted">{t("filterNotice")}</p> : null}
           <div className="flex gap-2">

@@ -3,6 +3,7 @@ import {
   Pressable,
   Text as RNText,
   TextInput as RNTextInput,
+  useColorScheme,
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -16,6 +17,7 @@ import {
   type TextInputProps,
   type TextProps,
 } from "../types";
+import { colors, rgb } from "../tokens";
 
 export type * from "../types";
 
@@ -69,6 +71,7 @@ export function TextInput({
   autoComplete,
   testID,
 }: TextInputProps) {
+  const scheme = useColorScheme();
   return (
     <View className="gap-1">
       <RNText className="text-body font-medium text-foreground">{label}</RNText>
@@ -78,13 +81,14 @@ export function TextInput({
         value={value}
         onChangeText={onChangeText}
         placeholder={placeholder}
+        placeholderTextColor={rgb(colors[scheme === "dark" ? "dark" : "light"].muted)}
         editable={!disabled}
         secureTextEntry={secureTextEntry}
         keyboardType={inputType === "email" ? "email-address" : "default"}
         autoCapitalize={inputType === "email" || secureTextEntry ? "none" : "sentences"}
         autoCorrect={false}
         autoComplete={autoComplete as never}
-        className={`min-h-touch rounded-md border bg-background px-3 text-body text-foreground ${error ? "border-danger" : "border-border"} ${disabled ? "opacity-50" : ""}`}
+        className={`min-h-touch rounded-md border bg-background px-3 text-body text-foreground ${error ? "border-danger" : "border-control"} ${disabled ? "opacity-50" : ""}`}
       />
       {error ? (
         <RNText accessibilityRole="alert" className="text-caption text-danger">

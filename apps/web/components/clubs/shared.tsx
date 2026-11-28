@@ -5,7 +5,7 @@ import { sessionAction, type SessionListItem } from "@bsn/core";
 import { Text } from "@bsn/ui/web";
 
 export const selectClass =
-  "min-h-touch rounded-md border border-border bg-background px-3 text-body";
+  "min-h-touch rounded-md border border-control bg-background px-3 text-body";
 export const cardClass = "flex flex-col gap-2 rounded-lg border border-border bg-background p-4";
 export type T = (key: string, opts?: Record<string, unknown>) => string;
 

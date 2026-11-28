@@ -126,7 +126,7 @@ export function CourtForm({ court, regions }: { court?: CourtRow; regions: Regio
           onChange={(e) => setDistrict(e.target.value)}
           data-testid="court-district"
           aria-invalid={errors.district_code ? true : undefined}
-          className="min-h-touch rounded-md border border-border bg-background px-3 text-body"
+          className="min-h-touch rounded-md border border-control bg-background px-3 text-body"
         >
           <option value="" />
           {provinces.map((p) => (
@@ -218,14 +218,14 @@ export function CourtForm({ court, regions }: { court?: CourtRow; regions: Regio
                     aria-label={`${t(`day.${day}`)} ${t("field.open")}`}
                     value={h.open}
                     onChange={(e) => setDay(day, { ...h, open: e.target.value })}
-                    className="min-h-touch rounded-md border border-border bg-background px-2"
+                    className="min-h-touch rounded-md border border-control bg-background px-2"
                   />
                   <input
                     type="time"
                     aria-label={`${t(`day.${day}`)} ${t("field.close")}`}
                     value={h.close}
                     onChange={(e) => setDay(day, { ...h, close: e.target.value })}
-                    className="min-h-touch rounded-md border border-border bg-background px-2"
+                    className="min-h-touch rounded-md border border-control bg-background px-2"
                   />
                 </>
               ) : null}

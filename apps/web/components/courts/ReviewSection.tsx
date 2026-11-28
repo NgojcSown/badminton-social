@@ -150,7 +150,7 @@ export function ReviewSection({
               rows={3}
               onChange={(e) => setBody(e.target.value)}
               data-testid="review-body"
-              className="rounded-md border border-border bg-background p-2 text-body"
+              className="rounded-md border border-control bg-background p-2 text-body"
             />
           </label>
           <div className="flex flex-wrap items-center gap-2">

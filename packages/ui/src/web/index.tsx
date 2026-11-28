@@ -84,7 +84,7 @@ export function TextInput({
         disabled={disabled}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
-        className={`min-h-touch rounded-md border bg-background px-3 text-body text-foreground placeholder:text-muted disabled:opacity-50 ${error ? "border-danger" : "border-border"}`}
+        className={`min-h-touch rounded-md border bg-background px-3 text-body text-foreground placeholder:text-muted disabled:opacity-50 ${error ? "border-danger" : "border-control"}`}
       />
       {error ? (
         <p id={errorId} role="alert" className="text-caption text-danger">

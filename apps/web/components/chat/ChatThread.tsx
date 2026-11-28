@@ -336,7 +336,7 @@ export function ChatThread({ conversationId, userId }: { conversationId: string;
               void onSend(e as unknown as React.FormEvent);
             }
           }}
-          className="min-h-touch flex-1 rounded-md border border-border bg-background px-3 py-2 text-body"
+          className="min-h-touch flex-1 rounded-md border border-control bg-background px-3 py-2 text-body"
         />
         <Button submit testID="chat-send" disabled={!text.trim()}>
           {t("send")}

@@ -10,12 +10,19 @@ export const colors = {
     foreground: "17 24 39",
     muted: "75 85 99",
     border: "209 213 219",
+    control: "107 114 128",
     primary: "15 118 110",
     "primary-foreground": "255 255 255",
     secondary: "229 231 235",
     "secondary-foreground": "17 24 39",
     danger: "185 28 28",
     "danger-foreground": "255 255 255",
+    success: "21 128 61",
+    "success-foreground": "255 255 255",
+    warning: "180 83 9",
+    "warning-foreground": "255 255 255",
+    info: "29 78 216",
+    "info-foreground": "255 255 255",
   },
   dark: {
     background: "11 18 32",
@@ -23,12 +30,19 @@ export const colors = {
     foreground: "243 244 246",
     muted: "156 163 175",
     border: "55 65 81",
+    control: "128 139 156",
     primary: "45 212 191",
     "primary-foreground": "4 47 46",
     secondary: "31 41 55",
     "secondary-foreground": "243 244 246",
     danger: "248 113 113",
     "danger-foreground": "69 10 10",
+    success: "74 222 128",
+    "success-foreground": "5 46 22",
+    warning: "251 191 36",
+    "warning-foreground": "69 26 3",
+    info: "96 165 250",
+    "info-foreground": "23 37 84",
   },
 } as const;
 
@@ -46,6 +60,27 @@ export const textContrastPairs: readonly (readonly [ColorName, ColorName])[] = [
   ["danger-foreground", "danger"],
   ["danger", "background"],
   ["primary", "background"],
+  ["success-foreground", "success"],
+  ["warning-foreground", "warning"],
+  ["info-foreground", "info"],
+  ["success", "background"],
+  ["warning", "background"],
+  ["info", "background"],
+];
+
+/**
+ * Non-text pairs (form-control borders) that must meet WCAG 1.4.11 (3:1). `border` stays
+ * a decorative token for card/divider lines and is deliberately not listed.
+ */
+export const nonTextContrastPairs: readonly (readonly [ColorName, ColorName])[] = [
+  ["control", "background"],
+  ["control", "surface"],
+];
+
+/** Placeholder text uses the `muted` token; these are the surfaces it sits on (4.5:1). */
+export const placeholderContrastPairs: readonly (readonly [ColorName, ColorName])[] = [
+  ["muted", "background"],
+  ["muted", "surface"],
 ];
 
 /** px (web) / dp (native). */

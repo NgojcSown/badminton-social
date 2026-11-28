@@ -35,7 +35,7 @@ export function LanguageSwitcher() {
         onChange={(e) => choose(e.target.value as Locale)}
         data-testid="language-switcher"
         aria-label={t("language.label")}
-        className="min-h-touch rounded-md border border-border bg-background px-2 text-foreground"
+        className="min-h-touch rounded-md border border-control bg-background px-2 text-foreground"
       >
         {LOCALES.map((l) => (
           <option key={l} value={l}>

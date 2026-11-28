@@ -17,7 +17,7 @@ interface RegionRow {
 }
 
 const PRICE_STEPS = [80000, 120000, 200000];
-const field = "min-h-touch rounded-md border border-border bg-background px-2 text-body";
+const field = "min-h-touch rounded-md border border-control bg-background px-2 text-body";
 
 export function CourtExplorer({ courts, regions }: { courts: CourtRow[]; regions: RegionRow[] }) {
   const { t, i18n } = useTranslation("courts");

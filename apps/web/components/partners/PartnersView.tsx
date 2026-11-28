@@ -37,7 +37,7 @@ import { Button, EmptyState, Heading, Screen, Text } from "@bsn/ui/web";
 import { useTranslation } from "@bsn/i18n";
 import { getBrowserClient } from "../../lib/supabase/browser";
 
-const selectClass = "min-h-touch rounded-md border border-border bg-background px-3 text-body";
+const selectClass = "min-h-touch rounded-md border border-control bg-background px-3 text-body";
 type Tab = "search" | "availability" | "invites";
 type T = (key: string, opts?: Record<string, unknown>) => string;
 
@@ -499,7 +499,7 @@ function InviteForm({
       <label className="flex flex-col gap-1 text-body">
         {t("inviteMessage")}
         <textarea
-          className="min-h-touch rounded-md border border-border bg-background px-3 py-2 text-body"
+          className="min-h-touch rounded-md border border-control bg-background px-3 py-2 text-body"
           maxLength={280}
           value={message}
           onChange={(e) => setMessage(e.target.value)}

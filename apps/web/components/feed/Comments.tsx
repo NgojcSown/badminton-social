@@ -146,7 +146,7 @@ export function Comments({
             placeholder={t("commentPlaceholder")}
             aria-label={t("commentPlaceholder")}
             data-testid="comment-input"
-            className="min-h-touch flex-1 rounded-md border border-border bg-background px-2 text-body"
+            className="min-h-touch flex-1 rounded-md border border-control bg-background px-2 text-body"
           />
           <Button
             submit

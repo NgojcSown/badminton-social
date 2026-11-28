@@ -94,7 +94,7 @@ export function Composer({ userId, onPosted }: { userId: string; onPosted: () =>
         placeholder={t("composerPlaceholder")}
         onChange={(e) => setBody(e.target.value)}
         data-testid="composer-body"
-        className="rounded-md border border-border bg-background p-2 text-body"
+        className="rounded-md border border-control bg-background p-2 text-body"
       />
       {isFlagged(body) ? (
         <p className="text-caption text-muted" data-testid="composer-filter-notice">
