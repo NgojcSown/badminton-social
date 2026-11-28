@@ -1,0 +1,19 @@
+# Metro log, ITA-41 D1 verification (iOS Simulator, Expo Go)
+Fresh sign-up -> auth/confirm deep link (step2) -> terminate + reopen with stored session (step3).
+'Maximum update depth' occurrences: 0
+
+env: load .env.local
+env: export EXPO_PUBLIC_SUPABASE_ANON_KEY EXPO_PUBLIC_SUPABASE_URL
+Starting project at /Users/ominext/Documents/AI_Repo/IT_Apartment/badminton-social/apps/mobile
+Expo Autolinking module resolution enabled
+Metro is running in CI mode, reloads are disabled. Remove CI=true to enable watch mode.
+Starting Metro Bundler
+
+Waiting on http://localhost:8081
+
+4 packages may need updating. Run npx expo install --check for details.
+Logs for your project will appear below.
+iOS Bundled 9008ms node_modules/.pnpm/expo-router@58.0.33_1666d6c67baf26123fccf8a6320fa541/node_modules/expo-router/entry.js (1996 modules)
+ WARN  ImageBackground is deprecated and will be removed in a future release. Use a View with an absolutely positioned Image instead. See https://reactnative.dev/docs/imagebackground
+iOS Bundled 61ms node_modules/.pnpm/expo-router@58.0.33_1666d6c67baf26123fccf8a6320fa541/node_modules/expo-router/entry.js (1 module)
+ WARN  ImageBackground is deprecated and will be removed in a future release. Use a View with an absolutely positioned Image instead. See https://reactnative.dev/docs/imagebackground
