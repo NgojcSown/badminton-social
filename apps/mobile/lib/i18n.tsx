@@ -30,7 +30,12 @@ export async function setAppLocale(
   syncProfile = true,
 ): Promise<void> {
   await i18n.changeLanguage(locale);
-  await AsyncStorage.setItem(LOCALE_STORAGE_KEY, locale);
+  try {
+    await AsyncStorage.setItem(LOCALE_STORAGE_KEY, locale);
+  } catch (err) {
+    // The switch already applied; a storage failure must not block it.
+    console.warn("Could not persist locale", err);
+  }
   if (syncProfile) void syncLocaleToProfile(locale);
 }
 
