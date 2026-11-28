@@ -137,14 +137,15 @@ curl -X POST http://127.0.0.1:54321/auth/v1/signup \
 
 Sign-up needs email confirmation and no real email is ever sent: every auth email lands in **Mailpit** at
 `http://127.0.0.1:54324` (the `MAILPIT_URL` line of `pnpm exec supabase status`; its JSON API is `/api/v1/messages`).
-Open the message and click the link. Links point to the app, not to Supabase:
+Open the message and click the link:
 
-- Web: `http://127.0.0.1:3000/auth/confirm?token_hash=...&type=signup|recovery` (sets the session, then goes to `/feed` or `/reset-password`).
-- Mobile: `badminton-social://auth/confirm?token_hash=...&type=...` (development builds), or
-  `exp://<LAN-IP>:8081/--/auth/confirm?...` when running in Expo Go. The app passes the right `redirectTo` itself
-  (`Linking.createURL`). Mailpit is on your computer, so to follow a link on a simulator/emulator:
-  `xcrun simctl openurl booted "<link>"` (iOS) or `adb shell am start -a android.intent.action.VIEW -d "<link>"` (Android).
-  On a phone, open Mailpit in the phone's browser (`http://<LAN-IP>:54324`) and tap the link.
+- Web (the sign-up/reset was started in the browser): the link goes straight to `http://localhost:3000/auth/confirm?token_hash=...&type=signup|recovery` (sets the session, then `/feed` or `/reset-password`).
+- Mobile: the app passes a deep link as `redirectTo` (`Linking.createURL`: `exp://<host>:8081/--/auth/confirm` in Expo Go, `badminton-social://auth/confirm` in a dev build). Mail templates cannot link to a non-http scheme (Go's template sanitiser turns it into `#ZgotmplZ`), so the mail links to the web app's bridge page
+  `http://127.0.0.1:3000/auth/mobile?token_hash=...&type=...&redirect=exp%3A%2F%2F...`, which forwards to the deep link. The bridge only forwards to `badminton-social://auth/confirm` and `exp://<localhost or private-LAN IP>/--/auth/confirm` (no open redirect). The web app (`pnpm dev`) must be running.
+  - iOS Simulator: `xcrun simctl openurl booted "<link from Mailpit>"` (Safari then asks "Open in Expo Go?", tap Open), or open Mailpit in the simulator's Safari and tap the link.
+  - Android emulator: `adb shell am start -a android.intent.action.VIEW -d "<link>"`.
+  - Real phone: the link host is `site_url` (`127.0.0.1`), which the phone cannot reach. Open the mail in your computer's browser instead, or replace `127.0.0.1` in the link by your LAN IP in the phone's browser.
+- After editing `supabase/templates/*.html` run `docker restart supabase_auth_badminton-social` (or `pnpm db:stop && pnpm db:start`) so Auth reloads them.
 - Email templates are in `supabase/templates/` (bilingual vi/en).
 
 ### Mobile on a real phone (Expo Go, same Wi-Fi)

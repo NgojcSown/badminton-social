@@ -6,3 +6,5 @@ dist
 pnpm-lock.yaml
 packages/core/src/db/types.ts
 supabase/config.jsonc
+supabase/templates/
+docs/qa/evidence/

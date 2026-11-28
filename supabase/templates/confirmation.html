@@ -1,4 +1,4 @@
 <h2>Xác nhận email / Confirm your email</h2>
 <p>Bấm vào liên kết để hoàn tất đăng ký Badminton Social Network.</p>
 <p>Click the link to finish signing up for Badminton Social Network.</p>
-<p><a href="{{ .RedirectTo }}?token_hash={{ .TokenHash }}&type=signup">Xác nhận / Confirm</a></p>
+<p>{{ if and (ge (len .RedirectTo) 4) (eq (slice .RedirectTo 0 4) "http") }}<a href="{{ .RedirectTo }}?token_hash={{ .TokenHash }}&type=signup">Xác nhận / Confirm</a>{{ else }}<a href="{{ .SiteURL }}/auth/mobile?token_hash={{ .TokenHash }}&type=signup&redirect={{ .RedirectTo }}">Xác nhận / Confirm</a>{{ end }}</p>

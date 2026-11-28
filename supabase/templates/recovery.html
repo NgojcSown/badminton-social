@@ -2,7 +2,5 @@
 <p>Bấm vào liên kết để đặt mật khẩu mới. Nếu bạn không yêu cầu, hãy bỏ qua email này.</p>
 <p>Click the link to set a new password. If you did not ask for this, ignore this email.</p>
 <p>
-  <a href="{{ .RedirectTo }}?token_hash={{ .TokenHash }}&type=recovery"
-    >Đặt lại mật khẩu / Reset password</a
-  >
+  {{ if and (ge (len .RedirectTo) 4) (eq (slice .RedirectTo 0 4) "http") }}<a href="{{ .RedirectTo }}?token_hash={{ .TokenHash }}&type=recovery">Đặt lại mật khẩu / Reset password</a>{{ else }}<a href="{{ .SiteURL }}/auth/mobile?token_hash={{ .TokenHash }}&type=recovery&redirect={{ .RedirectTo }}">Đặt lại mật khẩu / Reset password</a>{{ end }}
 </p>
