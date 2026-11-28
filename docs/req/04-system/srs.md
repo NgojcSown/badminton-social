@@ -3,7 +3,15 @@ type: srs
 title: "Tài liệu yêu cầu hệ thống (SRS): Badminton Social Network"
 status: draft
 updated: 2026-11-29
-sources: [../03-business/brd.md, ../03-business/functions.md, ../03-business/business-rules.md, ../00-request/repo-pointer.md#S2, ../00-request/repo-pointer.md#S3, ../00-request/repo-pointer.md#S4]
+sources:
+  [
+    ../03-business/brd.md,
+    ../03-business/functions.md,
+    ../03-business/business-rules.md,
+    ../00-request/repo-pointer.md#S2,
+    ../00-request/repo-pointer.md#S3,
+    ../00-request/repo-pointer.md#S4,
+  ]
 ---
 
 # SRS: Yêu cầu hệ thống
@@ -37,6 +45,7 @@ flowchart LR
 > Tiêu chí nghiệm thu viết dạng hệ thống phản ứng thế nào kèm ngưỡng, kiểm được đúng sai.
 
 ### REQ-F-001 · Nền tảng · Đăng ký tài khoản bằng email · bắt buộc · `[BUILT]`
+
 - **Yêu cầu:** Hệ thống phải cho phép người dùng đăng ký bằng email và mật khẩu, và yêu cầu xác nhận email trước khi dùng.
 - **Nguồn:** `functions.md#BF-PLT-001`; quy tắc: `business-rules.md#BR-PLT-001`, `business-rules.md#BR-PLT-002`
 - **Tiêu chí nghiệm thu:**
@@ -48,6 +57,7 @@ flowchart LR
 - **Ghi chú:** Mobile dùng cầu nối `/auth/mobile` do mail không chứa được liên kết `exp://`.
 
 ### REQ-F-002 · Nền tảng · Đăng nhập, đăng xuất, đặt lại mật khẩu · bắt buộc · `[BUILT]`
+
 - **Yêu cầu:** Hệ thống phải cho phép đăng nhập, đăng xuất, đặt lại mật khẩu qua email; chặn người chưa đăng nhập khỏi các màn hình ngoài danh sách công khai.
 - **Nguồn:** `functions.md#BF-PLT-002`; quy tắc: `business-rules.md#BR-PLT-001`, `business-rules.md#BR-PLT-004`
 - **Tiêu chí nghiệm thu:**
@@ -60,6 +70,7 @@ flowchart LR
 - **Ghi chú:** Chặn đăng nhập sau cấm: S5 flow 8e.
 
 ### REQ-F-003 · Nền tảng · Chọn ngôn ngữ giao diện · bắt buộc · `[BUILT]`
+
 - **Yêu cầu:** Hệ thống phải hiển thị toàn bộ giao diện bằng tiếng Việt hoặc tiếng Anh theo lựa chọn của người dùng và nhớ lựa chọn đó.
 - **Nguồn:** `functions.md#BF-PLT-003`; quy tắc: `business-rules.md#BR-PLT-002`
 - **Tiêu chí nghiệm thu:**
@@ -70,6 +81,7 @@ flowchart LR
 - **Ghi chú:** Mobile: nút đổi ngôn ngữ trong Expo Go từng lỗi (D6), đã sửa ở ITA-46; chưa xác nhận lại trên thiết bị.
 
 ### REQ-F-004 · Nền tảng · Hộp thông báo trong app · bắt buộc · `[BUILT]`
+
 - **Yêu cầu:** Hệ thống phải tạo và hiển thị thông báo trong app (lời mời, nhắc lịch, bình luận, lượt thích, tin nhắn, sự kiện giải đấu), có số chưa đọc, đánh dấu đã đọc, và tôn trọng tùy chọn loại thông báo.
 - **Nguồn:** `functions.md#BF-PLT-004`; quy tắc: `business-rules.md#BR-PLT-008`
 - **Tiêu chí nghiệm thu:**
@@ -81,6 +93,7 @@ flowchart LR
 - **Ghi chú:** Không có thông báo đẩy (ngoài phạm vi, Q-009).
 
 ### REQ-F-005 · Nền tảng · Báo cáo nội dung và người dùng · bắt buộc · `[BUILT]`
+
 - **Yêu cầu:** Hệ thống phải cho phép người dùng báo cáo bài viết, bình luận, đánh giá sân, người dùng và hội thoại với lý do (spam, quấy rối, không phù hợp, khác).
 - **Nguồn:** `functions.md#BF-PLT-005`; quy tắc: `business-rules.md#BR-PLT-005`
 - **Tiêu chí nghiệm thu:**
@@ -89,6 +102,7 @@ flowchart LR
 - **Ưu tiên:** bắt buộc
 
 ### REQ-F-006 · Nền tảng · Chặn người dùng · bắt buộc · `[BUILT]`
+
 - **Yêu cầu:** Hệ thống phải cho phép người dùng chặn và bỏ chặn người khác.
 - **Nguồn:** `functions.md#BF-PLT-006`; quy tắc: `business-rules.md#BR-PLT-003`
 - **Tiêu chí nghiệm thu:**
@@ -99,6 +113,7 @@ flowchart LR
 - **Ghi chú:** Danh sách người đã chặn không có màn hình riêng; trạng thái chặn xem được ở nút chặn trong chat (D11).
 
 ### REQ-F-007 · Nền tảng · Kiểm duyệt nội dung và tài khoản · bắt buộc · `[BUILT]`
+
 - **Yêu cầu:** Hệ thống phải cung cấp hàng đợi báo cáo cho kiểm duyệt viên với hành động bỏ qua, ẩn, gỡ, cảnh cáo, cấm, và ghi nhật ký mọi hành động.
 - **Nguồn:** `functions.md#BF-PLT-007`; quy tắc: `business-rules.md#BR-PLT-004`, `business-rules.md#BR-PLT-005`
 - **Tiêu chí nghiệm thu:**
@@ -110,6 +125,7 @@ flowchart LR
 - **Ghi chú:** Chỉ có trên web ở phase 1 (A-002 đã chốt, Q-003).
 
 ### REQ-F-008 · Nền tảng · Lọc từ khóa tự động · nên có · `[BUILT]`
+
 - **Yêu cầu:** Hệ thống phải gắn cờ nội dung có từ khóa nhạy cảm vào hàng đợi mà không chặn đăng.
 - **Nguồn:** `functions.md#BF-PLT-008`; quy tắc: `business-rules.md#BR-PLT-006`
 - **Tiêu chí nghiệm thu:**
@@ -119,6 +135,7 @@ flowchart LR
 - **Ưu tiên:** nên có
 
 ### REQ-F-009 · Nền tảng · Xóa tài khoản · bắt buộc · `[BUILT]`
+
 - **Yêu cầu:** Hệ thống phải cho phép người dùng tự xóa tài khoản sau khi xác nhận bằng chuỗi `DELETE`.
 - **Nguồn:** `functions.md#BF-PLT-009`; quy tắc: `business-rules.md#BR-PLT-007`
 - **Tiêu chí nghiệm thu:**
@@ -129,6 +146,7 @@ flowchart LR
 - **Ưu tiên:** bắt buộc
 
 ### REQ-F-010 · Hồ sơ · Hoàn tất onboarding · bắt buộc · `[BUILT]`
+
 - **Yêu cầu:** Hệ thống phải yêu cầu người dùng mới nhập trình độ và khu vực trước khi vào phần còn lại của app.
 - **Nguồn:** `functions.md#BF-PRO-001`; quy tắc: `business-rules.md#BR-PRO-001`
 - **Tiêu chí nghiệm thu:**
@@ -139,6 +157,7 @@ flowchart LR
 - **Ghi chú:** Lỗi D1 ở mobile đã sửa ở ITA-41.
 
 ### REQ-F-011 · Hồ sơ · Quản lý hồ sơ cá nhân · bắt buộc · `[BUILT]`
+
 - **Yêu cầu:** Hệ thống phải cho phép người chơi sửa trình độ (1 đến 7), phong cách chơi, tay thuận, giới thiệu (tối đa 280 ký tự), khu vực và ảnh đại diện.
 - **Nguồn:** `functions.md#BF-PRO-002`; quy tắc: `business-rules.md#BR-PRO-001`, `business-rules.md#BR-PRO-003`
 - **Tiêu chí nghiệm thu:**
@@ -150,6 +169,7 @@ flowchart LR
 - **Ghi chú:** Tải ảnh đại diện trên mobile chưa được QC chạy xong (S5 mục 6).
 
 ### REQ-F-012 · Hồ sơ · Quyền riêng tư hồ sơ · bắt buộc · `[BUILT]`
+
 - **Yêu cầu:** Hệ thống phải cho người dùng chọn hồ sơ công khai hoặc chỉ thành viên, và ẩn hoặc hiện quận.
 - **Nguồn:** `functions.md#BF-PRO-003`; quy tắc: `business-rules.md#BR-PRO-002`
 - **Tiêu chí nghiệm thu:**
@@ -160,6 +180,7 @@ flowchart LR
 - **Ưu tiên:** bắt buộc
 
 ### REQ-F-013 · Hồ sơ · Theo dõi và bỏ theo dõi · nên có · `[BUILT]`
+
 - **Yêu cầu:** Hệ thống phải cho phép người chơi theo dõi và bỏ theo dõi người khác.
 - **Nguồn:** `functions.md#BF-PRO-004`; quy tắc: `business-rules.md#BR-PLT-003`
 - **Tiêu chí nghiệm thu:**
@@ -169,6 +190,7 @@ flowchart LR
 - **Ưu tiên:** nên có
 
 ### REQ-F-014 · Hồ sơ · Xem hồ sơ người chơi khác · bắt buộc · `[BUILT]`
+
 - **Yêu cầu:** Hệ thống phải hiển thị hồ sơ của người chơi khác theo quyền riêng tư, kèm rating và trận gần đây khi có.
 - **Nguồn:** `functions.md#BF-PRO-005`; quy tắc: `business-rules.md#BR-PRO-002`
 - **Tiêu chí nghiệm thu:**
@@ -178,6 +200,7 @@ flowchart LR
 - **Ghi chú:** Rating ở hồ sơ: REQ-F-052.
 
 ### REQ-F-015 · Bảng tin · Đăng bài · bắt buộc · `[BUILT]`
+
 - **Yêu cầu:** Hệ thống phải cho phép đăng bài gồm chữ tối đa 2.000 ký tự và tối đa 4 ảnh.
 - **Nguồn:** `functions.md#BF-FED-001`; quy tắc: `business-rules.md#BR-FED-001`, `business-rules.md#BR-PLT-006`
 - **Tiêu chí nghiệm thu:**
@@ -189,6 +212,7 @@ flowchart LR
 - **Ghi chú:** Đăng ảnh trên mobile từng lỗi (D4, D5), đã sửa ở ITA-43, ITA-45.
 
 ### REQ-F-016 · Bảng tin · Xem bảng tin · bắt buộc · `[BUILT]`
+
 - **Yêu cầu:** Hệ thống phải hiển thị bảng tin theo hai tab: `following` và `near`, phân trang theo con trỏ.
 - **Nguồn:** `functions.md#BF-FED-002`; quy tắc: `business-rules.md#BR-FED-002`, `business-rules.md#BR-PLT-003`, `business-rules.md#BR-PLT-004`, `business-rules.md#BR-PLT-005`
 - **Tiêu chí nghiệm thu:**
@@ -199,6 +223,7 @@ flowchart LR
 - **Ghi chú:** Sắp xếp theo độ liên quan chưa có (Q-016).
 
 ### REQ-F-017 · Bảng tin · Bình luận · bắt buộc · `[BUILT]`
+
 - **Yêu cầu:** Hệ thống phải cho phép bình luận một cấp dưới bài viết.
 - **Nguồn:** `functions.md#BF-FED-003`; quy tắc: `business-rules.md#BR-FED-001`
 - **Tiêu chí nghiệm thu:**
@@ -209,6 +234,7 @@ flowchart LR
 - **Ưu tiên:** bắt buộc
 
 ### REQ-F-018 · Bảng tin · Thích và bỏ thích bài · bắt buộc · `[BUILT]`
+
 - **Yêu cầu:** Hệ thống phải cho phép thích và bỏ thích bài, idempotent.
 - **Nguồn:** `functions.md#BF-FED-004`; quy tắc: `business-rules.md#BR-FED-003`
 - **Tiêu chí nghiệm thu:**
@@ -217,6 +243,7 @@ flowchart LR
 - **Ưu tiên:** bắt buộc
 
 ### REQ-F-019 · Bảng tin · Sửa và xóa bài của mình · nên có · `[BUILT]`
+
 - **Yêu cầu:** Hệ thống phải cho tác giả sửa chữ và ảnh, hoặc xóa hẳn bài của mình.
 - **Nguồn:** `functions.md#BF-FED-005`; quy tắc: `business-rules.md#BR-FED-001`
 - **Tiêu chí nghiệm thu:**
@@ -225,6 +252,7 @@ flowchart LR
 - **Ưu tiên:** nên có
 
 ### REQ-F-020 · Tìm bạn chơi · Thiết lập vị trí nhà, lịch rảnh và khả năng bị tìm · bắt buộc · `[BUILT]`
+
 - **Yêu cầu:** Hệ thống phải cho người chơi đặt điểm nhà (bằng GPS hoặc quận), khai lịch rảnh theo thứ và giờ, và bật hoặc tắt việc xuất hiện trong tìm bạn.
 - **Nguồn:** `functions.md#BF-PTN-001`, `functions.md#BF-PTN-005`; quy tắc: `business-rules.md#BR-PTN-001`
 - **Tiêu chí nghiệm thu:**
@@ -235,6 +263,7 @@ flowchart LR
 - **Ưu tiên:** bắt buộc
 
 ### REQ-F-021 · Tìm bạn chơi · Tìm bạn chơi · bắt buộc · `[BUILT]`
+
 - **Yêu cầu:** Hệ thống phải cho phép tìm người chơi theo khoảng cách, trình độ, phong cách và lịch rảnh.
 - **Nguồn:** `functions.md#BF-PTN-002`; quy tắc: `business-rules.md#BR-PTN-002`, `business-rules.md#BR-PTN-001`, `business-rules.md#BR-PLT-003`
 - **Tiêu chí nghiệm thu:**
@@ -245,6 +274,7 @@ flowchart LR
 - **Ưu tiên:** bắt buộc
 
 ### REQ-F-022 · Tìm bạn chơi · Gửi lời mời chơi · bắt buộc · `[BUILT]`
+
 - **Yêu cầu:** Hệ thống phải cho phép gửi lời mời chơi kèm ghi chú tối đa 280 ký tự.
 - **Nguồn:** `functions.md#BF-PTN-003`; quy tắc: `business-rules.md#BR-PTN-003`
 - **Tiêu chí nghiệm thu:**
@@ -255,6 +285,7 @@ flowchart LR
 - **Ghi chú:** Lời mời trên mobile chỉ một chạm, không có sân, giờ hay ghi chú (S5#O1).
 
 ### REQ-F-023 · Tìm bạn chơi · Phản hồi lời mời chơi · bắt buộc · `[BUILT]`
+
 - **Yêu cầu:** Hệ thống phải cho người nhận chấp nhận hoặc từ chối, người gửi hủy lời mời.
 - **Nguồn:** `functions.md#BF-PTN-004`; quy tắc: `business-rules.md#BR-PTN-003`
 - **Tiêu chí nghiệm thu:**
@@ -263,6 +294,7 @@ flowchart LR
 - **Ưu tiên:** bắt buộc
 
 ### REQ-F-024 · CLB và buổi chơi · Tạo CLB · bắt buộc · `[BUILT]`
+
 - **Yêu cầu:** Hệ thống phải cho người dùng lập CLB với tên, mô tả và chính sách vào công khai hoặc cần duyệt; người lập là chủ CLB.
 - **Nguồn:** `functions.md#BF-CLB-001`; quy tắc: `business-rules.md#BR-CLB-001`
 - **Tiêu chí nghiệm thu:**
@@ -272,6 +304,7 @@ flowchart LR
 - **Ưu tiên:** bắt buộc
 
 ### REQ-F-025 · CLB và buổi chơi · Tham gia và rời CLB · bắt buộc · `[BUILT]`
+
 - **Yêu cầu:** Hệ thống phải cho người dùng vào CLB công khai ngay, gửi yêu cầu chờ duyệt vào CLB cần duyệt, và rời hoặc rút yêu cầu.
 - **Nguồn:** `functions.md#BF-CLB-002`; quy tắc: `business-rules.md#BR-CLB-001`, `business-rules.md#BR-CLB-005`
 - **Tiêu chí nghiệm thu:**
@@ -282,6 +315,7 @@ flowchart LR
 - **Ưu tiên:** bắt buộc
 
 ### REQ-F-026 · CLB và buổi chơi · Quản lý thành viên và vai trò CLB · bắt buộc · `[BUILT]`
+
 - **Yêu cầu:** Hệ thống phải cho quản trị CLB duyệt hoặc từ chối yêu cầu, chủ CLB đổi vai trò và chuyển quyền, quản trị xóa thành viên.
 - **Nguồn:** `functions.md#BF-CLB-003`; quy tắc: `business-rules.md#BR-CLB-001`
 - **Tiêu chí nghiệm thu:**
@@ -291,6 +325,7 @@ flowchart LR
 - **Ưu tiên:** bắt buộc
 
 ### REQ-F-027 · CLB và buổi chơi · Tạo và quản lý buổi chơi · bắt buộc · `[BUILT]`
+
 - **Yêu cầu:** Hệ thống phải cho người dùng (chủ buổi hoặc quản trị CLB) tạo buổi chơi với sân, giờ, số chỗ, khoảng trình độ, chi phí, chế độ hiển thị và giờ chốt hủy; sửa và hủy buổi.
 - **Nguồn:** `functions.md#BF-CLB-004`; quy tắc: `business-rules.md#BR-CLB-002`, `business-rules.md#BR-CLB-004`, `business-rules.md#BR-CLB-005`
 - **Tiêu chí nghiệm thu:**
@@ -302,6 +337,7 @@ flowchart LR
 - **Ghi chú:** Tạo buổi chơi chỉ có trên web (Q-003).
 
 ### REQ-F-028 · CLB và buổi chơi · Tham gia buổi chơi và hàng chờ · bắt buộc · `[BUILT]`
+
 - **Yêu cầu:** Hệ thống phải cho người dùng tham gia, vào hàng chờ khi đầy, rời, và tự thăng hàng chờ khi có chỗ.
 - **Nguồn:** `functions.md#BF-CLB-005`; quy tắc: `business-rules.md#BR-CLB-002`, `business-rules.md#BR-CLB-004`
 - **Tiêu chí nghiệm thu:**
@@ -312,6 +348,7 @@ flowchart LR
 - **Ưu tiên:** bắt buộc
 
 ### REQ-F-029 · CLB và buổi chơi · Hiển thị chia chi phí · bắt buộc · `[BUILT]`
+
 - **Yêu cầu:** Hệ thống phải hiển thị phần tiền mỗi người phải trả của buổi chơi.
 - **Nguồn:** `functions.md#BF-CLB-006`; quy tắc: `business-rules.md#BR-CLB-003`
 - **Tiêu chí nghiệm thu:**
@@ -321,6 +358,7 @@ flowchart LR
 - **Ưu tiên:** bắt buộc
 
 ### REQ-F-030 · CLB và buổi chơi · Nhắc lịch buổi chơi · nên có · `[BUILT]`
+
 - **Yêu cầu:** Hệ thống phải gửi thông báo nhắc 24 giờ và 2 giờ trước giờ chơi cho từng người tham gia.
 - **Nguồn:** `functions.md#BF-CLB-007`; quy tắc: `business-rules.md#BR-CLB-006`
 - **Tiêu chí nghiệm thu:**
@@ -330,6 +368,7 @@ flowchart LR
 - **Ghi chú:** Tác vụ chạy mỗi 10 phút bằng pg_cron.
 
 ### REQ-F-031 · CLB và buổi chơi · Ghi kết quả trận · bắt buộc · `[BUILT]`
+
 - **Yêu cầu:** Hệ thống phải cho người chơi trong buổi đã bắt đầu ghi tỉ số từng ván của một trận 1 đối 1 hoặc 2 đối 2.
 - **Nguồn:** `functions.md#BF-CLB-008`; quy tắc: `business-rules.md#BR-CLB-007`
 - **Tiêu chí nghiệm thu:**
@@ -340,6 +379,7 @@ flowchart LR
 - **Ghi chú:** Ghi kết quả chỉ có trên web (Q-003).
 
 ### REQ-F-032 · CLB và buổi chơi · Xác nhận hoặc phản đối kết quả · bắt buộc · `[BUILT]`
+
 - **Yêu cầu:** Hệ thống phải cho đối thủ của người ghi xác nhận hoặc phản đối, và cho người ghi xóa kết quả chưa xác nhận.
 - **Nguồn:** `functions.md#BF-CLB-009`; quy tắc: `business-rules.md#BR-CLB-008`
 - **Tiêu chí nghiệm thu:**
@@ -349,6 +389,7 @@ flowchart LR
 - **Ưu tiên:** bắt buộc
 
 ### REQ-F-033 · Chat · Nhắn tin 1-1 · bắt buộc · `[BUILT]`
+
 - **Yêu cầu:** Hệ thống phải cho hai người gửi văn bản (tối đa 2.000 ký tự) và ảnh cho nhau, nhận theo thời gian thực.
 - **Nguồn:** `functions.md#BF-CHT-001`; quy tắc: `business-rules.md#BR-CHT-001`, `business-rules.md#BR-PLT-003`, `business-rules.md#BR-PLT-004`
 - **Tiêu chí nghiệm thu:**
@@ -361,6 +402,7 @@ flowchart LR
 - **Ghi chú:** Gửi tin trên mobile từng lỗi (D4); đã xác nhận trên simulator ở ITA-43.
 
 ### REQ-F-034 · Chat · Trạng thái đọc và số chưa đọc · bắt buộc · `[BUILT]`
+
 - **Yêu cầu:** Hệ thống phải lưu vị trí đã đọc phía máy chủ, hiển thị số chưa đọc ở hộp thư và huy hiệu, và vị trí đọc của đối phương.
 - **Nguồn:** `functions.md#BF-CHT-002`; quy tắc: `business-rules.md#BR-CHT-001`
 - **Tiêu chí nghiệm thu:**
@@ -370,6 +412,7 @@ flowchart LR
 - **Ghi chú:** Hộp thư web từng lỗi (D2), đã sửa ở ITA-42.
 
 ### REQ-F-035 · Chat · Gửi tin khi mất mạng · nên có · `[BUILT]`
+
 - **Yêu cầu:** Hệ thống phải xếp hàng tin văn bản khi mất mạng, gửi lại khi có mạng và giữ đúng thứ tự.
 - **Nguồn:** `functions.md#BF-CHT-003`; quy tắc: `business-rules.md#BR-CHT-001`
 - **Tiêu chí nghiệm thu:**
@@ -380,6 +423,7 @@ flowchart LR
 - **Ưu tiên:** nên có
 
 ### REQ-F-036 · Chat · Chặn và báo cáo từ hội thoại · bắt buộc · `[BUILT]`
+
 - **Yêu cầu:** Hệ thống phải cho người dùng chặn và báo cáo ngay trong hội thoại.
 - **Nguồn:** `functions.md#BF-CHT-004`; quy tắc: `business-rules.md#BR-PLT-003`, `business-rules.md#BR-PLT-005`
 - **Tiêu chí nghiệm thu:**
@@ -388,6 +432,7 @@ flowchart LR
 - **Ưu tiên:** bắt buộc
 
 ### REQ-F-037 · Chat · Lưu trữ và xóa tin cũ · nên có · `[PARTIAL]`
+
 - **Yêu cầu:** Hệ thống phải xóa tin quá 365 ngày, trừ hội thoại đang có báo cáo mở.
 - **Nguồn:** `functions.md#BF-CHT-005`; quy tắc: `business-rules.md#BR-CHT-002`
 - **Tiêu chí nghiệm thu:**
@@ -398,6 +443,7 @@ flowchart LR
 - **Ghi chú:** Còn thiếu: tác vụ nền dọn ảnh khỏi kho lưu trữ (Q-007, A-009 đã chốt: làm trước khi ra công khai).
 
 ### REQ-F-038 · Sân và đánh giá · Duyệt sân trên bản đồ và danh sách · bắt buộc · `[BUILT]`
+
 - **Yêu cầu:** Hệ thống phải hiển thị sân trên bản đồ và danh sách, lọc theo tỉnh, quận, giá, đang mở cửa và tên.
 - **Nguồn:** `functions.md#BF-CRT-001`; quy tắc: `business-rules.md#BR-CRT-003`
 - **Tiêu chí nghiệm thu:**
@@ -409,6 +455,7 @@ flowchart LR
 - **Ghi chú:** Mobile dùng `react-native-maps`; kiểm tra thủ công trên Expo Go còn chờ (docs/court-map.md).
 
 ### REQ-F-039 · Sân và đánh giá · Xem chi tiết sân và liên hệ · bắt buộc · `[BUILT]`
+
 - **Yêu cầu:** Hệ thống phải hiển thị thông tin sân và các nút gọi điện, Zalo.
 - **Nguồn:** `functions.md#BF-CRT-002`; quy tắc: `business-rules.md#BR-CRT-003`
 - **Tiêu chí nghiệm thu:**
@@ -417,6 +464,7 @@ flowchart LR
 - **Ưu tiên:** bắt buộc
 
 ### REQ-F-040 · Sân và đánh giá · Đánh giá sân · bắt buộc · `[BUILT]`
+
 - **Yêu cầu:** Hệ thống phải cho người dùng viết, sửa, xóa đánh giá của mình cho sân đã xuất bản.
 - **Nguồn:** `functions.md#BF-CRT-003`; quy tắc: `business-rules.md#BR-CRT-001`, `business-rules.md#BR-PLT-005`
 - **Tiêu chí nghiệm thu:**
@@ -427,6 +475,7 @@ flowchart LR
 - **Ưu tiên:** bắt buộc
 
 ### REQ-F-041 · Sân và đánh giá · Đề xuất sân mới · nên có · `[BUILT]`
+
 - **Yêu cầu:** Hệ thống phải cho người dùng gửi đề xuất sân.
 - **Nguồn:** `functions.md#BF-CRT-004`; quy tắc: `business-rules.md#BR-CRT-002`
 - **Tiêu chí nghiệm thu:**
@@ -435,6 +484,7 @@ flowchart LR
 - **Ưu tiên:** nên có
 
 ### REQ-F-042 · Sân và đánh giá · Quản trị dữ liệu sân · bắt buộc · `[BUILT]`
+
 - **Yêu cầu:** Hệ thống phải cho admin thêm, sửa, xuất bản sân và duyệt hoặc từ chối đề xuất.
 - **Nguồn:** `functions.md#BF-CRT-005`; quy tắc: `business-rules.md#BR-CRT-002`
 - **Tiêu chí nghiệm thu:**
@@ -445,6 +495,7 @@ flowchart LR
 - **Ghi chú:** Importer CSV không làm (Q-012).
 
 ### REQ-F-043 · Giải đấu và xếp hạng · Tạo và quản lý giải đấu · bắt buộc · `[BUILT]`
+
 - **Yêu cầu:** Hệ thống phải cho người dùng (hoặc quản trị CLB) tạo giải với thể thức, kiểu bảng, khoảng trình độ, số đăng ký, ngày, sân tùy chọn; mở đăng ký, sửa và hủy.
 - **Nguồn:** `functions.md#BF-TRN-001`; quy tắc: `business-rules.md#BR-TRN-001`
 - **Tiêu chí nghiệm thu:**
@@ -455,6 +506,7 @@ flowchart LR
 - **Ghi chú:** Tạo và sửa giải chỉ có trên web (Q-003).
 
 ### REQ-F-044 · Giải đấu và xếp hạng · Đăng ký giải · bắt buộc · `[BUILT]`
+
 - **Yêu cầu:** Hệ thống phải cho người chơi đăng ký đơn hoặc theo cặp (mời đồng đội phải chấp nhận), và rút lui.
 - **Nguồn:** `functions.md#BF-TRN-002`; quy tắc: `business-rules.md#BR-TRN-001`
 - **Tiêu chí nghiệm thu:**
@@ -464,6 +516,7 @@ flowchart LR
 - **Ưu tiên:** bắt buộc
 
 ### REQ-F-045 · Giải đấu và xếp hạng · Duyệt đăng ký · bắt buộc · `[BUILT]`
+
 - **Yêu cầu:** Hệ thống phải cho người tổ chức duyệt hoặc từ chối đăng ký.
 - **Nguồn:** `functions.md#BF-TRN-003`; quy tắc: `business-rules.md#BR-TRN-001`
 - **Tiêu chí nghiệm thu:**
@@ -471,6 +524,7 @@ flowchart LR
 - **Ưu tiên:** bắt buộc
 
 ### REQ-F-046 · Giải đấu và xếp hạng · Sinh bảng đấu và bắt đầu giải · bắt buộc · `[BUILT]`
+
 - **Yêu cầu:** Hệ thống phải sinh bảng theo hạt giống cho kiểu vòng bảng rồi loại trực tiếp hoặc loại trực tiếp, và bắt đầu giải.
 - **Nguồn:** `functions.md#BF-TRN-004`; quy tắc: `business-rules.md#BR-TRN-002`, `business-rules.md#BR-TRN-001`
 - **Tiêu chí nghiệm thu:**
@@ -482,6 +536,7 @@ flowchart LR
 - **Ghi chú:** Hạng ba, bỏ cuộc, sinh lại bảng: không có (Q-013).
 
 ### REQ-F-047 · Giải đấu và xếp hạng · Nhập điểm trận giải · bắt buộc · `[BUILT]`
+
 - **Yêu cầu:** Hệ thống phải cho một người của một đội nhập điểm, đội kia xác nhận hoặc phản đối, và tự đẩy kết quả đi tiếp.
 - **Nguồn:** `functions.md#BF-TRN-005`; quy tắc: `business-rules.md#BR-TRN-003`, `business-rules.md#BR-CLB-007`
 - **Tiêu chí nghiệm thu:**
@@ -492,6 +547,7 @@ flowchart LR
 - **Ưu tiên:** bắt buộc
 
 ### REQ-F-048 · Giải đấu và xếp hạng · Giải quyết tranh chấp điểm · bắt buộc · `[BUILT]`
+
 - **Yêu cầu:** Hệ thống phải chuyển điểm bị phản đối tới người tổ chức để đặt điểm cuối.
 - **Nguồn:** `functions.md#BF-TRN-006`; quy tắc: `business-rules.md#BR-TRN-003`
 - **Tiêu chí nghiệm thu:**
@@ -501,6 +557,7 @@ flowchart LR
 - **Ghi chú:** Chỉ có trên web (Q-003).
 
 ### REQ-F-049 · Giải đấu và xếp hạng · Hiển thị kết quả và nhà vô địch · bắt buộc · `[BUILT]`
+
 - **Yêu cầu:** Hệ thống phải hiển thị bảng đấu, bảng xếp hạng từng bảng, kết quả các trận và nhà vô địch.
 - **Nguồn:** `functions.md#BF-TRN-007`; quy tắc: `business-rules.md#BR-TRN-002`
 - **Tiêu chí nghiệm thu:**
@@ -511,6 +568,7 @@ flowchart LR
 - **Ghi chú:** Seed: Hà Nội Open 2026 (kết thúc), Sài Gòn Mùa Mưa Cup (đang diễn ra), Cầu Giấy Doubles Open (mở đăng ký).
 
 ### REQ-F-050 · Giải đấu và xếp hạng · Tính rating Glicko-2 · bắt buộc · `[BUILT]`
+
 - **Yêu cầu:** Hệ thống phải tính rating từ các trận đã xác nhận (buổi chơi và giải đấu) theo Glicko-2, đơn và đôi tách riêng.
 - **Nguồn:** `functions.md#BF-TRN-008`; quy tắc: `business-rules.md#BR-TRN-004`, `business-rules.md#BR-CLB-008`
 - **Tiêu chí nghiệm thu:**
@@ -522,6 +580,7 @@ flowchart LR
 - **Ghi chú:** Chỉ ghi qua hàm tính lại; client không ghi được.
 
 ### REQ-F-051 · Giải đấu và xếp hạng · Xem bảng xếp hạng · bắt buộc · `[BUILT]`
+
 - **Yêu cầu:** Hệ thống phải hiển thị bảng xếp hạng lọc theo thành phố, nhóm trình độ, đơn hoặc đôi.
 - **Nguồn:** `functions.md#BF-TRN-009`; quy tắc: `business-rules.md#BR-TRN-005`, `business-rules.md#BR-PLT-003`
 - **Tiêu chí nghiệm thu:**
@@ -531,6 +590,7 @@ flowchart LR
 - **Ưu tiên:** bắt buộc
 
 ### REQ-F-052 · Giải đấu và xếp hạng · Hiển thị rating trên hồ sơ · nên có · `[BUILT]`
+
 - **Yêu cầu:** Hệ thống phải hiển thị rating, hạng thành phố, lịch sử và trận đã tính gần đây trên hồ sơ.
 - **Nguồn:** `functions.md#BF-TRN-010`; quy tắc: `business-rules.md#BR-TRN-005`
 - **Tiêu chí nghiệm thu:**
@@ -540,6 +600,7 @@ flowchart LR
 - **Ưu tiên:** nên có
 
 ### REQ-F-053 · Đặt sân và thanh toán · Xem lịch trống và giá của sân · bắt buộc · `[PLANNED]`
+
 - **Yêu cầu:** Hệ thống phải hiển thị slot còn trống và giá do chủ sân công bố cho từng sân.
 - **Nguồn:** `functions.md#BF-BKG-001`; quy tắc: `business-rules.md#BR-BKG-001`
 - **Tiêu chí nghiệm thu:**
@@ -549,6 +610,7 @@ flowchart LR
 - **Ghi chú:** Chưa xây (R3).
 
 ### REQ-F-054 · Đặt sân và thanh toán · Đặt sân · bắt buộc · `[PLANNED]`
+
 - **Yêu cầu:** Hệ thống phải cho người chơi giữ chỗ rồi xác nhận đặt một slot, và không bao giờ đặt trùng.
 - **Nguồn:** `functions.md#BF-BKG-002`; quy tắc: `business-rules.md#BR-BKG-001`, `business-rules.md#BR-BKG-002`
 - **Tiêu chí nghiệm thu:**
@@ -559,6 +621,7 @@ flowchart LR
 - **Ghi chú:** Chưa xây (R3).
 
 ### REQ-F-055 · Đặt sân và thanh toán · Hủy đặt sân · bắt buộc · `[PLANNED]`
+
 - **Yêu cầu:** Hệ thống phải cho người đặt hủy trong điều kiện cho phép và trả slot về trống.
 - **Nguồn:** `functions.md#BF-BKG-003`; quy tắc: `business-rules.md#BR-BKG-002`
 - **Tiêu chí nghiệm thu:**
@@ -568,6 +631,7 @@ flowchart LR
 - **Ghi chú:** Chưa xây (R3).
 
 ### REQ-F-056 · Đặt sân và thanh toán · Chủ sân quản lý lịch và giá · bắt buộc · `[PLANNED]`
+
 - **Yêu cầu:** Hệ thống phải cho chủ sân công bố slot và giá, và xem các đặt chỗ của sân mình.
 - **Nguồn:** `functions.md#BF-BKG-004`; quy tắc: `business-rules.md#BR-BKG-001`
 - **Tiêu chí nghiệm thu:**
@@ -577,6 +641,7 @@ flowchart LR
 - **Ghi chú:** Chưa xây (R3). Mô hình chủ sân đã chốt: Q-006, A-005.
 
 ### REQ-F-057 · Đặt sân và thanh toán · Trả tại sân hoặc chuyển khoản VietQR · bắt buộc · `[PLANNED]`
+
 - **Yêu cầu:** Hệ thống phải cho người đặt chọn trả tại sân hoặc chuyển khoản thẳng tài khoản sân; chế độ VietQR ở phase này là mock.
 - **Nguồn:** `functions.md#BF-BKG-005`; quy tắc: `business-rules.md#BR-BKG-003`
 - **Tiêu chí nghiệm thu:**
@@ -586,6 +651,7 @@ flowchart LR
 - **Ghi chú:** Chưa xây (R3). Là phương án dự phòng của strategy.
 
 ### REQ-F-058 · Đặt sân và thanh toán · Thanh toán online (mock) · nên có · `[PLANNED]`
+
 - **Yêu cầu:** Hệ thống phải cho người đặt trả cọc hoặc toàn bộ qua trang checkout sandbox với kết quả thành công, thất bại hoặc hủy, xử lý webhook idempotent.
 - **Nguồn:** `functions.md#BF-BKG-006`; quy tắc: `business-rules.md#BR-BKG-003`
 - **Tiêu chí nghiệm thu:**
@@ -596,6 +662,7 @@ flowchart LR
 - **Ghi chú:** Chưa xây (R3). Cọc 30% hoặc trả toàn bộ, người chơi chọn: Q-002.
 
 ### REQ-F-059 · Đặt sân và thanh toán · Hoàn tiền khi hủy (mock) · nên có · `[PLANNED]`
+
 - **Yêu cầu:** Hệ thống phải hoàn tiền mock khi hủy theo chính sách hủy.
 - **Nguồn:** `functions.md#BF-BKG-007`; quy tắc: `business-rules.md#BR-BKG-003`
 - **Tiêu chí nghiệm thu:**
@@ -605,6 +672,7 @@ flowchart LR
 - **Ghi chú:** Chưa xây (R3).
 
 ### REQ-F-060 · Đặt sân và thanh toán · Đối soát thanh toán · có thể · `[PLANNED]`
+
 - **Yêu cầu:** Hệ thống phải cho chủ sân và admin xem đối soát các giao dịch.
 - **Nguồn:** `functions.md#BF-BKG-008`; quy tắc: `business-rules.md#BR-BKG-003`
 - **Tiêu chí nghiệm thu:**
@@ -617,35 +685,35 @@ flowchart LR
 
 > Mức yêu cầu: màn hình cần có và vai trò. Chi tiết bố cục thuộc `05-design/` (chưa làm trong ITA-65). Cột Nền tảng ghi hiện trạng.
 
-| ID | Màn hình | Vai trò / mục đích | Actor | Liên quan REQ-F | Nền tảng |
-|---|---|---|---|---|---|
-| SCR-01 | Đăng nhập | Nhập email và mật khẩu | Người chơi | REQ-F-002 | Web, Mobile |
-| SCR-02 | Đăng ký | Tạo tài khoản | Người chơi | REQ-F-001 | Web, Mobile |
-| SCR-03 | Quên và đặt lại mật khẩu | Lấy lại quyền truy cập | Người chơi | REQ-F-002 | Web, Mobile |
-| SCR-04 | Onboarding | Nhập trình độ và khu vực | Người chơi | REQ-F-010 | Web, Mobile |
-| SCR-05 | Hồ sơ của tôi và cài đặt | Sửa hồ sơ, quyền riêng tư, ngôn ngữ, tìm bạn, xóa tài khoản | Người chơi | REQ-F-003, REQ-F-009, REQ-F-011, REQ-F-012, REQ-F-020 | Web, Mobile |
-| SCR-06 | Hồ sơ người chơi | Xem hồ sơ, rating, theo dõi, nhắn tin, mời, báo cáo, chặn | Người chơi | REQ-F-005, REQ-F-006, REQ-F-013, REQ-F-014, REQ-F-052 | Web, Mobile |
-| SCR-07 | Bảng tin | Xem và đăng bài, bình luận, thích | Người chơi | REQ-F-015 đến REQ-F-019 | Web, Mobile |
-| SCR-08 | Tìm bạn chơi | Tìm người, lọc, gửi và quản lý lời mời | Người chơi | REQ-F-020 đến REQ-F-023 | Web, Mobile |
-| SCR-09 | Danh sách CLB | Duyệt CLB, tạo CLB | Người chơi, Chủ CLB | REQ-F-024, REQ-F-025 | Web, Mobile (không tạo) |
-| SCR-10 | Chi tiết CLB | Thành viên, vai trò, buổi chơi của CLB | Người chơi, Chủ CLB | REQ-F-025, REQ-F-026 | Web, Mobile (xem) |
-| SCR-11 | Chi tiết buổi chơi | Tham gia, hàng chờ, chia chi phí, ghi và xác nhận kết quả | Người chơi, Chủ CLB | REQ-F-027 đến REQ-F-032 | Web, Mobile (không tạo, không ghi) |
-| SCR-12 | Hộp thư chat | Danh sách hội thoại, số chưa đọc | Người chơi | REQ-F-033, REQ-F-034 | Web, Mobile |
-| SCR-13 | Hội thoại | Gửi văn bản và ảnh, chặn, báo cáo | Người chơi | REQ-F-033 đến REQ-F-037 | Web, Mobile |
-| SCR-14 | Thông báo | Hộp thông báo, đánh dấu đã đọc | Người chơi | REQ-F-004 | Web, Mobile |
-| SCR-15 | Sân (bản đồ và danh sách) | Duyệt và lọc sân | Người chơi | REQ-F-038 | Web, Mobile |
-| SCR-16 | Chi tiết sân | Thông tin, liên hệ, đánh giá | Người chơi | REQ-F-039, REQ-F-040 | Web, Mobile |
-| SCR-17 | Đề xuất sân | Gửi đề xuất | Người chơi | REQ-F-041 | Web, Mobile |
-| SCR-18 | Danh sách giải đấu | Duyệt giải, tạo giải | Người chơi, Người tổ chức | REQ-F-043, REQ-F-049 | Web, Mobile (không tạo) |
-| SCR-19 | Chi tiết giải đấu | Đăng ký, bảng đấu, nhập và xác nhận điểm, tranh chấp, kết quả | Người chơi, Người tổ chức | REQ-F-044 đến REQ-F-049 | Web, Mobile (tổ chức: web) |
-| SCR-20 | Bảng xếp hạng | Xem hạng theo thành phố, trình độ, thể thức | Người chơi | REQ-F-050, REQ-F-051 | Web |
-| SCR-21 | Quản trị: hàng đợi báo cáo | Xử lý báo cáo | Kiểm duyệt viên | REQ-F-007, REQ-F-008 | Web |
-| SCR-22 | Quản trị: sân | Danh sách và biên tập sân | Admin | REQ-F-042 | Web |
-| SCR-23 | Quản trị: đề xuất sân | Duyệt đề xuất | Admin | REQ-F-041, REQ-F-042 | Web |
-| SCR-24 | Chọn slot và đặt sân (R3) | Xem lịch trống, đặt, chọn cách thanh toán | Người chơi | REQ-F-053, REQ-F-054, REQ-F-057 | `[PLANNED]` |
-| SCR-25 | Lịch sử đặt sân (R3) | Xem và hủy đặt chỗ | Người chơi | REQ-F-055 | `[PLANNED]` |
-| SCR-26 | Checkout sandbox (R3) | Chọn kết quả thanh toán mock | Người chơi | REQ-F-058, REQ-F-059 | `[PLANNED]` |
-| SCR-27 | Chủ sân: lịch, giá, đối soát (R3) | Quản lý slot, xem đặt chỗ và đối soát | Chủ sân, Admin | REQ-F-056, REQ-F-060 | `[PLANNED]` |
+| ID     | Màn hình                          | Vai trò / mục đích                                            | Actor                     | Liên quan REQ-F                                       | Nền tảng                           |
+| ------ | --------------------------------- | ------------------------------------------------------------- | ------------------------- | ----------------------------------------------------- | ---------------------------------- |
+| SCR-01 | Đăng nhập                         | Nhập email và mật khẩu                                        | Người chơi                | REQ-F-002                                             | Web, Mobile                        |
+| SCR-02 | Đăng ký                           | Tạo tài khoản                                                 | Người chơi                | REQ-F-001                                             | Web, Mobile                        |
+| SCR-03 | Quên và đặt lại mật khẩu          | Lấy lại quyền truy cập                                        | Người chơi                | REQ-F-002                                             | Web, Mobile                        |
+| SCR-04 | Onboarding                        | Nhập trình độ và khu vực                                      | Người chơi                | REQ-F-010                                             | Web, Mobile                        |
+| SCR-05 | Hồ sơ của tôi và cài đặt          | Sửa hồ sơ, quyền riêng tư, ngôn ngữ, tìm bạn, xóa tài khoản   | Người chơi                | REQ-F-003, REQ-F-009, REQ-F-011, REQ-F-012, REQ-F-020 | Web, Mobile                        |
+| SCR-06 | Hồ sơ người chơi                  | Xem hồ sơ, rating, theo dõi, nhắn tin, mời, báo cáo, chặn     | Người chơi                | REQ-F-005, REQ-F-006, REQ-F-013, REQ-F-014, REQ-F-052 | Web, Mobile                        |
+| SCR-07 | Bảng tin                          | Xem và đăng bài, bình luận, thích                             | Người chơi                | REQ-F-015 đến REQ-F-019                               | Web, Mobile                        |
+| SCR-08 | Tìm bạn chơi                      | Tìm người, lọc, gửi và quản lý lời mời                        | Người chơi                | REQ-F-020 đến REQ-F-023                               | Web, Mobile                        |
+| SCR-09 | Danh sách CLB                     | Duyệt CLB, tạo CLB                                            | Người chơi, Chủ CLB       | REQ-F-024, REQ-F-025                                  | Web, Mobile (không tạo)            |
+| SCR-10 | Chi tiết CLB                      | Thành viên, vai trò, buổi chơi của CLB                        | Người chơi, Chủ CLB       | REQ-F-025, REQ-F-026                                  | Web, Mobile (xem)                  |
+| SCR-11 | Chi tiết buổi chơi                | Tham gia, hàng chờ, chia chi phí, ghi và xác nhận kết quả     | Người chơi, Chủ CLB       | REQ-F-027 đến REQ-F-032                               | Web, Mobile (không tạo, không ghi) |
+| SCR-12 | Hộp thư chat                      | Danh sách hội thoại, số chưa đọc                              | Người chơi                | REQ-F-033, REQ-F-034                                  | Web, Mobile                        |
+| SCR-13 | Hội thoại                         | Gửi văn bản và ảnh, chặn, báo cáo                             | Người chơi                | REQ-F-033 đến REQ-F-037                               | Web, Mobile                        |
+| SCR-14 | Thông báo                         | Hộp thông báo, đánh dấu đã đọc                                | Người chơi                | REQ-F-004                                             | Web, Mobile                        |
+| SCR-15 | Sân (bản đồ và danh sách)         | Duyệt và lọc sân                                              | Người chơi                | REQ-F-038                                             | Web, Mobile                        |
+| SCR-16 | Chi tiết sân                      | Thông tin, liên hệ, đánh giá                                  | Người chơi                | REQ-F-039, REQ-F-040                                  | Web, Mobile                        |
+| SCR-17 | Đề xuất sân                       | Gửi đề xuất                                                   | Người chơi                | REQ-F-041                                             | Web, Mobile                        |
+| SCR-18 | Danh sách giải đấu                | Duyệt giải, tạo giải                                          | Người chơi, Người tổ chức | REQ-F-043, REQ-F-049                                  | Web, Mobile (không tạo)            |
+| SCR-19 | Chi tiết giải đấu                 | Đăng ký, bảng đấu, nhập và xác nhận điểm, tranh chấp, kết quả | Người chơi, Người tổ chức | REQ-F-044 đến REQ-F-049                               | Web, Mobile (tổ chức: web)         |
+| SCR-20 | Bảng xếp hạng                     | Xem hạng theo thành phố, trình độ, thể thức                   | Người chơi                | REQ-F-050, REQ-F-051                                  | Web                                |
+| SCR-21 | Quản trị: hàng đợi báo cáo        | Xử lý báo cáo                                                 | Kiểm duyệt viên           | REQ-F-007, REQ-F-008                                  | Web                                |
+| SCR-22 | Quản trị: sân                     | Danh sách và biên tập sân                                     | Admin                     | REQ-F-042                                             | Web                                |
+| SCR-23 | Quản trị: đề xuất sân             | Duyệt đề xuất                                                 | Admin                     | REQ-F-041, REQ-F-042                                  | Web                                |
+| SCR-24 | Chọn slot và đặt sân (R3)         | Xem lịch trống, đặt, chọn cách thanh toán                     | Người chơi                | REQ-F-053, REQ-F-054, REQ-F-057                       | `[PLANNED]`                        |
+| SCR-25 | Lịch sử đặt sân (R3)              | Xem và hủy đặt chỗ                                            | Người chơi                | REQ-F-055                                             | `[PLANNED]`                        |
+| SCR-26 | Checkout sandbox (R3)             | Chọn kết quả thanh toán mock                                  | Người chơi                | REQ-F-058, REQ-F-059                                  | `[PLANNED]`                        |
+| SCR-27 | Chủ sân: lịch, giá, đối soát (R3) | Quản lý slot, xem đặt chỗ và đối soát                         | Chủ sân, Admin            | REQ-F-056, REQ-F-060                                  | `[PLANNED]`                        |
 
 Ghi chú: SCR-01 đến SCR-03 thuộc nhóm đăng nhập (route `(auth)`). Hồ sơ của tôi và cài đặt trên web nằm ở `/profile`. Mobile không có SCR-20 (bảng xếp hạng) và các màn quản trị SCR-21 đến SCR-23. Hành động chặn, báo cáo, mời chơi nằm trong SCR-06, SCR-08, SCR-13.
 
@@ -673,12 +741,12 @@ flowchart LR
 
 ## 5. Yêu cầu giao diện ngoài (IF)
 
-| ID | Hệ thống ngoài | Dữ liệu trao đổi | Chiều | Phương thức | Liên quan REQ-F |
-|---|---|---|---|---|---|
-| IF-01 | Tile bản đồ OpenStreetMap | Ảnh bản đồ (raster tile) | nhận về | HTTP | REQ-F-038 |
-| IF-02 | Hộp thư local (Mailpit) | Email xác nhận và đặt lại mật khẩu | gửi đi | SMTP local | REQ-F-001, REQ-F-002 |
-| IF-03 | Nhà cung cấp thanh toán mock (PaymentProvider) | Yêu cầu thanh toán, webhook kết quả | hai chiều | HTTP, webhook | REQ-F-058, REQ-F-059 |
-| IF-04 | Ứng dụng gọi điện và Zalo | Liên kết `tel:` và `https://zalo.me/<số>` | gửi đi | Liên kết mở ứng dụng | REQ-F-039 |
+| ID    | Hệ thống ngoài                                 | Dữ liệu trao đổi                          | Chiều     | Phương thức          | Liên quan REQ-F      |
+| ----- | ---------------------------------------------- | ----------------------------------------- | --------- | -------------------- | -------------------- |
+| IF-01 | Tile bản đồ OpenStreetMap                      | Ảnh bản đồ (raster tile)                  | nhận về   | HTTP                 | REQ-F-038            |
+| IF-02 | Hộp thư local (Mailpit)                        | Email xác nhận và đặt lại mật khẩu        | gửi đi    | SMTP local           | REQ-F-001, REQ-F-002 |
+| IF-03 | Nhà cung cấp thanh toán mock (PaymentProvider) | Yêu cầu thanh toán, webhook kết quả       | hai chiều | HTTP, webhook        | REQ-F-058, REQ-F-059 |
+| IF-04 | Ứng dụng gọi điện và Zalo                      | Liên kết `tel:` và `https://zalo.me/<số>` | gửi đi    | Liên kết mở ứng dụng | REQ-F-039            |
 
 Nhà cung cấp tile có thể đổi bằng biến `NEXT_PUBLIC_MAP_TILE_URL` và `EXPO_PUBLIC_MAP_TILE_URL` mà không đổi mã.
 
@@ -720,8 +788,8 @@ Mô hình khái niệm đầy đủ và bảng logic thuộc `conceptual-model.m
 
 ## 7. Yêu cầu phi chức năng (REQ-N)
 
-
 ### REQ-N-001 · Hiệu năng · Tải trang đầu bảng tin · bắt buộc
+
 - **Yêu cầu:** Trang đầu của tab bảng tin phản hồi nhanh ở dữ liệu seed.
 - **Nguồn:** S4:feed.md#Feed-query
 - **Tiêu chí nghiệm thu:**
@@ -729,6 +797,7 @@ Mô hình khái niệm đầy đủ và bảng logic thuộc `conceptual-model.m
 - **Ưu tiên:** bắt buộc
 
 ### REQ-N-002 · Hiệu năng · Truy vấn tìm bạn · bắt buộc
+
 - **Yêu cầu:** Truy vấn tìm bạn đạt ngưỡng ở 10.000 hồ sơ.
 - **Nguồn:** S3:scripts (bench-partners), commit 77e45a5
 - **Tiêu chí nghiệm thu:**
@@ -736,6 +805,7 @@ Mô hình khái niệm đầy đủ và bảng logic thuộc `conceptual-model.m
 - **Ưu tiên:** bắt buộc
 
 ### REQ-N-003 · Hiệu năng · Độ trễ realtime · bắt buộc
+
 - **Yêu cầu:** Tin nhắn và thông báo tới người nhận mà không cần tải lại.
 - **Nguồn:** S4:chat.md, S5 flow 6b
 - **Tiêu chí nghiệm thu:**
@@ -744,6 +814,7 @@ Mô hình khái niệm đầy đủ và bảng logic thuộc `conceptual-model.m
 - **Ghi chú:** Realtime đầu tiên ngay sau `db reset` có thể chậm; ngưỡng đo từ lúc SUBSCRIBED.
 
 ### REQ-N-004 · Bảo mật · Phân quyền ở tầng dữ liệu · bắt buộc
+
 - **Yêu cầu:** Mọi bảng có chính sách truy cập theo dòng; client chỉ có quyền đọc, ghi qua hàm máy chủ.
 - **Nguồn:** S2#§2, S4:chat.md, S4:tournaments.md
 - **Tiêu chí nghiệm thu:**
@@ -754,6 +825,7 @@ Mô hình khái niệm đầy đủ và bảng logic thuộc `conceptual-model.m
 - **Ghi chú:** Chỉ vai trò `admin` và `moderator` truy cập màn quản trị.
 
 ### REQ-N-005 · Khả dụng và mở rộng · Tải và uptime của bản công khai · có thể
+
 - **Yêu cầu:** Ngưỡng tải và uptime chưa có.
 - **Nguồn:** S1#§7
 - **Tiêu chí nghiệm thu:**
@@ -762,6 +834,7 @@ Mô hình khái niệm đầy đủ và bảng logic thuộc `conceptual-model.m
 - **Ghi chú:** Giả định A-013 đã chốt: phase local không đo tải.
 
 ### REQ-N-006 · Bảo mật · Xác thực và giới hạn tốc độ · bắt buộc
+
 - **Yêu cầu:** Đăng nhập chống dò mật khẩu bằng giới hạn tốc độ.
 - **Nguồn:** S4:README.md#Auth
 - **Tiêu chí nghiệm thu:**
@@ -770,6 +843,7 @@ Mô hình khái niệm đầy đủ và bảng logic thuộc `conceptual-model.m
 - **Ưu tiên:** bắt buộc
 
 ### REQ-N-007 · Bảo mật · Riêng tư vị trí và dữ liệu riêng · bắt buộc
+
 - **Yêu cầu:** Hệ thống không lưu vị trí chính xác và không trả cột riêng tư trực tiếp.
 - **Nguồn:** S3:migrations/20261128000900_partners.sql, 20261128000700_player_profile.sql
 - **Tiêu chí nghiệm thu:**
@@ -778,6 +852,7 @@ Mô hình khái niệm đầy đủ và bảng logic thuộc `conceptual-model.m
 - **Ưu tiên:** bắt buộc
 
 ### REQ-N-008 · Môi trường · Song ngữ và định dạng · bắt buộc
+
 - **Yêu cầu:** Mọi chuỗi giao diện có đủ vi và en, định dạng theo địa phương.
 - **Nguồn:** S4:README.md#Adding-translations
 - **Tiêu chí nghiệm thu:**
@@ -787,6 +862,7 @@ Mô hình khái niệm đầy đủ và bảng logic thuộc `conceptual-model.m
 - **Ưu tiên:** bắt buộc
 
 ### REQ-N-009 · Vận hành · Thời hạn xử lý báo cáo sau khi ra công khai · nên có
+
 - **Yêu cầu:** Báo cáo vi phạm được xử lý nhanh; mọi hành động có nhật ký.
 - **Nguồn:** S1#§4
 - **Tiêu chí nghiệm thu:**
@@ -796,6 +872,7 @@ Mô hình khái niệm đầy đủ và bảng logic thuộc `conceptual-model.m
 - **Ghi chú:** Ở phase local không đo vì chưa có người vận hành.
 
 ### REQ-N-010 · Môi trường · Nền tảng chạy được · bắt buộc
+
 - **Yêu cầu:** Hệ thống chạy trên máy của Ban.
 - **Nguồn:** S2#§1, S4:README.md
 - **Tiêu chí nghiệm thu:**
@@ -805,6 +882,7 @@ Mô hình khái niệm đầy đủ và bảng logic thuộc `conceptual-model.m
 - **Ưu tiên:** bắt buộc
 
 ### REQ-N-011 · Vận hành và bảo trì · Kiểm chứng tự động · bắt buộc
+
 - **Yêu cầu:** Một lệnh chứng minh kho mã khỏe.
 - **Nguồn:** S4:ci.md
 - **Tiêu chí nghiệm thu:**
@@ -815,6 +893,7 @@ Mô hình khái niệm đầy đủ và bảng logic thuộc `conceptual-model.m
 - **Ghi chú:** Workflow GitHub Actions chưa chạy vì kho chưa có remote.
 
 ### REQ-N-012 · Môi trường · Chi phí · bắt buộc
+
 - **Yêu cầu:** Không phát sinh chi phí thật ở phase local.
 - **Nguồn:** S6, S1#§7
 - **Tiêu chí nghiệm thu:**
@@ -824,6 +903,7 @@ Mô hình khái niệm đầy đủ và bảng logic thuộc `conceptual-model.m
 - **Ghi chú:** Hai tình huống có thể vượt 100 USD: bắt buộc tự host ở Việt Nam, bắt buộc OTP SMS khi tăng nhanh.
 
 ### REQ-N-013 · Khả dụng · Toàn vẹn dữ liệu khi truy cập đồng thời · bắt buộc
+
 - **Yêu cầu:** Thao tác đồng thời không phá vỡ ràng buộc.
 - **Nguồn:** S4:feed.md, S4:chat.md, S3:migrations/20261128001000_clubs_sessions.sql
 - **Tiêu chí nghiệm thu:**
@@ -833,6 +913,7 @@ Mô hình khái niệm đầy đủ và bảng logic thuộc `conceptual-model.m
 - **Ưu tiên:** bắt buộc
 
 ### REQ-N-014 · Môi trường · Dữ liệu seed đầy đủ · bắt buộc
+
 - **Yêu cầu:** Sau `pnpm db:reset` các tính năng test được ngay.
 - **Nguồn:** S2#§1 mục 3, S4:README.md
 - **Tiêu chí nghiệm thu:**
@@ -842,6 +923,7 @@ Mô hình khái niệm đầy đủ và bảng logic thuộc `conceptual-model.m
 - **Ưu tiên:** bắt buộc
 
 ### REQ-N-015 · Vận hành · Độ ổn định mobile · có thể
+
 - **Yêu cầu:** Tỉ lệ crash của app mobile.
 - **Nguồn:** S1#§4
 - **Tiêu chí nghiệm thu:**
@@ -861,5 +943,6 @@ Ban chấp nhận toàn bộ phương án đề xuất Q-001 đến Q-016 (2026-
 - Quyết sau theo phương án đã chấp nhận: Q-015 (người kiểm duyệt khi công khai); Q-013, Q-014, Q-016 giữ hiện trạng ở phase này.
 
 ## Lịch sử
+
 - 2026-11-28: tạo file (ITA-65), 60 REQ-F, 15 REQ-N, 27 SCR, 4 IF.
 - 2026-11-29: ghi câu trả lời của Ban (ITA-66), đổi `[TBD]` Q-001/Q-002 thành giá trị đã chốt; phạm vi không đổi.

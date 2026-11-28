@@ -3,7 +3,13 @@ type: assumption
 title: "Danh mục giả định (Assumptions): Badminton Social Network"
 status: draft
 updated: 2026-11-29
-sources: [../00-request/repo-pointer.md#S1, ../00-request/repo-pointer.md#S2, ../00-request/repo-pointer.md#S3, ../00-request/repo-pointer.md#S6]
+sources:
+  [
+    ../00-request/repo-pointer.md#S1,
+    ../00-request/repo-pointer.md#S2,
+    ../00-request/repo-pointer.md#S3,
+    ../00-request/repo-pointer.md#S6,
+  ]
 ---
 
 # Assumptions
@@ -142,5 +148,6 @@ sources: [../00-request/repo-pointer.md#S1, ../00-request/repo-pointer.md#S2, ..
 - **Người:** BA
 
 ## Lịch sử
+
 - 2026-11-28: tạo file (ITA-65), 14 giả định.
 - 2026-11-29: chốt 11 giả định (A-001, 002, 004, 005, 006, 007, 009, 010, 011, 012, 013) theo câu trả lời của Ban (ITA-66). Giữ mở: A-003 (chờ rà soát pháp lý); A-008, A-014 chưa có câu hỏi.

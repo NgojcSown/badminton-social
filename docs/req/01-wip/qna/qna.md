@@ -3,7 +3,13 @@ type: qna
 title: "Q&A với Ban: Badminton Social Network (đợt 1)"
 status: answered
 updated: 2026-11-29
-sources: [../../00-request/repo-pointer.md#S1, ../../00-request/repo-pointer.md#S2, ../../00-request/repo-pointer.md#S3, ../../00-request/repo-pointer.md#S5]
+sources:
+  [
+    ../../00-request/repo-pointer.md#S1,
+    ../../00-request/repo-pointer.md#S2,
+    ../../00-request/repo-pointer.md#S3,
+    ../../00-request/repo-pointer.md#S5,
+  ]
 ---
 
 # Q&A với Ban
@@ -54,7 +60,7 @@ sources: [../../00-request/repo-pointer.md#S1, ../../00-request/repo-pointer.md#
 - **Trả lời của Ban:** Ban chấp nhận phương án đề xuất (2026-11-29).
 - **Liên quan:** A-002, REQ-F-024, REQ-F-027, REQ-F-031, REQ-F-043
 
-### Q-004 · `business` · TRN · ✅ answered · tạo 2026-11-28 · gửi Ban: 
+### Q-004 · `business` · TRN · ✅ answered · tạo 2026-11-28 · gửi Ban:
 
 - **Chủ đề:** Giải đôi nam nữ có kiểm tra giới tính không?
 - **Hiện trạng:** Hồ sơ chưa có trường giới tính nên không kiểm tra được.
@@ -78,7 +84,7 @@ sources: [../../00-request/repo-pointer.md#S1, ../../00-request/repo-pointer.md#
 - **Trả lời của Ban:** Ban chấp nhận phương án đề xuất (2026-11-29).
 - **Liên quan:** A-001, BR-PRO-001, REQ-F-011
 
-### Q-006 · `business` · BKG · ✅ answered · tạo 2026-11-28 · gửi Ban: 
+### Q-006 · `business` · BKG · ✅ answered · tạo 2026-11-28 · gửi Ban:
 
 - **Chủ đề:** Mô hình chủ sân: ai là chủ sân, cấp quyền thế nào, một sân có nhiều chủ không?
 - **Hiện trạng:** Chỉ có tài khoản dự trữ `owner@test.local`.
@@ -89,7 +95,7 @@ sources: [../../00-request/repo-pointer.md#S1, ../../00-request/repo-pointer.md#
 - **Trả lời của Ban:** Ban chấp nhận phương án đề xuất (2026-11-29).
 - **Liên quan:** A-005, REQ-F-056
 
-### Q-007 · `system` · CHT · ✅ answered · tạo 2026-11-28 · gửi Ban: 
+### Q-007 · `system` · CHT · ✅ answered · tạo 2026-11-28 · gửi Ban:
 
 - **Chủ đề:** Tác vụ nền dọn ảnh tin nhắn đã hết hạn lưu trữ
 - **Hiện trạng:** `docs/chat.md` ghi gap: hàng đợi `chat_media_purge_queue` chưa có tác vụ xử lý.
@@ -100,7 +106,7 @@ sources: [../../00-request/repo-pointer.md#S1, ../../00-request/repo-pointer.md#
 - **Trả lời của Ban:** Ban chấp nhận phương án đề xuất (2026-11-29).
 - **Liên quan:** A-009, BR-CHT-002, REQ-F-037
 
-### Q-008 · `business` · cross · ✅ answered · tạo 2026-11-28 · gửi Ban: 
+### Q-008 · `business` · cross · ✅ answered · tạo 2026-11-28 · gửi Ban:
 
 - **Chủ đề:** Chốt chỉ số thành công cho phase local và công khai
 - **Hiện trạng:** KPI strategy là cho 90 ngày sau R1 công khai; phase local không đo được.
@@ -111,7 +117,7 @@ sources: [../../00-request/repo-pointer.md#S1, ../../00-request/repo-pointer.md#
 - **Trả lời của Ban:** Ban chấp nhận phương án đề xuất (2026-11-29).
 - **Liên quan:** A-010
 
-### Q-009 · `system` · PLT · ✅ answered · tạo 2026-11-28 · gửi Ban: 
+### Q-009 · `system` · PLT · ✅ answered · tạo 2026-11-28 · gửi Ban:
 
 - **Chủ đề:** Thông báo đẩy có cần khi ra công khai không?
 - **Hiện trạng:** Phase local loại push; thông báo trong app là đủ.
@@ -133,7 +139,7 @@ sources: [../../00-request/repo-pointer.md#S1, ../../00-request/repo-pointer.md#
 - **Trả lời của Ban:** Ban chấp nhận phương án đề xuất (2026-11-29). Nội dung điều khoản, kiểm tra tuổi và bảo vệ dữ liệu cá nhân được quyết sau khi chủ sở hữu rà soát pháp lý (hoãn, không chặn phase 1); A-003 vẫn mở.
 - **Liên quan:** A-003
 
-### Q-011 · `system` · cross · ✅ answered · tạo 2026-11-28 · gửi Ban: 
+### Q-011 · `system` · cross · ✅ answered · tạo 2026-11-28 · gửi Ban:
 
 - **Chủ đề:** Ngưỡng tải và khả dụng cho bản công khai
 - **Hiện trạng:** Phase local chỉ có vài người test; chưa có ngưỡng tải, uptime.
@@ -144,7 +150,7 @@ sources: [../../00-request/repo-pointer.md#S1, ../../00-request/repo-pointer.md#
 - **Trả lời của Ban:** Ban chấp nhận phương án đề xuất (2026-11-29). Chưa đặt ngưỡng; `[TBD]` giữ đến khi có kế hoạch hạ tầng công khai.
 - **Liên quan:** A-013, REQ-N-005
 
-### Q-012 · `business` · CRT · ✅ answered · tạo 2026-11-28 · gửi Ban: 
+### Q-012 · `business` · CRT · ✅ answered · tạo 2026-11-28 · gửi Ban:
 
 - **Chủ đề:** Ai nhập dữ liệu 200 đến 500 sân thật
 - **Hiện trạng:** Seed có 68 sân mẫu; strategy cần cộng tác viên nhập sân (hạng mục hoãn).
@@ -156,7 +162,7 @@ sources: [../../00-request/repo-pointer.md#S1, ../../00-request/repo-pointer.md#
 - **Trả lời của Ban:** Ban chấp nhận phương án đề xuất (2026-11-29).
 - **Liên quan:** A-012, REQ-F-042
 
-### Q-013 · `business` · TRN · ✅ answered · tạo 2026-11-28 · gửi Ban: 
+### Q-013 · `business` · TRN · ✅ answered · tạo 2026-11-28 · gửi Ban:
 
 - **Chủ đề:** Giải đấu: hạng ba, bỏ cuộc (walkover), sinh lại bảng, trùng lịch sân
 - **Hiện trạng:** Code hiện không có các tính năng này.
@@ -167,7 +173,7 @@ sources: [../../00-request/repo-pointer.md#S1, ../../00-request/repo-pointer.md#
 - **Trả lời của Ban:** Ban chấp nhận phương án đề xuất (2026-11-29).
 - **Liên quan:** BR-TRN-001, REQ-F-046
 
-### Q-014 · `business` · TRN · ✅ answered · tạo 2026-11-28 · gửi Ban: 
+### Q-014 · `business` · TRN · ✅ answered · tạo 2026-11-28 · gửi Ban:
 
 - **Chủ đề:** Rating: nghỉ lâu có tăng độ bất định, hiển thị rating đôi theo cặp hay theo người
 - **Hiện trạng:** Code tính theo từng người, có tăng RD khi không có trận trong kỳ.
@@ -178,7 +184,7 @@ sources: [../../00-request/repo-pointer.md#S1, ../../00-request/repo-pointer.md#
 - **Trả lời của Ban:** Ban chấp nhận phương án đề xuất (2026-11-29).
 - **Liên quan:** BR-TRN-004, REQ-F-050
 
-### Q-015 · `business` · PLT · ✅ answered · tạo 2026-11-28 · gửi Ban: 
+### Q-015 · `business` · PLT · ✅ answered · tạo 2026-11-28 · gửi Ban:
 
 - **Chủ đề:** Ai kiểm duyệt và thời hạn xử lý báo cáo sau khi ra công khai
 - **Hiện trạng:** Mục tiêu 24 giờ nằm trong KPI; chưa có người phụ trách (hạng mục hoãn).
@@ -189,7 +195,7 @@ sources: [../../00-request/repo-pointer.md#S1, ../../00-request/repo-pointer.md#
 - **Trả lời của Ban:** Ban chấp nhận phương án đề xuất (2026-11-29). Ban quyết người kiểm duyệt sau; phase local chỉ cần công cụ.
 - **Liên quan:** REQ-F-007, REQ-N-009
 
-### Q-016 · `business` · FED · ✅ answered · tạo 2026-11-28 · gửi Ban: 
+### Q-016 · `business` · FED · ✅ answered · tạo 2026-11-28 · gửi Ban:
 
 - **Chủ đề:** Sắp xếp bảng tin và phạm vi tab "Gần tôi"
 - **Hiện trạng:** Hiện tại theo thời gian mới nhất; tab gần dùng tỉnh, không dùng quận hay khoảng cách.
@@ -201,5 +207,6 @@ sources: [../../00-request/repo-pointer.md#S1, ../../00-request/repo-pointer.md#
 - **Liên quan:** BR-FED-002, REQ-F-016
 
 ## Lịch sử
+
 - 2026-11-28: tạo file (ITA-65), 16 câu hỏi; 5 câu ưu tiên gửi Ban: Q-001, Q-002, Q-003, Q-005, Q-010.
 - 2026-11-29: Ban chấp nhận toàn bộ phương án đề xuất Q-001 đến Q-016 (ITA-66). Q-010: nội dung pháp lý quyết sau khi rà soát, không chặn phase 1.

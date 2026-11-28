@@ -112,17 +112,17 @@ vụ; mã domain viết HOA trong ID (`ORD`, `INV`), thư mục viết thường
 domain dùng ID phẳng `<TYPE>-xxx`; hệ lớn dùng `<TYPE>-<DOMAIN>-xxx`, số chạy riêng theo domain,
 đổi file không đổi số. Người phụ trách quyết cây domain, không tự tạo mã domain.
 
-| ID | Tài liệu sở hữu | Phạm vi |
-|---|---|---|
-| `B-xx`, `BF-xxx`, `K-xx` (`-<DOMAIN>-`) | `functions*.md` (danh mục nghiệp vụ, chức năng, vấn đề) | nhỏ: toàn cục; lớn: theo domain. `BF` là điểm neo canonical cho REQ trỏ lên |
-| `BR-xxx` (`BR-<DOMAIN>-xxx`) | `business-rules.md` | nhỏ: toàn cục; lớn: theo domain |
-| `REQ-F-xxx`, `REQ-N-xxx` (`REQ-<DOMAIN>-F-xxx`) | `srs.md` | nhỏ: toàn cục; lớn: theo domain |
-| `SCR-xxx`, `RPT-xxx`, `IF-xxx` | `srs.md` (yêu cầu màn hình, báo cáo, giao diện ngoài, mức yêu cầu) | 05-design trỏ lên; thêm `<DOMAIN>` khi tách |
-| `DSN-S/R/A/T/B/G/P/C-xxx` (`DSN-<DOMAIN>-S-xxx`) | `05-design/*` | S=screen, R=report, A=api, T=table, B=batch, G=nfr, P=permission, C=code |
-| `Q-xxx` (`Q-<DOMAIN>-xxx`) | `qna/` | + category `business`/`system`/`design`/`cross`; câu shared dùng `Q-cross-xxx` |
-| `A-xxx` | `assumptions.md` | **toàn cục** (xuyên domain, không tiền tố) |
-| `D-xxx` | `decisions/` | **toàn cục** (xuyên domain, không tiền tố) |
-| `SH-xx` | `stakeholders.md` | **toàn cục** (ngoại lệ trong tầng business: 1 file, không split domain) |
+| ID                                               | Tài liệu sở hữu                                                    | Phạm vi                                                                        |
+| ------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| `B-xx`, `BF-xxx`, `K-xx` (`-<DOMAIN>-`)          | `functions*.md` (danh mục nghiệp vụ, chức năng, vấn đề)            | nhỏ: toàn cục; lớn: theo domain. `BF` là điểm neo canonical cho REQ trỏ lên    |
+| `BR-xxx` (`BR-<DOMAIN>-xxx`)                     | `business-rules.md`                                                | nhỏ: toàn cục; lớn: theo domain                                                |
+| `REQ-F-xxx`, `REQ-N-xxx` (`REQ-<DOMAIN>-F-xxx`)  | `srs.md`                                                           | nhỏ: toàn cục; lớn: theo domain                                                |
+| `SCR-xxx`, `RPT-xxx`, `IF-xxx`                   | `srs.md` (yêu cầu màn hình, báo cáo, giao diện ngoài, mức yêu cầu) | 05-design trỏ lên; thêm `<DOMAIN>` khi tách                                    |
+| `DSN-S/R/A/T/B/G/P/C-xxx` (`DSN-<DOMAIN>-S-xxx`) | `05-design/*`                                                      | S=screen, R=report, A=api, T=table, B=batch, G=nfr, P=permission, C=code       |
+| `Q-xxx` (`Q-<DOMAIN>-xxx`)                       | `qna/`                                                             | + category `business`/`system`/`design`/`cross`; câu shared dùng `Q-cross-xxx` |
+| `A-xxx`                                          | `assumptions.md`                                                   | **toàn cục** (xuyên domain, không tiền tố)                                     |
+| `D-xxx`                                          | `decisions/`                                                       | **toàn cục** (xuyên domain, không tiền tố)                                     |
+| `SH-xx`                                          | `stakeholders.md`                                                  | **toàn cục** (ngoại lệ trong tầng business: 1 file, không split domain)        |
 
 - `glossary` KHÔNG có ID số: term canonical chính là key.
 - `conceptual-model` KHÔNG có ID số: neo bằng tên thực thể canonical (anchor).
@@ -145,6 +145,7 @@ domain dùng ID phẳng `<TYPE>-xxx`; hệ lớn dùng `<TYPE>-<DOMAIN>-xxx`, s�
 - Tránh từ sáo rỗng (vô cùng, mạnh mẽ, liền mạch), câu đệm thừa (cần lưu ý rằng), và lặp ý.
 
 <!-- BEGIN project-rules -->
+
 ## E. Quy tắc riêng của dự án này
 
 - **Dự án:** Badminton Social Network (thị trường Việt Nam, song ngữ vi/en, người chơi phong trào). Repo: `badminton-social`.
@@ -154,6 +155,7 @@ domain dùng ID phẳng `<TYPE>-xxx`; hệ lớn dùng `<TYPE>-<DOMAIN>-xxx`, s�
 - **ID có tiền tố domain dù chỉ một file mỗi loại.** Mã domain: `PLT` (nền tảng: tài khoản, ngôn ngữ, thông báo, an toàn, kiểm duyệt), `PRO` (hồ sơ), `FED` (bảng tin), `PTN` (tìm bạn chơi), `CLB` (CLB và buổi chơi), `CHT` (chat), `CRT` (sân và đánh giá), `TRN` (giải đấu và xếp hạng), `BKG` (đặt sân và thanh toán). Ví dụ `BF-CLB-004`, `BR-TRN-002`. `REQ-F`, `REQ-N`, `SCR`, `IF` dùng số toàn cục (`REQ-F-001`), mỗi `REQ-F` ghi domain ở tiêu đề.
 - **Hiện trạng triển khai** ghi trên từng REQ-F: `[BUILT]` đã có trong repo, `[PARTIAL]` có một phần (nêu thiếu gì), `[PLANNED]` chưa xây (R3). Nguồn của nhãn này là code và `docs/*.md` tại commit ghi ở `repo-pointer.md`.
 - **Giá trị chưa có nguồn** để `[TBD]` + `Q-xxx`, không bịa số.
+
 <!-- END project-rules -->
 
 ## Lịch sử
