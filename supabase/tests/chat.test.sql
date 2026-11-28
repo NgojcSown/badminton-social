@@ -12,8 +12,8 @@ create function pg_temp.affected(q text) returns int language plpgsql as $$
 declare n int; begin execute q; get diagnostics n = row_count; return n; end $$;
 grant execute on function pg_temp.affected(text) to authenticated;
 
--- Isolate from seed data: drop the seeded conversation between the same pair.
-delete from public.conversations where id = 'c0c0c0c0-0000-4000-8000-000000000001';
+-- Isolate from seed data: drop the seeded conversations (the test runs in a rolled-back transaction).
+delete from public.conversations;
 
 -- ===== conversations =====
 set local role authenticated;

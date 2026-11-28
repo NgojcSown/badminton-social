@@ -2,7 +2,7 @@ begin;
 select plan(23);
 
 -- seed accounts: player1 = 1111..., player2 = 2222..., admin = 3333...
-create temp table _c as select id from public.courts where status = 'published' order by name offset 5 limit 1;
+create temp table _c as select id from public.courts c where status = 'published' and not exists (select 1 from public.court_reviews r where r.court_id = c.id) order by name offset 5 limit 1;
 grant select on _c to authenticated, anon;
 insert into public.courts (id, name, address, province_code, district_code, lat, lng, status)
 values ('c0000000-0000-4000-8000-0000000000d1', 'Draft For Reviews', '1 St', '01', '005', 21.03, 105.79, 'draft');

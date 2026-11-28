@@ -5,6 +5,60 @@ A social network only for badminton players, available on **web and mobile**.
 This repository is the primary workspace of the Paperclip project "Badminton Social Network"
 in the IT Apartment organization. The agents (CEO, CTO, Engineer, QC, QA) work here.
 
+## Quickstart (run everything locally)
+
+Prerequisites: Node.js 24 (`.nvmrc`), pnpm 12.23.0 (`corepack enable`), Docker Desktop (running, at least 3 GB RAM). No cloud account, no API keys.
+
+```bash
+pnpm i
+pnpm db:start     # first run pulls Docker images (a few minutes)
+pnpm db:reset     # migrations + seed data (+ placeholder images); safe to run again, same result every time
+cp .env.example apps/web/.env.local && cp .env.example apps/mobile/.env.local   # local demo anon key is preset
+pnpm dev          # web + Metro (mobile)
+```
+
+That is 5 commands; `pnpm dev` starts everything. Web is `http://localhost:3000` (use `127.0.0.1:3000` if sign-in redirects look odd).
+
+| What                     | URL                                                  |
+| ------------------------ | ---------------------------------------------------- |
+| Web app                  | http://localhost:3000                                |
+| Supabase Studio (DB)     | http://127.0.0.1:54323                               |
+| Local mail inbox Mailpit | http://127.0.0.1:54324 (every auth email lands here) |
+| API                      | http://127.0.0.1:54321                               |
+
+**Mobile** (after `pnpm dev`, Metro is running; or `pnpm --filter mobile start`):
+
+- iOS Simulator: press `i` in the Metro terminal. `127.0.0.1` works as is.
+- Android emulator: press `a`; set `EXPO_PUBLIC_SUPABASE_URL=http://10.0.2.2:54321` in `apps/mobile/.env.local`.
+- Real phone with Expo Go on the same Wi-Fi: set `EXPO_PUBLIC_SUPABASE_URL=http://<your LAN IP>:54321` (`ipconfig getifaddr en0`) in `apps/mobile/.env.local`, restart Metro with `--clear`, scan the QR code. Details in "Mobile on a real phone" below.
+
+### Test accounts
+
+Password for every account: `Password123!`. All are pre-confirmed and onboarded. Seed players `seed1@test.local` … `seed30@test.local` (odd = Hà Nội, even = TP.HCM, levels 1–7) share the password too.
+
+| Email                | Role                   | City | What to try                                                                                        |
+| -------------------- | ---------------------- | ---- | -------------------------------------------------------------------------------------------------- |
+| `player1@test.local` | user                   | HN   | The main demo user: busy feed, partners, clubs (owner of Cầu Giấy Smash), sessions, chats, invites |
+| `player2@test.local` | user                   | HCM  | English UI, members-only profile, owner of Sài Gòn Shuttle                                         |
+| `player3@test.local` | user                   | HN   | Owner of Hồ Tây Rally, hosts today's session, chats with player1 (image message)                   |
+| `player4@test.local` | user                   | HCM  | Beginner (level 2), owner of Quận 7 Feather; **blocked player5**                                   |
+| `player5@test.local` | user                   | HCM  | Level 7, owner of Thủ Đức Smashers; blocked by player4 (cannot message them)                       |
+| `admin@test.local`   | admin / moderator      | HN   | Moderation queue (5 open reports), hide/remove content, warn/ban, court editor, audit log          |
+| `owner@test.local`   | user (reserved for R3) | HN   | Court-owner account for the R3 phase; behaves as a normal player today                             |
+
+### What to try (R1 flows)
+
+1. **Auth and profile** — sign up a new email (confirmation link in Mailpit), go through onboarding; edit level, play style, area, privacy, avatar; follow/unfollow.
+2. **Feed** — as player1: scroll the feed, post with up to 4 images, comment, like, report a post.
+3. **Courts** — open the map: markers in Hà Nội and TP.HCM (68 sample courts), filters, court page with reviews (20 courts have reviews); add a review; suggest a court.
+4. **Find partners** — search nearby players by level, style, availability; send a play invite (player1 has pending, accepted and declined invites).
+5. **Clubs and sessions** — 6 clubs (3 per city). Join/leave a session, fill a full one to hit the waitlist (`Đánh đôi tối thứ 5` is full with 2 waiting), see the cost split, record a match result and confirm it from another account (`Doubles night (played)` has one confirmed and one pending result).
+6. **Chat** — player1 ↔ player3 (text + image, unread badge), player1 ↔ seed7; send, read state, block/report from the chat.
+7. **Notifications** — bell/inbox for player1 (unread and read items, realtime when another account acts).
+8. **Moderation and safety** — as admin: work the queue; as player4: see the block of player5 in settings; delete-account lives in settings.
+
+Seed files: `supabase/seed*.sql` (loaded in the order listed in `supabase/config.jsonc`; `seed_r1.sql` is last and consolidates the R1 data) and `scripts/seed-media.mjs` (uploads placeholder PNGs for seeded post and chat images; local stack only).
+
 ## Board brief
 
 - A social network dedicated to badminton, nothing else.
@@ -49,7 +103,7 @@ Supabase runs entirely locally (Supabase CLI from `devDependencies` + Docker); n
 
 ```bash
 pnpm db:start    # start the stack (first run pulls images)
-pnpm db:reset    # drop DB, apply supabase/migrations/*, load supabase/seed.sql
+pnpm db:reset    # drop DB, apply supabase/migrations/*, load supabase/seed*.sql, upload placeholder seed images
 pnpm db:test     # pgTAP tests in supabase/tests/
 pnpm db:types    # regenerate packages/core/src/db/types.ts from the local DB
 pnpm db:types:check  # fails if the committed types are stale (needs the stack running)
@@ -70,19 +124,6 @@ curl -X POST http://127.0.0.1:54321/auth/v1/signup \
   -H "apikey: $ANON_KEY" -H 'Content-Type: application/json' \
   -d '{"email":"me@example.com","password":"password123","data":{"locale":"en","display_name":"Me"}}'
 ```
-
-### Test accounts
-
-`pnpm db:reset` (and `supabase start` on a fresh DB) seeds three pre-confirmed users. Password for all: `Password123!`
-
-| Email                | Role  | Locale |
-| -------------------- | ----- | ------ |
-| `player1@test.local` | user  | vi     |
-| `player2@test.local` | user  | en     |
-| `admin@test.local`   | admin | vi     |
-
-They work on web and mobile. The seed lives in `supabase/seed.sql` (section "users / profiles").
-`profiles.role` (`user` | `admin`) cannot be changed by the user themselves.
 
 ### Local mail inbox (confirmation and reset emails)
 

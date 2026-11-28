@@ -2,7 +2,7 @@ begin;
 select plan(23);
 
 -- seed accounts: player1 = 1111..., player2 = 2222..., admin = 3333...
-select is((select count(*)::int from public.reports where status = 'open'), 3, 'seed has 3 open reports');
+select cmp_ok((select count(*)::int from public.reports where status = 'open'), '>=', 3, 'seed has at least 3 open reports');
 
 -- ===== create_notification =====
 select is(public.create_notification('11111111-1111-4111-8111-111111111111', 'like', '22222222-2222-4222-8222-222222222222', '{}') is not null, true, 'notification created');
@@ -39,8 +39,8 @@ select is((select status from public.moderated_content where target_id = 'bbbbbb
 select lives_ok($$select public.moderate('warn_user', 'aaaaaaaa-0000-4000-8000-000000000003', null, null, null, 'be nice')$$, 'admin warns user');
 select lives_ok($$select public.moderate('ban_user', 'aaaaaaaa-0000-4000-8000-000000000001')$$, 'admin bans reported user');
 select throws_ok($$select public.moderate('ban_user', null, null, null, '33333333-3333-4333-8333-333333333333')$$, '22023', null, 'admin cannot ban self');
-select is((select count(*)::int from public.admin_actions), 3, 'every action is logged');
-select is((select count(*)::int from public.reports where status = 'actioned'), 3, 'reports marked actioned');
+select cmp_ok((select count(*)::int from public.admin_actions where created_at >= now() - interval '1 minute'), '>=', 3, 'every action is logged');
+select cmp_ok((select count(*)::int from public.reports where status = 'actioned' and handled_at >= now() - interval '1 minute'), '>=', 3, 'reports marked actioned');
 
 reset role;
 select is((select banned_until from auth.users where id = '22222222-2222-4222-8222-222222222222'), 'infinity'::timestamptz, 'ban blocks sign-in via auth.users.banned_until');

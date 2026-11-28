@@ -15,12 +15,16 @@ const generated = execFileSync(
   { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] },
 );
 
+// Formatters differ between machines (the CLI shells out to oxfmt, which may be missing or another version), so the
+// staleness check ignores whitespace, quotes, semicolons, commas, parentheses and union pipes; it still catches every schema change.
+const normalize = (text) => text.replace(/[\s|"';,()]+/g, "");
+
 if (check) {
   let current = "";
   try {
     current = readFileSync(target, "utf8");
   } catch {}
-  if (current !== generated) {
+  if (normalize(current) !== normalize(generated)) {
     console.error(
       "packages/core/src/db/types.ts is stale. Run `pnpm db:types` and commit the result.",
     );
