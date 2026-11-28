@@ -16,3 +16,24 @@
       sans-serif;
   }
 }
+
+/*
+ * One focus ring for every control (Liquid Glass 04-accessibility §1.5): 3 px solid primary teal,
+ * 2 px offset, on glass and solid. Kept outside @layer and marked !important so neither the UA
+ * default nor a component's focus-visible:outline-2 / offset utility can thin or remove it.
+ */
+:is(
+  a[href],
+  button,
+  input,
+  textarea,
+  select,
+  summary,
+  [role="button"],
+  [role="menuitem"],
+  [role="tab"],
+  [tabindex]:not([tabindex="-1"])
+):focus-visible {
+  outline: 3px solid rgb(var(--color-primary)) !important;
+  outline-offset: 2px !important;
+}
