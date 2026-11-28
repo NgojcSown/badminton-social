@@ -1,6 +1,8 @@
 # R3 Final QC report – ITA-38
 
-**Verdict: FAIL (gate), 0 critical, 0 product-blocking defects.** The product flows pass on web and on the iOS simulator. One _major_ defect against the documented verify gates is still open (R3-D3), plus minors; R3-D4 is fixed (see section 7). Per the CTO rule on ITA-38 / ITA-50, any open blocker/major means FAIL, so this task is **not closed as done**; it goes to review with the defect list below. No product code was changed.
+**Verdict (final, section 8): PASS with open minors, pending QA review and CTO approval; no blocker/major/critical open.** Earlier verdict (sections 1-7): FAIL because of R3-D3.
+
+**Earlier verdict: FAIL (gate), 0 critical, 0 product-blocking defects.** The product flows pass on web and on the iOS simulator. One _major_ defect against the documented verify gates is still open (R3-D3), plus minors; R3-D4 is fixed (see section 7). Per the CTO rule on ITA-38 / ITA-50, any open blocker/major means FAIL, so this task is **not closed as done**; it goes to review with the defect list below. No product code was changed.
 
 **Tested:** fresh clone of `f359f70` (README Quickstart), then re-verified on `25a6319` (HEAD after ITA-84/86/87/89/96 landed). Both clones are scratch copies in `/tmp/qc/` (the shared workspace was dirty with other runs' edits, so I never tested it).
 **Isolated stack:** the shared Supabase stack was in use by other runs, so the clone used `project_id=badminton-qc` and ports +100 (API 54421, DB 54422, Mailpit 54424) via `supabase/config.jsonc` in the scratch copy only. This is a deviation from the README (ports) and is the only one.
@@ -87,3 +89,11 @@ Fresh clone, `pnpm install --frozen-lockfile` (OK), isolated stack, `db:start` 1
 - Web e2e, production build on port 3200, fresh DB: **62 passed, 1 failed** (R3-D5 test locale only). Log: `evidence/r3/e2e-prod-3200-final-031cbf3.txt`.
 - Mobile smoke on this HEAD's code (Metro from the final clone, web on 3000): sign-in, hold, online deposit, sandbox "Pay success" again gives booking `confirmed` / payment `succeeded` (`mobile/m12-pay-success-final-head.png`).
 - **Verdict stays FAIL** because of open major R3-D3; all else as in sections 2-5. Typed mobile flows that need the board remain "pending board check at final verification" per the board comment, not a blocker.
+
+## 8. Re-run after ITA-117 (fresh clone of `18fcf9d`, 2026-11-28 21:21 ICT)
+
+- R3-D3 **FIXED** (ITA-117, `booking.test.sql` test 51 now uses the same overlap window as `owner_bookings`). Fresh clone, frozen install, isolated stack, `pnpm db:reset && pnpm db:test`: **493/493 PASS** at 21:21 ICT, i.e. after the 18:00 cutoff that used to fail it.
+- `db:types:check`, `format:check`, typecheck, unit tests (ui 38, i18n 15, core 172, web 69, mobile): all PASS.
+- The only diff between the e2e-tested `031cbf3` (web 62/63, sandbox pay on mobile) and `18fcf9d` is that one line in a pgTAP test, so the web e2e and mobile results in section 7 stand; I did not re-run them.
+- **Open blocker/major/critical: none.** Open minors: R3-D5, R3-D6, R3-D7, R3-D8. Typed mobile flows and Android remain "pending board check at final verification" (section 5).
+- **Verdict: PASS with minors.** Because QC authored this task, QA/CTO must review and accept it; I do not close it myself.
