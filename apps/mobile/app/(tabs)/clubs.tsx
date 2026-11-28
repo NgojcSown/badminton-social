@@ -127,7 +127,12 @@ export default function ClubsScreen() {
         }
         renderItem={({ item }) =>
           item.kind === "club" ? (
-            <View className="gap-1 rounded-lg border border-border p-4" testID="club-card">
+            <Pressable
+              accessibilityRole="button"
+              testID="club-card"
+              onPress={() => router.push({ pathname: "/club/[id]", params: { id: item.c.id } })}
+              className="gap-1 rounded-lg border border-border p-4"
+            >
               <Text className="text-h3 font-bold text-foreground">{item.c.name}</Text>
               {item.c.description ? (
                 <Text className="text-body text-muted">{item.c.description}</Text>
@@ -145,7 +150,7 @@ export default function ClubsScreen() {
                   {t("join")}
                 </Button>
               )}
-            </View>
+            </Pressable>
           ) : (
             <Pressable
               accessibilityRole="button"

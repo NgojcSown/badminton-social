@@ -44,6 +44,7 @@ function RootStack() {
         <Stack.Screen name="player/[id]" options={{ title: tPlayer("title") }} />
         <Stack.Screen name="court/[id]" options={{ title: tCourts("title") }} />
         <Stack.Screen name="court/suggest" options={{ title: tCourts("suggestTitle") }} />
+        <Stack.Screen name="club/[id]" options={{ title: tClubs("title") }} />
         <Stack.Screen name="session/[id]" options={{ title: tClubs("tabSessions") }} />
         <Stack.Screen name="tournament/[id]" options={{ title: tTour("title") }} />
         <Stack.Screen name="chat/[id]" options={{ title: tChat("title") }} />
