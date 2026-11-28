@@ -1,10 +1,10 @@
 import { expect, test } from "@playwright/test";
-import { SEED_PASSWORD, open, signIn } from "./helpers";
+import { SEED_PASSWORD, open, signInAndWait } from "./helpers";
 
 test("public list shows only published sample courts; a plain user cannot use the admin editor", async ({
   page,
 }) => {
-  await signIn(page, "player1@test.local", SEED_PASSWORD);
+  await signInAndWait(page, "player1@test.local", SEED_PASSWORD);
   await open(page, "/courts");
   await expect(page.getByTestId("court-item").first()).toBeVisible();
   await open(page, "/admin/courts");
@@ -15,7 +15,7 @@ test("admin creates a draft court, is warned about a duplicate, then publishes i
   page,
 }) => {
   const name = `E2E Court ${Date.now()}`;
-  await signIn(page, "admin@test.local", SEED_PASSWORD);
+  await signInAndWait(page, "admin@test.local", SEED_PASSWORD);
   await open(page, "/admin/courts/new");
   await page.getByTestId("court-name").fill(name);
   await page.getByTestId("court-address").fill("1 Test Street");

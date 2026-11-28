@@ -28,7 +28,7 @@ export interface CourtInput {
 export type CourtField = keyof CourtInput;
 
 const COLUMNS =
-  "id,name,address,province_code,district_code,lat,lng,opening_hours,price_min_vnd,price_max_vnd,phone,zalo,court_count,photos,status,is_sample,created_by,created_at,updated_at";
+  "id,name,address,province_code,district_code,lat,lng,opening_hours,price_min_vnd,price_max_vnd,phone,zalo,court_count,photos,status,is_sample,created_by,created_at,updated_at,rating_avg,rating_count";
 const HHMM = /^([01]\d|2[0-3]):[0-5]\d$/;
 
 /** Client-side validation mirroring the table constraints. Returns an error code per invalid field. */

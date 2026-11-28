@@ -87,3 +87,9 @@ export async function readProfile(email: string, password: string) {
   const rows = (await res.json()) as { locale: string; display_name: string; role: string }[];
   return rows[0]!;
 }
+
+/** Signs in with valid credentials and waits for the redirect, so later navigations do not race it. */
+export async function signInAndWait(page: Page, email: string, password: string) {
+  await signIn(page, email, password);
+  await expect(page).toHaveURL(/\/feed$/);
+}

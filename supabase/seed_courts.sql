@@ -73,3 +73,20 @@ select v.*, 'published', true from (values
   ('CLB Cầu Lông Thăng Long Bình Tân 1', '373 Kinh Dương Vương, Bình Tân', '79', '777', 10.766894, 106.606189, '{"mon":{"open":"05:00","close":"23:00"},"tue":{"open":"05:00","close":"23:00"},"wed":{"open":"05:00","close":"23:00"},"thu":{"open":"05:00","close":"23:00"},"fri":{"open":"05:00","close":"23:00"},"sat":{"open":"05:00","close":"23:00"},"sun":{"open":"05:00","close":"23:00"}}'::jsonb, 50000, 110000, '0900 076 742', 6),
   ('Sân Cầu Lông Đại Phát Bình Tân 2', '82 Tỉnh Lộ 10, Bình Tân', '79', '777', 10.760567, 106.605687, '{"mon":{"open":"06:00","close":"22:00"},"tue":{"open":"06:00","close":"22:00"},"wed":{"open":"06:00","close":"22:00"},"thu":{"open":"06:00","close":"22:00"},"fri":{"open":"06:00","close":"22:00"},"sat":{"open":"06:00","close":"22:00"},"sun":{"open":"06:00","close":"22:00"}}'::jsonb, 50000, 110000, '0900 077 779', 10)
 ) as v(name, address, province_code, district_code, lat, lng, opening_hours, price_min_vnd, price_max_vnd, phone, court_count);
+
+-- ===== court reviews (sample): player2 reviews the first two courts alphabetically; one pending submission =====
+insert into public.court_reviews (court_id, user_id, rating, body)
+select c.id, '22222222-2222-4222-8222-222222222222', r.rating, r.body
+from (
+  select id, row_number() over (order by name) as rn from public.courts where status = 'published'
+) c
+join (values (1, 5::smallint, 'Great floors and good lighting. (sample review)'),
+             (2, 3::smallint, 'Busy in the evenings, book ahead. (sample review)')) as r(rn, rating, body)
+  on r.rn = c.rn
+on conflict (court_id, user_id) do nothing;
+
+insert into public.court_submissions (id, submitter_id, name, address, province_code, district_code, lat, lng, phone, notes)
+values ('dddddddd-0000-4000-8000-000000000001', '11111111-1111-4111-8111-111111111111',
+        'Sân Cầu Lông Gần Nhà (sample)', '12 Ngõ 5, Cầu Giấy', '01', '005', 21.0330, 105.7950, '0900000000',
+        'Sample pending submission, visible to admins only.')
+on conflict (id) do nothing;

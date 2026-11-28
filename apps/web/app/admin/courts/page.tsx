@@ -21,6 +21,13 @@ export default async function Page() {
       <div className="flex items-center justify-between gap-2">
         <Heading level={1}>{t("courts:adminTitle")}</Heading>
         <Link
+          href="/admin/court-submissions"
+          data-testid="submissions-link"
+          className="inline-flex min-h-touch items-center rounded-md px-3 text-body font-semibold text-primary"
+        >
+          {t("courts:submissionsTitle")}
+        </Link>
+        <Link
           href="/admin/courts/new"
           className="inline-flex min-h-touch items-center rounded-md bg-primary px-4 text-body font-semibold text-primary-foreground"
         >

@@ -20,7 +20,13 @@ export const safety = {
     inappropriate: "Nội dung không phù hợp",
     other: "Khác",
   },
-  target: { user: "Người dùng", post: "Bài viết", comment: "Bình luận", message: "Tin nhắn" },
+  target: {
+    user: "Người dùng",
+    post: "Bài viết",
+    comment: "Bình luận",
+    message: "Tin nhắn",
+    review: "Đánh giá sân",
+  },
   action: {
     dismiss: "Bỏ qua",
     hide_content: "Ẩn nội dung",

@@ -49,16 +49,80 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
-                },"courts": {
+                },"court_reviews": {
                   Row: {
-                    "address": string,"court_count": number,"created_at": string,"created_by": string | null,"district_code": string,"id": string,"is_sample": boolean,"lat": number,"lng": number,"location": unknown,"name": string,"opening_hours": NonNullable<Json>,"phone": string | null,"photos": (string)[],"price_max_vnd": number | null,"price_min_vnd": number | null,"province_code": string,"status": string,"updated_at": string,"zalo": string | null
+                    "body": string | null,"court_id": string,"created_at": string,"id": string,"photos": (string)[],"rating": number,"updated_at": string,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "address": string,"court_count"?: number,"created_at"?: string,"created_by"?: string | null,"district_code": string,"id"?: string,"is_sample"?: boolean,"lat": number,"lng": number,"location"?: never,"name": string,"opening_hours"?: NonNullable<Json>,"phone"?: string | null,"photos"?: (string)[],"price_max_vnd"?: number | null,"price_min_vnd"?: number | null,"province_code": string,"status"?: string,"updated_at"?: string,"zalo"?: string | null
+                    "body"?: string | null,"court_id": string,"created_at"?: string,"id"?: string,"photos"?: (string)[],"rating": number,"updated_at"?: string,"user_id": string
                   }
                   Update: {
-                    "address"?: string,"court_count"?: number,"created_at"?: string,"created_by"?: string | null,"district_code"?: string,"id"?: string,"is_sample"?: boolean,"lat"?: number,"lng"?: number,"location"?: never,"name"?: string,"opening_hours"?: NonNullable<Json>,"phone"?: string | null,"photos"?: (string)[],"price_max_vnd"?: number | null,"price_min_vnd"?: number | null,"province_code"?: string,"status"?: string,"updated_at"?: string,"zalo"?: string | null
+                    "body"?: string | null,"court_id"?: string,"created_at"?: string,"id"?: string,"photos"?: (string)[],"rating"?: number,"updated_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "court_reviews_court_id_fkey"
+      columns: ["court_id"]
+isOneToOne: false
+      referencedRelation: "courts"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "court_reviews_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"court_submissions": {
+                  Row: {
+                    "address": string,"court_id": string | null,"created_at": string,"district_code": string,"handled_at": string | null,"handled_by": string | null,"id": string,"lat": number | null,"lng": number | null,"name": string,"notes": string | null,"phone": string | null,"province_code": string,"status": string,"submitter_id": string,"zalo": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "address": string,"court_id"?: string | null,"created_at"?: string,"district_code": string,"handled_at"?: string | null,"handled_by"?: string | null,"id"?: string,"lat"?: number | null,"lng"?: number | null,"name": string,"notes"?: string | null,"phone"?: string | null,"province_code": string,"status"?: string,"submitter_id": string,"zalo"?: string | null
+                  }
+                  Update: {
+                    "address"?: string,"court_id"?: string | null,"created_at"?: string,"district_code"?: string,"handled_at"?: string | null,"handled_by"?: string | null,"id"?: string,"lat"?: number | null,"lng"?: number | null,"name"?: string,"notes"?: string | null,"phone"?: string | null,"province_code"?: string,"status"?: string,"submitter_id"?: string,"zalo"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "court_submissions_court_id_fkey"
+      columns: ["court_id"]
+isOneToOne: false
+      referencedRelation: "courts"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "court_submissions_handled_by_fkey"
+      columns: ["handled_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "court_submissions_province_code_district_code_fkey"
+      columns: ["province_code","district_code"]
+isOneToOne: false
+      referencedRelation: "regions"
+      referencedColumns: ["province_code","district_code"]
+    },{
+      foreignKeyName: "court_submissions_submitter_id_fkey"
+      columns: ["submitter_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"courts": {
+                  Row: {
+                    "address": string,"court_count": number,"created_at": string,"created_by": string | null,"district_code": string,"id": string,"is_sample": boolean,"lat": number,"lng": number,"location": unknown,"name": string,"opening_hours": NonNullable<Json>,"phone": string | null,"photos": (string)[],"price_max_vnd": number | null,"price_min_vnd": number | null,"province_code": string,"rating_avg": number | null,"rating_count": number,"status": string,"updated_at": string,"zalo": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "address": string,"court_count"?: number,"created_at"?: string,"created_by"?: string | null,"district_code": string,"id"?: string,"is_sample"?: boolean,"lat": number,"lng": number,"location"?: never,"name": string,"opening_hours"?: NonNullable<Json>,"phone"?: string | null,"photos"?: (string)[],"price_max_vnd"?: number | null,"price_min_vnd"?: number | null,"province_code": string,"rating_avg"?: number | null,"rating_count"?: number,"status"?: string,"updated_at"?: string,"zalo"?: string | null
+                  }
+                  Update: {
+                    "address"?: string,"court_count"?: number,"created_at"?: string,"created_by"?: string | null,"district_code"?: string,"id"?: string,"is_sample"?: boolean,"lat"?: number,"lng"?: number,"location"?: never,"name"?: string,"opening_hours"?: NonNullable<Json>,"phone"?: string | null,"photos"?: (string)[],"price_max_vnd"?: number | null,"price_min_vnd"?: number | null,"province_code"?: string,"rating_avg"?: number | null,"rating_count"?: number,"status"?: string,"updated_at"?: string,"zalo"?: string | null
                   }
                   Relationships: [
                     {
@@ -255,6 +319,8 @@ isOneToOne: false
 "price_max_vnd": number | null,
 "price_min_vnd": number | null,
 "province_code": string,
+"rating_avg": number | null,
+"rating_count": number,
 "status": string,
 "updated_at": string,
 "zalo": string | null
@@ -276,6 +342,12 @@ isOneToOne: false
                            },
 "moderate":
 { Args: { "p_action": string,"p_note"?: string,"p_report_id"?: string,"p_target_id"?: string,"p_target_type"?: string,"p_target_user_id"?: string }; Returns: string
+                           },
+"refresh_court_rating":
+{ Args: { "p_court_id": string }; Returns: undefined
+                           },
+"review_court_submission":
+{ Args: { "p_approve": boolean,"p_id": string }; Returns: string
                            },
 "storage_objects_of":
 { Args: { "p_user_id": string }; Returns: {

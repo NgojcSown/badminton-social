@@ -23,7 +23,13 @@ export const safety: Widen<typeof vi> = {
     inappropriate: "Inappropriate content",
     other: "Other",
   },
-  target: { user: "User", post: "Post", comment: "Comment", message: "Message" },
+  target: {
+    user: "User",
+    post: "Post",
+    comment: "Comment",
+    message: "Message",
+    review: "Court review",
+  },
   action: {
     dismiss: "Dismiss",
     hide_content: "Hide content",
