@@ -123,7 +123,7 @@ select lives_ok($$select public.owner_block_slot('b00d0000-0000-4000-8000-000000
 select throws_ok($$select public.book_court('b00d0000-0000-4000-8000-000000000012', (select v from _t where k = 'mon') + interval '9 hours', (select v from _t where k = 'mon') + interval '10 hours')$$,
   'P0409', 'slot_taken', 'blocked slots cannot be booked');
 select lives_ok($$select public.owner_cancel_booking((select v from _ids where k = 'b1'))$$, 'owner cancels a booking');
-select is((select count(*)::int from public.owner_bookings('b00c0000-0000-4000-8000-000000000001', now() - interval '3 days', now() + interval '30 days')), (select count(*)::int from public.court_bookings where court_id = 'b00c0000-0000-4000-8000-000000000001' and status <> 'cancelled' and not (status = 'held' and hold_expires_at <= now())), 'calendar lists live bookings');
+select is((select count(*)::int from public.owner_bookings('b00c0000-0000-4000-8000-000000000001', now() - interval '3 days', now() + interval '30 days')), (select count(*)::int from public.court_bookings where court_id = 'b00c0000-0000-4000-8000-000000000001' and starts_at < now() + interval '30 days' and ends_at > now() - interval '3 days' and status <> 'cancelled' and not (status = 'held' and hold_expires_at <= now())), 'calendar lists live bookings');
 
 -- A non-owner (and the other venue's owner) is refused on every owner RPC.
 select set_config('request.jwt.claims', '{"sub":"11111111-1111-4111-8111-111111111111","role":"authenticated"}', true);
