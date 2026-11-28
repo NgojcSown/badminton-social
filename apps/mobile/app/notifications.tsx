@@ -9,6 +9,7 @@ import {
 } from "@bsn/core";
 import { useTranslation } from "@bsn/i18n";
 import { useSession } from "../lib/auth";
+import { applyMarkAllRead } from "../lib/mark-all-read";
 import { supabase } from "../lib/supabase";
 
 export default function NotificationsScreen() {
@@ -26,10 +27,8 @@ export default function NotificationsScreen() {
   }, [userId]);
 
   async function markAll() {
-    if (await markNotificationsRead(supabase)) {
-      const now = new Date().toISOString();
-      setItems((prev) => prev.map((n) => ({ ...n, read_at: n.read_at ?? now })));
-    }
+    const next = await applyMarkAllRead(items, () => markNotificationsRead(supabase));
+    if (next) setItems(next);
   }
 
   return (

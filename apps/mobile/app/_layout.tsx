@@ -19,13 +19,16 @@ function RootStack() {
   if (session === undefined || (session !== null && onboarded === undefined)) return null;
   const signedIn = session !== null;
   return (
-    <Stack>
+    <Stack
+      screenOptions={{ headerTransparent: false, headerStyle: { backgroundColor: "#ffffff" } }}
+    >
       <Stack.Screen name="index" options={{ headerShown: false }} />
       <Stack.Protected guard={signedIn && onboarded === false}>
         <Stack.Screen name="onboarding" options={{ title: tPlayer("onboardingTitle") }} />
       </Stack.Protected>
       <Stack.Protected guard={signedIn && onboarded === true}>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        {/* Its title is the back label of every stack screen opened from a tab. */}
+        <Stack.Screen name="(tabs)" options={{ headerShown: false, title: t("home") }} />
         <Stack.Screen name="profile" options={{ title: t("profile") }} />
         <Stack.Screen name="player/[id]" options={{ title: tPlayer("title") }} />
         <Stack.Screen name="court/[id]" options={{ title: tCourts("title") }} />
