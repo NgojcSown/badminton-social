@@ -20,12 +20,14 @@ export function AvatarUploader({
   const [path, setPath] = useState(initialPath);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [fileName, setFileName] = useState<string | null>(null);
   const client = getBrowserClient();
   const url = avatarUrl(client, path);
 
   async function onPick(file: File | undefined) {
     if (!file) return;
     setError(null);
+    setFileName(file.name);
     const problem = validateAvatarFile(file);
     if (problem) return setError(problem === "size" ? "avatarErrorSize" : "avatarErrorType");
     setBusy(true);
@@ -55,17 +57,29 @@ export function AvatarUploader({
         <Avatar name={name} size="lg" />
       )}
       <div className="flex flex-col gap-1">
-        <label className="text-body font-medium">
-          <span className="sr-only">{t("avatar")}</span>
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
           <input
+            id="avatar-file"
             type="file"
             accept="image/jpeg,image/png,image/webp"
             disabled={busy}
             onChange={(e) => void onPick(e.target.files?.[0])}
             data-testid="avatar-input"
-            className="block w-full min-w-0 max-w-full text-body"
+            className="peer sr-only"
           />
-        </label>
+          <label
+            htmlFor="avatar-file"
+            className="inline-flex min-h-touch cursor-pointer items-center rounded-md border border-control bg-background px-4 text-body font-medium peer-focus-visible:ring-2 peer-focus-visible:ring-primary peer-disabled:opacity-50"
+          >
+            {t("avatarChange")}
+          </label>
+          <span
+            className="min-w-0 max-w-full truncate text-caption text-muted"
+            data-testid="avatar-file-name"
+          >
+            {fileName ?? t("avatarNoFile")}
+          </span>
+        </div>
         <span className="text-caption text-muted">{t("avatarHint")}</span>
         {error ? (
           <span role="alert" className="text-caption text-danger" data-testid="avatar-error">

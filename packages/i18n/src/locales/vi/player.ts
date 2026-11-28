@@ -41,6 +41,7 @@ export const player = {
   required: "Vui lòng điền trường này.",
   avatar: "Ảnh đại diện",
   avatarChange: "Đổi ảnh",
+  avatarNoFile: "Chưa chọn tệp",
   avatarHint: "JPG, PNG hoặc WebP, tối đa 5 MB. Ảnh sẽ được thu nhỏ còn tối đa 512 px.",
   avatarErrorType: "Chỉ hỗ trợ ảnh JPG, PNG hoặc WebP.",
   avatarErrorSize: "Ảnh quá lớn (tối đa 5 MB).",

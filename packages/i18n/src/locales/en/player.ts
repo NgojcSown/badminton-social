@@ -44,6 +44,7 @@ export const player: Widen<typeof vi> = {
   required: "Please fill in this field.",
   avatar: "Profile photo",
   avatarChange: "Change photo",
+  avatarNoFile: "No file chosen",
   avatarHint: "JPG, PNG or WebP, up to 5 MB. It is resized to at most 512 px.",
   avatarErrorType: "Only JPG, PNG or WebP images are supported.",
   avatarErrorSize: "That image is too large (5 MB max).",
