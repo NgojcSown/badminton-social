@@ -1,0 +1,41 @@
+# ITA-50 CTO re-check of ITA-102 (commit 072f53c): ITA-98 overflow audit extended to 320 px
+# Server: apps/web .next build of 2026-11-28 19:44 +0700 (after 072f53c), next start on 127.0.0.1:3201.
+# Port 3200 was held by another QC copy (/private/tmp/qc/ita38), which serves older code and still fails at /profile.
+# Script: docs/qa/r1-e2e-scripts/web/ita98-overflow.mjs with widths [320, 375, 1280].
+PASS 320px vi /feed scrollWidth=320 clientWidth=320
+PASS 320px vi /partners scrollWidth=320 clientWidth=320
+PASS 320px vi /clubs scrollWidth=320 clientWidth=320
+PASS 320px vi /courts scrollWidth=320 clientWidth=320
+PASS 320px vi /messages scrollWidth=320 clientWidth=320
+PASS 320px vi /profile scrollWidth=320 clientWidth=320
+PASS 320px en /feed scrollWidth=320 clientWidth=320
+PASS 320px en /partners scrollWidth=320 clientWidth=320
+PASS 320px en /clubs scrollWidth=320 clientWidth=320
+PASS 320px en /courts scrollWidth=320 clientWidth=320
+PASS 320px en /messages scrollWidth=320 clientWidth=320
+PASS 320px en /profile scrollWidth=320 clientWidth=320
+PASS 375px vi /feed scrollWidth=375 clientWidth=375
+PASS 375px vi /partners scrollWidth=375 clientWidth=375
+PASS 375px vi /clubs scrollWidth=375 clientWidth=375
+PASS 375px vi /courts scrollWidth=375 clientWidth=375
+PASS 375px vi /messages scrollWidth=375 clientWidth=375
+PASS 375px vi /profile scrollWidth=375 clientWidth=375
+PASS 375px en /feed scrollWidth=375 clientWidth=375
+PASS 375px en /partners scrollWidth=375 clientWidth=375
+PASS 375px en /clubs scrollWidth=375 clientWidth=375
+PASS 375px en /courts scrollWidth=375 clientWidth=375
+PASS 375px en /messages scrollWidth=375 clientWidth=375
+PASS 375px en /profile scrollWidth=375 clientWidth=375
+PASS 1280px vi /feed scrollWidth=1280 clientWidth=1280
+PASS 1280px vi /partners scrollWidth=1280 clientWidth=1280
+PASS 1280px vi /clubs scrollWidth=1280 clientWidth=1280
+PASS 1280px vi /courts scrollWidth=1280 clientWidth=1280
+PASS 1280px vi /messages scrollWidth=1280 clientWidth=1280
+PASS 1280px vi /profile scrollWidth=1280 clientWidth=1280
+PASS 1280px en /feed scrollWidth=1280 clientWidth=1280
+PASS 1280px en /partners scrollWidth=1280 clientWidth=1280
+PASS 1280px en /clubs scrollWidth=1280 clientWidth=1280
+PASS 1280px en /courts scrollWidth=1280 clientWidth=1280
+PASS 1280px en /messages scrollWidth=1280 clientWidth=1280
+PASS 1280px en /profile scrollWidth=1280 clientWidth=1280
+ALL PASS
