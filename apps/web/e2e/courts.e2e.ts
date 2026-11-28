@@ -24,6 +24,7 @@ test("admin creates a draft court, is warned about a duplicate, then publishes i
   await page.getByTestId("court-lng").fill("105.7900");
   await page.getByTestId("court-save").click({ force: true });
   await expect(page).toHaveURL(/\/admin\/courts$/);
+  await page.getByTestId("admin-court-search").fill(name);
   const row = page.getByTestId("admin-court-item").filter({ hasText: name });
   await expect(row).toContainText("Bản nháp");
 
@@ -38,13 +39,30 @@ test("admin creates a draft court, is warned about a duplicate, then publishes i
   await expect(page.getByTestId("duplicate-warning")).toBeVisible();
 
   await open(page, "/admin/courts");
-  await page
-    .getByTestId("admin-court-item")
-    .filter({ hasText: name })
-    .first()
-    .getByRole("button")
-    .click();
-  await expect(
-    page.getByTestId("admin-court-item").filter({ hasText: name }).first(),
-  ).toContainText("Đã đăng");
+  await page.getByTestId("admin-court-search").fill(name);
+  const first = page.getByTestId("admin-court-item").filter({ hasText: name }).first();
+  await first.getByRole("button").click();
+  await expect(first).toContainText("Đã đăng");
+
+  // Unpublishing needs a confirmation; Cancel leaves the court published.
+  await first.getByRole("button").click();
+  await expect(page.getByRole("alertdialog")).toContainText(name);
+  await page.getByTestId("confirm-cancel").click();
+  await expect(first).toContainText("Đã đăng");
+  await first.getByRole("button").click();
+  await page.getByTestId("confirm-action").click();
+  await expect(first).toContainText("Bản nháp");
+});
+
+test("admin court list shows at most 25 rows per page and filters by status", async ({ page }) => {
+  await signInAndWait(page, "admin@test.local", SEED_PASSWORD);
+  await open(page, "/admin/courts");
+  const rows = page.getByTestId("admin-court-item");
+  await expect(rows.first()).toBeVisible();
+  expect(await rows.count()).toBeLessThanOrEqual(25);
+  await page.getByTestId("admin-court-next").click();
+  await expect(page.getByTestId("admin-court-pages")).toContainText("2");
+  await page.getByTestId("admin-court-status").selectOption("draft");
+  await expect(page.getByTestId("admin-court-count")).toBeVisible();
+  for (const r of await rows.all()) await expect(r).toContainText("Bản nháp");
 });

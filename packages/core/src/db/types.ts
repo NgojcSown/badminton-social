@@ -335,14 +335,14 @@ isOneToOne: false
                   ]
                 },"court_submissions": {
                   Row: {
-                    "address": string,"court_id": string | null,"created_at": string,"district_code": string,"handled_at": string | null,"handled_by": string | null,"id": string,"lat": number | null,"lng": number | null,"name": string,"notes": string | null,"phone": string | null,"province_code": string,"status": string,"submitter_id": string,"zalo": string | null
+                    "address": string,"court_id": string | null,"created_at": string,"district_code": string,"handled_at": string | null,"handled_by": string | null,"id": string,"lat": number | null,"lng": number | null,"name": string,"notes": string | null,"phone": string | null,"province_code": string,"reject_reason": string | null,"status": string,"submitter_id": string,"zalo": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "address": string,"court_id"?: string | null,"created_at"?: string,"district_code": string,"handled_at"?: string | null,"handled_by"?: string | null,"id"?: string,"lat"?: number | null,"lng"?: number | null,"name": string,"notes"?: string | null,"phone"?: string | null,"province_code": string,"status"?: string,"submitter_id": string,"zalo"?: string | null
+                    "address": string,"court_id"?: string | null,"created_at"?: string,"district_code": string,"handled_at"?: string | null,"handled_by"?: string | null,"id"?: string,"lat"?: number | null,"lng"?: number | null,"name": string,"notes"?: string | null,"phone"?: string | null,"province_code": string,"reject_reason"?: string | null,"status"?: string,"submitter_id": string,"zalo"?: string | null
                   }
                   Update: {
-                    "address"?: string,"court_id"?: string | null,"created_at"?: string,"district_code"?: string,"handled_at"?: string | null,"handled_by"?: string | null,"id"?: string,"lat"?: number | null,"lng"?: number | null,"name"?: string,"notes"?: string | null,"phone"?: string | null,"province_code"?: string,"status"?: string,"submitter_id"?: string,"zalo"?: string | null
+                    "address"?: string,"court_id"?: string | null,"created_at"?: string,"district_code"?: string,"handled_at"?: string | null,"handled_by"?: string | null,"id"?: string,"lat"?: number | null,"lng"?: number | null,"name"?: string,"notes"?: string | null,"phone"?: string | null,"province_code"?: string,"reject_reason"?: string | null,"status"?: string,"submitter_id"?: string,"zalo"?: string | null
                   }
                   Relationships: [
                     {
@@ -1786,7 +1786,7 @@ isOneToOne: true
 { Args: { "p_approve": boolean,"p_club": string,"p_user": string }; Returns: undefined
                            },
 "review_court_submission":
-{ Args: { "p_approve": boolean,"p_id": string }; Returns: string
+{ Args: { "p_approve": boolean,"p_id": string,"p_reason"?: string }; Returns: string
                            },
 "review_tournament_entry":
 { Args: { "p_approve": boolean,"p_entry": string }; Returns: undefined

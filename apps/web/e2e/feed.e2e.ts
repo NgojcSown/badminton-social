@@ -92,12 +92,13 @@ test("post with image reaches followers and same-province Near me, not other pro
   await expect(
     author.getByTestId("post-card").filter({ hasText: `${text} (edited)` }),
   ).toBeVisible();
-  author.on("dialog", (d) => void d.accept());
-  await author
-    .getByTestId("post-card")
-    .filter({ hasText: text })
-    .getByTestId("delete-post")
-    .click({ force: true });
+  const doomed = author.getByTestId("post-card").filter({ hasText: text });
+  await doomed.getByTestId("delete-post").click({ force: true });
+  // Cancel keeps the post; confirming deletes it.
+  await author.getByTestId("confirm-cancel").click();
+  await expect(doomed).toBeVisible();
+  await doomed.getByTestId("delete-post").click({ force: true });
+  await author.getByTestId("confirm-action").click();
   await expect(author.getByTestId("post-card").filter({ hasText: text })).toHaveCount(0);
   await follower.reload();
   await follower.waitForLoadState("networkidle");

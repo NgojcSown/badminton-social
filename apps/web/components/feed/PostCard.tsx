@@ -19,6 +19,7 @@ import {
 import { Avatar, Button } from "@bsn/ui/web";
 import { useTranslation } from "@bsn/i18n";
 import { getBrowserClient } from "../../lib/supabase/browser";
+import { ConfirmDialog } from "../ui/ConfirmDialog";
 import { Comments } from "./Comments";
 import { ReportButton } from "./ReportButton";
 
@@ -32,6 +33,7 @@ export function PostCard({
   onDeleted: (id: string) => void;
 }) {
   const { t, i18n } = useTranslation("feed");
+  const { t: tm } = useTranslation("manage");
   const client = getBrowserClient();
   const locale = i18n.language === "en" ? "en" : "vi";
   const [post, setPost] = useState(initial);
@@ -40,6 +42,7 @@ export function PostCard({
   const [showComments, setShowComments] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [likeBusy, setLikeBusy] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
   const mine = post.author_id === userId;
   const name = post.author_name ?? t("anonymous");
   const avatar = avatarUrl(client, post.author_avatar);
@@ -65,7 +68,7 @@ export function PostCard({
   }
 
   async function remove() {
-    if (!window.confirm(t("deleteConfirm"))) return;
+    setConfirmDelete(false);
     if (!(await deletePost(client, post.id))) return setMessage(t("deleteFailed"));
     void removePostImages(client, post.images);
     onDeleted(post.id);
@@ -186,7 +189,7 @@ export function PostCard({
             <button
               type="button"
               className="min-h-touch font-semibold text-primary"
-              onClick={() => void remove()}
+              onClick={() => setConfirmDelete(true)}
               data-testid="delete-post"
             >
               {t("delete")}
@@ -201,6 +204,16 @@ export function PostCard({
           />
         ) : null}
       </div>
+
+      <ConfirmDialog
+        open={confirmDelete}
+        title={tm("postDelete.title")}
+        description={tm("postDelete.description")}
+        confirmLabel={tm("postDelete.confirm")}
+        cancelLabel={tm("cancel")}
+        onConfirm={() => void remove()}
+        onCancel={() => setConfirmDelete(false)}
+      />
 
       {showComments ? (
         <Comments

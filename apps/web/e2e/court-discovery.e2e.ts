@@ -130,12 +130,19 @@ test("suggest a court: admin-only queue, approval creates a draft court", async 
 
   await page.context().clearCookies();
   await login(page, "admin@test.local");
-  await open(page, "/admin/court-submissions");
+  // The previews load map tiles, so the network never goes idle here.
+  await page.goto("/admin/court-submissions");
   const row = page.getByTestId("submission-item").filter({ hasText: name });
+  await expect(row).toBeVisible();
+  // Rejecting needs a reason; Cancel keeps the suggestion pending.
+  await row.getByTestId("reject-submission").click();
+  await expect(page.getByTestId("confirm-action")).toBeDisabled();
+  await page.getByTestId("confirm-cancel").click();
   await expect(row).toBeVisible();
   await row.getByTestId("approve-submission").click();
   await expect(row).toHaveCount(0);
   await open(page, "/admin/courts");
+  await page.getByTestId("admin-court-search").fill(name);
   await expect(page.getByTestId("admin-court-item").filter({ hasText: name })).toContainText(
     "Bản nháp",
   );

@@ -47,8 +47,9 @@ test("admin reaches the report queue from the nav, hides a reported post, and ga
 
   // Destructive action needs a reason before it can be confirmed.
   await item.getByTestId(/^remove_content-/).click();
-  await expect(item.getByTestId("confirm-action")).toBeDisabled();
-  await item.getByRole("button", { name: /Cancel|Hủy/ }).click();
+  await expect(admin.getByTestId("confirm-action")).toBeDisabled();
+  await admin.getByTestId("confirm-cancel").click();
+  await expect(item).toBeVisible();
 
   await item.getByTestId(/^hide_content-/).click();
   await expect(item).toHaveCount(0);

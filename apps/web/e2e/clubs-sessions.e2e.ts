@@ -82,3 +82,30 @@ test("club: create, request to join, admin approves", async ({ browser }) => {
   await owner.context().close();
   await guest.context().close();
 });
+
+test("host cancels a session only after confirming; Cancel keeps it open", async ({ browser }) => {
+  const host = await loginAs(browser, PLAYER1);
+  const title = `E2E cancel ${Date.now()}`;
+  await open(host, "/clubs");
+  await host.getByTestId("open-create-session").click({ force: true });
+  await host.getByTestId("session-title").fill(title);
+  await host.getByTestId("session-court").selectOption({ index: 1 });
+  await host.getByTestId("session-start").fill(slot(6, 18));
+  await host.getByTestId("session-end").fill(slot(6, 20));
+  await host.getByTestId("session-slots").fill("4");
+  await host.getByTestId("session-submit").click({ force: true });
+  await host.getByTestId("clubs-tab-mine").click();
+  await host.getByText(title).click();
+
+  await host.getByTestId("cancel-session").click();
+  await expect(host.getByRole("alertdialog")).toContainText(title);
+  await host.getByTestId("confirm-cancel").click();
+  await expect(host.getByRole("alertdialog")).toHaveCount(0);
+  await expect(host.getByTestId("cancel-session")).toBeVisible();
+
+  await host.getByTestId("cancel-session").click();
+  await host.getByTestId("confirm-action").click();
+  await expect(host.getByText("This session was cancelled")).toBeVisible();
+  await expect(host.getByTestId("cancel-session")).toHaveCount(0);
+  await host.context().close();
+});

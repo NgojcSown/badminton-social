@@ -56,6 +56,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         <ProfileActions
           viewerId={auth.user.id}
           targetId={profile.id}
+          targetName={profile.display_name}
           following={!!profile.is_following}
         />
       ) : null}

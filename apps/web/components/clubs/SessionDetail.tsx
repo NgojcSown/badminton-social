@@ -23,10 +23,12 @@ import {
 import { Button, EmptyState, Heading, Screen, Text } from "@bsn/ui/web";
 import { useTranslation } from "@bsn/i18n";
 import { getBrowserClient } from "../../lib/supabase/browser";
+import { ConfirmDialog, dangerOutlineClass } from "../ui/ConfirmDialog";
 import { cardClass, formatVnd, formatWhen, selectClass, type T } from "./shared";
 
 export function SessionDetail({ sessionId, userId }: { sessionId: string; userId: string }) {
   const { t, i18n } = useTranslation("clubs");
+  const { t: tm } = useTranslation("manage");
   const tt = t as unknown as T;
   const client = getBrowserClient();
   const [s, setS] = useState<SessionListItem | null | undefined>(undefined);
@@ -34,6 +36,7 @@ export function SessionDetail({ sessionId, userId }: { sessionId: string; userId
   const [matches, setMatches] = useState<SessionMatch[]>([]);
   const [recording, setRecording] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [confirmingCancel, setConfirmingCancel] = useState(false);
 
   const load = useCallback(async () => {
     const row = await getSession(client, sessionId);
@@ -119,15 +122,6 @@ export function SessionDetail({ sessionId, userId }: { sessionId: string; userId
             {t("leaveSession")}
           </Button>
         ) : null}
-        {s.can_manage && s.status === "open" ? (
-          <Button
-            variant="secondary"
-            onPress={() => void run(cancelSession(client, sessionId))}
-            testID="cancel-session"
-          >
-            {t("cancelSession")}
-          </Button>
-        ) : null}
       </div>
       <Text variant="caption">
         {s.my_status === "joined"
@@ -136,6 +130,30 @@ export function SessionDetail({ sessionId, userId }: { sessionId: string; userId
             ? t("statusWaitlist")
             : ""}
       </Text>
+      {s.can_manage && s.status === "open" ? (
+        <div className="flex flex-col gap-1 border-t border-border pt-3" data-testid="host-zone">
+          <button
+            type="button"
+            className={`${dangerOutlineClass} self-start`}
+            onClick={() => setConfirmingCancel(true)}
+            data-testid="cancel-session"
+          >
+            {t("cancelSession")}
+          </button>
+        </div>
+      ) : null}
+      <ConfirmDialog
+        open={confirmingCancel}
+        title={tm("cancelSession.title", { name: s.title || s.court_name })}
+        description={tm("cancelSession.description")}
+        confirmLabel={tm("cancelSession.confirm")}
+        cancelLabel={tm("cancelSession.keep")}
+        onConfirm={() => {
+          setConfirmingCancel(false);
+          void run(cancelSession(client, sessionId));
+        }}
+        onCancel={() => setConfirmingCancel(false)}
+      />
 
       <Heading level={2}>{t("participants")}</Heading>
       <ul className="flex flex-col gap-1" data-testid="participants">

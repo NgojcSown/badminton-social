@@ -5,24 +5,29 @@ import { useState } from "react";
 import { Button } from "@bsn/ui/web";
 import { blockUser, followUser, reportContent, startConversation, unfollowUser } from "@bsn/core";
 import { useTranslation } from "@bsn/i18n";
+import { ConfirmDialog } from "../ui/ConfirmDialog";
 import { getBrowserClient } from "../../lib/supabase/browser";
 
 /** Follow / block / report controls on someone else's profile. */
 export function ProfileActions({
   viewerId,
   targetId,
+  targetName,
   following,
 }: {
   viewerId: string;
   targetId: string;
+  targetName?: string | null;
   following: boolean;
 }) {
   const { t } = useTranslation("player");
   const { t: tChat } = useTranslation("chat");
+  const { t: tm } = useTranslation("manage");
   const router = useRouter();
   const [isFollowing, setIsFollowing] = useState(following);
   const [message, setMessage] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [confirmBlock, setConfirmBlock] = useState(false);
   const client = getBrowserClient();
 
   async function toggleFollow() {
@@ -46,6 +51,7 @@ export function ProfileActions({
   }
 
   async function block() {
+    setConfirmBlock(false);
     if (!(await blockUser(client, viewerId, targetId))) return setMessage(t("followFailed"));
     router.replace("/feed");
     router.refresh();
@@ -79,10 +85,19 @@ export function ProfileActions({
         <Button variant="ghost" onPress={() => void report()} testID="report-user">
           {t("report")}
         </Button>
-        <Button variant="ghost" onPress={() => void block()} testID="block-user">
+        <Button variant="ghost" onPress={() => setConfirmBlock(true)} testID="block-user">
           {t("block")}
         </Button>
       </div>
+      <ConfirmDialog
+        open={confirmBlock}
+        title={tm("blockUser.title", { name: targetName || tm("unnamedUser") })}
+        description={tm("blockUser.description")}
+        confirmLabel={tm("blockUser.confirm")}
+        cancelLabel={tm("cancel")}
+        onConfirm={() => void block()}
+        onCancel={() => setConfirmBlock(false)}
+      />
       {message ? (
         <p role="status" className="text-body text-muted" data-testid="profile-message">
           {message}

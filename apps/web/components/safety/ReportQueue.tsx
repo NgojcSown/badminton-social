@@ -5,12 +5,10 @@ import { useState } from "react";
 import { Button, EmptyState } from "@bsn/ui/web";
 import { moderate, postImageUrl, type ModerationAction, type ReportCard } from "@bsn/core";
 import { useTranslation } from "@bsn/i18n";
+import { ConfirmDialog, dangerOutlineClass } from "../ui/ConfirmDialog";
 import { getBrowserClient } from "../../lib/supabase/browser";
 
 type Destructive = "remove_content" | "ban_user";
-
-const dangerClass =
-  "inline-flex min-h-touch items-center justify-center rounded-md border border-danger px-4 text-body font-semibold text-danger focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-danger disabled:opacity-50";
 
 function relativeTime(iso: string, locale: string): string {
   const mins = Math.round((new Date(iso).getTime() - Date.now()) / 60_000);
@@ -22,15 +20,12 @@ function relativeTime(iso: string, locale: string): string {
 
 export function ReportQueue({ initial, tab }: { initial: ReportCard[]; tab: "open" | "done" }) {
   const { t, i18n } = useTranslation("safety");
+  const { t: tm } = useTranslation("manage");
   const [cards, setCards] = useState(initial);
   const [busy, setBusy] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
-  // The report whose destructive action awaits a reason, with the typed reason.
-  const [confirming, setConfirming] = useState<{
-    id: string;
-    action: Destructive;
-    reason: string;
-  } | null>(null);
+  // The report whose destructive action awaits confirmation (the dialog collects the reason).
+  const [confirming, setConfirming] = useState<{ id: string; action: Destructive } | null>(null);
 
   async function act(card: ReportCard, action: ModerationAction, reason?: string) {
     setBusy(card.report.id);
@@ -43,6 +38,10 @@ export function ReportQueue({ initial, tab }: { initial: ReportCard[]; tab: "ope
     }
     setBusy(null);
   }
+
+  const confirmingCard = confirming ? cards.find((c) => c.report.id === confirming.id) : undefined;
+  const target =
+    confirming && confirmingCard ? { action: confirming.action, card: confirmingCard } : null;
 
   if (cards.length === 0)
     return <EmptyState title={tab === "open" ? t("adminEmpty") : t("doneEmpty")} />;
@@ -59,7 +58,6 @@ export function ReportQueue({ initial, tab }: { initial: ReportCard[]; tab: "ope
           const r = c.report;
           const isContent = r.target_type === "post" || r.target_type === "comment";
           const name = (p: { name: string } | null) => p?.name || t("unknownUser");
-          const pending = confirming?.id === r.id ? confirming : null;
           return (
             <li
               key={r.id}
@@ -121,86 +119,71 @@ export function ReportQueue({ initial, tab }: { initial: ReportCard[]; tab: "ope
                 </Link>
               ) : null}
               {tab === "open" ? (
-                pending ? (
-                  <div className="flex flex-col gap-2" role="group" data-testid="confirm-panel">
-                    <p className="text-body font-semibold">{t(`confirmTitle.${pending.action}`)}</p>
-                    <label className="flex flex-col gap-1 text-body">
-                      {t("reasonLabel")}
-                      <textarea
-                        value={pending.reason}
-                        onChange={(e) => setConfirming({ ...pending, reason: e.target.value })}
-                        maxLength={500}
-                        rows={2}
-                        className="rounded-md border border-border p-2"
-                        data-testid="reason-input"
-                      />
-                    </label>
-                    <p className="text-caption text-muted">{t("reasonHint")}</p>
-                    <div className="flex flex-wrap gap-2">
-                      <button
-                        type="button"
-                        className={dangerClass}
-                        disabled={busy === r.id || pending.reason.trim() === ""}
-                        onClick={() => void act(c, pending.action, pending.reason.trim())}
-                        data-testid="confirm-action"
-                      >
-                        {t("confirm")}: {t(`action.${pending.action}`)}
-                      </button>
-                      <Button variant="ghost" onPress={() => setConfirming(null)}>
-                        {t("cancel")}
-                      </Button>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="flex flex-wrap gap-2">
-                    {isContent ? (
-                      <Button
-                        loading={busy === r.id}
-                        loadingLabel={t("action.hide_content")}
-                        onPress={() => void act(c, "hide_content")}
-                        testID={`hide_content-${r.id}`}
-                      >
-                        {t("action.hide_content")}
-                      </Button>
-                    ) : null}
+                <div className="flex flex-wrap gap-2">
+                  {isContent ? (
                     <Button
-                      variant="secondary"
                       loading={busy === r.id}
-                      loadingLabel={t("action.dismiss")}
-                      onPress={() => void act(c, "dismiss")}
-                      testID={`dismiss-${r.id}`}
+                      loadingLabel={t("action.hide_content")}
+                      onPress={() => void act(c, "hide_content")}
+                      testID={`hide_content-${r.id}`}
                     >
-                      {t("action.dismiss")}
+                      {t("action.hide_content")}
                     </Button>
-                    {isContent ? (
-                      <button
-                        type="button"
-                        className={dangerClass}
-                        onClick={() =>
-                          setConfirming({ id: r.id, action: "remove_content", reason: "" })
-                        }
-                        data-testid={`remove_content-${r.id}`}
-                      >
-                        {t("action.remove_content")}
-                      </button>
-                    ) : null}
-                    {c.author ? (
-                      <button
-                        type="button"
-                        className={dangerClass}
-                        onClick={() => setConfirming({ id: r.id, action: "ban_user", reason: "" })}
-                        data-testid={`ban_user-${r.id}`}
-                      >
-                        {t("action.ban_user")}
-                      </button>
-                    ) : null}
-                  </div>
-                )
+                  ) : null}
+                  <Button
+                    variant="secondary"
+                    loading={busy === r.id}
+                    loadingLabel={t("action.dismiss")}
+                    onPress={() => void act(c, "dismiss")}
+                    testID={`dismiss-${r.id}`}
+                  >
+                    {t("action.dismiss")}
+                  </Button>
+                  {isContent ? (
+                    <button
+                      type="button"
+                      className={dangerOutlineClass}
+                      onClick={() => setConfirming({ id: r.id, action: "remove_content" })}
+                      data-testid={`remove_content-${r.id}`}
+                    >
+                      {t("action.remove_content")}
+                    </button>
+                  ) : null}
+                  {c.author ? (
+                    <button
+                      type="button"
+                      className={dangerOutlineClass}
+                      onClick={() => setConfirming({ id: r.id, action: "ban_user" })}
+                      data-testid={`ban_user-${r.id}`}
+                    >
+                      {t("action.ban_user")}
+                    </button>
+                  ) : null}
+                </div>
               ) : null}
             </li>
           );
         })}
       </ul>
+      {target ? (
+        <ConfirmDialog
+          open
+          title={tm(`moderation.${target.action}.title`, {
+            name: target.card.author?.name || t("unknownUser"),
+          })}
+          confirmLabel={tm(`moderation.${target.action}.confirm`)}
+          cancelLabel={tm("cancel")}
+          reason={{
+            label: tm("moderation.reasonLabel"),
+            hint: tm("moderation.reasonHint"),
+            required: true,
+            maxLength: 500,
+          }}
+          busy={busy === target.card.report.id}
+          onConfirm={(reason) => void act(target.card, target.action, reason)}
+          onCancel={() => setConfirming(null)}
+        />
+      ) : null}
     </>
   );
 }

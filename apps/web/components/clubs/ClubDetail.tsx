@@ -17,12 +17,15 @@ import {
 } from "@bsn/core";
 import { Button, EmptyState, Heading, Screen, Text } from "@bsn/ui/web";
 import { useTranslation } from "@bsn/i18n";
+import { ConfirmDialog } from "../ui/ConfirmDialog";
+import { Menu } from "../ui/Menu";
 import { getBrowserClient } from "../../lib/supabase/browser";
 import { CreateSessionForm } from "./ClubsView";
 import { SessionCard, cardClass, type T } from "./shared";
 
 export function ClubDetail({ clubId, userId }: { clubId: string; userId: string }) {
   const { t, i18n } = useTranslation("clubs");
+  const { t: tm } = useTranslation("manage");
   const tt = t as unknown as T;
   const client = getBrowserClient();
   const [club, setClub] = useState<ClubListItem | null | undefined>(undefined);
@@ -30,6 +33,9 @@ export function ClubDetail({ clubId, userId }: { clubId: string; userId: string 
   const [sessions, setSessions] = useState<SessionListItem[]>([]);
   const [creating, setCreating] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [pending, setPending] = useState<{ m: ClubMember; kind: "remove" | "make_owner" } | null>(
+    null,
+  );
 
   const load = useCallback(async () => {
     const c = await getClub(client, clubId);
@@ -155,31 +161,67 @@ export function ClubDetail({ clubId, userId }: { clubId: string; userId: string 
                 {m.display_name ?? m.user_id.slice(0, 8)}
               </span>
               <span className="text-caption text-muted">{tt(`role.${m.role}`)}</span>
-              {m.user_id !== userId
-                ? memberActions({ role: myRole }, m).map((a) => (
-                    <Button
-                      key={a}
-                      variant="secondary"
-                      onPress={() =>
-                        void run(
-                          a === "remove"
-                            ? removeClubMember(client, clubId, m.user_id)
-                            : setClubMemberRole(
-                                client,
-                                clubId,
-                                m.user_id,
-                                a === "promote" ? "admin" : a === "demote" ? "member" : "owner",
-                              ),
-                        )
-                      }
-                    >
-                      {t(a === "make_owner" ? "makeOwner" : a)}
-                    </Button>
-                  ))
-                : null}
+              {m.user_id !== userId && rosterActions(myRole, m).length > 0 ? (
+                <div className="ml-auto">
+                  <Menu
+                    label={tm("memberMenu", { name: memberName(m) })}
+                    testID={`member-menu-${m.user_id}`}
+                    items={rosterActions(myRole, m).map((a) => ({
+                      key: a,
+                      label: t(a === "make_owner" ? "makeOwner" : a),
+                      danger: a === "remove",
+                      testID: `member-${a}`,
+                      onSelect: () => {
+                        if (a === "remove" || a === "make_owner")
+                          setPending({ m, kind: a === "remove" ? "remove" : "make_owner" });
+                        else
+                          void run(
+                            setClubMemberRole(
+                              client,
+                              clubId,
+                              m.user_id,
+                              a === "promote" ? "admin" : "member",
+                            ),
+                          );
+                      },
+                    }))}
+                  />
+                </div>
+              ) : null}
             </li>
           ))}
       </ul>
+      {pending ? (
+        <ConfirmDialog
+          open
+          title={tm(pending.kind === "remove" ? "removeMember.title" : "makeOwner.title", {
+            name: memberName(pending.m),
+          })}
+          description={tm(
+            pending.kind === "remove" ? "removeMember.description" : "makeOwner.description",
+          )}
+          confirmLabel={tm(
+            pending.kind === "remove" ? "removeMember.confirm" : "makeOwner.confirm",
+          )}
+          cancelLabel={tm("cancel")}
+          onConfirm={() => {
+            const { m, kind } = pending;
+            setPending(null);
+            void run(
+              kind === "remove"
+                ? removeClubMember(client, clubId, m.user_id)
+                : setClubMemberRole(client, clubId, m.user_id, "owner"),
+            );
+          }}
+          onCancel={() => setPending(null)}
+        />
+      ) : null}
     </Screen>
   );
 }
+
+type RosterAction = "promote" | "demote" | "remove" | "make_owner";
+const rosterActions = (role: ClubMember["role"] | null, m: ClubMember): RosterAction[] =>
+  memberActions({ role }, m).filter((a): a is RosterAction => a !== "approve" && a !== "reject");
+
+const memberName = (m: ClubMember) => m.display_name ?? m.user_id.slice(0, 8);

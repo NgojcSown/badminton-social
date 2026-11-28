@@ -137,15 +137,17 @@ export async function fetchPendingSubmissions(client: Client): Promise<CourtSubm
   return data ?? [];
 }
 
-/** Admin only (enforced in the database). Approving creates a draft court. */
+/** Admin only (enforced in the database). Approving creates a draft court; a rejection can carry a reason. */
 export async function reviewSubmission(
   client: Client,
   id: string,
   approve: boolean,
+  reason?: string,
 ): Promise<boolean> {
   const { error } = await client.rpc("review_court_submission", {
     p_id: id,
     p_approve: approve,
+    p_reason: reason,
   });
   return !error;
 }

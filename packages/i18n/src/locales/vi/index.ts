@@ -6,6 +6,7 @@ import { common } from "./common";
 import { courts } from "./courts";
 import { errors } from "./errors";
 import { feed } from "./feed";
+import { manage } from "./manage";
 import { nav } from "./nav";
 import { notifications } from "./notifications";
 import { partners } from "./partners";
@@ -30,4 +31,5 @@ export const vi = {
   tournaments,
   ratings,
   booking,
+  manage,
 } as const;

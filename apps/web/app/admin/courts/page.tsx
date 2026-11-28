@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { fetchCourts, fetchIsAdmin } from "@bsn/core";
+import { fetchCourts, fetchIsAdmin, fetchRegions } from "@bsn/core";
 import { EmptyState, Heading, Screen } from "@bsn/ui/web";
 import { AdminCourtList } from "../../../components/courts/AdminCourtList";
 import { getServerI18n } from "../../../lib/i18n-server";
@@ -34,7 +34,7 @@ export default async function Page() {
           {t("courts:adminNew")}
         </Link>
       </div>
-      <AdminCourtList initial={await fetchCourts(client)} />
+      <AdminCourtList initial={await fetchCourts(client)} regions={await fetchRegions(client)} />
     </Screen>
   );
 }

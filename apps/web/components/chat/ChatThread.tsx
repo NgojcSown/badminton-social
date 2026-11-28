@@ -29,6 +29,7 @@ import {
 import { newId } from "@bsn/core";
 import { Button, Heading, Screen } from "@bsn/ui/web";
 import { useTranslation } from "@bsn/i18n";
+import { ConfirmDialog } from "../ui/ConfirmDialog";
 import { getBrowserClient } from "../../lib/supabase/browser";
 import { resizePostImage } from "../../lib/resize-image";
 
@@ -51,6 +52,8 @@ function ChatImage({ path }: { path: string }) {
 
 export function ChatThread({ conversationId, userId }: { conversationId: string; userId: string }) {
   const { t } = useTranslation("chat");
+  const { t: tm } = useTranslation("manage");
+  const [confirmBlock, setConfirmBlock] = useState(false);
   const client = getBrowserClient();
   const [conv, setConv] = useState<ConversationRow | null>(null);
   const [messages, setMessages] = useState<MessageRow[]>([]);
@@ -208,6 +211,7 @@ export function ChatThread({ conversationId, userId }: { conversationId: string;
   }
 
   async function toggleBlock() {
+    setConfirmBlock(false);
     if (!otherId) return;
     const ok = iBlocked
       ? await unblockUser(client, userId, otherId)
@@ -236,11 +240,24 @@ export function ChatThread({ conversationId, userId }: { conversationId: string;
           <Button variant="ghost" onPress={() => void report()} testID="report-conversation">
             {t("report")}
           </Button>
-          <Button variant="ghost" onPress={() => void toggleBlock()} testID="block-toggle">
+          <Button
+            variant="ghost"
+            onPress={() => (iBlocked ? void toggleBlock() : setConfirmBlock(true))}
+            testID="block-toggle"
+          >
             {iBlocked ? t("unblock") : t("block")}
           </Button>
         </div>
       </div>
+      <ConfirmDialog
+        open={confirmBlock}
+        title={tm("blockUser.title", { name: otherName || tm("unnamedUser") })}
+        description={tm("blockUser.description")}
+        confirmLabel={tm("blockUser.confirm")}
+        cancelLabel={tm("cancel")}
+        onConfirm={() => void toggleBlock()}
+        onCancel={() => setConfirmBlock(false)}
+      />
       {!online ? (
         <p role="status" className="text-caption text-muted" data-testid="chat-offline">
           {t("offline")}

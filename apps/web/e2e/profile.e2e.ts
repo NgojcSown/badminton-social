@@ -162,6 +162,7 @@ test("blocked users cannot view each other's profiles", async ({ browser }) => {
   await open(a, `/players/${idB}`);
   await expect(a.getByTestId("profile-card")).toBeVisible();
   await a.getByTestId("block-user").click({ force: true });
+  await a.getByTestId("confirm-action").click();
   await expect(a).toHaveURL(/\/feed$/);
 
   await open(a, `/players/${idB}`);
