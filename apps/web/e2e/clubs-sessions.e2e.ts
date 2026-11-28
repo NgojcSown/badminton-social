@@ -68,7 +68,12 @@ test("club: create, request to join, admin approves", async ({ browser }) => {
   const guest = await loginAs(browser, PLAYER2);
   await open(guest, "/clubs");
   await guest.getByTestId("club-search").fill(name);
-  await guest.getByTestId("join-club").click({ force: true });
+  // The search is debounced: target the new club's own card rather than the first "Join" button.
+  await guest
+    .getByTestId("club-card")
+    .filter({ hasText: name })
+    .getByTestId("join-club")
+    .click({ force: true });
   await expect(guest.getByText("Request sent")).toBeVisible();
 
   await owner.getByTestId("club-list").getByText(name).click();

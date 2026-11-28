@@ -84,17 +84,19 @@ export function SessionDetail({ sessionId, userId }: { sessionId: string; userId
           ? ` · ${t("levelRange", { min: s.min_level ?? 1, max: s.max_level ?? 7 })}`
           : ""}
       </Text>
-      <Text data-testid="cost">
-        {s.total_cost_vnd === 0
-          ? t("free")
-          : `${t("perPerson", { amount: formatVnd(s.cost_per_person_vnd) })} · ${t(
-              "perPersonFull",
-              {
-                amount: formatVnd(s.cost_if_full_vnd),
-                max: s.max_slots,
-              },
-            )}`}
-      </Text>
+      <div data-testid="cost">
+        <Text>
+          {s.total_cost_vnd === 0
+            ? t("free")
+            : `${t("perPerson", { amount: formatVnd(s.cost_per_person_vnd) })} · ${t(
+                "perPersonFull",
+                {
+                  amount: formatVnd(s.cost_if_full_vnd),
+                  max: s.max_slots,
+                },
+              )}`}
+        </Text>
+      </div>
       {s.status === "cancelled" ? <Text>{t("cancelled")}</Text> : null}
       {error ? (
         <p role="alert" className="text-caption text-danger">
