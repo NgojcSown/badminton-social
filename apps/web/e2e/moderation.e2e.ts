@@ -1,5 +1,5 @@
 import { expect, test, type Browser, type Page } from "@playwright/test";
-import { SEED_PASSWORD, open, signInAndWait } from "./helpers";
+import { SEED_PASSWORD, open, openUserMenu, signInAndWait } from "./helpers";
 
 test.describe.configure({ timeout: 150_000 });
 
@@ -13,7 +13,9 @@ async function loginAs(browser: Browser, email: string): Promise<Page> {
 
 test("a player does not see the Admin entry", async ({ browser }) => {
   const player = await loginAs(browser, "player1@test.local");
-  await expect(player.getByRole("link", { name: /^(Admin|Quản trị)/ })).toHaveCount(0);
+  await openUserMenu(player);
+  await expect(player.getByTestId("sign-out")).toBeVisible();
+  await expect(player.getByTestId("menu-admin")).toHaveCount(0);
   await player.context().close();
 });
 
@@ -34,7 +36,8 @@ test("admin reaches the report queue from the nav, hides a reported post, and ga
   await expect(reporter.getByTestId("report-post-sent")).toBeVisible();
 
   const admin = await loginAs(browser, "admin@test.local");
-  await admin.getByRole("link", { name: /^(Admin|Quản trị)/ }).click();
+  await openUserMenu(admin);
+  await admin.getByTestId("menu-admin").click();
   await expect(admin.getByTestId("admin-links")).toBeVisible();
   await expect(admin.locator('a[href="/admin/courts"]')).toBeVisible();
   await expect(admin.locator('a[href="/admin/court-submissions"]')).toBeVisible();

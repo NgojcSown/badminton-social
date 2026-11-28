@@ -1,0 +1,72 @@
+import { expect, test, type Page } from "@playwright/test";
+import { SEED_PASSWORD, open, signInAndWait } from "./helpers";
+
+const PAGES = ["/feed", "/messages", "/courts", "/clubs"];
+
+async function headerHeight(page: Page) {
+  return Math.round((await page.getByRole("banner").boundingBox())!.height);
+}
+
+const scrollWidth = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth);
+
+for (const [name, width] of [
+  ["desktop", 1280],
+  ["mobile", 375],
+  ["narrow", 320],
+] as const) {
+  test(`header is one fixed-height row and never scrolls sideways (${name})`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await signInAndWait(page, "player1@test.local", SEED_PASSWORD);
+    const heights = new Set<number>();
+    for (const path of PAGES) {
+      await open(page, path);
+      heights.add(await headerHeight(page));
+      expect(await scrollWidth(page)).toBeLessThanOrEqual(width);
+    }
+    expect(heights.size).toBe(1);
+    await expect(page.getByRole("banner")).not.toContainText(/[🔔💬]/u);
+    if (width < 1024) {
+      await page.getByTestId("menu-button").click();
+      await expect(page.getByTestId("mobile-nav")).toBeVisible();
+      expect(await headerHeight(page)).toBe([...heights][0]);
+      expect(await scrollWidth(page)).toBeLessThanOrEqual(width);
+    }
+  });
+}
+
+test("active link is marked with aria-current and keeps its weight", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await signInAndWait(page, "player1@test.local", SEED_PASSWORD);
+  await open(page, "/courts");
+  const active = page.getByTestId("main-nav").locator('a[aria-current="page"]');
+  await expect(active).toHaveCount(1);
+  const other = page.getByTestId("main-nav").locator("a:not([aria-current])").first();
+  const weight = (l: typeof active) => l.evaluate((e) => getComputedStyle(e).fontWeight);
+  expect(await weight(active)).toBe(await weight(other));
+});
+
+test("skip link is the first tab stop and moves focus to main", async ({ page }) => {
+  await signInAndWait(page, "player1@test.local", SEED_PASSWORD);
+  await open(page, "/clubs");
+  await page.keyboard.press("Tab");
+  await expect(page.getByTestId("skip-link")).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("main#main")).toBeFocused();
+});
+
+test("avatar menu works from the keyboard and contains Sign out", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await signInAndWait(page, "player1@test.local", SEED_PASSWORD);
+  const trigger = page.getByTestId("user-menu");
+  await trigger.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByTestId("sign-out")).toBeVisible();
+  await expect(page.getByTestId("menu-profile")).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(page.getByTestId("sign-out")).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+  await page.keyboard.press("Space");
+  await expect(page.getByTestId("sign-out")).toBeVisible();
+  await page.keyboard.press("End");
+  await expect(page.getByTestId("sign-out")).toBeFocused();
+});

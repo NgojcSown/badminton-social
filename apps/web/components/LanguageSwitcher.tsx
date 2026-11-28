@@ -13,11 +13,11 @@ import {
 
 const ONE_YEAR = 60 * 60 * 24 * 365;
 
-export function LanguageSwitcher() {
-  const { t, i18n } = useTranslation("common");
+export function useLocaleChoice() {
+  const { i18n } = useTranslation("common");
   const router = useRouter();
   const [pending, startTransition] = useTransition();
-  const current = isLocale(i18n.language) ? i18n.language : "vi";
+  const current: Locale = isLocale(i18n.language) ? i18n.language : "vi";
 
   function choose(locale: Locale) {
     document.cookie = `${LOCALE_COOKIE}=${locale}; path=/; max-age=${ONE_YEAR}; samesite=lax`;
@@ -25,6 +25,12 @@ export function LanguageSwitcher() {
     // Re-renders server components with the new cookie, no full page reload.
     startTransition(() => router.refresh());
   }
+  return { current, choose, pending };
+}
+
+export function LanguageSwitcher() {
+  const { t } = useTranslation("common");
+  const { current, choose, pending } = useLocaleChoice();
 
   return (
     <label className="inline-flex min-h-touch items-center gap-2 text-body">

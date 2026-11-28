@@ -3,6 +3,7 @@ import {
   SEED_PASSWORD,
   linkFromMail,
   open,
+  openUserMenu,
   readProfile,
   registerAndConfirm,
   signIn,
@@ -20,6 +21,7 @@ test("sign-up with email confirmation lands on the feed with the chosen locale",
     locale: "en",
   });
   // The language of the account is applied right after confirming.
+  await openUserMenu(page);
   await expect(page.getByTestId("sign-out")).toHaveText("Sign out");
   await expect(page.getByTestId("user-name")).toHaveText("E2E User");
   const profile = await readProfile(email, "password123");
@@ -53,9 +55,10 @@ test("protected route redirects to sign-in and returns after sign-in; sign-out w
   await page.getByTestId("password").fill(SEED_PASSWORD);
   await page.getByTestId("submit").click({ force: true });
   await expect(page).toHaveURL(/\/courts$/);
+  await openUserMenu(page);
   await expect(page.getByTestId("user-name")).toHaveText("Player One");
 
-  await page.getByTestId("sign-out").click({ force: true });
+  await page.getByTestId("sign-out").click();
   await expect(page).toHaveURL(/\/sign-in$/);
   await open(page, "/feed");
   await expect(page).toHaveURL(/\/sign-in\?next=%2Ffeed$/);
@@ -67,6 +70,7 @@ test("each seeded test account can sign in", async ({ browser }) => {
     const page = await context.newPage();
     await signIn(page, email, SEED_PASSWORD);
     await expect(page).toHaveURL(/\/feed$/);
+    await openUserMenu(page);
     await expect(page.getByTestId("sign-out")).toBeVisible();
     await context.close();
   }
@@ -75,16 +79,18 @@ test("each seeded test account can sign in", async ({ browser }) => {
 test("signing in applies profiles.locale, switching language updates it", async ({ page }) => {
   // player2 is seeded with locale "en" while the browser asks for Vietnamese.
   await signIn(page, "player2@test.local", SEED_PASSWORD);
+  await openUserMenu(page);
   await expect(page.getByTestId("sign-out")).toHaveText("Sign out");
 
-  await page.getByTestId("language-switcher").selectOption("vi");
+  await page.getByTestId("language-vi").click();
+  await openUserMenu(page);
   await expect(page.getByTestId("sign-out")).toHaveText("Đăng xuất");
   await expect
     .poll(async () => (await readProfile("player2@test.local", SEED_PASSWORD)).locale)
     .toBe("vi");
 
   // Restore the seeded value so reruns start from the same state.
-  await page.getByTestId("language-switcher").selectOption("en");
+  await page.getByTestId("language-en").click();
   await expect
     .poll(async () => (await readProfile("player2@test.local", SEED_PASSWORD)).locale)
     .toBe("en");
@@ -98,7 +104,8 @@ test("forgot password sends a reset link and the new password works", async ({ p
     name: "Reset User",
     locale: "vi",
   });
-  await page.getByTestId("sign-out").click({ force: true });
+  await openUserMenu(page);
+  await page.getByTestId("sign-out").click();
   await expect(page).toHaveURL(/\/sign-in$/);
 
   await open(page, "/forgot-password");
@@ -114,7 +121,8 @@ test("forgot password sends a reset link and the new password works", async ({ p
   await page.getByTestId("submit").click({ force: true });
   await expect(page).toHaveURL(/\/feed$/);
 
-  await page.getByTestId("sign-out").click({ force: true });
+  await openUserMenu(page);
+  await page.getByTestId("sign-out").click();
   await signIn(page, email, "password123");
   await expect(page.getByTestId("form-error")).toBeVisible();
   await signIn(page, email, "new-password-456");

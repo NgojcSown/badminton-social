@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 
 export interface MenuItem {
   key: string;
@@ -8,6 +8,8 @@ export interface MenuItem {
   onSelect: () => void;
   danger?: boolean;
   testID?: string;
+  /** Marks the item for the page being viewed (aria-current). */
+  current?: boolean;
 }
 
 /** "⋯" actions menu: Enter/Space/ArrowDown opens, arrows and Home/End move, Esc closes and refocuses the trigger. */
@@ -15,11 +17,22 @@ export function Menu({
   label,
   items,
   testID,
+  trigger: triggerContent,
+  triggerClassName,
+  header,
+  align = "right",
 }: {
   /** Accessible name of the trigger, e.g. "Actions for Lan". */
   label: string;
   items: MenuItem[];
   testID?: string;
+  /** Replaces the "⋯" glyph in the trigger. */
+  trigger?: ReactNode;
+  /** Replaces the default bordered square trigger styling. */
+  triggerClassName?: string;
+  /** Non-interactive content at the top of the open list (e.g. the signed-in name). */
+  header?: ReactNode;
+  align?: "left" | "right";
 }) {
   const [open, setOpen] = useState(false);
   const id = useId();
@@ -77,17 +90,25 @@ export function Menu({
             setOpen(true);
           }
         }}
-        className="inline-flex min-h-touch min-w-touch items-center justify-center rounded-md border border-border text-body font-bold text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        className={
+          triggerClassName ??
+          "inline-flex min-h-touch min-w-touch items-center justify-center rounded-md border border-border text-body font-bold text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        }
       >
-        <span aria-hidden="true">⋯</span>
+        {triggerContent ?? <span aria-hidden="true">⋯</span>}
       </button>
       {open ? (
         <ul
           id={id}
           role="menu"
           aria-label={label}
-          className="absolute right-0 z-20 mt-1 flex min-w-48 flex-col rounded-md border border-border bg-background p-1 shadow-md"
+          className={`absolute ${align === "right" ? "right-0" : "left-0"} z-40 mt-1 flex min-w-48 flex-col rounded-md border border-border bg-background p-1 shadow-md`}
         >
+          {header ? (
+            <li role="presentation" className="px-3 py-2 text-body text-muted">
+              {header}
+            </li>
+          ) : null}
           {items.map((item, i) => (
             <li key={item.key} role="none">
               <button
@@ -98,6 +119,7 @@ export function Menu({
                 role="menuitem"
                 tabIndex={-1}
                 data-testid={item.testID}
+                aria-current={item.current ? "page" : undefined}
                 onClick={() => {
                   close(false);
                   item.onSelect();

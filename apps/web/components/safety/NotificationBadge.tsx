@@ -1,15 +1,18 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { fetchUnreadCount, subscribeToNotifications } from "@bsn/core";
 import { getBrowserClient } from "../../lib/supabase/browser";
+import { BellIcon } from "../icons";
 
 export const NOTIFICATIONS_CHANGED = "bsn:notifications-changed";
 
 /** Bell link with a live unread count (Realtime). */
 export function NotificationBadge({ userId, label }: { userId: string; label: string }) {
   const [count, setCount] = useState(0);
+  const active = usePathname().startsWith("/notifications");
   useEffect(() => {
     const client = getBrowserClient();
     const refresh = () => void fetchUnreadCount(client).then(setCount);
@@ -26,12 +29,13 @@ export function NotificationBadge({ userId, label }: { userId: string; label: st
     <Link
       href="/notifications"
       aria-label={count > 0 ? `${label} (${count})` : label}
+      aria-current={active ? "page" : undefined}
       data-testid="notification-badge"
-      className="relative inline-flex min-h-touch min-w-touch items-center justify-center text-body text-foreground"
+      className={`inline-flex min-h-touch min-w-touch items-center justify-center gap-1 rounded-md px-2 ${active ? "text-primary" : "text-foreground"}`}
     >
-      <span aria-hidden>🔔</span>
+      <BellIcon />
       {count > 0 ? (
-        <span className="absolute right-0 top-1 rounded-full bg-primary px-1.5 text-caption font-bold text-primary-foreground">
+        <span className="rounded-full bg-primary px-1.5 text-caption font-bold text-primary-foreground">
           {count}
         </span>
       ) : null}

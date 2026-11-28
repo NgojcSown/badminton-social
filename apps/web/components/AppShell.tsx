@@ -8,7 +8,7 @@ import { MessageBadge } from "./chat/MessageBadge";
 import { NotificationBadge } from "./safety/NotificationBadge";
 import { MainNav } from "./MainNav";
 import { ProfileLocaleSync } from "./ProfileLocaleSync";
-import { SignOutButton } from "./SignOutButton";
+import { UserMenu } from "./UserMenu";
 
 export async function AppShell({ children }: { children: ReactNode }) {
   const { t } = await getServerI18n();
@@ -25,48 +25,68 @@ export async function AppShell({ children }: { children: ReactNode }) {
   const isModerator = user ? await fetchIsModerator(supabase) : false;
   const openReports = isModerator ? await countOpenReports(supabase) : 0;
   const name = (user?.user_metadata?.display_name as string | undefined) ?? user?.email ?? "";
+  const accountLinks = [
+    { href: "/profile", label: t("nav:profile"), testID: "menu-profile" },
+    { href: "/bookings", label: t("nav:bookings"), testID: "menu-bookings" },
+    ...((ownedCourts ?? 0) > 0 ? [{ href: "/owner", label: t("nav:owner") }] : []),
+    ...(isModerator
+      ? [
+          {
+            href: "/admin",
+            label: openReports > 0 ? `${t("nav:admin")} (${openReports})` : t("nav:admin"),
+            testID: "menu-admin",
+          },
+        ]
+      : []),
+  ];
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="border-b border-border bg-surface">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-2">
+      <a
+        href="#main"
+        data-testid="skip-link"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-3 focus:text-body focus:font-semibold focus:text-primary-foreground"
+      >
+        {t("nav:skipToContent")}
+      </a>
+      <header className="relative h-16 shrink-0 border-b border-border bg-surface">
+        <div className="mx-auto flex h-full max-w-5xl items-center gap-2 px-4 lg:gap-4">
           <Link
             href="/feed"
-            className="inline-flex min-h-touch items-center text-lead font-bold text-primary"
+            className="inline-flex min-h-touch min-w-0 items-center truncate text-lead font-bold text-primary"
           >
-            {t("common:appName")}
+            <span className="truncate">{t("common:appName")}</span>
           </Link>
           {user ? (
             <MainNav
               menuLabel={t("nav:menu")}
+              closeLabel={t("nav:closeMenu")}
               navLabel={t("nav:mainNav")}
               items={[
                 { href: "/feed", label: t("nav:feed") },
-                { href: "/partners", label: t("nav:findPartners") },
+                { href: "/partners", label: t("nav:findShort") },
                 { href: "/clubs", label: t("nav:clubs") },
-                { href: "/tournaments", label: t("nav:tournaments") },
-                { href: "/rankings", label: t("nav:rankings") },
                 { href: "/courts", label: t("nav:courts") },
-                { href: "/bookings", label: t("nav:bookings") },
-                ...((ownedCourts ?? 0) > 0 ? [{ href: "/owner", label: t("nav:owner") }] : []),
-                { href: "/messages", label: t("nav:messages") },
-                { href: "/profile", label: t("nav:profile") },
-                ...(isModerator
-                  ? [{ href: "/admin", label: t("nav:admin"), badge: openReports }]
-                  : []),
+                {
+                  label: t("nav:compete"),
+                  children: [
+                    { href: "/tournaments", label: t("nav:tournaments") },
+                    { href: "/rankings", label: t("nav:rankings") },
+                  ],
+                },
               ]}
             />
           ) : null}
-          {/* Language switcher slot */}
-          <div className="ml-auto flex items-center gap-3" data-slot="language-switcher">
+          <div className="ml-auto flex shrink-0 items-center" data-slot="language-switcher">
             {user ? <MessageBadge userId={user.id} label={t("nav:messages")} /> : null}
             {user ? <NotificationBadge userId={user.id} label={t("safety:notifications")} /> : null}
-            <LanguageSwitcher />
-            {user ? <SignOutButton name={name} /> : null}
+            {user ? <UserMenu name={name} links={accountLinks} /> : <LanguageSwitcher />}
           </div>
         </div>
       </header>
       <ProfileLocaleSync />
-      <main className="flex-1">{children}</main>
+      <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
+        {children}
+      </main>
     </div>
   );
 }

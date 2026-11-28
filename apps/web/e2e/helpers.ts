@@ -106,3 +106,10 @@ export async function signInAndWait(page: Page, email: string, password: string)
   await signIn(page, email, password);
   await expect(page).toHaveURL(/\/feed$/);
 }
+
+/** Opens the avatar menu in the header (sign out, language, profile live inside it). */
+export async function openUserMenu(page: Page) {
+  const trigger = page.getByTestId("user-menu");
+  if ((await trigger.getAttribute("aria-expanded")) !== "true") await trigger.click();
+  await page.getByTestId("user-name").waitFor();
+}
