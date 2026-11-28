@@ -1,6 +1,6 @@
 # R3 Final QC report – ITA-38
 
-**Verdict: FAIL (gate), 0 critical, 0 product-blocking defects.** The product flows pass on web and on the iOS simulator. Two _major_ defects against the documented verify gates are still open (R3-D3, R3-D4), plus minors. Per the CTO rule on ITA-38 / ITA-50, any open blocker/major means FAIL, so this task is **not closed as done**; it goes to review with the defect list below. No product code was changed.
+**Verdict: FAIL (gate), 0 critical, 0 product-blocking defects.** The product flows pass on web and on the iOS simulator. One _major_ defect against the documented verify gates is still open (R3-D3), plus minors; R3-D4 is fixed (see section 7). Per the CTO rule on ITA-38 / ITA-50, any open blocker/major means FAIL, so this task is **not closed as done**; it goes to review with the defect list below. No product code was changed.
 
 **Tested:** fresh clone of `f359f70` (README Quickstart), then re-verified on `25a6319` (HEAD after ITA-84/86/87/89/96 landed). Both clones are scratch copies in `/tmp/qc/` (the shared workspace was dirty with other runs' edits, so I never tested it).
 **Isolated stack:** the shared Supabase stack was in use by other runs, so the clone used `project_id=badminton-qc` and ports +100 (API 54421, DB 54422, Mailpit 54424) via `supabase/config.jsonc` in the scratch copy only. This is a deviation from the README (ports) and is the only one.
@@ -34,7 +34,7 @@
 | R3-D7     | Minor                 | OPEN                              | The sandbox checkout opened from mobile (vi app) renders in English; the mobile app does not pass its locale to `/pay/checkout`. It also needs the web app on port 3000 (documented, `EXPO_PUBLIC_WEB_URL` otherwise); with the web on any other port Safari shows "can't connect".                                                                                                                                                                                                                                                     |
 | R3-D8     | Minor                 | OPEN                              | `ratings-rest.e2e.ts` only passes straight after `pnpm db:reset` (it consumes a seeded pending match). `notifications.e2e.ts`/`ratings-rest.e2e.ts` hard-code `127.0.0.1:54321` (`SUPABASE_URL` overrides). Mobile text "1 comments" (en plural).                                                                                                                                                                                                                                                                                       |
 
-Open blocker/major: **R3-D3, R3-D4**. Critical/high product defects: **none found**. The earlier R1/R2 blockers (R1-R-1, R2-D1, R2-D2) are closed, and nothing I ran regressed them.
+Open blocker/major: **R3-D3** (R3-D4 fixed since). Critical/high product defects: **none found**. The earlier R1/R2 blockers (R1-R-1, R2-D1, R2-D2) are closed, and nothing I ran regressed them.
 
 ## 3. Definition-of-done checklist
 
@@ -77,3 +77,13 @@ Web = Playwright on production build, port 3200, fresh DB, vi/en per test (e2e u
 ## 6. Hand-off
 
 CTO: please assign fix tasks for **R3-D3** (test/seed) and **R3-D4** (prettier), then I re-run `pnpm db:test`, `pnpm verify` and the suite on a fresh clone. Minors R3-D5..D8 can go to the backlog. The product is functionally ready on web; mobile coverage is partial as stated above.
+
+## 7. Final run after board go-ahead (fresh clone of `031cbf3`, 2026-11-28)
+
+Fresh clone, `pnpm install --frozen-lockfile` (OK), isolated stack, `db:start` 16 s, `db:reset` OK.
+
+- `format:check` **PASS** (R3-D4 fixed), lint PASS, typecheck PASS, unit tests PASS (ui 38, i18n 15, core 172, web 69, mobile), `db:types:check` PASS.
+- `pnpm db:test`: **FAIL**, still `booking.test.sql` #51 (**R3-D3 open**), 492/493.
+- Web e2e, production build on port 3200, fresh DB: **62 passed, 1 failed** (R3-D5 test locale only). Log: `evidence/r3/e2e-prod-3200-final-031cbf3.txt`.
+- Mobile smoke on this HEAD's code (Metro from the final clone, web on 3000): sign-in, hold, online deposit, sandbox "Pay success" again gives booking `confirmed` / payment `succeeded` (`mobile/m12-pay-success-final-head.png`).
+- **Verdict stays FAIL** because of open major R3-D3; all else as in sections 2-5. Typed mobile flows that need the board remain "pending board check at final verification" per the board comment, not a blocker.
