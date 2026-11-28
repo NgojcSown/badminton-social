@@ -24,7 +24,7 @@ export function ReportQueue({ initial }: { initial: ReportRow[] }) {
   return (
     <ul className="flex flex-col gap-3" data-testid="report-queue">
       {reports.map((r) => {
-        const isContent = r.target_type !== "user";
+        const isContent = r.target_type !== "user" && r.target_type !== "conversation";
         const actions: ModerationAction[] = [
           "dismiss",
           ...(isContent ? (["hide_content", "remove_content"] as const) : []),

@@ -1,11 +1,6 @@
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
 
 export type Database = {
-  // Allows to automatically instantiate createClient with right options
-  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
-  __InternalSupabase: {
-    PostgrestVersion: "14";
-  };
   graphql_public: {
     Tables: {
       [_ in never]: never;
@@ -15,12 +10,7 @@ export type Database = {
     };
     Functions: {
       graphql: {
-        Args: {
-          extensions?: Json;
-          operationName?: string;
-          query?: string;
-          variables?: Json;
-        };
+        Args: { extensions?: Json; operationName?: string; query?: string; variables?: Json };
         Returns: Json;
       };
     };
@@ -131,6 +121,22 @@ export type Database = {
             referencedColumns: ["id"];
           },
         ];
+      };
+      chat_media_purge_queue: {
+        Row: {
+          path: string;
+          queued_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          path: string;
+          queued_at?: string;
+        };
+        Update: {
+          path?: string;
+          queued_at?: string;
+        };
+        Relationships: [];
       };
       club_members: {
         Row: {
@@ -256,6 +262,66 @@ export type Database = {
           term_norm?: string;
         };
         Relationships: [];
+      };
+      conversations: {
+        Row: {
+          a_read_seq: number;
+          b_read_seq: number;
+          created_at: string;
+          id: string;
+          last_message_at: string | null;
+          user_a: string;
+          user_b: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          a_read_seq?: number;
+          b_read_seq?: number;
+          created_at?: string;
+          id?: string;
+          last_message_at?: string | null;
+          user_a: string;
+          user_b: string;
+        };
+        Update: {
+          a_read_seq?: number;
+          b_read_seq?: number;
+          created_at?: string;
+          id?: string;
+          last_message_at?: string | null;
+          user_a?: string;
+          user_b?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "conversations_user_a_fkey";
+            columns: ["user_a"];
+            isOneToOne: false;
+            referencedRelation: "player_profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "conversations_user_a_fkey";
+            columns: ["user_a"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "conversations_user_b_fkey";
+            columns: ["user_b"];
+            isOneToOne: false;
+            referencedRelation: "player_profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "conversations_user_b_fkey";
+            columns: ["user_b"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       court_reviews: {
         Row: {
@@ -591,6 +657,62 @@ export type Database = {
           {
             foreignKeyName: "match_players_user_id_fkey";
             columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      messages: {
+        Row: {
+          body: string;
+          client_id: string;
+          conversation_id: string;
+          created_at: string;
+          id: string;
+          image_path: string | null;
+          sender_id: string;
+          seq: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          body?: string;
+          client_id: string;
+          conversation_id: string;
+          created_at?: string;
+          id?: string;
+          image_path?: string | null;
+          sender_id: string;
+          seq?: never;
+        };
+        Update: {
+          body?: string;
+          client_id?: string;
+          conversation_id?: string;
+          created_at?: string;
+          id?: string;
+          image_path?: string | null;
+          sender_id?: string;
+          seq?: never;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "messages_conversation_id_fkey";
+            columns: ["conversation_id"];
+            isOneToOne: false;
+            referencedRelation: "conversations";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "messages_sender_id_fkey";
+            columns: ["sender_id"];
+            isOneToOne: false;
+            referencedRelation: "player_profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "messages_sender_id_fkey";
+            columns: ["sender_id"];
             isOneToOne: false;
             referencedRelation: "profiles";
             referencedColumns: ["id"];
@@ -1539,10 +1661,10 @@ export type Database = {
           confirmed_at: string | null;
           games_lost: number | null;
           games_won: number | null;
-          match_id: string | null;
-          session_id: string | null;
-          side: string | null;
-          user_id: string | null;
+          match_id: string;
+          session_id: string;
+          side: string;
+          user_id: string;
         };
         ComputedFields: never;
         Relationships: [
@@ -1573,17 +1695,13 @@ export type Database = {
     Functions: {
       assert_active_user: { Args: Record<PropertyKey, never>; Returns: string };
       can_manage_session: { Args: { p_session: string }; Returns: boolean };
+      can_read_conversation: { Args: { p_conversation: string }; Returns: boolean };
       can_view_session: { Args: { p_session: string }; Returns: boolean };
       cancel_session: { Args: { p_session: string }; Returns: undefined };
-      clear_home_location: {
-        Args: Record<PropertyKey, never>;
-        Returns: undefined;
-      };
+      chat_media_conversation: { Args: { p_name: string }; Returns: string };
+      clear_home_location: { Args: Record<PropertyKey, never>; Returns: undefined };
       content_flag_hits: { Args: { p_text: string }; Returns: string[] };
-      content_norm: {
-        Args: { p_strict?: boolean; p_text: string };
-        Returns: string;
-      };
+      content_norm: { Args: { p_strict?: boolean; p_text: string }; Returns: string };
       create_club: {
         Args: {
           p_description: string;
@@ -1595,12 +1713,7 @@ export type Database = {
         Returns: string;
       };
       create_notification: {
-        Args: {
-          p_actor_id?: string;
-          p_data?: Json;
-          p_type: string;
-          p_user_id: string;
-        };
+        Args: { p_actor_id?: string; p_data?: Json; p_type: string; p_user_id: string };
         Returns: string;
       };
       create_session: {
@@ -1622,12 +1735,7 @@ export type Database = {
       };
       delete_match: { Args: { p_match: string }; Returns: undefined };
       feed_posts: {
-        Args: {
-          p_before_at?: string;
-          p_before_id?: string;
-          p_limit?: number;
-          p_tab: string;
-        };
+        Args: { p_before_at?: string; p_before_id?: string; p_limit?: number; p_tab: string };
         Returns: {
           author_avatar: string;
           author_id: string;
@@ -1644,12 +1752,7 @@ export type Database = {
         }[];
       };
       find_duplicate_courts: {
-        Args: {
-          except_id?: string;
-          p_lat: number;
-          p_lng: number;
-          p_name: string;
-        };
+        Args: { except_id?: string; p_lat: number; p_lng: number; p_name: string };
         Returns: {
           address: string;
           court_count: number;
@@ -1686,6 +1789,7 @@ export type Database = {
       is_blocked_between: { Args: { a: string; b: string }; Returns: boolean };
       is_club_admin: { Args: { p_club: string }; Returns: boolean };
       is_club_member: { Args: { p_club: string }; Returns: boolean };
+      is_conversation_member: { Args: { p_conversation: string }; Returns: boolean };
       is_moderator: { Args: Record<PropertyKey, never>; Returns: boolean };
       is_user_banned: { Args: { p_user_id: string }; Returns: boolean };
       join_club: { Args: { p_club: string }; Returns: string };
@@ -1711,6 +1815,22 @@ export type Database = {
           my_status: string;
           name: string;
           province_code: string;
+        }[];
+      };
+      list_conversations: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          blocked: boolean;
+          id: string;
+          last_at: string;
+          last_body: string;
+          last_has_image: boolean;
+          last_sender: string;
+          other_avatar: string;
+          other_id: string;
+          other_name: string;
+          other_read_seq: number;
+          unread_count: number;
         }[];
       };
       list_sessions: {
@@ -1749,6 +1869,7 @@ export type Database = {
           waitlist_count: number;
         }[];
       };
+      mark_conversation_read: { Args: { p_conversation: string }; Returns: number };
       moderate: {
         Args: {
           p_action: string;
@@ -1762,32 +1883,23 @@ export type Database = {
       };
       my_province: { Args: Record<PropertyKey, never>; Returns: string };
       promote_waitlist: { Args: { p_session: string }; Returns: number };
+      purge_old_messages: { Args: { p_days?: number }; Returns: number };
       record_match: {
-        Args: {
-          p_games: Json;
-          p_session: string;
-          p_side_a: string[];
-          p_side_b: string[];
-        };
+        Args: { p_games: Json; p_session: string; p_side_a: string[]; p_side_b: string[] };
         Returns: string;
       };
       refresh_court_rating: { Args: { p_court_id: string }; Returns: undefined };
-      remove_club_member: {
-        Args: { p_club: string; p_user: string };
-        Returns: undefined;
+      remove_club_member: { Args: { p_club: string; p_user: string }; Returns: undefined };
+      report_conversation: {
+        Args: { p_conversation: string; p_details?: string; p_reason: string };
+        Returns: string;
       };
-      resolve_match: {
-        Args: { p_confirm: boolean; p_match: string };
-        Returns: undefined;
-      };
+      resolve_match: { Args: { p_confirm: boolean; p_match: string }; Returns: undefined };
       review_club_member: {
         Args: { p_approve: boolean; p_club: string; p_user: string };
         Returns: undefined;
       };
-      review_court_submission: {
-        Args: { p_approve: boolean; p_id: string };
-        Returns: string;
-      };
+      review_court_submission: { Args: { p_approve: boolean; p_id: string }; Returns: string };
       search_partners: {
         Args: {
           p_from?: string;
@@ -1813,31 +1925,36 @@ export type Database = {
           skill_level: number;
         }[];
       };
+      send_message: {
+        Args: { p_body: string; p_client_id: string; p_conversation: string; p_image_path: string };
+        Returns: {
+          body: string;
+          client_id: string;
+          conversation_id: string;
+          created_at: string;
+          id: string;
+          image_path: string | null;
+          sender_id: string;
+          seq: number;
+        };
+        SetofOptions: {
+          from: "*";
+          to: "messages";
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
       send_session_reminders: { Args: { p_now?: string }; Returns: number };
-      session_cost_per_person: {
-        Args: { p_people: number; p_total: number };
-        Returns: number;
-      };
-      session_leave_for_club: {
-        Args: { p_club: string; p_user: string };
-        Returns: undefined;
-      };
+      session_cost_per_person: { Args: { p_people: number; p_total: number }; Returns: number };
+      session_leave_for_club: { Args: { p_club: string; p_user: string }; Returns: undefined };
       set_club_member_role: {
         Args: { p_club: string; p_role: string; p_user: string };
         Returns: undefined;
       };
-      set_home_from_district: {
-        Args: Record<PropertyKey, never>;
-        Returns: boolean;
-      };
-      set_home_location: {
-        Args: { p_lat: number; p_lng: number };
-        Returns: undefined;
-      };
-      set_post_like: {
-        Args: { p_liked: boolean; p_post_id: string };
-        Returns: number;
-      };
+      set_home_from_district: { Args: Record<PropertyKey, never>; Returns: boolean };
+      set_home_location: { Args: { p_lat: number; p_lng: number }; Returns: undefined };
+      set_post_like: { Args: { p_liked: boolean; p_post_id: string }; Returns: number };
+      start_conversation: { Args: { p_other: string }; Returns: string };
       storage_objects_of: {
         Args: { p_user_id: string };
         Returns: {
@@ -1845,6 +1962,7 @@ export type Database = {
           name: string;
         }[];
       };
+      unread_message_total: { Args: Record<PropertyKey, never>; Returns: number };
       valid_badminton_game: { Args: { a: number; b: number }; Returns: boolean };
     };
     Enums: {
@@ -1870,9 +1988,7 @@ export type Tables<
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
     : never) = never,
-> = DefaultSchemaTableNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
-}
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
   ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
       DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
       Row: infer R;
@@ -1895,9 +2011,7 @@ export type TablesInsert<
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
     : never) = never,
-> = DefaultSchemaTableNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
-}
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
   ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
       Insert: infer I;
     }
@@ -1919,9 +2033,7 @@ export type TablesUpdate<
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
     : never) = never,
-> = DefaultSchemaTableNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
-}
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
   ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
       Update: infer U;
     }
@@ -1943,9 +2055,7 @@ export type Enums<
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
     : never) = never,
-> = DefaultSchemaEnumNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
-}
+> = DefaultSchemaEnumNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
   ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
   : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
     ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
@@ -1959,9 +2069,7 @@ export type CompositeTypes<
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
     : never) = never,
-> = PublicCompositeTypeNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
-}
+> = PublicCompositeTypeNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
   ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
   : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
     ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]

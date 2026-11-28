@@ -22,6 +22,7 @@ export const NAMESPACES = [
   "feed",
   "partners",
   "clubs",
+  "chat",
 ] as const;
 export const DEFAULT_NS = "common";
 

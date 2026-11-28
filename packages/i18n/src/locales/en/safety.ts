@@ -28,6 +28,7 @@ export const safety: Widen<typeof vi> = {
     post: "Post",
     comment: "Comment",
     message: "Message",
+    conversation: "Conversation",
     review: "Court review",
   },
   action: {

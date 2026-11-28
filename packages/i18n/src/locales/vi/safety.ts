@@ -25,6 +25,7 @@ export const safety = {
     post: "Bài viết",
     comment: "Bình luận",
     message: "Tin nhắn",
+    conversation: "Cuộc trò chuyện",
     review: "Đánh giá sân",
   },
   action: {

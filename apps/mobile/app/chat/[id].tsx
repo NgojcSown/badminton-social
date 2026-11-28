@@ -1,0 +1,305 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  AppState,
+  FlatList,
+  Image,
+  KeyboardAvoidingView,
+  Platform,
+  Text,
+  TextInput,
+  View,
+} from "react-native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useLocalSearchParams } from "expo-router";
+import {
+  CHAT_PAGE_SIZE,
+  MAX_MESSAGE_BODY,
+  blockUser,
+  chatImageUrl,
+  createOutbox,
+  fetchConversation,
+  fetchConversations,
+  fetchMessages,
+  isReadByOther,
+  markConversationRead,
+  mergeMessages,
+  reportConversation,
+  sendMessage,
+  subscribeToConversation,
+  unblockUser,
+  validateMessage,
+  type ChatErrorKind,
+  type ConversationRow,
+  type MessageRow,
+  type OutgoingMessage,
+} from "@bsn/core";
+import { Button } from "@bsn/ui/native";
+import { useTranslation } from "@bsn/i18n";
+import { useSession } from "../../lib/auth";
+import { pickAndUploadChatImage } from "../../lib/chat-images";
+import { supabase } from "../../lib/supabase";
+
+type UiError = ChatErrorKind | "imageType" | "imageSize" | "imageUpload";
+
+function ChatImage({ path }: { path: string }) {
+  const [src, setSrc] = useState<string | null>(null);
+  useEffect(() => {
+    let live = true;
+    void chatImageUrl(supabase, path).then((u) => live && setSrc(u));
+    return () => {
+      live = false;
+    };
+  }, [path]);
+  return src ? <Image source={{ uri: src }} className="h-48 w-48 rounded-md" /> : null;
+}
+
+export default function ChatScreen() {
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const { t } = useTranslation("chat");
+  const userId = useSession()?.user.id ?? null;
+  const [conv, setConv] = useState<ConversationRow | null>(null);
+  const [messages, setMessages] = useState<MessageRow[]>([]);
+  const [queued, setQueued] = useState<OutgoingMessage[]>([]);
+  const [blocked, setBlocked] = useState(false);
+  const [iBlocked, setIBlocked] = useState(false);
+  const [more, setMore] = useState(false);
+  const [text, setText] = useState("");
+  const [error, setError] = useState<UiError | null>(null);
+  const [info, setInfo] = useState<string | null>(null);
+  const [uploading, setUploading] = useState(false);
+  const lastSeq = useRef(0);
+
+  const outbox = useMemo(() => createOutbox(AsyncStorage, (m) => sendMessage(supabase, m)), []);
+  const otherId = conv && userId ? (conv.user_a === userId ? conv.user_b : conv.user_a) : null;
+  const otherRead = conv ? (conv.user_a === userId ? conv.b_read_seq : conv.a_read_seq) : 0;
+
+  const addMessages = useCallback((rows: MessageRow[]) => {
+    setMessages((prev) => mergeMessages(prev, rows));
+    for (const r of rows) lastSeq.current = Math.max(lastSeq.current, r.seq);
+  }, []);
+
+  const flush = useCallback(async () => {
+    const r = await outbox.flush();
+    if (r.sent.length) addMessages(r.sent);
+    if (r.failed[0]) setError(r.failed[0].error);
+    setQueued(await outbox.pending());
+  }, [outbox, addMessages]);
+
+  const refreshMeta = useCallback(async () => {
+    const me = (await fetchConversations(supabase)).find((c) => c.id === id);
+    if (me) setBlocked(me.blocked);
+  }, [id]);
+
+  useEffect(() => {
+    if (!userId) return;
+    let live = true;
+    void fetchConversation(supabase, id).then((c) => live && setConv(c));
+    void refreshMeta();
+    void (async () => {
+      const page = await fetchMessages(supabase, id);
+      if (!live) return;
+      addMessages(page);
+      setMore(page.length >= CHAT_PAGE_SIZE);
+      void markConversationRead(supabase, id);
+    })();
+    const catchUp = (reconnect: boolean) => {
+      if (reconnect && lastSeq.current > 0) {
+        void fetchMessages(supabase, id, { afterSeq: lastSeq.current }).then((rows) => {
+          addMessages(rows);
+          if (rows.length) void markConversationRead(supabase, id);
+        });
+      }
+      void flush();
+    };
+    const unsub = subscribeToConversation(supabase, id, {
+      onMessage: (row) => {
+        addMessages([row]);
+        if (row.sender_id !== userId) void markConversationRead(supabase, id);
+      },
+      onConversation: setConv,
+      onConnected: catchUp,
+    });
+    const appState = AppState.addEventListener("change", (s) => {
+      if (s === "active") catchUp(true);
+    });
+    void outbox.pending().then((q) => live && setQueued(q));
+    return () => {
+      live = false;
+      unsub();
+      appState.remove();
+    };
+  }, [id, userId, addMessages, flush, refreshMeta, outbox]);
+
+  useEffect(() => {
+    if (!userId || !otherId) return;
+    void supabase
+      .from("user_blocks")
+      .select("blocked_id")
+      .eq("blocker_id", userId)
+      .eq("blocked_id", otherId)
+      .then(({ data }) => setIBlocked((data?.length ?? 0) > 0));
+  }, [userId, otherId]);
+
+  if (!userId) return null;
+
+  async function submit(body: string, imagePath: string | null) {
+    setError(null);
+    await outbox.enqueue({
+      clientId: globalThis.crypto.randomUUID(),
+      conversationId: id,
+      body: body.trim(),
+      imagePath,
+    });
+    setQueued(await outbox.pending());
+    await flush();
+  }
+
+  async function onSend() {
+    if (validateMessage(text, false)) return;
+    const body = text;
+    setText("");
+    await submit(body, null);
+  }
+
+  async function onAttach() {
+    setError(null);
+    setUploading(true);
+    const r = await pickAndUploadChatImage(id);
+    setUploading(false);
+    if (r.ok) await submit("", r.path);
+    else if (r.reason === "type") setError("imageType");
+    else if (r.reason === "size") setError("imageSize");
+    else if (r.reason === "upload") setError("imageUpload");
+  }
+
+  async function loadOlder() {
+    const first = messages[0];
+    if (!first) return;
+    const page = await fetchMessages(supabase, id, { beforeSeq: first.seq });
+    addMessages(page);
+    setMore(page.length >= CHAT_PAGE_SIZE);
+  }
+
+  async function toggleBlock() {
+    if (!otherId || !userId) return;
+    const ok = iBlocked
+      ? await unblockUser(supabase, userId, otherId)
+      : await blockUser(supabase, userId, otherId);
+    if (ok) {
+      setIBlocked(!iBlocked);
+      await refreshMeta();
+    }
+  }
+
+  const lastMineSeq = [...messages].reverse().find((m) => m.sender_id === userId)?.seq;
+  type Item = { key: string; msg?: MessageRow; queued?: OutgoingMessage };
+  const items: Item[] = [
+    ...messages.map((m) => ({ key: m.id, msg: m })),
+    ...queued.map((q) => ({ key: q.clientId, queued: q })),
+  ];
+
+  return (
+    <KeyboardAvoidingView
+      className="flex-1 bg-background"
+      behavior={Platform.OS === "ios" ? "padding" : undefined}
+    >
+      <View className="flex-row justify-end gap-2 px-4 pt-2">
+        <Button
+          variant="ghost"
+          testID="report-conversation"
+          onPress={() =>
+            void reportConversation(supabase, id, "inappropriate").then((ok) =>
+              setInfo(ok ? t("reported") : t("error.network")),
+            )
+          }
+        >
+          {t("report")}
+        </Button>
+        <Button variant="ghost" testID="block-toggle" onPress={() => void toggleBlock()}>
+          {iBlocked ? t("unblock") : t("block")}
+        </Button>
+      </View>
+      <FlatList
+        className="flex-1"
+        contentContainerClassName="gap-2 p-4"
+        data={items}
+        keyExtractor={(i) => i.key}
+        ListHeaderComponent={
+          more ? (
+            <Button variant="ghost" onPress={() => void loadOlder()}>
+              {t("loadOlder")}
+            </Button>
+          ) : undefined
+        }
+        ListEmptyComponent={<Text className="text-muted">{t("noMessages")}</Text>}
+        renderItem={({ item }) => {
+          if (item.queued) {
+            return (
+              <View
+                testID="message-queued"
+                className="max-w-[80%] self-end rounded-lg bg-primary px-3 py-2 opacity-60"
+              >
+                <Text className="text-primary-foreground">
+                  {item.queued.body || t("imageSent")}
+                </Text>
+                <Text className="text-caption text-primary-foreground">{t("queued")}</Text>
+              </View>
+            );
+          }
+          const m = item.msg!;
+          const mine = m.sender_id === userId;
+          return (
+            <View
+              testID="message"
+              className={`max-w-[80%] gap-1 rounded-lg px-3 py-2 ${mine ? "self-end bg-primary" : "self-start bg-secondary"}`}
+            >
+              {m.image_path ? <ChatImage path={m.image_path} /> : null}
+              {m.body ? (
+                <Text className={mine ? "text-primary-foreground" : "text-secondary-foreground"}>
+                  {m.body}
+                </Text>
+              ) : null}
+              {mine && m.seq === lastMineSeq ? (
+                <Text testID="receipt" className="self-end text-caption text-primary-foreground">
+                  {isReadByOther(m.seq, otherRead) ? t("read") : t("delivered")}
+                </Text>
+              ) : null}
+            </View>
+          );
+        }}
+      />
+      {error ? (
+        <Text accessibilityRole="alert" testID="chat-error" className="px-4 text-body text-danger">
+          {t(`error.${error}` as "error.network")}
+        </Text>
+      ) : null}
+      {info ? <Text className="px-4 text-body text-muted">{info}</Text> : null}
+      {blocked ? <Text className="px-4 text-body text-muted">{t("blockedBanner")}</Text> : null}
+      <View className="flex-row items-end gap-2 border-t border-border p-3">
+        <Button
+          variant="secondary"
+          loading={uploading}
+          loadingLabel={t("sending")}
+          accessibilityLabel={t("attach")}
+          onPress={() => void onAttach()}
+          testID="chat-attach"
+        >
+          📎
+        </Button>
+        <TextInput
+          testID="chat-input"
+          value={text}
+          onChangeText={setText}
+          maxLength={MAX_MESSAGE_BODY}
+          multiline
+          placeholder={t("placeholder")}
+          accessibilityLabel={t("placeholder")}
+          className="min-h-touch flex-1 rounded-md border border-border bg-background px-3 text-body text-foreground"
+        />
+        <Button testID="chat-send" disabled={!text.trim()} onPress={() => void onSend()}>
+          {t("send")}
+        </Button>
+      </View>
+    </KeyboardAvoidingView>
+  );
+}

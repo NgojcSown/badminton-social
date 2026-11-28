@@ -12,3 +12,4 @@ export * from "./content-filter";
 export * from "./feed";
 export * from "./partners";
 export * from "./clubs";
+export * from "./chat";

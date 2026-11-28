@@ -1,4 +1,5 @@
 import { auth } from "./auth";
+import { chat } from "./chat";
 import { clubs } from "./clubs";
 import { common } from "./common";
 import { courts } from "./courts";
@@ -9,4 +10,16 @@ import { partners } from "./partners";
 import { player } from "./player";
 import { safety } from "./safety";
 
-export const en = { common, auth, nav, errors, safety, courts, player, feed, partners, clubs };
+export const en = {
+  common,
+  auth,
+  nav,
+  errors,
+  safety,
+  courts,
+  player,
+  feed,
+  partners,
+  clubs,
+  chat,
+};

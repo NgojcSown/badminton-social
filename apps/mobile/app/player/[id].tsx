@@ -10,6 +10,7 @@ import {
   fetchRegions,
   followUser,
   reportContent,
+  startConversation,
   unfollowUser,
   type PlayerProfile,
 } from "@bsn/core";
@@ -22,6 +23,7 @@ type Region = Awaited<ReturnType<typeof fetchRegions>>[number];
 export default function PlayerScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { t, i18n } = useTranslation("player");
+  const { t: tChat } = useTranslation("chat");
   const vi = i18n.language === "vi";
   const router = useRouter();
   const viewerId = useSession()?.user.id;
@@ -118,6 +120,19 @@ export default function PlayerScreen() {
             testID="follow-toggle"
           >
             {profile.is_following ? t("unfollow") : t("follow")}
+          </Button>
+          <Button
+            variant="secondary"
+            testID="message-user"
+            onPress={() =>
+              void startConversation(supabase, profile.id!).then((r) =>
+                r.ok
+                  ? router.push(`/chat/${r.id}`)
+                  : setMessage(tChat(`error.${r.error}` as "error.network")),
+              )
+            }
+          >
+            {tChat("message")}
           </Button>
           <Button
             variant="ghost"

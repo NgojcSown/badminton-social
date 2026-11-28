@@ -1,0 +1,79 @@
+"use client";
+
+import Link from "next/link";
+import { useCallback, useEffect, useState } from "react";
+import {
+  avatarUrl,
+  fetchConversations,
+  subscribeToInbox,
+  timeAgo,
+  unreadLabel,
+  type ConversationSummary,
+} from "@bsn/core";
+import { Avatar, EmptyState, Heading, Screen } from "@bsn/ui/web";
+import { useTranslation } from "@bsn/i18n";
+import { getBrowserClient } from "../../lib/supabase/browser";
+
+export function ChatInbox({ userId }: { userId: string }) {
+  const { t, i18n } = useTranslation("chat");
+  const locale = i18n.language === "en" ? "en" : "vi";
+  const [rows, setRows] = useState<ConversationSummary[] | null>(null);
+  const client = getBrowserClient();
+  const load = useCallback(() => void fetchConversations(client).then(setRows), [client]);
+  useEffect(() => {
+    load();
+    return subscribeToInbox(client, userId, load);
+  }, [client, userId, load]);
+
+  return (
+    <Screen>
+      <Heading level={1}>{t("title")}</Heading>
+      {rows && rows.length === 0 ? (
+        <EmptyState title={t("empty")} description={t("emptyHint")} />
+      ) : (
+        <ul className="flex flex-col gap-2" data-testid="conversation-list">
+          {(rows ?? []).map((c) => {
+            const src = avatarUrl(client, c.other_avatar);
+            const preview = c.last_has_image && !c.last_body ? t("imageSent") : (c.last_body ?? "");
+            return (
+              <li key={c.id}>
+                <Link
+                  href={`/messages/${c.id}`}
+                  data-testid="conversation-item"
+                  className="flex min-h-touch items-center gap-3 rounded-md border border-border p-3"
+                >
+                  {src ? (
+                    <img src={src} alt="" className="h-11 w-11 rounded-full object-cover" />
+                  ) : (
+                    <Avatar name={c.other_name ?? ""} />
+                  )}
+                  <span className="flex min-w-0 flex-1 flex-col">
+                    <span className="truncate text-body font-semibold">{c.other_name}</span>
+                    <span
+                      className={`truncate text-caption ${c.unread_count > 0 ? "font-bold text-foreground" : "text-muted"}`}
+                    >
+                      {c.last_sender === userId ? t("you") : ""}
+                      {preview}
+                    </span>
+                  </span>
+                  <span className="flex flex-col items-end gap-1">
+                    <span className="text-caption text-muted">{timeAgo(c.last_at, locale)}</span>
+                    {c.unread_count > 0 ? (
+                      <span
+                        aria-label={t("unread", { count: c.unread_count })}
+                        data-testid="conversation-unread"
+                        className="rounded-full bg-primary px-2 text-caption font-bold text-primary-foreground"
+                      >
+                        {unreadLabel(c.unread_count)}
+                      </span>
+                    ) : null}
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </Screen>
+  );
+}

@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@bsn/ui/web";
-import { blockUser, followUser, reportContent, unfollowUser } from "@bsn/core";
+import { blockUser, followUser, reportContent, startConversation, unfollowUser } from "@bsn/core";
 import { useTranslation } from "@bsn/i18n";
 import { getBrowserClient } from "../../lib/supabase/browser";
 
@@ -18,6 +18,7 @@ export function ProfileActions({
   following: boolean;
 }) {
   const { t } = useTranslation("player");
+  const { t: tChat } = useTranslation("chat");
   const router = useRouter();
   const [isFollowing, setIsFollowing] = useState(following);
   const [message, setMessage] = useState<string | null>(null);
@@ -34,6 +35,14 @@ export function ProfileActions({
     if (!ok) return setMessage(t("followFailed"));
     setIsFollowing(!isFollowing);
     router.refresh();
+  }
+
+  async function openChat() {
+    setBusy(true);
+    const r = await startConversation(client, targetId);
+    setBusy(false);
+    if (r.ok) router.push(`/messages/${r.id}`);
+    else setMessage(tChat(`error.${r.error}` as "error.network"));
   }
 
   async function block() {
@@ -63,6 +72,9 @@ export function ProfileActions({
           testID="follow-toggle"
         >
           {isFollowing ? t("unfollow") : t("follow")}
+        </Button>
+        <Button variant="secondary" onPress={() => void openChat()} testID="message-user">
+          {tChat("message")}
         </Button>
         <Button variant="ghost" onPress={() => void report()} testID="report-user">
           {t("report")}
