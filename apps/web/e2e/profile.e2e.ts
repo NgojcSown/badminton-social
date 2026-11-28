@@ -177,14 +177,47 @@ test("seeded users can open their own profile (vi labels)", async ({ page }) => 
   await expect(page.getByTestId("profile-level")).toHaveValue("4");
 });
 
-test("/profile fits a 375 px viewport without horizontal scroll", async ({ page }) => {
-  await page.setViewportSize({ width: 375, height: 800 });
+for (const width of [375, 320]) {
+  for (const loc of ["vi", "en"] as const) {
+    test(`/profile fits a ${width} px viewport without horizontal scroll (${loc})`, async ({
+      page,
+      baseURL,
+    }) => {
+      await page.context().addCookies([{ name: "bsn_locale", value: loc, url: baseURL! }]);
+      await page.setViewportSize({ width, height: 800 });
+      await signInAndWait(page, "player1@test.local", SEED_PASSWORD);
+      await open(page, "/profile");
+      await expect(page.getByTestId("avatar-input")).toBeAttached();
+      const visibility = page.getByTestId("profile-visibility");
+      await expect(visibility).toBeVisible();
+      // Real (translated) option labels must be rendered, not empty/placeholder options.
+      const labels = await visibility.locator("option").allTextContents();
+      expect(labels.length).toBeGreaterThan(1);
+      for (const l of labels) expect(l.trim().length).toBeGreaterThan(3);
+      const { scrollWidth, clientWidth, offenders } = await page.evaluate((w) => {
+        const off = [...document.querySelectorAll("body *")]
+          .filter((e) => e.getBoundingClientRect().right > w + 0.5)
+          .slice(0, 10)
+          .map(
+            (e) =>
+              `${e.tagName.toLowerCase()}[${e.getAttribute("data-testid") ?? e.className.toString().slice(0, 50)}] right=${Math.round(e.getBoundingClientRect().right)}`,
+          );
+        return {
+          scrollWidth: document.documentElement.scrollWidth,
+          clientWidth: document.documentElement.clientWidth,
+          offenders: off,
+        };
+      }, width);
+      expect(scrollWidth, `offenders: ${offenders.join("; ")}`).toBeLessThanOrEqual(clientWidth);
+    });
+  }
+}
+
+test("avatar file control is a keyboard-reachable styled button", async ({ page }) => {
   await signInAndWait(page, "player1@test.local", SEED_PASSWORD);
   await open(page, "/profile");
-  await expect(page.getByTestId("avatar-input")).toBeVisible();
-  const { scrollWidth, clientWidth } = await page.evaluate(() => ({
-    scrollWidth: document.documentElement.scrollWidth,
-    clientWidth: document.documentElement.clientWidth,
-  }));
-  expect(scrollWidth).toBeLessThanOrEqual(clientWidth);
+  await page.getByTestId("avatar-input").focus();
+  const chooser = page.waitForEvent("filechooser");
+  await page.keyboard.press("Space");
+  await chooser;
 });

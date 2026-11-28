@@ -17,7 +17,8 @@ import { useTranslation } from "@bsn/i18n";
 import { getBrowserClient } from "../../lib/supabase/browser";
 import { AvatarUploader } from "./AvatarUploader";
 
-const selectClass = "min-h-touch rounded-md border border-border bg-background px-3 text-body";
+const selectClass =
+  "min-h-touch w-full min-w-0 max-w-full rounded-md border border-control bg-background px-3 text-body";
 
 /** Onboarding (level + district required) and edit share this form. */
 export function ProfileForm({
@@ -86,7 +87,7 @@ export function ProfileForm({
 
   return (
     <form
-      className="flex max-w-xl flex-col gap-4"
+      className="flex min-w-0 max-w-xl flex-col gap-4"
       noValidate
       onSubmit={(e) => {
         e.preventDefault();
@@ -104,7 +105,7 @@ export function ProfileForm({
         error={required("display_name")}
         testID="profile-name"
       />
-      <label className="flex flex-col gap-1 text-body font-medium">
+      <label className="flex min-w-0 flex-col gap-1 text-body font-medium">
         {t("level")}
         <select
           value={level}
@@ -127,7 +128,7 @@ export function ProfileForm({
           </span>
         ) : null}
       </label>
-      <label className="flex flex-col gap-1 text-body font-medium">
+      <label className="flex min-w-0 flex-col gap-1 text-body font-medium">
         {t("district")}
         <select
           value={district}
@@ -156,7 +157,7 @@ export function ProfileForm({
           </span>
         ) : null}
       </label>
-      <label className="flex flex-col gap-1 text-body font-medium">
+      <label className="flex min-w-0 flex-col gap-1 text-body font-medium">
         {t("playStyle")}
         <select
           value={style}
@@ -172,7 +173,7 @@ export function ProfileForm({
           ))}
         </select>
       </label>
-      <label className="flex flex-col gap-1 text-body font-medium">
+      <label className="flex min-w-0 flex-col gap-1 text-body font-medium">
         {t("handedness")}
         <select
           value={hand}
@@ -188,7 +189,7 @@ export function ProfileForm({
           ))}
         </select>
       </label>
-      <label className="flex flex-col gap-1 text-body font-medium">
+      <label className="flex min-w-0 flex-col gap-1 text-body font-medium">
         {t("bio")}
         <textarea
           value={bio}
@@ -196,17 +197,17 @@ export function ProfileForm({
           rows={3}
           onChange={(e) => setBio(e.target.value)}
           data-testid="profile-bio"
-          className="rounded-md border border-border bg-background px-3 py-2 text-body"
+          className="w-full min-w-0 rounded-md border border-control bg-background px-3 py-2 text-body"
         />
         <span className="text-caption font-normal text-muted">
           {t("bioHint", { max: BIO_MAX })}
         </span>
       </label>
-      <fieldset className="flex flex-col gap-2">
+      <fieldset className="flex min-w-0 flex-col gap-2">
         <legend className="text-body font-medium">
           <Heading level={3}>{t("privacy")}</Heading>
         </legend>
-        <label className="flex flex-col gap-1 text-body font-medium">
+        <label className="flex min-w-0 flex-col gap-1 text-body font-medium">
           {t("visibility")}
           <select
             value={visibility}
@@ -221,13 +222,13 @@ export function ProfileForm({
             ))}
           </select>
         </label>
-        <label className="flex min-h-touch items-center gap-2 text-body">
+        <label className="-mx-2 flex min-h-touch cursor-pointer items-center gap-3 px-2 text-body">
           <input
             type="checkbox"
             checked={showDistrict}
             onChange={(e) => setShowDistrict(e.target.checked)}
             data-testid="profile-show-district"
-            className="h-5 w-5"
+            className="h-5 w-5 shrink-0"
           />
           {t("showDistrict")}
         </label>
