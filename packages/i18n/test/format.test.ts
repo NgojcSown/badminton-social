@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import {
   detectLocale,
   formatCurrencyVND,
@@ -34,6 +34,24 @@ describe("formatters", () => {
     expect(formatRelative(new Date(now.getTime() - 3 * 3600_000), "en", now)).toBe("3 hours ago");
     expect(formatRelative(new Date(now.getTime() - 3 * 3600_000), "vi", now)).toBe("3 giờ trước");
     expect(formatRelative(new Date(now.getTime() + 2 * 86400_000), "en", now)).toBe("in 2 days");
+  });
+});
+
+const proc = (globalThis as unknown as { process: { env: Record<string, string | undefined> } })
+  .process;
+
+describe("process TZ independence", () => {
+  const original = proc.env.TZ;
+  afterEach(() => {
+    if (original === undefined) delete proc.env.TZ;
+    else proc.env.TZ = original;
+  });
+  // 2026-03-10T11:00Z is 18:00 in Vietnam (UTC+7, no DST).
+  const evening = new Date("2026-03-10T11:00:00Z");
+  it.each(["UTC", "America/Los_Angeles", "Asia/Tokyo"])("formats 18:00 with TZ=%s", (tz) => {
+    proc.env.TZ = tz;
+    expect(norm(formatDateTime(evening, "vi"))).toContain("18:00");
+    expect(norm(formatDateTime(evening, "en"))).toBe("Mar 10, 2026, 6:00 PM");
   });
 });
 

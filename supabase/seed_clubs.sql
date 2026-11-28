@@ -39,11 +39,11 @@ begin
   insert into public.play_sessions (id, club_id, host_id, court_id, title, starts_at, ends_at, max_slots, min_level, max_level,
                                     total_cost_vnd, visibility) values
     (s1, 'c1ab0000-0000-4000-8000-000000000001', '11111111-1111-4111-8111-111111111111', ha_court,
-     'Đánh đôi tối thứ 5', date_trunc('day', now()) + interval '2 days 18 hours', date_trunc('day', now()) + interval '2 days 20 hours', 4, 3, 5, 280000, 'club'),
+     'Đánh đôi tối thứ 5', (date_trunc('day', now() at time zone 'Asia/Ho_Chi_Minh') at time zone 'Asia/Ho_Chi_Minh') + interval '2 days 18 hours', (date_trunc('day', now() at time zone 'Asia/Ho_Chi_Minh') at time zone 'Asia/Ho_Chi_Minh') + interval '2 days 20 hours', 4, 3, 5, 280000, 'club'),
     (s2, null, '11111111-1111-4111-8111-111111111111', ha_court,
-     'Open doubles - all welcome', date_trunc('day', now()) + interval '3 days 7 hours', date_trunc('day', now()) + interval '3 days 9 hours', 8, null, null, 400000, 'public'),
+     'Open doubles - all welcome', (date_trunc('day', now() at time zone 'Asia/Ho_Chi_Minh') at time zone 'Asia/Ho_Chi_Minh') + interval '3 days 7 hours', (date_trunc('day', now() at time zone 'Asia/Ho_Chi_Minh') at time zone 'Asia/Ho_Chi_Minh') + interval '3 days 9 hours', 8, null, null, 400000, 'public'),
     (s3, 'c1ab0000-0000-4000-8000-000000000002', '22222222-2222-4222-8222-222222222222', hcm_court,
-     'Weekend morning games', date_trunc('day', now()) + interval '4 days 6 hours', date_trunc('day', now()) + interval '4 days 8 hours', 6, null, null, 500000, 'public'),
+     'Weekend morning games', (date_trunc('day', now() at time zone 'Asia/Ho_Chi_Minh') at time zone 'Asia/Ho_Chi_Minh') + interval '4 days 6 hours', (date_trunc('day', now() at time zone 'Asia/Ho_Chi_Minh') at time zone 'Asia/Ho_Chi_Minh') + interval '4 days 8 hours', 6, null, null, 500000, 'public'),
     (s4, 'c1ab0000-0000-4000-8000-000000000001', '11111111-1111-4111-8111-111111111111', ha_court,
      'Doubles night (played)', now() - interval '2 days', now() - interval '2 days' + interval '2 hours', 4, null, null, 240000, 'club')
   on conflict do nothing;

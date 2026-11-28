@@ -112,7 +112,7 @@ declare
   ha_court2 uuid := (select id from public.courts where status = 'published' and province_code = '01' order by name offset 5 limit 1);
   hcm_court uuid := (select id from public.courts where status = 'published' and province_code = '79' and district_code = '778' order by name limit 1);
   hcm_court2 uuid := (select id from public.courts where status = 'published' and province_code = '79' order by name offset 3 limit 1);
-  day0 timestamptz := date_trunc('day', now());
+  day0 timestamptz := (date_trunc('day', now() at time zone 'Asia/Ho_Chi_Minh') at time zone 'Asia/Ho_Chi_Minh');  -- Vietnam midnight, so +19 hours is 19:00 local
 begin
   ha_court := coalesce(ha_court, ha_court2);
   hcm_court := coalesce(hcm_court, hcm_court2);

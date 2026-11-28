@@ -259,5 +259,5 @@ export function timeAgo(iso: string, locale: "vi" | "en", now = Date.now()): str
   if (h < 24) return vi ? `${h} giờ trước` : `${h}h ago`;
   const d = Math.floor(h / 24);
   if (d < 7) return vi ? `${d} ngày trước` : `${d}d ago`;
-  return new Date(iso).toLocaleDateString(vi ? "vi-VN" : "en-US");
+  return new Date(iso).toLocaleDateString(vi ? "vi-VN" : "en-US", { timeZone: "Asia/Ho_Chi_Minh" });
 }

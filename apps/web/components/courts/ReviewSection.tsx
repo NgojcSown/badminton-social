@@ -234,6 +234,7 @@ export function ReviewSection({
               <p className="text-caption text-muted">
                 {new Date(r.created_at).toLocaleDateString(
                   i18n.language === "vi" ? "vi-VN" : "en-US",
+                  { timeZone: "Asia/Ho_Chi_Minh" },
                 )}
               </p>
               {userId && r.user_id !== userId ? (
