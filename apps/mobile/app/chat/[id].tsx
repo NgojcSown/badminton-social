@@ -33,6 +33,7 @@ import {
   type MessageRow,
   type OutgoingMessage,
 } from "@bsn/core";
+import { newId } from "@bsn/core";
 import { Button } from "@bsn/ui/native";
 import { useTranslation } from "@bsn/i18n";
 import { useSession } from "../../lib/auth";
@@ -145,7 +146,7 @@ export default function ChatScreen() {
   async function submit(body: string, imagePath: string | null) {
     setError(null);
     await outbox.enqueue({
-      clientId: globalThis.crypto.randomUUID(),
+      clientId: newId(),
       conversationId: id,
       body: body.trim(),
       imagePath,

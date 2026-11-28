@@ -1,6 +1,7 @@
 // Integration tests against the local Supabase stack (`supabase start` + `supabase functions serve`).
 // Run with: SUPABASE_INTEGRATION=1 pnpm --filter @bsn/core test
 import { createClient } from "@supabase/supabase-js";
+import { newId } from "./ids";
 import { describe, expect, it } from "vitest";
 
 const url = process.env.SUPABASE_URL ?? "http://127.0.0.1:54321";
@@ -16,7 +17,7 @@ const admin = createClient(url, serviceKey);
 const password = "Password123!";
 
 async function makeUser(label: string) {
-  const email = `${label}-${crypto.randomUUID().slice(0, 8)}@it.local`;
+  const email = `${label}-${newId().slice(0, 8)}@it.local`;
   const { data, error } = await admin.auth.admin.createUser({
     email,
     password,

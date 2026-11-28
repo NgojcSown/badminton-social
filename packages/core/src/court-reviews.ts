@@ -1,3 +1,4 @@
+import { newId } from "./ids";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "./db/types";
 import type { CourtRow } from "./courts";
@@ -80,7 +81,7 @@ export async function uploadReviewPhoto(
   ext = "jpg",
   contentType = "image/jpeg",
 ): Promise<string | null> {
-  const path = `${userId}/${crypto.randomUUID()}.${ext}`;
+  const path = `${userId}/${newId()}.${ext}`;
   const { error } = await client.storage.from("review-photos").upload(path, file, { contentType });
   return error ? null : path;
 }

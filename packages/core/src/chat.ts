@@ -1,3 +1,4 @@
+import { newId } from "./ids";
 import { uniqueChannelName } from "./realtime";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "./db/types";
@@ -160,7 +161,7 @@ export async function uploadChatImage(
   contentType = "image/jpeg",
 ): Promise<string | null> {
   const ext = contentType === "image/png" ? "png" : contentType === "image/webp" ? "webp" : "jpg";
-  const path = `${conversationId}/${crypto.randomUUID()}.${ext}`;
+  const path = `${conversationId}/${newId()}.${ext}`;
   const { error } = await client.storage.from("chat-media").upload(path, file, { contentType });
   return error ? null : path;
 }

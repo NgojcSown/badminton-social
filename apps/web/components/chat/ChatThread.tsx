@@ -26,6 +26,7 @@ import {
   type MessageRow,
   type OutgoingMessage,
 } from "@bsn/core";
+import { newId } from "@bsn/core";
 import { Button, Heading, Screen } from "@bsn/ui/web";
 import { useTranslation } from "@bsn/i18n";
 import { getBrowserClient } from "../../lib/supabase/browser";
@@ -161,7 +162,7 @@ export function ChatThread({ conversationId, userId }: { conversationId: string;
   async function submit(body: string, imagePath: string | null) {
     setError(null);
     const msg: OutgoingMessage = {
-      clientId: crypto.randomUUID(),
+      clientId: newId(),
       conversationId,
       body: body.trim(),
       imagePath,
