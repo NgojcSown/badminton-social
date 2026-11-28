@@ -7,3 +7,4 @@ export * from "./safety";
 export * from "./courts";
 export * from "./court-discovery";
 export * from "./court-reviews";
+export * from "./player-profile";

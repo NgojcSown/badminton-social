@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { Alert, Text } from "react-native";
 import { useRouter } from "expo-router";
-import { Button, Screen } from "@bsn/ui/native";
+import { Button } from "@bsn/ui/native";
 import { deleteAccount, DELETE_ACCOUNT_CONFIRMATION } from "@bsn/core";
 import { useTranslation } from "@bsn/i18n";
-import { PlaceholderScreen } from "../components/PlaceholderScreen";
+import { ProfileEditor } from "../components/profile/ProfileEditor";
 import { LanguageSwitcher } from "../components/LanguageSwitcher";
 import { useSession } from "../lib/auth";
 import { supabase } from "../lib/supabase";
@@ -12,6 +12,7 @@ import { supabase } from "../lib/supabase";
 export default function ProfileScreen() {
   const { t } = useTranslation("auth");
   const { t: tSafety } = useTranslation("safety");
+  const { t: tPlayer } = useTranslation("player");
   const router = useRouter();
   const session = useSession();
   const [busy, setBusy] = useState(false);
@@ -40,34 +41,43 @@ export default function ProfileScreen() {
   }
 
   return (
-    <>
-      <PlaceholderScreen titleKey="profile" />
-      <Screen>
-        <Text testID="user-name" className="text-body text-foreground">
-          {t("signedInAs", { name })}
-        </Text>
-        {/* Language switcher slot */}
-        <LanguageSwitcher />
-        <Button
-          variant="secondary"
-          loading={busy}
-          loadingLabel={t("signOut")}
-          onPress={() => void signOut()}
-          testID="sign-out"
-        >
-          {t("signOut")}
-        </Button>
-        <Button
-          variant="secondary"
-          onPress={() => router.push("/notifications")}
-          testID="open-notifications"
-        >
-          {tSafety("notifications")}
-        </Button>
-        <Button variant="secondary" onPress={confirmDelete} testID="delete-account">
-          {tSafety("deleteAccount")}
-        </Button>
-      </Screen>
-    </>
+    <ProfileEditor
+      mode="edit"
+      footer={
+        <>
+          <Text testID="user-name" className="text-body text-foreground">
+            {t("signedInAs", { name })}
+          </Text>
+          {/* Language switcher slot */}
+          <LanguageSwitcher />
+          <Button
+            variant="secondary"
+            loading={busy}
+            loadingLabel={t("signOut")}
+            onPress={() => void signOut()}
+            testID="sign-out"
+          >
+            {t("signOut")}
+          </Button>
+          <Button
+            variant="secondary"
+            onPress={() => session && router.push(`/player/${session.user.id}`)}
+            testID="open-public-profile"
+          >
+            {tPlayer("title")}
+          </Button>
+          <Button
+            variant="secondary"
+            onPress={() => router.push("/notifications")}
+            testID="open-notifications"
+          >
+            {tSafety("notifications")}
+          </Button>
+          <Button variant="secondary" onPress={confirmDelete} testID="delete-account">
+            {tSafety("deleteAccount")}
+          </Button>
+        </>
+      }
+    />
   );
 }

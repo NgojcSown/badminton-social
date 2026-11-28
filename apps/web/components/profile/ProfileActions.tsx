@@ -1,0 +1,81 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { Button } from "@bsn/ui/web";
+import { blockUser, followUser, reportContent, unfollowUser } from "@bsn/core";
+import { useTranslation } from "@bsn/i18n";
+import { getBrowserClient } from "../../lib/supabase/browser";
+
+/** Follow / block / report controls on someone else's profile. */
+export function ProfileActions({
+  viewerId,
+  targetId,
+  following,
+}: {
+  viewerId: string;
+  targetId: string;
+  following: boolean;
+}) {
+  const { t } = useTranslation("player");
+  const router = useRouter();
+  const [isFollowing, setIsFollowing] = useState(following);
+  const [message, setMessage] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const client = getBrowserClient();
+
+  async function toggleFollow() {
+    setBusy(true);
+    setMessage(null);
+    const ok = isFollowing
+      ? await unfollowUser(client, viewerId, targetId)
+      : await followUser(client, viewerId, targetId);
+    setBusy(false);
+    if (!ok) return setMessage(t("followFailed"));
+    setIsFollowing(!isFollowing);
+    router.refresh();
+  }
+
+  async function block() {
+    if (!(await blockUser(client, viewerId, targetId))) return setMessage(t("followFailed"));
+    router.replace("/feed");
+    router.refresh();
+  }
+
+  async function report() {
+    const ok = await reportContent(client, {
+      reporterId: viewerId,
+      targetType: "user",
+      targetId,
+      reason: "inappropriate",
+    });
+    setMessage(ok ? t("reported") : t("followFailed"));
+  }
+
+  return (
+    <div className="flex flex-col gap-2">
+      <div className="flex flex-wrap gap-2">
+        <Button
+          variant={isFollowing ? "secondary" : "primary"}
+          loading={busy}
+          loadingLabel={isFollowing ? t("unfollow") : t("follow")}
+          onPress={() => void toggleFollow()}
+          testID="follow-toggle"
+        >
+          {isFollowing ? t("unfollow") : t("follow")}
+        </Button>
+        <Button variant="ghost" onPress={() => void report()} testID="report-user">
+          {t("report")}
+        </Button>
+        <Button variant="ghost" onPress={() => void block()} testID="block-user">
+          {t("block")}
+        </Button>
+      </div>
+      {message ? (
+        <p role="status" className="text-body text-muted" data-testid="profile-message">
+          {message}
+        </p>
+      ) : null}
+    </div>
+  );
+}

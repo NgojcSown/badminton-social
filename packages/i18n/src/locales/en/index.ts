@@ -3,6 +3,7 @@ import { common } from "./common";
 import { courts } from "./courts";
 import { errors } from "./errors";
 import { nav } from "./nav";
+import { player } from "./player";
 import { safety } from "./safety";
 
-export const en = { common, auth, nav, errors, safety, courts };
+export const en = { common, auth, nav, errors, safety, courts, player };

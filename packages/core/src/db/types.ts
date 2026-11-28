@@ -39,6 +39,12 @@ export type Database = {
       foreignKeyName: "admin_actions_actor_id_fkey"
       columns: ["actor_id"]
 isOneToOne: false
+      referencedRelation: "player_profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "admin_actions_actor_id_fkey"
+      columns: ["actor_id"]
+isOneToOne: false
       referencedRelation: "profiles"
       referencedColumns: ["id"]
     },{
@@ -71,6 +77,12 @@ isOneToOne: false
       foreignKeyName: "court_reviews_user_id_fkey"
       columns: ["user_id"]
 isOneToOne: false
+      referencedRelation: "player_profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "court_reviews_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
       referencedRelation: "profiles"
       referencedColumns: ["id"]
     }
@@ -97,6 +109,12 @@ isOneToOne: false
       foreignKeyName: "court_submissions_handled_by_fkey"
       columns: ["handled_by"]
 isOneToOne: false
+      referencedRelation: "player_profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "court_submissions_handled_by_fkey"
+      columns: ["handled_by"]
+isOneToOne: false
       referencedRelation: "profiles"
       referencedColumns: ["id"]
     },{
@@ -105,6 +123,12 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "regions"
       referencedColumns: ["province_code","district_code"]
+    },{
+      foreignKeyName: "court_submissions_submitter_id_fkey"
+      columns: ["submitter_id"]
+isOneToOne: false
+      referencedRelation: "player_profiles"
+      referencedColumns: ["id"]
     },{
       foreignKeyName: "court_submissions_submitter_id_fkey"
       columns: ["submitter_id"]
@@ -126,6 +150,12 @@ isOneToOne: false
                   }
                   Relationships: [
                     {
+      foreignKeyName: "courts_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "player_profiles"
+      referencedColumns: ["id"]
+    },{
       foreignKeyName: "courts_created_by_fkey"
       columns: ["created_by"]
 isOneToOne: false
@@ -169,6 +199,12 @@ isOneToOne: false
       foreignKeyName: "notification_preferences_user_id_fkey"
       columns: ["user_id"]
 isOneToOne: false
+      referencedRelation: "player_profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "notification_preferences_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
       referencedRelation: "profiles"
       referencedColumns: ["id"]
     }
@@ -189,7 +225,19 @@ isOneToOne: false
       foreignKeyName: "notifications_actor_id_fkey"
       columns: ["actor_id"]
 isOneToOne: false
+      referencedRelation: "player_profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "notifications_actor_id_fkey"
+      columns: ["actor_id"]
+isOneToOne: false
       referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "notifications_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "player_profiles"
       referencedColumns: ["id"]
     },{
       foreignKeyName: "notifications_user_id_fkey"
@@ -201,14 +249,14 @@ isOneToOne: false
                   ]
                 },"profiles": {
                   Row: {
-                    "avatar_path": string | null,"banned_at": string | null,"created_at": string,"display_name": string | null,"district_code": string | null,"id": string,"locale": string,"province_code": string | null,"role": string,"updated_at": string
+                    "avatar_path": string | null,"banned_at": string | null,"bio": string | null,"created_at": string,"display_name": string | null,"district_code": string | null,"handedness": string | null,"id": string,"locale": string,"play_style": string | null,"province_code": string | null,"role": string,"show_district": boolean,"skill_level": number | null,"updated_at": string,"visibility": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "avatar_path"?: string | null,"banned_at"?: string | null,"created_at"?: string,"display_name"?: string | null,"district_code"?: string | null,"id": string,"locale"?: string,"province_code"?: string | null,"role"?: string,"updated_at"?: string
+                    "avatar_path"?: string | null,"banned_at"?: string | null,"bio"?: string | null,"created_at"?: string,"display_name"?: string | null,"district_code"?: string | null,"handedness"?: string | null,"id": string,"locale"?: string,"play_style"?: string | null,"province_code"?: string | null,"role"?: string,"show_district"?: boolean,"skill_level"?: number | null,"updated_at"?: string,"visibility"?: string
                   }
                   Update: {
-                    "avatar_path"?: string | null,"banned_at"?: string | null,"created_at"?: string,"display_name"?: string | null,"district_code"?: string | null,"id"?: string,"locale"?: string,"province_code"?: string | null,"role"?: string,"updated_at"?: string
+                    "avatar_path"?: string | null,"banned_at"?: string | null,"bio"?: string | null,"created_at"?: string,"display_name"?: string | null,"district_code"?: string | null,"handedness"?: string | null,"id"?: string,"locale"?: string,"play_style"?: string | null,"province_code"?: string | null,"role"?: string,"show_district"?: boolean,"skill_level"?: number | null,"updated_at"?: string,"visibility"?: string
                   }
                   Relationships: [
                     {
@@ -249,13 +297,31 @@ isOneToOne: false
       foreignKeyName: "reports_handled_by_fkey"
       columns: ["handled_by"]
 isOneToOne: false
+      referencedRelation: "player_profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "reports_handled_by_fkey"
+      columns: ["handled_by"]
+isOneToOne: false
       referencedRelation: "profiles"
       referencedColumns: ["id"]
     },{
       foreignKeyName: "reports_reporter_id_fkey"
       columns: ["reporter_id"]
 isOneToOne: false
+      referencedRelation: "player_profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "reports_reporter_id_fkey"
+      columns: ["reporter_id"]
+isOneToOne: false
       referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "reports_target_user_id_fkey"
+      columns: ["target_user_id"]
+isOneToOne: false
+      referencedRelation: "player_profiles"
       referencedColumns: ["id"]
     },{
       foreignKeyName: "reports_target_user_id_fkey"
@@ -281,7 +347,19 @@ isOneToOne: false
       foreignKeyName: "user_blocks_blocked_id_fkey"
       columns: ["blocked_id"]
 isOneToOne: false
+      referencedRelation: "player_profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "user_blocks_blocked_id_fkey"
+      columns: ["blocked_id"]
+isOneToOne: false
       referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "user_blocks_blocker_id_fkey"
+      columns: ["blocker_id"]
+isOneToOne: false
+      referencedRelation: "player_profiles"
       referencedColumns: ["id"]
     },{
       foreignKeyName: "user_blocks_blocker_id_fkey"
@@ -291,10 +369,62 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"user_follows": {
+                  Row: {
+                    "created_at": string,"followee_id": string,"follower_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"followee_id": string,"follower_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"followee_id"?: string,"follower_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "user_follows_followee_id_fkey"
+      columns: ["followee_id"]
+isOneToOne: false
+      referencedRelation: "player_profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "user_follows_followee_id_fkey"
+      columns: ["followee_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "user_follows_follower_id_fkey"
+      columns: ["follower_id"]
+isOneToOne: false
+      referencedRelation: "player_profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "user_follows_follower_id_fkey"
+      columns: ["follower_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 }
           }
           Views: {
-            [_ in never]: never
+            "player_profiles": {
+                  Row: {
+                    "avatar_path": string | null,"bio": string | null,"display_name": string | null,"district_code": string | null,"follower_count": number | null,"following_count": number | null,"handedness": string | null,"id": string,"is_following": boolean | null,"is_self": boolean | null,"play_style": string | null,"province_code": string | null,"show_district": boolean | null,"skill_level": number | null,"visibility": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                           "avatar_path"?: string | null,"bio"?: string | null,"display_name"?: string | null,"district_code"?: never,"follower_count"?: never,"following_count"?: never,"handedness"?: string | null,"id"?: string | null,"is_following"?: never,"is_self"?: never,"play_style"?: string | null,"province_code"?: string | null,"show_district"?: never,"skill_level"?: number | null,"visibility"?: string | null
+                         }
+                        Update: {
+                           "avatar_path"?: string | null,"bio"?: string | null,"display_name"?: string | null,"district_code"?: never,"follower_count"?: never,"following_count"?: never,"handedness"?: string | null,"id"?: string | null,"is_following"?: never,"is_self"?: never,"play_style"?: string | null,"province_code"?: string | null,"show_district"?: never,"skill_level"?: number | null,"visibility"?: string | null
+                         }
+                        Relationships: [
+                    
+                  ]
+                }
           }
           Functions: {
             "create_notification":

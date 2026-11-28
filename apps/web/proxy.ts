@@ -1,6 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { createServerClient } from "@bsn/core";
+import { createServerClient, fetchMyProfile, isOnboarded } from "@bsn/core";
 import { isGuestOnlyPath, isPublicPath, DEFAULT_AFTER_LOGIN } from "./lib/auth-paths";
+
+const ONBOARDED_COOKIE = "bsn_onboarded";
 
 /** Refreshes the Supabase session cookies and protects every route except the public ones. */
 export async function proxy(request: NextRequest) {
@@ -37,6 +39,21 @@ export async function proxy(request: NextRequest) {
     url.pathname = DEFAULT_AFTER_LOGIN;
     url.search = "";
     return NextResponse.redirect(url);
+  }
+
+  // Signed-in users must finish onboarding (level + district). The cookie remembers the answer
+  // per user so the profile is only queried until they have completed it.
+  if (user && !isPublicPath(pathname) && pathname !== "/onboarding") {
+    if (request.cookies.get(ONBOARDED_COOKIE)?.value !== user.id) {
+      if (isOnboarded(await fetchMyProfile(supabase))) {
+        response.cookies.set(ONBOARDED_COOKIE, user.id, { path: "/", sameSite: "lax" });
+      } else {
+        const url = request.nextUrl.clone();
+        url.pathname = "/onboarding";
+        url.search = "";
+        return NextResponse.redirect(url);
+      }
+    }
   }
   return response;
 }

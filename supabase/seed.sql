@@ -91,6 +91,19 @@ on conflict do nothing;
 
 update public.profiles set role = 'admin' where id = '33333333-3333-4333-8333-333333333333';
 
+-- Player profiles: Player One is fully onboarded and public; Player Two hides the district and is members-only.
+-- Admin is onboarded too; new sign-ups hit the onboarding screen (use a fresh account to see it).
+update public.profiles set skill_level = 4, play_style = 'doubles', handedness = 'right',
+  bio = 'Weekend doubles player, always up for a rally.', province_code = '01', district_code = '005'
+  where id = '11111111-1111-4111-8111-111111111111';
+update public.profiles set skill_level = 3, play_style = 'mixed', handedness = 'left',
+  bio = 'Learning the smash.', province_code = '79', district_code = '760',
+  visibility = 'members', show_district = false
+  where id = '22222222-2222-4222-8222-222222222222';
+update public.profiles set skill_level = 6, play_style = 'singles', handedness = 'right',
+  province_code = '01', district_code = '001'
+  where id = '33333333-3333-4333-8333-333333333333';
+
 -- ===== courts (added by later tasks) =====
 
 -- ===== clubs (added by later tasks) =====

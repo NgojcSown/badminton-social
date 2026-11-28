@@ -48,10 +48,22 @@ export async function signIn(page: Page, email: string, password: string) {
   await page.getByTestId("submit").click({ force: true });
 }
 
-/** Signs up through the UI and confirms through the Mailpit link. Leaves the page signed in on /feed. */
+/** Fills the onboarding form (level + district) and submits it; lands on /feed. */
+export async function completeOnboarding(page: Page) {
+  await page.waitForLoadState("networkidle");
+  await page.getByTestId("profile-level").selectOption("4");
+  await page.getByTestId("profile-district").selectOption("005");
+  await page.getByTestId("profile-save").click({ force: true });
+  await expect(page).toHaveURL(/\/feed$/);
+}
+
+/**
+ * Signs up through the UI and confirms through the Mailpit link. Lands on /onboarding, which is
+ * completed unless `onboard: false`, so by default the page ends up signed in on /feed.
+ */
 export async function registerAndConfirm(
   page: Page,
-  opts: { email: string; password: string; name: string; locale: "vi" | "en" },
+  opts: { email: string; password: string; name: string; locale: "vi" | "en"; onboard?: boolean },
 ) {
   await open(page, "/sign-up");
   await page.getByTestId("display-name").fill(opts.name);
@@ -62,7 +74,8 @@ export async function registerAndConfirm(
   await expect(page.getByTestId("check-email")).toBeVisible();
   const link = await linkFromMail(opts.email, "Xác nhận");
   await page.goto(link);
-  await expect(page).toHaveURL(/\/feed$/);
+  await expect(page).toHaveURL(/\/onboarding$/);
+  if (opts.onboard !== false) await completeOnboarding(page);
 }
 
 /** Reads the profile row of a user through the public API with that user's own token. */

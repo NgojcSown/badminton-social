@@ -3,21 +3,28 @@ import { Stack } from "expo-router";
 import { useTranslation } from "@bsn/i18n";
 import { AuthLocaleSync, AuthProvider, useSession } from "../lib/auth";
 import { AppI18nProvider } from "../lib/i18n";
+import { OnboardingProvider, useOnboarding } from "../lib/onboarding";
 
 function RootStack() {
   const { t } = useTranslation("nav");
   const { t: tSafety } = useTranslation("safety");
   const { t: tCourts } = useTranslation("courts");
   const session = useSession();
+  const { t: tPlayer } = useTranslation("player");
+  const { onboarded } = useOnboarding();
   // Restoring the stored session: render nothing instead of flashing the sign-in screen.
-  if (session === undefined) return null;
+  if (session === undefined || (session !== null && onboarded === undefined)) return null;
   const signedIn = session !== null;
   return (
     <Stack>
       <Stack.Screen name="index" options={{ headerShown: false }} />
-      <Stack.Protected guard={signedIn}>
+      <Stack.Protected guard={signedIn && onboarded === false}>
+        <Stack.Screen name="onboarding" options={{ title: tPlayer("onboardingTitle") }} />
+      </Stack.Protected>
+      <Stack.Protected guard={signedIn && onboarded === true}>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="profile" options={{ title: t("profile") }} />
+        <Stack.Screen name="player/[id]" options={{ title: tPlayer("title") }} />
         <Stack.Screen name="court/[id]" options={{ title: tCourts("title") }} />
         <Stack.Screen name="court/suggest" options={{ title: tCourts("suggestTitle") }} />
         <Stack.Screen name="notifications" options={{ title: tSafety("notifications") }} />
@@ -37,7 +44,9 @@ export default function RootLayout() {
     <AppI18nProvider>
       <AuthProvider>
         <AuthLocaleSync />
-        <RootStack />
+        <OnboardingProvider>
+          <RootStack />
+        </OnboardingProvider>
       </AuthProvider>
     </AppI18nProvider>
   );
