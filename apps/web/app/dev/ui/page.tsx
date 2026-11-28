@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { Avatar, Button, EmptyState, Heading, Screen, Text, TextInput } from "@bsn/ui/web";
+import { GlassSwatches } from "../../../components/GlassSwatches";
 import { colorNames, colors, rgb } from "@bsn/ui/tokens";
 
 /** Dev-only component and token gallery. 404s in production builds. */
@@ -21,6 +22,9 @@ export default function DevUiPage() {
           </div>
         ))}
       </div>
+
+      <Heading level={2}>Liquid Glass</Heading>
+      <GlassSwatches />
 
       <Heading level={2}>Typography</Heading>
       <Heading level={1}>Heading 1</Heading>

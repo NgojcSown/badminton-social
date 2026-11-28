@@ -28,6 +28,7 @@ export const NAMESPACES = [
   "ratings",
   "booking",
   "manage",
+  "display",
 ] as const;
 export const DEFAULT_NS = "common";
 

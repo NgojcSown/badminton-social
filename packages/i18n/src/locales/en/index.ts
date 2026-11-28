@@ -4,6 +4,7 @@ import { chat } from "./chat";
 import { clubs } from "./clubs";
 import { common } from "./common";
 import { courts } from "./courts";
+import { display } from "./display";
 import { errors } from "./errors";
 import { feed } from "./feed";
 import { manage } from "./manage";
@@ -32,4 +33,5 @@ export const en = {
   ratings,
   booking,
   manage,
+  display,
 };
