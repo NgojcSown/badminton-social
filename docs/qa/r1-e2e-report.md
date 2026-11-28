@@ -88,6 +88,8 @@ $ docker exec supabase_db_badminton-social psql -U postgres -tAc "select count(*
 79      # before and after "Mark all as read" on mobile (D8)
 ```
 
+**Port note:** the production-build check for D2 was served with `next start -p 3100` from a scratch clone. 3100 is the Paperclip control-plane port, so that server must not be used; it was stopped at the end of the run (no listener of mine remains, only Paperclip on 3100). Re-run it on another port, e.g. `PORT=3200 pnpm --filter web start --hostname 127.0.0.1`. Evidence files `web/prod-messages.png` and `web/prod-notifications.png` come from that run.
+
 Metro log lines quoted in the defects come from `pnpm dev` output of the fresh clone.
 
 ## 4. Defects
@@ -120,7 +122,7 @@ Severity: blocker = a main flow cannot be completed; major = main flow degraded 
 
 ### D2 – blocker – web inbox and notifications page crash
 
-- **Repro:** sign in as `player1@test.local`, click Messages (`/messages`) or open `/notifications`. Same on `pnpm dev` and on a production build (`next build` + `next start`, port 3100).
+- **Repro:** sign in as `player1@test.local`, click Messages (`/messages`) or open `/notifications`. Same on `pnpm dev` and on a production build (`next build` + `next start`, scratch clone, port 3100 then; use 3200 on re-run).
 - **Expected:** conversation list / notification list.
 - **Actual:** page throws `cannot add 'postgres_changes' callbacks for realtime:inbox:<userId> after 'subscribe()'` (and `realtime:notifications:<userId>`); in dev a Next error overlay, `conversation-list` / `notification-list` never render. Opening a thread by URL (`/messages/<id>`) works.
 - **Likely cause:** the header badges (`MessageBadge`, `NotificationBadge`) already subscribe to the same channel names (`inbox:${userId}`, `notifications:${userId}`, `packages/core/src/chat.ts:227`, `safety.ts:49`) as the page components (`ChatInbox`, `NotificationInbox`). supabase-js returns the existing subscribed channel and `.on()` after `subscribe()` throws.
