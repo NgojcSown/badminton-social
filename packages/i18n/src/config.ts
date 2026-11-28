@@ -19,6 +19,7 @@ export const NAMESPACES = [
   "safety",
   "courts",
   "player",
+  "feed",
 ] as const;
 export const DEFAULT_NS = "common";
 
