@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { Button, TextInput } from "@bsn/ui/web";
 import { authErrorKey, fetchProfileLocale, fieldErrors, signInSchema } from "@bsn/core";
 import { LOCALE_COOKIE } from "@bsn/i18n";
 import { safeNext } from "../../lib/auth-paths";
 import { getBrowserClient } from "../../lib/supabase/browser";
 import { FormMessage, linkClass } from "./AuthCard";
+import { useFocusFirstInvalid } from "../../lib/focus-invalid";
 import { useAuthI18n } from "./useAuthI18n";
 
 const ONE_YEAR = 60 * 60 * 24 * 365;
@@ -23,6 +24,8 @@ export function SignInForm({ next, initialError }: { next?: string; initialError
     initialError === "confirm" ? t("confirmFailed") : null,
   );
   const [busy, setBusy] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
+  useFocusFirstInvalid(formRef, errors, formError);
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -46,12 +49,13 @@ export function SignInForm({ next, initialError }: { next?: string; initialError
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4" data-testid="sign-in-form">
-      {formError ? (
-        <FormMessage kind="error" testID="form-error">
-          {formError}
-        </FormMessage>
-      ) : null}
+    <form
+      ref={formRef}
+      onSubmit={onSubmit}
+      noValidate
+      className="flex flex-col gap-4"
+      data-testid="sign-in-form"
+    >
       <TextInput
         testID="email"
         label={t("email")}
@@ -70,6 +74,13 @@ export function SignInForm({ next, initialError }: { next?: string; initialError
         autoComplete="current-password"
         error={errors.password ? validation(errors.password) : undefined}
       />
+      <div data-testid="form-error-slot">
+        {formError ? (
+          <FormMessage kind="error" testID="form-error">
+            {formError}
+          </FormMessage>
+        ) : null}
+      </div>
       <Button submit loading={busy} loadingLabel={t("signIn")} testID="submit">
         {t("signIn")}
       </Button>

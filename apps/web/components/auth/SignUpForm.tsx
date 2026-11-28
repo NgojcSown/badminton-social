@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { Button, TextInput } from "@bsn/ui/web";
 import { authErrorKey, fieldErrors, signUpSchema } from "@bsn/core";
 import { LOCALES, isLocale, type Locale } from "@bsn/i18n";
 import { getBrowserClient } from "../../lib/supabase/browser";
 import { FormMessage, linkClass } from "./AuthCard";
+import { useFocusFirstInvalid } from "../../lib/focus-invalid";
 import { useAuthI18n } from "./useAuthI18n";
 
 export function SignUpForm() {
@@ -19,6 +20,8 @@ export function SignUpForm() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
+  useFocusFirstInvalid(formRef, errors, formError);
   const [sentTo, setSentTo] = useState<string | null>(null);
   const [resent, setResent] = useState(false);
 
@@ -72,12 +75,13 @@ export function SignUpForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4" data-testid="sign-up-form">
-      {formError ? (
-        <FormMessage kind="error" testID="form-error">
-          {formError}
-        </FormMessage>
-      ) : null}
+    <form
+      ref={formRef}
+      onSubmit={onSubmit}
+      noValidate
+      className="flex flex-col gap-4"
+      data-testid="sign-up-form"
+    >
       <TextInput
         testID="display-name"
         label={t("displayName")}
@@ -119,6 +123,13 @@ export function SignUpForm() {
           ))}
         </select>
       </label>
+      <div data-testid="form-error-slot">
+        {formError ? (
+          <FormMessage kind="error" testID="form-error">
+            {formError}
+          </FormMessage>
+        ) : null}
+      </div>
       <Button submit loading={busy} loadingLabel={t("signUp")} testID="submit">
         {t("signUp")}
       </Button>

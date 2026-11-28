@@ -87,7 +87,7 @@ export function TextInput({
         className={`min-h-touch rounded-md border bg-background px-3 text-body text-foreground placeholder:text-muted disabled:opacity-50 ${error ? "border-danger" : "border-control"}`}
       />
       {error ? (
-        <p id={errorId} role="alert" className="text-caption text-danger">
+        <p id={errorId} role="alert" className="text-[14px] leading-5 text-danger">
           {error}
         </p>
       ) : null}

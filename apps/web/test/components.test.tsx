@@ -66,6 +66,7 @@ describe("TextInput", () => {
     expect(screen.getByRole("alert")).toHaveTextContent("Invalid email");
     expect(input).toHaveAttribute("aria-invalid", "true");
     expect(input).toHaveAccessibleDescription("Invalid email");
+    expect(screen.getByRole("alert").className).toContain("text-[14px]");
   });
 
   it("has no alert without error and reports changes", () => {

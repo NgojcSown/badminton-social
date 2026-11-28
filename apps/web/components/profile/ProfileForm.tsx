@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Button, Heading, TextInput } from "@bsn/ui/web";
 import {
   BIO_MAX,
@@ -15,6 +15,7 @@ import {
 } from "@bsn/core";
 import { useTranslation } from "@bsn/i18n";
 import { getBrowserClient } from "../../lib/supabase/browser";
+import { useFocusFirstInvalid } from "../../lib/focus-invalid";
 import { AvatarUploader } from "./AvatarUploader";
 
 const selectClass =
@@ -48,6 +49,8 @@ export function ProfileForm({
   const [invalid, setInvalid] = useState<string[]>([]);
   const [status, setStatus] = useState<"idle" | "saved" | "failed">("idle");
   const [busy, setBusy] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
+  useFocusFirstInvalid(formRef, invalid);
 
   const provinces = [...new Map(regions.map((r) => [r.province_code, r])).values()];
   const selected = regions.find((r) => r.district_code === district);
@@ -87,6 +90,7 @@ export function ProfileForm({
 
   return (
     <form
+      ref={formRef}
       className="flex min-w-0 max-w-xl flex-col gap-4"
       noValidate
       onSubmit={(e) => {
@@ -111,6 +115,7 @@ export function ProfileForm({
           value={level}
           onChange={(e) => setLevel(e.target.value)}
           aria-invalid={invalid.includes("skill_level") ? true : undefined}
+          aria-describedby={invalid.includes("skill_level") ? "profile-level-error" : undefined}
           data-testid="profile-level"
           className={selectClass}
         >
@@ -123,7 +128,7 @@ export function ProfileForm({
         </select>
         <span className="text-caption font-normal text-muted">{t("levelHint")}</span>
         {required("skill_level") ? (
-          <span role="alert" className="text-caption text-danger">
+          <span id="profile-level-error" role="alert" className="text-[14px] leading-5 text-danger">
             {required("skill_level")}
           </span>
         ) : null}
@@ -134,6 +139,9 @@ export function ProfileForm({
           value={district}
           onChange={(e) => setDistrict(e.target.value)}
           aria-invalid={invalid.includes("district_code") ? true : undefined}
+          aria-describedby={
+            invalid.includes("district_code") ? "profile-district-error" : undefined
+          }
           data-testid="profile-district"
           className={selectClass}
         >
@@ -152,7 +160,11 @@ export function ProfileForm({
         </select>
         <span className="text-caption font-normal text-muted">{t("locationNote")}</span>
         {required("district_code") ? (
-          <span role="alert" className="text-caption text-danger">
+          <span
+            id="profile-district-error"
+            role="alert"
+            className="text-[14px] leading-5 text-danger"
+          >
             {required("district_code")}
           </span>
         ) : null}

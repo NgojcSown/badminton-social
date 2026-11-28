@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { Button, TextInput } from "@bsn/ui/web";
 import { authErrorKey, fieldErrors, forgotPasswordSchema } from "@bsn/core";
 import { getBrowserClient } from "../../lib/supabase/browser";
 import { FormMessage, linkClass } from "./AuthCard";
+import { useFocusFirstInvalid } from "../../lib/focus-invalid";
 import { useAuthI18n } from "./useAuthI18n";
 
 export function ForgotPasswordForm() {
@@ -14,6 +15,8 @@ export function ForgotPasswordForm() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
+  useFocusFirstInvalid(formRef, errors, formError);
   const [sent, setSent] = useState(false);
 
   async function onSubmit(e: FormEvent) {
@@ -34,13 +37,14 @@ export function ForgotPasswordForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4" data-testid="forgot-form">
+    <form
+      ref={formRef}
+      onSubmit={onSubmit}
+      noValidate
+      className="flex flex-col gap-4"
+      data-testid="forgot-form"
+    >
       <p className="text-body text-muted">{t("forgotHint")}</p>
-      {formError ? (
-        <FormMessage kind="error" testID="form-error">
-          {formError}
-        </FormMessage>
-      ) : null}
       {sent ? (
         <FormMessage kind="success" testID="forgot-sent">
           {t("forgotSent")}
@@ -55,6 +59,13 @@ export function ForgotPasswordForm() {
         autoComplete="email"
         error={errors.email ? validation(errors.email) : undefined}
       />
+      <div data-testid="form-error-slot">
+        {formError ? (
+          <FormMessage kind="error" testID="form-error">
+            {formError}
+          </FormMessage>
+        ) : null}
+      </div>
       <Button submit loading={busy} loadingLabel={t("sendResetLink")} testID="submit">
         {t("sendResetLink")}
       </Button>

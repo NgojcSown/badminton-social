@@ -1,11 +1,12 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { Button, TextInput } from "@bsn/ui/web";
 import { authErrorKey, fieldErrors, resetPasswordSchema } from "@bsn/core";
 import { getBrowserClient } from "../../lib/supabase/browser";
 import { FormMessage } from "./AuthCard";
+import { useFocusFirstInvalid } from "../../lib/focus-invalid";
 import { useAuthI18n } from "./useAuthI18n";
 
 export function ResetPasswordForm() {
@@ -16,6 +17,8 @@ export function ResetPasswordForm() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
+  useFocusFirstInvalid(formRef, errors, formError);
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -34,12 +37,13 @@ export function ResetPasswordForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4" data-testid="reset-form">
-      {formError ? (
-        <FormMessage kind="error" testID="form-error">
-          {formError}
-        </FormMessage>
-      ) : null}
+    <form
+      ref={formRef}
+      onSubmit={onSubmit}
+      noValidate
+      className="flex flex-col gap-4"
+      data-testid="reset-form"
+    >
       <TextInput
         testID="password"
         label={t("newPassword")}
@@ -58,6 +62,13 @@ export function ResetPasswordForm() {
         autoComplete="new-password"
         error={errors.confirmPassword ? validation(errors.confirmPassword) : undefined}
       />
+      <div data-testid="form-error-slot">
+        {formError ? (
+          <FormMessage kind="error" testID="form-error">
+            {formError}
+          </FormMessage>
+        ) : null}
+      </div>
       <Button submit loading={busy} loadingLabel={t("resetSubmit")} testID="submit">
         {t("resetSubmit")}
       </Button>

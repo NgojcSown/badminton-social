@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Button, TextInput } from "@bsn/ui/web";
 import {
   DAYS,
@@ -15,6 +15,7 @@ import {
   type OpeningHours,
 } from "@bsn/core";
 import { useTranslation } from "@bsn/i18n";
+import { useFocusFirstInvalid } from "../../lib/focus-invalid";
 import { getBrowserClient } from "../../lib/supabase/browser";
 
 interface RegionRow {
@@ -49,6 +50,8 @@ export function CourtForm({ court, regions }: { court?: CourtRow; regions: Regio
   const [duplicates, setDuplicates] = useState<string[]>([]);
   const [failed, setFailed] = useState(false);
   const [busy, setBusy] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
+  useFocusFirstInvalid(formRef, errors);
 
   const provinces = [...new Map(regions.map((r) => [r.province_code, r])).values()];
   const selected = regions.find((r) => r.district_code === district);
@@ -98,6 +101,7 @@ export function CourtForm({ court, regions }: { court?: CourtRow; regions: Regio
 
   return (
     <form
+      ref={formRef}
       className="flex max-w-xl flex-col gap-3"
       onSubmit={(e) => {
         e.preventDefault();
@@ -126,6 +130,7 @@ export function CourtForm({ court, regions }: { court?: CourtRow; regions: Regio
           onChange={(e) => setDistrict(e.target.value)}
           data-testid="court-district"
           aria-invalid={errors.district_code ? true : undefined}
+          aria-describedby={errors.district_code ? "court-district-error" : undefined}
           className="min-h-touch rounded-md border border-control bg-background px-3 text-body"
         >
           <option value="" />
@@ -142,7 +147,11 @@ export function CourtForm({ court, regions }: { court?: CourtRow; regions: Regio
           ))}
         </select>
         {err("district_code") ? (
-          <span role="alert" className="text-caption text-danger">
+          <span
+            id="court-district-error"
+            role="alert"
+            className="text-[14px] leading-5 text-danger"
+          >
             {err("district_code")}
           </span>
         ) : null}

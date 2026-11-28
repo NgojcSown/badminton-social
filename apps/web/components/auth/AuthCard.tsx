@@ -23,6 +23,8 @@ export function FormMessage({
     <p
       role={kind === "error" ? "alert" : "status"}
       data-testid={testID}
+      data-form-alert={kind === "error" ? "" : undefined}
+      tabIndex={kind === "error" ? -1 : undefined}
       className={`rounded-md border px-3 py-2 text-body ${kind === "error" ? "border-danger text-danger" : "border-border text-foreground"}`}
     >
       {children}

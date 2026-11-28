@@ -71,4 +71,25 @@ describe("SignInForm", () => {
     await userEvent.click(screen.getByRole("button", { name: "Sign in" }));
     await waitFor(() => expect(replace).toHaveBeenCalledWith("/courts"));
   });
+
+  it("focuses the first invalid field and describes it with its error", async () => {
+    renderForm("en");
+    await userEvent.click(screen.getByRole("button", { name: "Sign in" }));
+    const email = await screen.findByLabelText("Email");
+    expect(email).toHaveAttribute("aria-invalid", "true");
+    expect(email).toHaveAccessibleDescription("Please enter your email.");
+    expect(email).toHaveFocus();
+  });
+
+  it("moves focus to the alert on a wrong password, below the fields", async () => {
+    signInWithPassword.mockResolvedValue({ error: { code: "invalid_credentials", status: 400 } });
+    renderForm("en");
+    await userEvent.type(screen.getByLabelText("Email"), "a@test.local");
+    await userEvent.type(screen.getByLabelText("Password"), "wrong-password");
+    await userEvent.click(screen.getByRole("button", { name: "Sign in" }));
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveFocus();
+    const email = screen.getByLabelText("Email");
+    expect(email.compareDocumentPosition(alert) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
 });
