@@ -1,0 +1,8 @@
+profiles seeded: 10038
+wide radius (50 km)                rows=20   p50=   25.9 ms  p95=   41.6 ms  max=   89.9 ms
+match my slots                     rows=20   p50=    8.8 ms  p95=   11.4 ms  max=   19.6 ms
+weekday 2 evening window           rows=20   p50=    5.7 ms  p95=    6.5 ms  max=    9.1 ms
+page 3 (offset 40)                 rows=20   p50=    5.3 ms  p95=    5.6 ms  max=    8.1 ms
+level 3-5 + doubles                rows=20   p50=    3.2 ms  p95=    4.1 ms  max=    5.6 ms
+default (10 km, nearest first)     rows=20   p50=    1.4 ms  p95=    1.9 ms  max=    2.6 ms
+WORST p95: 41.6 ms (target < 300)

@@ -19,6 +19,7 @@
     "db:types": "node scripts/db-types.mjs",
     "db:types:check": "node scripts/db-types.mjs --check",
     "db:test": "supabase test db",
+    "db:bench:partners": "node scripts/bench-partners.mjs",
     "verify": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build",
     "verify:db": "pnpm db:reset && pnpm db:test && pnpm db:types:check",
     "lint:ci": "docker run --rm -v \"$PWD:/repo\" -w /repo rhysd/actionlint:1.7.7 -color",
