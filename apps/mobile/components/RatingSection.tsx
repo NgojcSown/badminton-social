@@ -20,6 +20,19 @@ import { chartBars, formatDelta, matchesLeft } from "../lib/ratings-format";
 
 type T = (key: string, opts?: Record<string, unknown>) => string;
 
+function chartSummary(tt: T, d: RatingDiscipline, points: RatingPoint[]): string {
+  if (points.length < 2) return "";
+  const from = points[0]!.rating;
+  const to = points[points.length - 1]!.rating;
+  return tt("chartSummary", {
+    discipline: tt(d),
+    from,
+    to,
+    delta: formatDelta(to - from),
+    count: points.length,
+  });
+}
+
 function Chart({ points, label }: { points: RatingPoint[]; label: string }) {
   if (points.length < 2) return null;
   const bars = chartBars(points.map((p) => p.rating));
@@ -138,6 +151,9 @@ export function RatingSection({
                     {tt("cityRank", { city: cityName, rank: s.city_rank, total: s.city_total })}
                   </Text>
                 ) : null}
+                <Text className="text-caption text-muted" testID={`chart-summary-${d}`}>
+                  {chartSummary(tt, d, data.history[d] ?? [])}
+                </Text>
                 <Chart points={data.history[d] ?? []} label={tt("chart", { discipline: tt(d) })} />
               </View>
             );
@@ -152,16 +168,21 @@ export function RatingSection({
               {data.recent.map((m) => (
                 <View key={m.match_id + m.discipline} className="gap-0.5" testID="recent-match">
                   <View className="flex-row flex-wrap items-center gap-2">
-                    <Text
-                      className={`text-body font-bold ${m.won ? "text-success" : "text-danger"}`}
+                    <View
+                      className={`min-w-[28px] items-center rounded-full px-2 py-0.5 ${m.won ? "bg-success" : "bg-danger"}`}
+                      testID="match-result"
                     >
-                      {m.won ? t("won") : t("lost")}
-                    </Text>
+                      <Text className="text-caption font-bold text-primary-foreground">
+                        {m.won ? "✓ " : "✗ "}
+                        {m.won ? t("won") : t("lost")}
+                      </Text>
+                    </View>
                     <Text className="text-body text-foreground">
                       {tt(m.discipline)} · {m.score}
                     </Text>
-                    <Text className="text-caption text-muted">{formatDelta(m.delta)}</Text>
-                    <Text className="text-caption text-muted">{when(m.played_at)}</Text>
+                    <Text className="text-caption text-muted">
+                      {formatDelta(m.delta)} · {when(m.played_at)}
+                    </Text>
                   </View>
                   <Text className="text-caption text-muted">
                     {m.partner_name ? `${tt("with", { name: m.partner_name })} ` : ""}

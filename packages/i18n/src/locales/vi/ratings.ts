@@ -33,5 +33,6 @@ export const ratings = {
   with: "cùng {{name}}",
   against: "gặp {{names}}",
   chart: "Biểu đồ điểm {{discipline}}",
+  chartSummary: "{{discipline}}: {{from}} → {{to}} ({{delta}}) sau {{count}} trận",
   viewLeaderboard: "Xem bảng xếp hạng",
 } as const;

@@ -36,5 +36,6 @@ export const ratings: Widen<typeof vi> = {
   with: "with {{name}}",
   against: "vs {{names}}",
   chart: "{{discipline}} rating chart",
+  chartSummary: "{{discipline}}: {{from}} → {{to}} ({{delta}}) over {{count}} matches",
   viewLeaderboard: "View leaderboard",
 };

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { ScrollView, Text, View } from "react-native";
+import { Alert, Pressable, ScrollView, Text, View } from "react-native";
 import { Image } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { Avatar, Button, EmptyState, Heading } from "@bsn/ui/native";
@@ -78,6 +78,38 @@ export default function PlayerScreen() {
     else setMessage(t("followFailed"));
   }
 
+  function openMenu(viewer: string, target: string) {
+    Alert.alert(t("moreActions"), undefined, [
+      {
+        text: t("report"),
+        onPress: () =>
+          void reportContent(supabase, {
+            reporterId: viewer,
+            targetType: "user",
+            targetId: target,
+            reason: "inappropriate",
+          }).then((ok) => setMessage(ok ? t("reported") : t("followFailed"))),
+      },
+      {
+        text: t("block"),
+        style: "destructive",
+        onPress: () =>
+          Alert.alert(t("blockConfirmTitle"), t("blockConfirmBody"), [
+            { text: t("cancelAction"), style: "cancel" },
+            {
+              text: t("block"),
+              style: "destructive",
+              onPress: () =>
+                void blockUser(supabase, viewer, target).then((ok) =>
+                  ok ? router.back() : setMessage(t("followFailed")),
+                ),
+            },
+          ]),
+      },
+      { text: t("cancelAction"), style: "cancel" },
+    ]);
+  }
+
   return (
     <ScrollView className="flex-1 bg-background" contentContainerClassName="gap-3 p-4">
       <View className="flex-row items-center gap-4">
@@ -97,24 +129,12 @@ export default function PlayerScreen() {
           </Text>
         </View>
       </View>
-      {details.length > 0 ? (
-        <Text className="text-body text-foreground">{details.join(" · ")}</Text>
-      ) : null}
-      {profile.skill_level != null ? (
-        <Text className="text-caption text-muted">
-          {t(`levels.${profile.skill_level}` as never)}
-        </Text>
-      ) : null}
-      <Text className="text-body text-foreground">{profile.bio || t("noBio")}</Text>
-      <Text className="text-caption text-muted" testID="profile-counts">
-        {`${profile.follower_count} ${t("followers")} · ${profile.following_count} ${t("following")}`}
-      </Text>
       {profile.is_self ? (
         <Button variant="secondary" onPress={() => router.push("/profile")}>
           {t("edit")}
         </Button>
       ) : viewerId ? (
-        <View className="gap-2">
+        <View className="flex-row items-center gap-2">
           <Button
             variant={profile.is_following ? "secondary" : "primary"}
             onPress={() => void toggleFollow()}
@@ -135,33 +155,29 @@ export default function PlayerScreen() {
           >
             {tChat("message")}
           </Button>
-          <Button
-            variant="ghost"
-            testID="report-user"
-            onPress={() =>
-              void reportContent(supabase, {
-                reporterId: viewerId,
-                targetType: "user",
-                targetId: profile.id!,
-                reason: "inappropriate",
-              }).then((ok) => setMessage(ok ? t("reported") : t("followFailed")))
-            }
+          <Pressable
+            testID="player-menu"
+            accessibilityRole="button"
+            accessibilityLabel={t("moreActions")}
+            onPress={() => openMenu(viewerId, profile.id!)}
+            className="min-h-touch min-w-touch items-center justify-center"
           >
-            {t("report")}
-          </Button>
-          <Button
-            variant="ghost"
-            testID="block-user"
-            onPress={() =>
-              void blockUser(supabase, viewerId, profile.id!).then((ok) =>
-                ok ? router.back() : setMessage(t("followFailed")),
-              )
-            }
-          >
-            {t("block")}
-          </Button>
+            <Text className="text-heading font-bold text-foreground">⋯</Text>
+          </Pressable>
         </View>
       ) : null}
+      {details.length > 0 ? (
+        <Text className="text-body text-foreground">{details.join(" · ")}</Text>
+      ) : null}
+      {profile.skill_level != null ? (
+        <Text className="text-caption text-muted">
+          {t(`levels.${profile.skill_level}` as never)}
+        </Text>
+      ) : null}
+      <Text className="text-body text-foreground">{profile.bio || t("noBio")}</Text>
+      <Text className="text-caption text-muted" testID="profile-counts">
+        {`${profile.follower_count} ${t("followers")} · ${profile.following_count} ${t("following")}`}
+      </Text>
       <RatingSection userId={profile.id!} provinceCode={profile.province_code} />
       {message ? <Text className="text-body text-muted">{message}</Text> : null}
     </ScrollView>
