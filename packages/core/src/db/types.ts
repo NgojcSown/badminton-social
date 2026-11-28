@@ -49,6 +49,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"courts": {
+                  Row: {
+                    "address": string,"court_count": number,"created_at": string,"created_by": string | null,"district_code": string,"id": string,"is_sample": boolean,"lat": number,"lng": number,"location": unknown,"name": string,"opening_hours": NonNullable<Json>,"phone": string | null,"photos": (string)[],"price_max_vnd": number | null,"price_min_vnd": number | null,"province_code": string,"status": string,"updated_at": string,"zalo": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "address": string,"court_count"?: number,"created_at"?: string,"created_by"?: string | null,"district_code": string,"id"?: string,"is_sample"?: boolean,"lat": number,"lng": number,"location"?: never,"name": string,"opening_hours"?: NonNullable<Json>,"phone"?: string | null,"photos"?: (string)[],"price_max_vnd"?: number | null,"price_min_vnd"?: number | null,"province_code": string,"status"?: string,"updated_at"?: string,"zalo"?: string | null
+                  }
+                  Update: {
+                    "address"?: string,"court_count"?: number,"created_at"?: string,"created_by"?: string | null,"district_code"?: string,"id"?: string,"is_sample"?: boolean,"lat"?: number,"lng"?: number,"location"?: never,"name"?: string,"opening_hours"?: NonNullable<Json>,"phone"?: string | null,"photos"?: (string)[],"price_max_vnd"?: number | null,"price_min_vnd"?: number | null,"province_code"?: string,"status"?: string,"updated_at"?: string,"zalo"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "courts_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "courts_province_code_district_code_fkey"
+      columns: ["province_code","district_code"]
+isOneToOne: false
+      referencedRelation: "regions"
+      referencedColumns: ["province_code","district_code"]
+    }
+                  ]
                 },"moderated_content": {
                   Row: {
                     "created_at": string,"status": string,"target_id": string,"target_type": string
@@ -209,6 +235,38 @@ isOneToOne: false
           Functions: {
             "create_notification":
 { Args: { "p_actor_id"?: string,"p_data"?: Json,"p_type": string,"p_user_id": string }; Returns: string
+                           },
+"find_duplicate_courts":
+{ Args: { "except_id"?: string,"p_lat": number,"p_lng": number,"p_name": string }; Returns: {
+              "address": string,
+"court_count": number,
+"created_at": string,
+"created_by": string | null,
+"district_code": string,
+"id": string,
+"is_sample": boolean,
+"lat": number,
+"lng": number,
+"location": unknown,
+"name": string,
+"opening_hours": NonNullable<Json>,
+"phone": string | null,
+"photos": (string)[],
+"price_max_vnd": number | null,
+"price_min_vnd": number | null,
+"province_code": string,
+"status": string,
+"updated_at": string,
+"zalo": string | null
+            }[]
+                          SetofOptions: {
+        from: "*"
+        to: "courts"
+        isOneToOne: false
+        isSetofReturn: true
+      } },
+"is_admin":
+{ Args: Record<PropertyKey, never>; Returns: boolean
                            },
 "is_blocked_between":
 { Args: { "a": string,"b": string }; Returns: boolean

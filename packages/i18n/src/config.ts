@@ -11,7 +11,7 @@ export const LOCALE_COOKIE = "bsn_locale";
 export const LOCALE_STORAGE_KEY = "bsn_locale";
 export const TIME_ZONE = "Asia/Ho_Chi_Minh";
 
-export const NAMESPACES = ["common", "auth", "nav", "errors", "safety"] as const;
+export const NAMESPACES = ["common", "auth", "nav", "errors", "safety", "courts"] as const;
 export const DEFAULT_NS = "common";
 
 export const resources = { vi, en } as const;
