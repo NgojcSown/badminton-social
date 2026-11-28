@@ -1,0 +1,11 @@
+[WebServer] $ next build
+[WebServer] $ next start --hostname 127.0.0.1 --port 3200
+
+Running 4 tests using 1 worker
+
+  ✓  1 e2e/court-discovery.e2e.ts:7:1 › map shows seeded courts as markers with no API key, and filters narrow the list (3.7s)
+  ✓  2 e2e/court-discovery.e2e.ts:37:1 › court page has Call/Zalo links and a rating summary; one review per user, editable, reportable (2.6s)
+  ✓  3 e2e/court-discovery.e2e.ts:75:1 › a seeded review can be reported by another user (3.2s)
+  ✓  4 e2e/court-discovery.e2e.ts:95:1 › suggest a court: admin-only queue, approval creates a draft court (5.1s)
+
+  4 passed (19.3s)

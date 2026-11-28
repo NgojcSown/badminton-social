@@ -1,6 +1,6 @@
 # R1 end-to-end QC report – ITA-32
 
-**Verdict (after re-run, ITA-49, 2026-11-28): FAIL** — all blockers D1–D7 are fixed, but one **major** is open (R-1, review reports rejected, found by ITA-58 and reproduced again here). See section 0. Original ITA-32 verdict was FAIL (D1–D11); no product code was changed by QC.
+**Verdict (after re-run 2, ITA-49, 2026-11-28): PASS (conditional on CTO approval)** — D1–D7 fixed and R-1 fixed (see section 0.6). Earlier re-run verdict was FAIL because of R-1. See section 0. Original ITA-32 verdict was FAIL (D1–D11); no product code was changed by QC.
 **Commit tested:** `f7d4db9` (ITA-31), fresh clone, README Quickstart only (`docs/qa/r1-e2e-quickstart-transcript.md`)
 **Date:** 2026-11-28
 **Test plan:** `docs/qa/m1-test-plan.md`, `docs/qa/regression-checklist.md`, evidence template `docs/qa/evidence-template.md`
@@ -69,7 +69,7 @@ Note: the first `f5.mjs vi` run on a dirty DB failed `confirm-match` with a Play
 | R-1     | **major**       | Reporting a review fails (web and mobile): "Không gửi được báo cáo.", `POST /rest/v1/reports 400`, 0 report rows of type `review`. Raised by ITA-58 (`docs/qa/r1-retro-review.md`), still failing on today's build. | `pnpm db:reset`; player1 -> Courts -> open court with other users' reviews -> "Báo cáo" on a review. `court-discovery.e2e.ts:75`. |
 | D9, D11 | minor, deferred | see 0.1                                                                                                                                                                                                             |                                                                                                                                   |
 
-**Verdict: FAIL** — D1–D7 fixed and all owner flows pass except reporting a court review (R-1, major, courts + reviews flow). PASS requires R-1 fixed and the typed mobile steps in 0.4 confirmed. Open minors: D9, D11, and the O-1 Expo Go crash observed by ITA-58.
+**Verdict (superseded by 0.6): FAIL at first re-run** — R-1 was open. Open minors: D9, D11, and the O-1 Expo Go crash observed by ITA-58.
 
 ## 1. Environment (original ITA-32 run)
 
@@ -271,3 +271,17 @@ Severity: blocker = a main flow cannot be completed; major = main flow degraded 
 ## 7. Notes for CTO approval
 
 Web is in good shape except D2, which hides two main screens. Mobile is not usable for a new user today (D1, D3, D4, D5). Suggested fix order: D2, D1, D4 (+ D5), D3, D6, D7, then minor items. Re-run `docs/qa/r1-e2e-scripts/` after fixes; the scripts are QA code only and are not part of the product.
+
+
+## 0.6 Re-run 2: R-1 rows (ITA-49, 2026-11-28, after ITA-74/ITA-75)
+
+Cause of R-1: the ITA-67 migration `20261128001400_reports_review_target.sql` already fixed it; the earlier 400 came from a local DB without that migration. DB confirmed on migrations up to `20261128001600` (constraint allows `review`).
+
+| Row | Web | Mobile | Evidence |
+| --- | --- | --- | --- |
+| 7d report a review | **PASS**: `court-discovery.e2e.ts` 4/4 on production build port 3200, incl. `:75` and admin queue `:95` | **PASS at API level, UI not driven**: mobile `court/[id].tsx` calls shared `reportContent` with `targetType:"review"`, `reason:"inappropriate"`; identical REST payload as player1 returns 201 and creates an open `review` report row | `evidence/r1-rerun/r1-court-discovery-rerun.txt`, `evidence/r1-rerun/r1-review-report-api.txt` |
+| Moderation queue shows review report | PASS (`court-discovery.e2e.ts` admin check) | n/a | same |
+
+Limits: mobile review-report button was not tapped in the simulator this session (the report is accepted at the REST layer with the exact mobile payload). Typed mobile flows (sign-up, chat text, post+photo, mobile reset) remain on ITA-58 evidence plus board runs, as agreed by the board. `tournaments.e2e.ts:40` is R2 (ITA-35).
+
+**R-1: Fixed.** No blocker or major is open. Open minors: D9, D11, O-1 (Expo Go crash seen by ITA-58).

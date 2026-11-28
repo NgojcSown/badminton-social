@@ -1,0 +1,9 @@
+
+ RUN  v5.1.2 /Users/ominext/Documents/AI_Repo/IT_Apartment/badminton-social/packages/core
+
+
+ Test Files  1 skipped (1)
+      Tests  3 skipped (3)
+   Start at  17:59:20
+   Duration  142ms (import 85%, transform 10%, worker 5%)
+
