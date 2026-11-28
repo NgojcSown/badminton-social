@@ -17,6 +17,8 @@ for (const lang of ["vi", "en"]) {
     await p.getByTestId("password").fill("Password123!");
     await p.getByTestId("submit").click({ force: true });
     await p.waitForURL(/\/feed$/);
+    // Sign-in applies the profile language (vi); set the wanted one again before opening the map.
+    await c.addCookies([{ name: "bsn_locale", value: lang, url: base }]);
     await p.goto(base + "/courts");
     await p.waitForLoadState("networkidle");
     await p.getByTestId("view-map").click();
