@@ -55,7 +55,7 @@ Password for every account: `Password123!`. All are pre-confirmed and onboarded.
 5. **Clubs and sessions** — 6 clubs (3 per city). Join/leave a session, fill a full one to hit the waitlist (`Đánh đôi tối thứ 5` is full with 2 waiting), see the cost split, record a match result and confirm it from another account (`Doubles night (played)` has one confirmed and one pending result).
 6. **Chat** — player1 ↔ player3 (text + image, unread badge), player1 ↔ seed7; send, read state, block/report from the chat.
 7. **Notifications** — bell/inbox for player1 (unread and read items, realtime when another account acts).
-8. **Moderation and safety** — as admin: work the queue; as player4: see the block of player5 in settings; delete-account lives in settings.
+8. **Moderation and safety** — as admin: work the queue; as player4: open the chat with player5 and see the block state on the chat `block-toggle` (there is no blocked-users list in settings); delete-account lives in settings.
 
 ### What to try (R2: tournaments)
 
