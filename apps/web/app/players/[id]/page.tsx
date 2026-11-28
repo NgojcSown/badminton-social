@@ -44,6 +44,16 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
             (t as never as (k: string, o?: unknown) => string)(`player:${k}`, o)) as never
         }
         vi={locale === "vi"}
+        actions={
+          !profile.is_self && auth.user ? (
+            <ProfileActions
+              viewerId={auth.user.id}
+              targetId={profile.id}
+              targetName={profile.display_name}
+              following={!!profile.is_following}
+            />
+          ) : undefined
+        }
       />
       {auth.user ? (
         <RatingSection userId={profile.id} provinceCode={profile.province_code} />
@@ -52,13 +62,6 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         <Link href="/profile" className="text-body font-semibold text-primary">
           {t("player:edit")}
         </Link>
-      ) : auth.user ? (
-        <ProfileActions
-          viewerId={auth.user.id}
-          targetId={profile.id}
-          targetName={profile.display_name}
-          following={!!profile.is_following}
-        />
       ) : null}
     </Screen>
   );

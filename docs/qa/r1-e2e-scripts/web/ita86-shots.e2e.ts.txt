@@ -1,0 +1,28 @@
+import { test } from "@playwright/test";
+import { SEED_PASSWORD, open, signInAndWait } from "./helpers";
+
+for (const loc of ["vi", "en"] as const) {
+  test(`ita86 screenshots ${loc}`, async ({ browser }) => {
+    const ctx = await browser.newContext({ locale: loc === "vi" ? "vi-VN" : "en-US" });
+    const page = await ctx.newPage();
+    await signInAndWait(page, "player2@test.local", SEED_PASSWORD);
+    await ctx.addCookies([{ name: "bsn_locale", value: loc, url: "http://127.0.0.1:3250" }]);
+    await open(page, "/rankings");
+    const href = await page
+      .getByTestId("leaderboard-row")
+      .first()
+      .getByRole("link")
+      .first()
+      .getAttribute("href");
+    for (const w of [1280, 375]) {
+      await page.setViewportSize({ width: w, height: w === 375 ? 667 : 800 });
+      await open(page, href!);
+      await page.screenshot({ path: `../../docs/qa/evidence/ITA-86/player-${loc}-${w}-top.png` });
+      await page.screenshot({
+        path: `../../docs/qa/evidence/ITA-86/player-${loc}-${w}-full.png`,
+        fullPage: true,
+      });
+    }
+    await ctx.close();
+  });
+}

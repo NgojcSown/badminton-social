@@ -115,3 +115,25 @@ export async function fetchRatingHistory(
   if (error) throw error;
   return data ?? [];
 }
+
+/** "+12" / "-8" / "+0": explicit sign so a rating change reads at a glance. */
+export function formatDelta(delta: number): string {
+  return `${delta >= 0 ? "+" : ""}${delta}`;
+}
+
+export interface RatingTrend {
+  /** Rating after the last point. */
+  current: number;
+  peak: number;
+  /** Current minus the first point. */
+  delta: number;
+  count: number;
+}
+
+/** Numbers behind a chart's text summary; null with fewer than 2 points (oldest first). */
+export function ratingTrend(points: Pick<RatingPoint, "rating">[]): RatingTrend | null {
+  if (points.length < 2) return null;
+  const vals = points.map((p) => p.rating);
+  const current = vals[vals.length - 1]!;
+  return { current, peak: Math.max(...vals), delta: current - vals[0]!, count: vals.length };
+}

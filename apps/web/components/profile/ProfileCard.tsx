@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Avatar, Heading } from "@bsn/ui/web";
 import type { PlayerProfile, RegionRow } from "@bsn/core";
 
@@ -10,12 +11,15 @@ export function ProfileCard({
   avatarSrc,
   t,
   vi,
+  actions,
 }: {
   profile: PlayerProfile;
   region: RegionRow | undefined;
   avatarSrc: string | null;
   t: T;
   vi: boolean;
+  /** Primary actions (Follow, Message, ⋯) shown directly under the name. */
+  actions?: ReactNode;
 }) {
   const tt = t as (key: string, options?: Record<string, unknown>) => string;
   const name = profile.display_name ?? "";
@@ -51,6 +55,7 @@ export function ProfileCard({
           </p>
         </div>
       </div>
+      {actions}
       {detail.length > 0 ? (
         <p className="text-body" data-testid="profile-details">
           {detail.join(" · ")}

@@ -161,7 +161,10 @@ test("blocked users cannot view each other's profiles", async ({ browser }) => {
 
   await open(a, `/players/${idB}`);
   await expect(a.getByTestId("profile-card")).toBeVisible();
+  await a.getByTestId("profile-more").click({ force: true });
   await a.getByTestId("block-user").click({ force: true });
+  await expect(a.getByRole("alertdialog").or(a.getByRole("dialog"))).toBeVisible();
+  await expect(a).toHaveURL(new RegExp(`/players/${idB}$`));
   await a.getByTestId("confirm-action").click();
   await expect(a).toHaveURL(/\/feed$/);
 
@@ -220,4 +223,25 @@ test("avatar file control is a keyboard-reachable styled button", async ({ page 
   const chooser = page.waitForEvent("filechooser");
   await page.keyboard.press("Space");
   await chooser;
+});
+
+test("other-player profile: Follow and Message sit under the name at 375 px; Report/Block via keyboard menu", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  await signInAndWait(page, "player2@test.local", SEED_PASSWORD);
+  await open(page, `/players/${PLAYER1}`);
+  for (const id of ["follow-toggle", "message-user", "profile-more"]) {
+    const box = await page.getByTestId(id).boundingBox();
+    expect(box, id).not.toBeNull();
+    expect(box!.y + box!.height, `${id} within first viewport`).toBeLessThanOrEqual(667);
+  }
+  await expect(page.getByTestId("report-user")).toHaveCount(0);
+  await page.getByTestId("profile-more").focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByTestId("report-user")).toBeFocused();
+  await page.keyboard.press("ArrowDown");
+  await expect(page.getByTestId("block-user")).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(page.getByTestId("profile-more")).toBeFocused();
 });

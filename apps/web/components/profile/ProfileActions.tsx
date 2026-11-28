@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Button } from "@bsn/ui/web";
 import { blockUser, followUser, reportContent, startConversation, unfollowUser } from "@bsn/core";
 import { useTranslation } from "@bsn/i18n";
+import { Menu } from "../ui/Menu";
 import { ConfirmDialog } from "../ui/ConfirmDialog";
 import { getBrowserClient } from "../../lib/supabase/browser";
 
@@ -82,12 +83,26 @@ export function ProfileActions({
         <Button variant="secondary" onPress={() => void openChat()} testID="message-user">
           {tChat("message")}
         </Button>
-        <Button variant="ghost" onPress={() => void report()} testID="report-user">
-          {t("report")}
-        </Button>
-        <Button variant="ghost" onPress={() => setConfirmBlock(true)} testID="block-user">
-          {t("block")}
-        </Button>
+        <Menu
+          label={t("moreActions")}
+          testID="profile-more"
+          align="left"
+          items={[
+            {
+              key: "report",
+              label: t("report"),
+              onSelect: () => void report(),
+              testID: "report-user",
+            },
+            {
+              key: "block",
+              label: t("block"),
+              danger: true,
+              onSelect: () => setConfirmBlock(true),
+              testID: "block-user",
+            },
+          ]}
+        />
       </div>
       <ConfirmDialog
         open={confirmBlock}

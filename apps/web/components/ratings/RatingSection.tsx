@@ -8,6 +8,8 @@ import {
   fetchPlayerRating,
   fetchRatingHistory,
   fetchRecentRatedMatches,
+  formatDelta,
+  ratingTrend,
   type PlayerRatingSummary,
   type RatedMatchRow,
   type RatingDiscipline,
@@ -18,7 +20,15 @@ import { useTranslation } from "@bsn/i18n";
 import { getBrowserClient } from "../../lib/supabase/browser";
 import { cardClass, formatWhen } from "../clubs/shared";
 
-function Chart({ points, label }: { points: RatingPoint[]; label: string }) {
+function Chart({
+  points,
+  label,
+  summary,
+}: {
+  points: RatingPoint[];
+  label: string;
+  summary: string;
+}) {
   if (points.length < 2) return null;
   const vals = points.map((p) => p.rating);
   const lo = Math.min(...vals);
@@ -30,15 +40,21 @@ function Chart({ points, label }: { points: RatingPoint[]; label: string }) {
     .map((p, i) => `${(i / (points.length - 1)) * W},${H - ((p.rating - lo) / span) * (H - 6) - 3}`)
     .join(" ");
   return (
-    <svg
-      role="img"
-      aria-label={label}
-      viewBox={`0 0 ${W} ${H}`}
-      className="h-16 w-60 text-primary"
-      data-testid="rating-chart"
-    >
-      <polyline points={d} fill="none" stroke="currentColor" strokeWidth="2" />
-    </svg>
+    <div className="flex flex-col gap-1">
+      <svg
+        role="img"
+        aria-label={`${label}. ${summary}`}
+        viewBox={`0 0 ${W} ${H}`}
+        className="h-16 w-60 text-primary"
+        data-testid="rating-chart"
+      >
+        <title>{`${label}. ${summary}`}</title>
+        <polyline points={d} fill="none" stroke="currentColor" strokeWidth="2" />
+      </svg>
+      <p className="text-body text-muted" data-testid="rating-chart-summary">
+        {summary}
+      </p>
+    </div>
   );
 }
 
@@ -80,6 +96,18 @@ export function RatingSection({
   }, [userId]);
 
   if (summary === null) return null;
+  const chartSummary = (d: RatingDiscipline): string => {
+    const tr = ratingTrend(history[d] ?? []);
+    return tr
+      ? t("chartSummaryPeak", {
+          discipline: t(d),
+          current: tr.current,
+          peak: tr.peak,
+          delta: formatDelta(tr.delta),
+          count: tr.count,
+        })
+      : "";
+  };
   const city = RATING_CITIES.find((c) => c.code === provinceCode);
   const cityName = city ? t(`city${city.key}` as "cityHN") : "";
   return (
@@ -113,7 +141,11 @@ export function RatingSection({
                 {t("cityRank", { city: cityName, rank: s.city_rank, total: s.city_total })}
               </p>
             ) : null}
-            <Chart points={history[d] ?? []} label={t("chart", { discipline: t(d) })} />
+            <Chart
+              points={history[d] ?? []}
+              label={t("chart", { discipline: t(d) })}
+              summary={chartSummary(d)}
+            />
           </div>
         );
       })}
@@ -121,27 +153,37 @@ export function RatingSection({
       {recent.length === 0 ? (
         <Text>{t("noRecent")}</Text>
       ) : (
-        <ul className="flex flex-col gap-1" data-testid="recent-matches">
+        <ul className="flex flex-col divide-y divide-border" data-testid="recent-matches">
           {recent.map((m) => (
             <li
               key={m.match_id + m.discipline}
-              className="flex flex-wrap items-center gap-2 text-body"
+              className="flex items-center gap-3 py-2"
+              data-testid="recent-match"
+              data-result={m.won ? "won" : "lost"}
             >
-              <span className={m.won ? "font-bold text-success" : "font-bold text-danger"}>
+              <span
+                className={`inline-flex min-w-16 shrink-0 items-center justify-center gap-1 rounded-full px-2 py-0.5 text-body font-bold ${m.won ? "bg-success text-success-foreground" : "bg-danger text-danger-foreground"}`}
+                data-testid="match-result"
+              >
+                <span aria-hidden="true">{m.won ? "✓" : "✕"}</span>
                 {m.won ? t("won") : t("lost")}
               </span>
-              <span>{t(m.discipline as RatingDiscipline)}</span>
-              <span>{m.score}</span>
-              <span>
-                {m.partner_name ? `${t("with", { name: m.partner_name })} ` : ""}
-                {t("against", { names: m.opponent_names.join(" & ") })}
+              <span className="flex min-w-0 flex-1 flex-col">
+                <span className="truncate text-body">
+                  <span className="font-semibold">{m.score}</span>
+                  {" · "}
+                  {m.partner_name ? `${t("with", { name: m.partner_name })} ` : ""}
+                  {t("against", { names: m.opponent_names.join(" & ") })}
+                </span>
+                <span className="truncate text-caption text-muted">
+                  {t(m.discipline as RatingDiscipline)} · {formatWhen(m.played_at, i18n.language)}
+                </span>
               </span>
-              <span className="text-muted-foreground">
-                {m.delta >= 0 ? "+" : ""}
-                {m.delta}
-              </span>
-              <span className="text-muted-foreground">
-                {formatWhen(m.played_at, i18n.language)}
+              <span
+                className={`shrink-0 text-body font-bold tabular-nums ${m.delta >= 0 ? "text-success" : "text-danger"}`}
+                data-testid="match-delta"
+              >
+                {formatDelta(m.delta)}
               </span>
             </li>
           ))}
