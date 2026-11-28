@@ -84,6 +84,12 @@ test("a seeded review can be reported by another user", async ({ page }) => {
   await page.waitForLoadState("networkidle");
   await page.getByTestId("report-review").first().click();
   await expect(page.getByTestId("review-message")).toContainText("Đã gửi báo cáo");
+
+  // The report reaches the admin moderation queue.
+  await page.context().clearCookies();
+  await login(page, "admin@test.local");
+  await open(page, "/admin/reports");
+  await expect(page.getByTestId("report-item").first()).toBeVisible();
 });
 
 test("suggest a court: admin-only queue, approval creates a draft court", async ({ page }) => {
