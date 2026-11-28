@@ -86,7 +86,10 @@ export function PostCard({
           <Avatar name={name} />
         )}
         <div className="flex flex-col">
-          <Link href={`/players/${post.author_id}`} className="text-body font-semibold">
+          <Link
+            href={`/players/${post.author_id}`}
+            className="inline-flex min-h-touch items-center text-body font-semibold"
+          >
             {name}
           </Link>
           <span className="text-caption text-muted">
@@ -160,7 +163,7 @@ export function PostCard({
           aria-pressed={post.liked_by_me}
           onClick={() => void toggleLike()}
           data-testid="like-button"
-          className={`min-h-touch font-semibold ${post.liked_by_me ? "text-primary" : "text-muted"}`}
+          className={`min-h-touch min-w-touch px-2 font-semibold ${post.liked_by_me ? "text-primary" : "text-muted"}`}
         >
           {post.liked_by_me ? "♥" : "♡"} {post.liked_by_me ? t("unlike") : t("like")}
         </button>
@@ -172,7 +175,7 @@ export function PostCard({
           onClick={() => setShowComments((s) => !s)}
           aria-expanded={showComments}
           data-testid="comments-toggle"
-          className="min-h-touch font-semibold text-muted"
+          className="min-h-touch min-w-touch px-2 font-semibold text-muted"
         >
           {t("comments", { count: post.comment_count })}
         </button>
@@ -180,7 +183,7 @@ export function PostCard({
           <>
             <button
               type="button"
-              className="min-h-touch font-semibold text-primary"
+              className="min-h-touch min-w-touch px-3 font-semibold text-primary"
               onClick={() => setEditing(true)}
               data-testid="edit-post"
             >
@@ -188,7 +191,7 @@ export function PostCard({
             </button>
             <button
               type="button"
-              className="min-h-touch font-semibold text-primary"
+              className="min-h-touch min-w-touch px-3 font-semibold text-primary"
               onClick={() => setConfirmDelete(true)}
               data-testid="delete-post"
             >

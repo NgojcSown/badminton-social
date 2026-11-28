@@ -154,7 +154,10 @@ function ClubList({ mine = false }: { mine?: boolean }) {
       <ul className="grid gap-3 md:grid-cols-2" data-testid="club-list">
         {(items ?? []).map((c) => (
           <li key={c.id} className={cardClass} data-testid="club-card">
-            <Link href={`/clubs/${c.id}`} className="text-h3 font-bold text-primary">
+            <Link
+              href={`/clubs/${c.id}`}
+              className="inline-flex min-h-touch items-center text-h3 font-bold text-primary"
+            >
               {c.name}
             </Link>
             {c.description ? <Text variant="muted">{c.description}</Text> : null}

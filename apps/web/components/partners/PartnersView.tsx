@@ -336,7 +336,10 @@ function SearchTab({ userId }: { userId: string }) {
           <li key={p.id} className="rounded-lg border border-border bg-surface p-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-col gap-1">
-                <Link href={`/players/${p.id}`} className="text-body font-semibold text-primary">
+                <Link
+                  href={`/players/${p.id}`}
+                  className="inline-flex min-h-touch items-center text-body font-semibold text-primary"
+                >
                   {p.display_name ?? "—"}
                 </Link>
                 <Text variant="caption">
@@ -397,9 +400,10 @@ function DiscoverableToggle({ userId, t }: { userId: string; t: T }) {
       .then(({ data }) => data && setOn(data.discoverable));
   }, [client, userId]);
   return (
-    <label className="flex items-center gap-2 text-body">
+    <label className="flex min-h-touch items-center gap-2 text-body">
       <input
         type="checkbox"
+        className="h-6 w-6 shrink-0"
         checked={on}
         data-testid="discoverable"
         onChange={async (e) => {

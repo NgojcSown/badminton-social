@@ -105,6 +105,7 @@ export function CourtExplorer({ courts, regions }: { courts: CourtRow[]; regions
         <label className="flex min-h-touch items-center gap-2 text-body">
           <input
             type="checkbox"
+            className="h-6 w-6 shrink-0"
             checked={openNow}
             onChange={(e) => setOpenNow(e.target.checked)}
             data-testid="filter-open-now"
@@ -151,7 +152,10 @@ export function CourtExplorer({ courts, regions }: { courts: CourtRow[]; regions
                 aria-current={selected === c.id || undefined}
                 className={`rounded-md border p-3 ${selected === c.id ? "border-primary" : "border-border"}`}
               >
-                <Link href={`/courts/${c.id}`} className="text-body font-semibold text-primary">
+                <Link
+                  href={`/courts/${c.id}`}
+                  className="inline-flex min-h-touch items-center text-body font-semibold text-primary"
+                >
                   {c.name}
                 </Link>
                 <p className="text-body text-muted">{c.address}</p>
