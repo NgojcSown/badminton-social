@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { FlatList, Pressable, ScrollView, Switch, Text, TextInput, View } from "react-native";
+import { FlatList, Pressable, Switch, Text, TextInput, View } from "react-native";
 import { useFocusEffect, useRouter } from "expo-router";
 import {
   fetchCourts,
@@ -11,6 +11,7 @@ import {
   type OpeningHours,
 } from "@bsn/core";
 import { useTranslation } from "@bsn/i18n";
+import { RegionPicker } from "../../components/courts/RegionPicker";
 import { CourtMapView } from "../../components/courts/CourtMapView";
 import { supabase } from "../../lib/supabase";
 
@@ -92,65 +93,49 @@ export default function CourtsScreen() {
         testID="court-search"
         className="min-h-touch rounded-md border border-border px-3 text-body text-foreground"
       />
-      <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-        <View className="flex-row gap-2">
+      <View className="flex-row gap-2">
+        <RegionPicker
+          title={t("pickProvince")}
+          allLabel={t("allProvinces")}
+          value={province}
+          testID="province-picker"
+          options={provinces.map((p) => ({
+            value: p.province_code,
+            label: vi ? p.province_name_vi : p.province_name_en,
+          }))}
+          onChange={(v) => {
+            setProvince(v);
+            setDistrict("");
+          }}
+        />
+        <RegionPicker
+          title={t("pickDistrict")}
+          allLabel={t("allDistricts")}
+          value={district}
+          testID="district-picker"
+          options={districts.map((d) => ({
+            value: d.district_code,
+            label: vi ? d.district_name_vi : d.district_name_en,
+          }))}
+          onChange={setDistrict}
+        />
+      </View>
+      <View className="flex-row flex-wrap gap-2">
+        <Chip
+          label={t("anyPrice")}
+          active={maxPrice === undefined}
+          onPress={() => setMaxPrice(undefined)}
+        />
+        {PRICE_STEPS.map((p) => (
           <Chip
-            label={t("allProvinces")}
-            active={province === ""}
-            onPress={() => {
-              setProvince("");
-              setDistrict("");
-            }}
+            key={p}
+            label={t("priceUpTo", { price: p.toLocaleString(vi ? "vi-VN" : "en-US") })}
+            active={maxPrice === p}
+            testID={`price-${p}`}
+            onPress={() => setMaxPrice(p)}
           />
-          {provinces.map((p) => (
-            <Chip
-              key={p.province_code}
-              label={vi ? p.province_name_vi : p.province_name_en}
-              active={province === p.province_code}
-              testID={`province-${p.province_code}`}
-              onPress={() => {
-                setProvince(p.province_code);
-                setDistrict("");
-              }}
-            />
-          ))}
-        </View>
-      </ScrollView>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-        <View className="flex-row gap-2">
-          <Chip
-            label={t("allDistricts")}
-            active={district === ""}
-            onPress={() => setDistrict("")}
-          />
-          {districts.map((d) => (
-            <Chip
-              key={`${d.province_code}-${d.district_code}`}
-              label={vi ? d.district_name_vi : d.district_name_en}
-              active={district === d.district_code}
-              onPress={() => setDistrict(d.district_code)}
-            />
-          ))}
-        </View>
-      </ScrollView>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-        <View className="flex-row gap-2">
-          <Chip
-            label={t("anyPrice")}
-            active={maxPrice === undefined}
-            onPress={() => setMaxPrice(undefined)}
-          />
-          {PRICE_STEPS.map((p) => (
-            <Chip
-              key={p}
-              label={t("priceUpTo", { price: p.toLocaleString(vi ? "vi-VN" : "en-US") })}
-              active={maxPrice === p}
-              testID={`price-${p}`}
-              onPress={() => setMaxPrice(p)}
-            />
-          ))}
-        </View>
-      </ScrollView>
+        ))}
+      </View>
       <View className="min-h-touch flex-row items-center justify-between">
         <Text className="text-body text-foreground">{t("openNow")}</Text>
         <Switch value={openNow} onValueChange={setOpenNow} testID="filter-open-now" />

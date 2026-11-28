@@ -15,6 +15,7 @@ import {
   reviewPhotoUrl,
   saveReview,
   telUrl,
+  vietnamClock,
   uploadReviewPhoto,
   validatePostImageFile,
   validateReview,
@@ -48,6 +49,7 @@ export default function CourtScreen() {
   const [photos, setPhotos] = useState<string[]>([]);
   const [message, setMessage] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [hoursOpen, setHoursOpen] = useState(false);
   const [reported, setReported] = useState<Set<string>>(new Set());
   const mine = reviews.find((r) => r.user_id === userId);
 
@@ -160,11 +162,35 @@ export default function CourtScreen() {
       )}
 
       <Text className="text-heading font-semibold text-foreground">{t("hoursTitle")}</Text>
-      {DAYS.map((d) => (
-        <Text key={d} className="text-body text-foreground">
-          {t(`day.${d}`)}: {hours[d] ? `${hours[d]!.open} – ${hours[d]!.close}` : t("field.closed")}
-        </Text>
-      ))}
+      {(() => {
+        const today = hours[vietnamClock(new Date()).day];
+        return (
+          <Pressable
+            onPress={() => setHoursOpen((o) => !o)}
+            testID="hours-toggle"
+            accessibilityRole="button"
+            accessibilityState={{ expanded: hoursOpen }}
+            className="min-h-touch flex-row items-center justify-between"
+          >
+            <Text className="text-body text-foreground">
+              {today
+                ? t("hoursToday", { open: today.open, close: today.close })
+                : t("hoursTodayClosed")}
+            </Text>
+            <Text className="text-caption font-semibold text-primary">
+              {hoursOpen ? t("hoursHideAll") : t("hoursShowAll")}
+            </Text>
+          </Pressable>
+        );
+      })()}
+      {hoursOpen
+        ? DAYS.map((d) => (
+            <Text key={d} className="text-body text-foreground">
+              {t(`day.${d}`)}:{" "}
+              {hours[d] ? `${hours[d]!.open} – ${hours[d]!.close}` : t("field.closed")}
+            </Text>
+          ))
+        : null}
 
       {userId ? <BookingSection courtId={id} /> : null}
 
@@ -215,7 +241,7 @@ export default function CourtScreen() {
                 testID={`rating-${n}`}
                 accessibilityRole="radio"
                 accessibilityState={{ checked: rating === n }}
-                accessibilityLabel={t("star", { count: n })}
+                accessibilityLabel={t("starOf", { count: n })}
                 className="min-h-touch min-w-touch items-center justify-center"
               >
                 <Text className="text-heading text-primary">{n <= rating ? "★" : "☆"}</Text>
@@ -281,7 +307,7 @@ export default function CourtScreen() {
               </Text>
               <Text
                 className="text-body text-primary"
-                accessibilityLabel={t("star", { count: r.rating })}
+                accessibilityLabel={t("starOf", { count: r.rating })}
               >
                 {"★".repeat(r.rating)}
                 {"☆".repeat(5 - r.rating)}

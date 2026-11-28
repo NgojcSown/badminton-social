@@ -22,6 +22,9 @@ export const chat = {
   unblock: "Bỏ chặn",
   blockedBanner: "Bạn không thể nhắn tin cho người này.",
   report: "Báo cáo cuộc trò chuyện",
+  moreActions: "Thêm hành động",
+  cancel: "Hủy",
+  blockedByMeBanner: "Bạn đã chặn người này. Bỏ chặn để tiếp tục nhắn tin.",
   reported: "Đã gửi báo cáo. Cảm ơn bạn.",
   retry: "Thử lại",
   error: {

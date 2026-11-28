@@ -25,6 +25,9 @@ export const chat: Widen<typeof vi> = {
   unblock: "Unblock",
   blockedBanner: "You can't message this person.",
   report: "Report conversation",
+  moreActions: "More actions",
+  cancel: "Cancel",
+  blockedByMeBanner: "You blocked this person. Unblock to keep messaging.",
   reported: "Report sent. Thank you.",
   retry: "Retry",
   error: {

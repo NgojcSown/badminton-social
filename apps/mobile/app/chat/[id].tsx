@@ -1,17 +1,19 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
+  Alert,
   AppState,
   FlatList,
   Image,
   Keyboard,
   type KeyboardEvent,
   Platform,
+  Pressable,
   Text,
   TextInput,
   View,
 } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { useLocalSearchParams } from "expo-router";
+import { Stack, useLocalSearchParams } from "expo-router";
 import {
   CHAT_PAGE_SIZE,
   MAX_MESSAGE_BODY,
@@ -208,6 +210,20 @@ export default function ChatScreen() {
     }
   }
 
+  function openMenu() {
+    Alert.alert(t("moreActions"), undefined, [
+      {
+        text: t("report"),
+        onPress: () =>
+          void reportConversation(supabase, id, "inappropriate").then((ok) =>
+            setInfo(ok ? t("reported") : t("error.network")),
+          ),
+      },
+      { text: iBlocked ? t("unblock") : t("block"), onPress: () => void toggleBlock() },
+      { text: t("cancel"), style: "cancel" },
+    ]);
+  }
+
   const lastMineSeq = [...messages].reverse().find((m) => m.sender_id === userId)?.seq;
   type Item = { key: string; msg?: MessageRow; queued?: OutgoingMessage };
   const items: Item[] = [
@@ -217,22 +233,21 @@ export default function ChatScreen() {
 
   return (
     <View className="flex-1 bg-background" style={{ paddingBottom: keyboardHeight }}>
-      <View className="flex-row justify-end gap-2 px-4 pt-2">
-        <Button
-          variant="ghost"
-          testID="report-conversation"
-          onPress={() =>
-            void reportConversation(supabase, id, "inappropriate").then((ok) =>
-              setInfo(ok ? t("reported") : t("error.network")),
-            )
-          }
-        >
-          {t("report")}
-        </Button>
-        <Button variant="ghost" testID="block-toggle" onPress={() => void toggleBlock()}>
-          {iBlocked ? t("unblock") : t("block")}
-        </Button>
-      </View>
+      <Stack.Screen
+        options={{
+          headerRight: () => (
+            <Pressable
+              testID="chat-menu"
+              accessibilityRole="button"
+              accessibilityLabel={t("moreActions")}
+              onPress={openMenu}
+              className="min-h-touch min-w-touch items-center justify-center"
+            >
+              <Text className="text-heading font-bold text-foreground">⋯</Text>
+            </Pressable>
+          ),
+        }}
+      />
       <FlatList
         className="flex-1"
         contentContainerClassName="gap-2 p-4"
@@ -288,7 +303,22 @@ export default function ChatScreen() {
         </Text>
       ) : null}
       {info ? <Text className="px-4 text-body text-muted">{info}</Text> : null}
-      {blocked ? <Text className="px-4 text-body text-muted">{t("blockedBanner")}</Text> : null}
+      {blocked || iBlocked ? (
+        <View
+          testID="blocked-banner"
+          accessibilityRole="alert"
+          className="gap-1 border-t border-border bg-secondary p-4"
+        >
+          <Text className="text-body text-foreground">
+            {iBlocked ? t("blockedByMeBanner") : t("blockedBanner")}
+          </Text>
+          {iBlocked ? (
+            <Button variant="secondary" testID="unblock" onPress={() => void toggleBlock()}>
+              {t("unblock")}
+            </Button>
+          ) : null}
+        </View>
+      ) : (
       <View className="flex-row items-end gap-2 border-t border-border p-3">
         <Button
           variant="secondary"
@@ -314,6 +344,7 @@ export default function ChatScreen() {
           {t("send")}
         </Button>
       </View>
+      )}
     </View>
   );
 }

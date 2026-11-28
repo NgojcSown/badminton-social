@@ -13,7 +13,7 @@ const WEEKDAY: Record<string, Day> = {
 };
 
 /** Day of week and "HH:MM" in Vietnam time (courts are all in Vietnam, whatever the device time zone). */
-function vietnamClock(now: Date): { day: Day; hhmm: string } {
+export function vietnamClock(now: Date): { day: Day; hhmm: string } {
   const parts = new Intl.DateTimeFormat("en-US", {
     timeZone: VN_TIME_ZONE,
     weekday: "short",
