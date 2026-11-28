@@ -272,15 +272,14 @@ Severity: blocker = a main flow cannot be completed; major = main flow degraded 
 
 Web is in good shape except D2, which hides two main screens. Mobile is not usable for a new user today (D1, D3, D4, D5). Suggested fix order: D2, D1, D4 (+ D5), D3, D6, D7, then minor items. Re-run `docs/qa/r1-e2e-scripts/` after fixes; the scripts are QA code only and are not part of the product.
 
-
 ## 0.6 Re-run 2: R-1 rows (ITA-49, 2026-11-28, after ITA-74/ITA-75)
 
 Cause of R-1: the ITA-67 migration `20261128001400_reports_review_target.sql` already fixed it; the earlier 400 came from a local DB without that migration. DB confirmed on migrations up to `20261128001600` (constraint allows `review`).
 
-| Row | Web | Mobile | Evidence |
-| --- | --- | --- | --- |
-| 7d report a review | **PASS**: `court-discovery.e2e.ts` 4/4 on production build port 3200, incl. `:75` and admin queue `:95` | **PASS at API level, UI not driven**: mobile `court/[id].tsx` calls shared `reportContent` with `targetType:"review"`, `reason:"inappropriate"`; identical REST payload as player1 returns 201 and creates an open `review` report row | `evidence/r1-rerun/r1-court-discovery-rerun.txt`, `evidence/r1-rerun/r1-review-report-api.txt` |
-| Moderation queue shows review report | PASS (`court-discovery.e2e.ts` admin check) | n/a | same |
+| Row                                  | Web                                                                                                     | Mobile                                                                                                                                                                                                                                 | Evidence                                                                                       |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| 7d report a review                   | **PASS**: `court-discovery.e2e.ts` 4/4 on production build port 3200, incl. `:75` and admin queue `:95` | **PASS at API level, UI not driven**: mobile `court/[id].tsx` calls shared `reportContent` with `targetType:"review"`, `reason:"inappropriate"`; identical REST payload as player1 returns 201 and creates an open `review` report row | `evidence/r1-rerun/r1-court-discovery-rerun.txt`, `evidence/r1-rerun/r1-review-report-api.txt` |
+| Moderation queue shows review report | PASS (`court-discovery.e2e.ts` admin check)                                                             | n/a                                                                                                                                                                                                                                    | same                                                                                           |
 
 Limits: mobile review-report button was not tapped in the simulator this session (the report is accepted at the REST layer with the exact mobile payload). Typed mobile flows (sign-up, chat text, post+photo, mobile reset) remain on ITA-58 evidence plus board runs, as agreed by the board. `tournaments.e2e.ts:40` is R2 (ITA-35).
 

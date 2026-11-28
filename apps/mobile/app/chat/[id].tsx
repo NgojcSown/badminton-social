@@ -319,31 +319,31 @@ export default function ChatScreen() {
           ) : null}
         </View>
       ) : (
-      <View className="flex-row items-end gap-2 border-t border-border p-3">
-        <Button
-          variant="secondary"
-          loading={uploading}
-          loadingLabel={t("sending")}
-          accessibilityLabel={t("attach")}
-          onPress={() => void onAttach()}
-          testID="chat-attach"
-        >
-          📎
-        </Button>
-        <TextInput
-          testID="chat-input"
-          value={text}
-          onChangeText={setText}
-          maxLength={MAX_MESSAGE_BODY}
-          multiline
-          placeholder={t("placeholder")}
-          accessibilityLabel={t("placeholder")}
-          className="min-h-touch flex-1 rounded-md border border-border bg-background px-3 text-body text-foreground"
-        />
-        <Button testID="chat-send" disabled={!text.trim()} onPress={() => void onSend()}>
-          {t("send")}
-        </Button>
-      </View>
+        <View className="flex-row items-end gap-2 border-t border-border p-3">
+          <Button
+            variant="secondary"
+            loading={uploading}
+            loadingLabel={t("sending")}
+            accessibilityLabel={t("attach")}
+            onPress={() => void onAttach()}
+            testID="chat-attach"
+          >
+            📎
+          </Button>
+          <TextInput
+            testID="chat-input"
+            value={text}
+            onChangeText={setText}
+            maxLength={MAX_MESSAGE_BODY}
+            multiline
+            placeholder={t("placeholder")}
+            accessibilityLabel={t("placeholder")}
+            className="min-h-touch flex-1 rounded-md border border-border bg-background px-3 text-body text-foreground"
+          />
+          <Button testID="chat-send" disabled={!text.trim()} onPress={() => void onSend()}>
+            {t("send")}
+          </Button>
+        </View>
       )}
     </View>
   );
