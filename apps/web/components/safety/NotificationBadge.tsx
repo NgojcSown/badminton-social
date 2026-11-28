@@ -5,6 +5,8 @@ import { useEffect, useState } from "react";
 import { fetchUnreadCount, subscribeToNotifications } from "@bsn/core";
 import { getBrowserClient } from "../../lib/supabase/browser";
 
+export const NOTIFICATIONS_CHANGED = "bsn:notifications-changed";
+
 /** Bell link with a live unread count (Realtime). */
 export function NotificationBadge({ userId, label }: { userId: string; label: string }) {
   const [count, setCount] = useState(0);
@@ -12,7 +14,13 @@ export function NotificationBadge({ userId, label }: { userId: string; label: st
     const client = getBrowserClient();
     const refresh = () => void fetchUnreadCount(client).then(setCount);
     refresh();
-    return subscribeToNotifications(client, userId, refresh);
+    const unsubscribe = subscribeToNotifications(client, userId, refresh);
+    // The inbox announces its own mark-as-read, so the count drops at once without waiting for Realtime.
+    window.addEventListener(NOTIFICATIONS_CHANGED, refresh);
+    return () => {
+      window.removeEventListener(NOTIFICATIONS_CHANGED, refresh);
+      unsubscribe();
+    };
   }, [userId]);
   return (
     <Link

@@ -7,6 +7,7 @@ import { courts } from "./courts";
 import { errors } from "./errors";
 import { feed } from "./feed";
 import { nav } from "./nav";
+import { notifications } from "./notifications";
 import { partners } from "./partners";
 import { player } from "./player";
 import { ratings } from "./ratings";
@@ -17,6 +18,7 @@ export const vi = {
   common,
   auth,
   nav,
+  notifications,
   errors,
   safety,
   courts,
