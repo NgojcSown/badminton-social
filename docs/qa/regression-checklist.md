@@ -31,7 +31,7 @@ Setup: Node 24 (`.nvmrc`), pnpm at the version in `packageManager` (corepack dow
 - [ ] No raw i18n keys visible (e.g. `nav.feed`) in either locale on touched screens.
 - [ ] Browser console: no errors/hydration warnings on touched pages.
 - [ ] Layout at 375px and 1280px: no horizontal scroll.
-- [ ] Production build starts: `pnpm --filter web build && pnpm --filter web start` → 200 on `/`.
+- [ ] Production build starts: `pnpm --filter web build && pnpm --filter web exec next start -p 3200` → 200 on `/`. Always use port 3200. Never use port 3100 (it is Paperclip's).
 
 ## 4. Mobile
 

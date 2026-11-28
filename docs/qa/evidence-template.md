@@ -55,3 +55,4 @@ exit=<code>
 3. On re-review, only list changed results under a heading "Re-review round <n>", keep the same defect numbers, and re-run the regression checklist sections affected by the fix plus `pnpm verify`.
 4. Severity: **blocker** = AC unmet, `pnpm verify`/`verify:db` red, data leak, secret committed; **major** = feature works but wrong behaviour in a documented case; **minor** = cosmetic/doc.
 5. PASS hands the task to CTO for approval; QC does not approve its own review.
+6. A review or e2e task with a FAIL verdict, or with any open blocker/major, never ends in done. Move it to in_review (or blocked) with the defect ids, and CTO creates the fix tasks. (ITA-51 rule 2.)
