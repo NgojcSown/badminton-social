@@ -78,7 +78,7 @@ sources: [../00-request/repo-pointer.md#S1, ../00-request/repo-pointer.md#S3, ..
 - **Nội dung:** Trình độ là số nguyên từ 1 đến 7. Phong cách chơi thuộc `singles`, `doubles`, `mixed`. Tay thuận thuộc `right`, `left`, `both`. Giới thiệu tối đa 280 ký tự. Ý nghĩa mô tả của từng mức trình độ: `[TBD]` (xem Q-005).
 - **Áp dụng khi:** Sửa hồ sơ.
 - **Vì sao:** Dữ liệu chuẩn cho tìm bạn, buổi chơi, giải đấu.
-- **Xuất xứ:** S3:migrations/20261128000700_player_profile.sql. Phần `[TBD]` ghi trong nội dung.
+- **Xuất xứ:** S3:migrations/20261128000700_player_profile.sql.
 - **Trạng thái:** active
 
 ### BR-PRO-002 · Quyền riêng tư hồ sơ · constraint
@@ -271,17 +271,17 @@ sources: [../00-request/repo-pointer.md#S1, ../00-request/repo-pointer.md#S3, ..
 - **Trạng thái:** planned (R3)
 
 ### BR-BKG-002 · Vòng đời đặt chỗ · constraint
-- **Nội dung:** Đặt chỗ đi theo giữ chỗ, xác nhận, hủy. Thời gian giữ chỗ, hạn hủy và mức phạt: `[TBD]` (Q-001).
+- **Nội dung:** Đặt chỗ đi theo giữ chỗ, xác nhận, hủy. Giữ chỗ 10 phút; hủy miễn phí đến 24 giờ trước giờ chơi; hủy muộn mất cọc (Q-001, A-004, Ban chấp nhận 2026-11-29).
 - **Áp dụng khi:** Đặt, hủy sân.
 - **Vì sao:** Tránh giữ chỗ vô hạn.
-- **Xuất xứ:** S2#§4 R3-BOOK. Phần `[TBD]` ghi trong nội dung.
+- **Xuất xứ:** S2#§4 R3-BOOK.
 - **Trạng thái:** planned (R3)
 
 ### BR-BKG-003 · Thanh toán mock và tiền về sân · constraint
-- **Nội dung:** Thanh toán online chỉ qua nhà cung cấp mock có trang checkout sandbox (chọn thành công, thất bại, hủy). Webhook xử lý idempotent. Mô hình dài hạn: tiền về tài khoản sân, nền tảng không thu hộ. Tỉ lệ cọc và chính sách hoàn tiền: `[TBD]` (Q-002).
+- **Nội dung:** Thanh toán online chỉ qua nhà cung cấp mock có trang checkout sandbox (chọn thành công, thất bại, hủy). Webhook xử lý idempotent. Mô hình dài hạn: tiền về tài khoản sân, nền tảng không thu hộ. Cọc 30% hoặc trả toàn bộ, người chơi chọn; hoàn theo mốc thời gian hủy (Q-002, A-004, Ban chấp nhận 2026-11-29).
 - **Áp dụng khi:** Thanh toán, hoàn tiền.
 - **Vì sao:** Không dùng tiền thật; tránh bị coi là trung gian thanh toán.
-- **Xuất xứ:** S2#§2, S1#§9 rủi ro 7. Phần `[TBD]` ghi trong nội dung.
+- **Xuất xứ:** S2#§2, S1#§9 rủi ro 7.
 - **Trạng thái:** planned (R3)
 
 ## Inline chờ relink

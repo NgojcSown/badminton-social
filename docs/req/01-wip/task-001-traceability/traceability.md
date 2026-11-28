@@ -127,7 +127,7 @@ Cột BF và BR lấy từ khối REQ-F trong [srs.md](../../04-system/srs.md). 
 | REQ-N-007 | pgTAP `partners.test.sql`, `player_profile.test.sql` |
 | REQ-N-008 | unit test khóa i18n (`pnpm test`) |
 | REQ-N-010, 011, 014 | `pnpm verify`, `pnpm verify:db`, README Quickstart (QC transcript) |
-| REQ-N-005, 009, 012, 015 | chưa đo được ở phase local (xem Q-011, Q-015, A-013) |
+| REQ-N-005, 009, 012, 015 | chưa đo được ở phase local (xem Q-011, Q-015, A-013; Ban đã chấp nhận, ngưỡng `[TBD]` đến khi có hạ tầng công khai) |
 | REQ-N-013 | pgTAP `clubs_sessions.test.sql`, `scripts/test-concurrent-likes.mjs` |
 
 ## Lịch sử

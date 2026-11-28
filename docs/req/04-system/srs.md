@@ -2,7 +2,7 @@
 type: srs
 title: "Tài liệu yêu cầu hệ thống (SRS): Badminton Social Network"
 status: draft
-updated: 2026-11-28
+updated: 2026-11-29
 sources: [../03-business/brd.md, ../03-business/functions.md, ../03-business/business-rules.md, ../00-request/repo-pointer.md#S2, ../00-request/repo-pointer.md#S3, ../00-request/repo-pointer.md#S4]
 ---
 
@@ -107,7 +107,7 @@ flowchart LR
   - Mỗi hành động tạo một dòng `admin_actions`.
   - Cấm tài khoản đặt `banned_at` và chặn đăng nhập.
 - **Ưu tiên:** bắt buộc
-- **Ghi chú:** Chỉ có trên web (A-002).
+- **Ghi chú:** Chỉ có trên web ở phase 1 (A-002 đã chốt, Q-003).
 
 ### REQ-F-008 · Nền tảng · Lọc từ khóa tự động · nên có · `[BUILT]`
 - **Yêu cầu:** Hệ thống phải gắn cờ nội dung có từ khóa nhạy cảm vào hàng đợi mà không chặn đăng.
@@ -268,7 +268,7 @@ flowchart LR
 - **Tiêu chí nghiệm thu:**
   - Tên 2 đến 80 ký tự, mô tả tối đa 1.000 ký tự.
   - CLB có đúng một chủ.
-  - Tạo được trên web; trên mobile chưa có (A-002, Q-003).
+  - Tạo được trên web; trên mobile chưa có, web-only ở phase 1 (A-002 đã chốt, Q-003).
 - **Ưu tiên:** bắt buộc
 
 ### REQ-F-025 · CLB và buổi chơi · Tham gia và rời CLB · bắt buộc · `[BUILT]`
@@ -395,7 +395,7 @@ flowchart LR
   - Hội thoại có báo cáo mở không bị xóa.
   - Đường dẫn ảnh của tin bị xóa được đưa vào hàng đợi dọn ảnh.
 - **Ưu tiên:** nên có
-- **Ghi chú:** Còn thiếu: tác vụ nền dọn ảnh khỏi kho lưu trữ (Q-007, A-009).
+- **Ghi chú:** Còn thiếu: tác vụ nền dọn ảnh khỏi kho lưu trữ (Q-007, A-009 đã chốt: làm trước khi ra công khai).
 
 ### REQ-F-038 · Sân và đánh giá · Duyệt sân trên bản đồ và danh sách · bắt buộc · `[BUILT]`
 - **Yêu cầu:** Hệ thống phải hiển thị sân trên bản đồ và danh sách, lọc theo tỉnh, quận, giá, đang mở cửa và tên.
@@ -553,7 +553,7 @@ flowchart LR
 - **Nguồn:** `functions.md#BF-BKG-002`; quy tắc: `business-rules.md#BR-BKG-001`, `business-rules.md#BR-BKG-002`
 - **Tiêu chí nghiệm thu:**
   - Hai người đặt cùng slot đồng thời: đúng một người thành công.
-  - Giữ chỗ hết hạn thì slot trống lại (thời hạn `[TBD]`, Q-001).
+  - Giữ chỗ hết hạn thì slot trống lại (giữ chỗ 10 phút, Q-001).
   - Người đặt và chủ sân nhận thông báo.
 - **Ưu tiên:** bắt buộc
 - **Ghi chú:** Chưa xây (R3).
@@ -563,7 +563,7 @@ flowchart LR
 - **Nguồn:** `functions.md#BF-BKG-003`; quy tắc: `business-rules.md#BR-BKG-002`
 - **Tiêu chí nghiệm thu:**
   - Hủy đúng hạn trả slot về trống.
-  - Điều kiện hủy muộn: `[TBD]` (Q-001).
+  - Hủy miễn phí đến 24 giờ trước giờ chơi; hủy muộn mất cọc (Q-001).
 - **Ưu tiên:** bắt buộc
 - **Ghi chú:** Chưa xây (R3).
 
@@ -574,7 +574,7 @@ flowchart LR
   - Chỉ chủ sân của sân đó (và admin) sửa được slot và giá.
   - Chủ sân xem được danh sách đặt chỗ của sân mình, không thấy sân khác.
 - **Ưu tiên:** bắt buộc
-- **Ghi chú:** Chưa xây (R3). Mô hình chủ sân: Q-006, A-005.
+- **Ghi chú:** Chưa xây (R3). Mô hình chủ sân đã chốt: Q-006, A-005.
 
 ### REQ-F-057 · Đặt sân và thanh toán · Trả tại sân hoặc chuyển khoản VietQR · bắt buộc · `[PLANNED]`
 - **Yêu cầu:** Hệ thống phải cho người đặt chọn trả tại sân hoặc chuyển khoản thẳng tài khoản sân; chế độ VietQR ở phase này là mock.
@@ -593,14 +593,14 @@ flowchart LR
   - Gửi webhook hai lần không ghi nhận thanh toán hai lần.
   - Không có giao dịch hay tài khoản thanh toán thật nào được dùng.
 - **Ưu tiên:** nên có
-- **Ghi chú:** Chưa xây (R3). Tỉ lệ cọc: Q-002.
+- **Ghi chú:** Chưa xây (R3). Cọc 30% hoặc trả toàn bộ, người chơi chọn: Q-002.
 
 ### REQ-F-059 · Đặt sân và thanh toán · Hoàn tiền khi hủy (mock) · nên có · `[PLANNED]`
 - **Yêu cầu:** Hệ thống phải hoàn tiền mock khi hủy theo chính sách hủy.
 - **Nguồn:** `functions.md#BF-BKG-007`; quy tắc: `business-rules.md#BR-BKG-003`
 - **Tiêu chí nghiệm thu:**
   - Hủy đơn đã thanh toán tạo một giao dịch hoàn tiền mock.
-  - Quy tắc hoàn một phần hay toàn phần: `[TBD]` (Q-002).
+  - Hoàn theo mốc thời gian hủy (Q-002).
 - **Ưu tiên:** nên có
 - **Ghi chú:** Chưa xây (R3).
 
@@ -759,7 +759,7 @@ Mô hình khái niệm đầy đủ và bảng logic thuộc `conceptual-model.m
 - **Tiêu chí nghiệm thu:**
   - `[TBD]` (Q-011). Phase local không đo.
 - **Ưu tiên:** có thể
-- **Ghi chú:** Giả định A-013.
+- **Ghi chú:** Giả định A-013 đã chốt: phase local không đo tải.
 
 ### REQ-N-006 · Bảo mật · Xác thực và giới hạn tốc độ · bắt buộc
 - **Yêu cầu:** Đăng nhập chống dò mật khẩu bằng giới hạn tốc độ.
@@ -852,15 +852,14 @@ Mô hình khái niệm đầy đủ và bảng logic thuộc `conceptual-model.m
 
 - Không áp dụng: dự án mới, không có hệ cũ và không có dữ liệu cần chuyển. Đối chiếu hệ hiện hành (CUR) và chuyển đổi (MIG) không có.
 
-## 9. Chưa rõ và đang chờ
+## 9. Đã chốt với Ban và còn chờ
 
-- Q-001, Q-002 (tham số đặt sân và thanh toán) với A-004.
-- Q-003 (parity mobile) với A-002.
-- Q-004 (giới tính giải đôi nam nữ) với A-006.
-- Q-005 (mô tả trình độ) với A-001.
-- Q-007 (dọn ảnh tin nhắn) với A-009.
-- Q-011 (tải và uptime công khai) với A-013.
-- Các câu còn lại xem [qna.md](../01-wip/qna/qna.md).
+Ban chấp nhận toàn bộ phương án đề xuất Q-001 đến Q-016 (2026-11-29); xem [qna.md](../01-wip/qna/qna.md) và [assumptions.md](../02-shared/assumptions.md).
+
+- Đã chốt: Q-001, Q-002 (tham số đặt sân, thanh toán; A-004, A-007), Q-003 (A-002), Q-004 (A-006), Q-005 (A-001), Q-006 (A-005), Q-007 (A-009), Q-008 (A-010), Q-009 (A-011), Q-012 (A-012), Q-011 (A-013; ngưỡng `[TBD]` đến khi có kế hoạch hạ tầng công khai).
+- Còn chờ: Q-010 (điều khoản, kiểm tra tuổi, dữ liệu cá nhân) chờ rà soát pháp lý của chủ sở hữu, giữ A-003 mở; không chặn phase 1.
+- Quyết sau theo phương án đã chấp nhận: Q-015 (người kiểm duyệt khi công khai); Q-013, Q-014, Q-016 giữ hiện trạng ở phase này.
 
 ## Lịch sử
 - 2026-11-28: tạo file (ITA-65), 60 REQ-F, 15 REQ-N, 27 SCR, 4 IF.
+- 2026-11-29: ghi câu trả lời của Ban (ITA-66), đổi `[TBD]` Q-001/Q-002 thành giá trị đã chốt; phạm vi không đổi.

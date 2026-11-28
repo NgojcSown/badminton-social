@@ -102,7 +102,7 @@ Thị trường: Việt Nam, bắt đầu từ Hà Nội và TP.HCM. Đối tư�
 
 `sources:` S6 mục "Deferred by you". Các hạng mục này là điều kiện để ra mắt công khai, không chặn bản local.
 
-**Tiền đề / giả định:** xem [assumptions.md](../02-shared/assumptions.md), trọng yếu nhất: A-001 (mức trình độ 1 đến 7), A-002 (parity mobile), A-004 (tham số đặt sân), A-007 (nền tảng không thu hộ tiền), A-010 (KPI chỉ là mục tiêu tham chiếu).
+**Tiền đề / giả định:** xem [assumptions.md](../02-shared/assumptions.md), trọng yếu nhất, Ban đã chốt 2026-11-29: A-001 (mức trình độ 1 đến 7), A-002 (parity mobile), A-004 (tham số đặt sân), A-007 (nền tảng không thu hộ tiền), A-010 (KPI chỉ là mục tiêu tham chiếu). A-003 (điều khoản, tuổi, dữ liệu) còn mở chờ rà soát pháp lý.
 
 **Câu hỏi mở:** xem [qna.md](../01-wip/qna/qna.md).
 
