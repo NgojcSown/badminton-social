@@ -1,0 +1,49 @@
+appId: host.exp.Exponent
+---
+- tapOn:
+    text: "Not Now"
+    optional: true
+- takeScreenshot: t1-feed
+- tapOn:
+    point: "30%,94%"
+- waitForAnimationToEnd
+- takeScreenshot: t2-partners
+- tapOn:
+    point: "50%,94%"
+- waitForAnimationToEnd
+- takeScreenshot: t3-clubs
+- tapOn:
+    point: "70%,94%"
+- waitForAnimationToEnd
+- takeScreenshot: t4-courts
+- tapOn:
+    point: "90%,94%"
+- waitForAnimationToEnd
+- takeScreenshot: t5-messages
+- tapOn:
+    id: "conversation-item"
+- waitForAnimationToEnd
+- takeScreenshot: t5b-chat
+- back
+- tapOn:
+    id: "header-more"
+- waitForAnimationToEnd
+- takeScreenshot: t6-more
+- tapOn:
+    id: "more-tournaments"
+- waitForAnimationToEnd
+- takeScreenshot: t7-tournaments
+- back
+- tapOn:
+    id: "header-more"
+- tapOn:
+    id: "more-rankings"
+- waitForAnimationToEnd
+- takeScreenshot: t8-rankings
+- back
+- tapOn:
+    id: "header-more"
+- tapOn:
+    id: "more-bookings"
+- waitForAnimationToEnd
+- takeScreenshot: t9-bookings

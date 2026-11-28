@@ -1,0 +1,10 @@
+appId: host.exp.Exponent
+---
+- tapOn:
+    point: "50%,60%"
+- waitForAnimationToEnd
+- takeScreenshot: f1-online
+- tapOn:
+    point: "29%,81%"
+- waitForAnimationToEnd:
+    timeout: 5000

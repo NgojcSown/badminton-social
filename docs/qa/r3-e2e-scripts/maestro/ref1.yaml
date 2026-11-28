@@ -1,0 +1,9 @@
+appId: host.exp.Exponent
+---
+- tapOn:
+    point: "50%,47%"
+- waitForAnimationToEnd
+- swipe:
+    direction: UP
+    duration: 500
+- takeScreenshot: h1-bookings

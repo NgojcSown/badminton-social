@@ -1,0 +1,58 @@
+appId: host.exp.Exponent
+---
+- stopApp
+- launchApp
+- openLink: exp://127.0.0.1:8081
+- waitForAnimationToEnd:
+    timeout: 15000
+- waitForAnimationToEnd:
+    timeout: 15000
+- tapOn:
+    point: "94%,9%"
+- waitForAnimationToEnd:
+    timeout: 5000
+- tapOn:
+    point: "50%,18%"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      id: "sign-out"
+- tapOn:
+    id: "sign-out"
+- extendedWaitUntil:
+    visible:
+      id: "email"
+    timeout: 20000
+- tapOn:
+    id: "email"
+- inputText: "player2@test.local"
+- tapOn:
+    id: "password"
+- tapOn:
+    point: "91%,58%"
+    optional: true
+- tapOn:
+    id: "password"
+- inputText: "Password123!"
+- hideKeyboard
+- tapOn:
+    id: "submit"
+- waitForAnimationToEnd
+- tapOn:
+    text: "Not Now"
+    optional: true
+- takeScreenshot: en1-feed
+- tapOn:
+    point: "70%,94%"
+- waitForAnimationToEnd
+- takeScreenshot: en2-courts
+- tapOn:
+    point: "30%,94%"
+- waitForAnimationToEnd
+- takeScreenshot: en3-find
+- tapOn:
+    point: "94%,9%"
+- tapOn:
+    point: "50%,29%"
+- waitForAnimationToEnd
+- takeScreenshot: en4-tournaments

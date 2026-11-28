@@ -1,0 +1,6 @@
+appId: host.exp.Exponent
+---
+- tapOn:
+    point: "50%,58%"
+- waitForAnimationToEnd
+- takeScreenshot: h2-after-cancel

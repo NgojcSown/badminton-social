@@ -1,0 +1,29 @@
+appId: host.exp.Exponent
+---
+- launchApp:
+    clearState: false
+- openLink: exp://127.0.0.1:8081
+- tapOn:
+    text: "Open"
+    optional: true
+- extendedWaitUntil:
+    visible:
+      id: "email"
+    timeout: 240000
+- tapOn:
+    id: "email"
+- inputText: "${EMAIL}"
+- tapOn:
+    id: "password"
+- tapOn:
+    point: "91%,58%"
+    optional: true
+- tapOn:
+    id: "password"
+- inputText: "Password123!"
+- hideKeyboard
+- takeScreenshot: signin-form
+- tapOn:
+    id: "submit"
+- waitForAnimationToEnd
+- takeScreenshot: after-signin

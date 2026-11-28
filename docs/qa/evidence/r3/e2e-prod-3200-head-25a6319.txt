@@ -1,0 +1,111 @@
+[WebServer] $ next build
+[WebServer] $ next start --hostname 127.0.0.1 --port 3200
+
+Running 59 tests using 1 worker
+
+  ✓   1 e2e/auth.e2e.ts:13:1 › sign-up with email confirmation lands on the feed with the chosen locale (2.4s)
+  ✓   2 e2e/auth.e2e.ts:31:1 › sign-up validates input in the UI language (738ms)
+  ✓   3 e2e/auth.e2e.ts:41:1 › wrong password shows a translated error (vi and en) (1.5s)
+  ✓   4 e2e/auth.e2e.ts:49:1 › protected route redirects to sign-in and returns after sign-in; sign-out works (1.7s)
+  ✓   5 e2e/auth.e2e.ts:67:1 › each seeded test account can sign in (3.1s)
+  ✓   6 e2e/auth.e2e.ts:79:1 › signing in applies profiles.locale, switching language updates it (1.1s)
+  ✓   7 e2e/auth.e2e.ts:99:1 › forgot password sends a reset link and the new password works (4.8s)
+  ✓   8 e2e/auth.e2e.ts:132:1 › forgot password does not reveal whether the email exists (747ms)
+  ✓   9 e2e/booking.e2e.ts:8:1 › player holds, pays by mock VietQR and cancels; owner confirms the transfer and blocks a slot (6.6s)
+  ✓  10 e2e/booking.e2e.ts:102:1 › a non-owner cannot open the owner console of a venue (1.6s)
+  ✓  11 e2e/clubs-sessions.e2e.ts:22:1 › M4 demo: find people, create a session, someone joins it (4.9s)
+  ✓  12 e2e/clubs-sessions.e2e.ts:56:1 › club: create, request to join, admin approves (4.2s)
+  ✘  13 e2e/clubs-sessions.e2e.ts:86:1 › host cancels a session only after confirming; Cancel keeps it open (12.3s)
+  ✓  14 e2e/court-discovery.e2e.ts:16:1 › map shows seeded courts as markers with no API key, and filters narrow the list (2.5s)
+  ✓  15 e2e/court-discovery.e2e.ts:54:1 › map: filter re-fits, marker opens a card linking to the court page; screenshots vi/en 1280 and 375 (2.2s)
+  ✓  16 e2e/court-discovery.e2e.ts:86:1 › court page has Call/Zalo links and a rating summary; one review per user, editable, reportable (3.1s)
+  ✓  17 e2e/court-discovery.e2e.ts:124:1 › a seeded review can be reported by another user (4.5s)
+  ✓  18 e2e/court-discovery.e2e.ts:144:1 › suggest a court: admin-only queue, approval creates a draft court (5.2s)
+  ✓  19 e2e/courts.e2e.ts:4:1 › public list shows only published sample courts; a plain user cannot use the admin editor (2.5s)
+  ✓  20 e2e/courts.e2e.ts:14:1 › admin creates a draft court, is warned about a duplicate, then publishes it (3.4s)
+  ✓  21 e2e/courts.e2e.ts:57:1 › admin court list shows at most 25 rows per page and filters by status (1.7s)
+  ✓  22 e2e/feed.e2e.ts:55:1 › post with image reaches followers and same-province Near me, not other provinces (5.9s)
+  ✓  23 e2e/feed.e2e.ts:109:1 › like is idempotent per user, comments take one level of replies, reports reach the admin (6.4s)
+  ✓  24 e2e/feed.e2e.ts:162:1 › keyword filter: hint while typing (accent-less too), the post still publishes and is auto-reported (4.0s)
+  ✓  25 e2e/header.e2e.ts:17:3 › header is one fixed-height row and never scrolls sideways (desktop) (4.4s)
+  ✓  26 e2e/header.e2e.ts:17:3 › header is one fixed-height row and never scrolls sideways (mobile) (4.1s)
+  ✓  27 e2e/header.e2e.ts:17:3 › header is one fixed-height row and never scrolls sideways (narrow) (4.0s)
+  ✓  28 e2e/header.e2e.ts:37:1 › active link is marked with aria-current and keeps its weight (2.0s)
+  ✓  29 e2e/header.e2e.ts:48:1 › skip link is the first tab stop and moves focus to main (1.9s)
+  ✓  30 e2e/header.e2e.ts:57:1 › avatar menu works from the keyboard and contains Sign out (972ms)
+  ✓  31 e2e/moderation.e2e.ts:14:1 › a player does not see the Admin entry (1.8s)
+  ✓  32 e2e/moderation.e2e.ts:22:1 › admin reaches the report queue from the nav, hides a reported post, and gates destructive actions (5.3s)
+  ✓  33 e2e/notifications.e2e.ts:25:1 › notification rows show actor, sentence, time, unread state; likes group; click marks read; load more (4.0s)
+  ✓  34 e2e/payments.e2e.ts:25:1 › sandbox checkout: success confirms, fail releases the slot, cancel refunds; owner reconciliation shows it (8.6s)
+  ✓  35 e2e/payments.e2e.ts:109:1 › the checkout page of an unknown payment says so, and a player cannot open the admin reconciliation (1.7s)
+  ✓  36 e2e/profile.e2e.ts:24:1 › new user is sent to onboarding, must give level + district, and the data persists (3.1s)
+  ✓  37 e2e/profile.e2e.ts:57:1 › avatar: wrong type and >5 MB are rejected, a large image is resized to <= 512px (2.7s)
+  ✓  38 e2e/profile.e2e.ts:100:1 › hidden district and members-only visibility are enforced; follow/unfollow works (3.8s)
+  ✓  39 e2e/profile.e2e.ts:135:1 › blocked users cannot view each other's profiles (6.6s)
+  ✓  40 e2e/profile.e2e.ts:177:1 › seeded users can open their own profile (vi labels) (1.6s)
+  ✓  41 e2e/profile.e2e.ts:185:5 › /profile fits a 375 px viewport without horizontal scroll (vi) (1.6s)
+  ✓  42 e2e/profile.e2e.ts:185:5 › /profile fits a 375 px viewport without horizontal scroll (en) (1.6s)
+  ✓  43 e2e/profile.e2e.ts:185:5 › /profile fits a 320 px viewport without horizontal scroll (vi) (1.5s)
+  ✓  44 e2e/profile.e2e.ts:185:5 › /profile fits a 320 px viewport without horizontal scroll (en) (1.5s)
+  ✓  45 e2e/profile.e2e.ts:219:1 › avatar file control is a keyboard-reachable styled button (1.6s)
+  ✓  46 e2e/profile.e2e.ts:228:1 › other-player profile: Follow and Message sit under the name at 375 px; Report/Block via keyboard menu (1.5s)
+  ✓  47 e2e/rankings.e2e.ts:4:1 › leaderboards are non-empty for HN and HCM, filter by discipline and level, profile shows rating (1.9s)
+  ✓  48 e2e/ratings-rest.e2e.ts:19:1 › confirming a match over REST succeeds and updates ratings (135ms)
+  ✓  49 e2e/realtime-inbox.e2e.ts:4:1 › /messages and /notifications render with header badges mounted (D2) and survive navigation (5.0s)
+  ✓  50 e2e/states.e2e.ts:8:3 › unknown route shows the localized not-found page (vi) (1.7s)
+  ✓  51 e2e/states.e2e.ts:8:3 › unknown route shows the localized not-found page (en) (1.6s)
+  ✓  52 e2e/states.e2e.ts:29:3 › slow navigation shows the feed skeleton (vi) (1.9s)
+  ✓  53 e2e/states.e2e.ts:29:3 › slow navigation shows the partners skeleton (en) (1.9s)
+  ✓  54 e2e/states.e2e.ts:29:3 › slow navigation shows the courts skeleton (vi) (1.8s)
+  ✓  55 e2e/states.e2e.ts:29:3 › slow navigation shows the messages skeleton (en) (2.0s)
+[vi] under 44 px but >= 24 px: 0
+
+  ✓  56 e2e/touch-targets.e2e.ts:75:3 › touch targets at 375 px (vi) (4.0s)
+[en] under 44 px but >= 24 px: 0
+
+  ✓  57 e2e/touch-targets.e2e.ts:75:3 › touch targets at 375 px (en) (8.7s)
+  ✓  58 e2e/tournaments.e2e.ts:27:1 › seeded tournaments are listed with their states (1.7s)
+  ✓  59 e2e/tournaments.e2e.ts:40:1 › organiser creates a tournament, 8 players register, bracket is generated, a score is confirmed (13.1s)
+
+
+  1) e2e/clubs-sessions.e2e.ts:86:1 › host cancels a session only after confirming; Cancel keeps it open 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('This session was cancelled')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText('This session was cancelled') with timeout 10000ms
+      - waiting for getByText('This session was cancelled')
+
+
+      106 |   await host.getByTestId("cancel-session").click();
+      107 |   await host.getByTestId("confirm-action").click();
+    > 108 |   await expect(host.getByText("This session was cancelled")).toBeVisible();
+          |                                                              ^
+      109 |   await expect(host.getByTestId("cancel-session")).toHaveCount(0);
+      110 |   await host.context().close();
+      111 | });
+        at /private/tmp/qc/lf2/apps/web/e2e/clubs-sessions.e2e.ts:108:62
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../tmp/qc/lf2-pw/clubs-sessions.e2e.ts-host-aa4e8-irming-Cancel-keeps-it-open/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../tmp/qc/lf2-pw/clubs-sessions.e2e.ts-host-aa4e8-irming-Cancel-keeps-it-open/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../tmp/qc/lf2-pw/clubs-sessions.e2e.ts-host-aa4e8-irming-Cancel-keeps-it-open/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../../../../../../tmp/qc/lf2-pw/clubs-sessions.e2e.ts-host-aa4e8-irming-Cancel-keeps-it-open/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    e2e/clubs-sessions.e2e.ts:86:1 › host cancels a session only after confirming; Cancel keeps it open 
+  58 passed (3.4m)
+done

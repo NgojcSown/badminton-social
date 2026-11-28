@@ -1,0 +1,7 @@
+appId: com.apple.mobilesafari
+---
+- tapOn:
+    text: "Pay success"
+- waitForAnimationToEnd:
+    timeout: 12000
+- takeScreenshot: g1-after-success

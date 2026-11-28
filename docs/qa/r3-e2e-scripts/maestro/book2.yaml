@@ -1,0 +1,10 @@
+appId: host.exp.Exponent
+---
+- tapOn:
+    point: "50%,38%"
+- waitForAnimationToEnd
+- takeScreenshot: c1-online-selected
+- swipe:
+    direction: UP
+    duration: 300
+- takeScreenshot: c2-online-scrolled

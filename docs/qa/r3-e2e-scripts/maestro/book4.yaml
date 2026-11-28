@@ -1,0 +1,7 @@
+appId: com.apple.springboard
+---
+- tapOn:
+    text: "Continue"
+- waitForAnimationToEnd:
+    timeout: 10000
+- takeScreenshot: e1-sandbox-page

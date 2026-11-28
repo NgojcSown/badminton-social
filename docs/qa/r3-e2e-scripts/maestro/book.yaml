@@ -1,0 +1,50 @@
+appId: host.exp.Exponent
+---
+- stopApp
+- launchApp
+- openLink: exp://127.0.0.1:8081
+- tapOn:
+    text: "Open"
+    optional: true
+- waitForAnimationToEnd:
+    timeout: 15000
+- waitForAnimationToEnd:
+    timeout: 15000
+- tapOn:
+    point: "70%,94%"
+- waitForAnimationToEnd
+- tapOn:
+    id: "court-search"
+- eraseText: 40
+- inputText: "Demo"
+- hideKeyboard
+- waitForAnimationToEnd
+- takeScreenshot: b1-search
+- tapOn:
+    id: "court-item"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      id: "day-next"
+- takeScreenshot: b2-court
+- tapOn:
+    id: "day-next"
+- tapOn:
+    id: "day-next"
+- scroll
+- takeScreenshot: b3-grid
+- tapOn:
+    point: "57%,20%"
+- takeScreenshot: b4-selected
+- swipe:
+    direction: UP
+    duration: 400
+- takeScreenshot: b5-after-select
+- tapOn:
+    point: "50%,44%"
+- waitForAnimationToEnd
+- takeScreenshot: b6-held
+- swipe:
+    direction: UP
+    duration: 400
+- takeScreenshot: b7-held-scrolled

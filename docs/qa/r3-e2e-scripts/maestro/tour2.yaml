@@ -1,0 +1,28 @@
+appId: host.exp.Exponent
+---
+- tapOn:
+    point: "9%,10%"
+- tapOn:
+    point: "94%,9%"
+- waitForAnimationToEnd
+- takeScreenshot: t6-more
+- tapOn:
+    id: "more-tournaments"
+- waitForAnimationToEnd
+- takeScreenshot: t7-tournaments
+- tapOn:
+    point: "9%,10%"
+- tapOn:
+    point: "94%,9%"
+- tapOn:
+    id: "more-rankings"
+- waitForAnimationToEnd
+- takeScreenshot: t8-rankings
+- tapOn:
+    point: "9%,10%"
+- tapOn:
+    point: "94%,9%"
+- tapOn:
+    id: "more-bookings"
+- waitForAnimationToEnd
+- takeScreenshot: t9-bookings
