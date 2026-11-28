@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ActivityIndicator, Pressable, Text, View, ScrollView } from "react-native";
+import Constants from "expo-constants";
+import * as Linking from "expo-linking";
 import { useRouter } from "expo-router";
+import * as WebBrowser from "expo-web-browser";
 import {
   HOLD_MINUTES,
   MAX_BOOKING_SLOTS,
@@ -9,11 +12,16 @@ import {
   confirmBooking,
   extendSelection,
   fetchAvailability,
+  fetchPayment,
   holdBooking,
+  MockPaymentProvider,
+  paymentAmount,
+  startOnlinePayment,
   selectionRange,
   vnDay,
   type CourtSlot,
   type PaymentMethod,
+  type PaymentType,
   type SlotRef,
 } from "@bsn/core";
 import { Button } from "@bsn/ui/native";
@@ -27,6 +35,16 @@ import {
   mmss,
   selectionTotal,
 } from "../../lib/booking-format";
+import {
+  PAY_RESULT_PATH,
+  isFinalOutcome,
+  outcomeMessageKey,
+  parsePaymentReturn,
+  resolvePaymentOutcome,
+  slotReleased,
+  webBaseUrl,
+  type PaymentOutcome,
+} from "../../lib/payment-return";
 import { supabase } from "../../lib/supabase";
 import { QrCard } from "./QrCard";
 
@@ -46,6 +64,9 @@ interface Hold {
   range: { unit_id: string; start: string; end: string };
   total: number;
 }
+
+/** `online` is paid through the sandbox checkout; the others are confirmed straight away. */
+type Method = PaymentMethod | "online";
 
 type T = (k: string, o?: Record<string, unknown>) => string;
 
@@ -70,10 +91,14 @@ export function BookingSection({ courtId }: { courtId: string }) {
   const [slots, setSlots] = useState<CourtSlot[] | null>(null);
   const [sel, setSel] = useState<SlotRef[]>([]);
   const [hold, setHold] = useState<Hold | null>(null);
-  const [method, setMethod] = useState<PaymentMethod>("cash");
-  const [done, setDone] = useState<{ id: string; method: PaymentMethod } | null>(null);
+  const [method, setMethod] = useState<Method>("cash");
+  const [done, setDone] = useState<{ id: string; method: Method } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [payType, setPayType] = useState<PaymentType>("deposit");
+  // The sandbox checkout of the current hold and its last known result (null until the browser was opened).
+  const [checkout, setCheckout] = useState<{ paymentId: string; url: string } | null>(null);
+  const [payOutcome, setPayOutcome] = useState<PaymentOutcome | null>(null);
   const [now, setNow] = useState(() => Date.now());
 
   // Only the latest request may set the grid, so a slow answer for a previous day cannot overwrite it.
@@ -123,6 +148,9 @@ export function BookingSection({ courtId }: { courtId: string }) {
     setError(null);
     setDone(null);
     setMethod("cash");
+    setPayType("deposit");
+    setCheckout(null);
+    setPayOutcome(null);
     setBusy(true);
     const res = await holdBooking(supabase, range.unit_id, range.start, range.end);
     setBusy(false);
@@ -137,11 +165,66 @@ export function BookingSection({ courtId }: { courtId: string }) {
     await load();
   }
 
-  async function confirm() {
+  /** Opens the sandbox checkout in the in-app browser, then re-reads the payment when it closes. */
+  async function openCheckout(c: { paymentId: string; url: string }) {
+    const returnTo = Linking.createURL(PAY_RESULT_PATH);
+    let hint = null as ReturnType<typeof parsePaymentReturn>;
+    try {
+      const res = await WebBrowser.openAuthSessionAsync(c.url, returnTo);
+      if (res.type === "success") hint = parsePaymentReturn(res.url);
+    } catch {
+      // Browser unavailable or closed abnormally: the database still tells what happened.
+    }
+    const row = await fetchPayment(supabase, c.paymentId);
+    const outcome = resolvePaymentOutcome(
+      row,
+      hint?.paymentId === c.paymentId ? hint.status : null,
+    );
+    setPayOutcome(outcome);
+    if (!isFinalOutcome(outcome)) return;
+    setCheckout(null);
+    const finished = hold;
+    setHold(null);
+    setSel([]);
+    if (outcome === "succeeded" && finished) setDone({ id: finished.id, method: "online" });
+    else if (slotReleased(outcome)) setError(tt(outcomeMessageKey(outcome)));
+    await load();
+  }
+
+  async function payOnline() {
     if (!hold) return;
     setError(null);
     setBusy(true);
-    const res = await confirmBooking(supabase, hold.id, method);
+    const started = await startOnlinePayment(supabase, new MockPaymentProvider(), {
+      bookingId: hold.id,
+      type: payType,
+      checkoutBaseUrl: webBaseUrl(process.env.EXPO_PUBLIC_WEB_URL, Constants.expoConfig?.hostUri),
+      returnTo: Linking.createURL(PAY_RESULT_PATH),
+    });
+    if (!started.ok) {
+      setBusy(false);
+      setError(tt(bookingErrorKey(started.error)));
+      if (started.error === "hold_expired" || started.error === "invalid_state") {
+        setHold(null);
+        setSel([]);
+        await load();
+      }
+      return;
+    }
+    const c = { paymentId: started.value.payment.id, url: started.value.checkoutUrl };
+    setCheckout(c);
+    setPayOutcome("pending");
+    await openCheckout(c);
+    setBusy(false);
+  }
+
+  async function confirm() {
+    if (!hold) return;
+    if (method === "online") return payOnline();
+    const chosen = method;
+    setError(null);
+    setBusy(true);
+    const res = await confirmBooking(supabase, hold.id, chosen);
     setBusy(false);
     if (!res.ok) {
       setError(tt(bookingErrorKey(res.error)));
@@ -152,7 +235,7 @@ export function BookingSection({ courtId }: { courtId: string }) {
       }
       return;
     }
-    setDone({ id: hold.id, method });
+    setDone({ id: hold.id, method: chosen });
     setHold(null);
     setSel([]);
     await load();
@@ -160,6 +243,8 @@ export function BookingSection({ courtId }: { courtId: string }) {
 
   async function release() {
     if (!hold) return;
+    setCheckout(null);
+    setPayOutcome(null);
     await cancelBooking(supabase, hold.id);
     setHold(null);
     setSel([]);
@@ -318,7 +403,7 @@ export function BookingSection({ courtId }: { courtId: string }) {
           </Text>
           <Text className="text-body font-medium text-foreground">{tt("chooseMethod")}</Text>
           <View accessibilityRole="radiogroup" className="gap-1">
-            {(["cash", "vietqr"] as const).map((m) => (
+            {(["cash", "vietqr", "online"] as const).map((m) => (
               <Pressable
                 key={m}
                 onPress={() => setMethod(m)}
@@ -329,19 +414,56 @@ export function BookingSection({ courtId }: { courtId: string }) {
               >
                 <Text className="text-heading text-primary">{method === m ? "◉" : "○"}</Text>
                 <Text className="text-body text-foreground">
-                  {m === "cash" ? tt("payAtCourt") : tt("vietqr")}
+                  {m === "cash"
+                    ? tt("payAtCourt")
+                    : m === "vietqr"
+                      ? tt("vietqr")
+                      : tt("payOnline")}
                 </Text>
               </Pressable>
             ))}
           </View>
+          {method === "online" ? (
+            <View className="gap-1" testID="pay-online-options">
+              <Text className="text-caption text-muted">{tt("payOnlineHint")}</Text>
+              <View accessibilityRole="radiogroup" className="gap-1">
+                {(["deposit", "full"] as const).map((k) => (
+                  <Pressable
+                    key={k}
+                    onPress={() => setPayType(k)}
+                    testID={`pay-type-${k}`}
+                    accessibilityRole="radio"
+                    accessibilityState={{ checked: payType === k }}
+                    className="min-h-touch flex-row items-center gap-2 pl-6"
+                  >
+                    <Text className="text-heading text-primary">{payType === k ? "◉" : "○"}</Text>
+                    <Text className="text-body text-foreground">
+                      {tt(k === "deposit" ? "payDeposit" : "payFull", {
+                        amount: formatVnd(paymentAmount(hold.total, k)),
+                      })}
+                    </Text>
+                  </Pressable>
+                ))}
+              </View>
+            </View>
+          ) : null}
+          {payOutcome === "pending" && checkout ? (
+            <Text
+              accessibilityRole="alert"
+              className="text-body text-foreground"
+              testID="pay-status"
+            >
+              {tt(outcomeMessageKey(payOutcome))}
+            </Text>
+          ) : null}
           <View className="flex-row flex-wrap gap-2">
             <Button
               loading={busy}
-              loadingLabel={tt("confirm")}
-              onPress={() => void confirm()}
+              loadingLabel={method === "online" ? tt("payRedirect") : tt("confirm")}
+              onPress={() => void (checkout ? openCheckout(checkout) : confirm())}
               testID="confirm-booking"
             >
-              {tt("confirm")}
+              {method === "online" ? tt("payStart") : tt("confirm")}
             </Button>
             <Button variant="secondary" onPress={() => void release()} testID="release-hold">
               {tt("release")}
@@ -355,6 +477,11 @@ export function BookingSection({ courtId }: { courtId: string }) {
           <Text accessibilityRole="alert" className="text-heading font-semibold text-foreground">
             {tt("confirmed")}
           </Text>
+          {done.method === "online" ? (
+            <Text className="text-body text-foreground" testID="pay-status">
+              {tt("pay.resultSucceeded")}
+            </Text>
+          ) : null}
           {done.method === "vietqr" ? <QrCard bookingId={done.id} paymentStatus="unpaid" /> : null}
           <Button variant="secondary" onPress={() => router.push("/bookings")} testID="view-mine">
             {tt("viewMine")}

@@ -12,6 +12,7 @@ import { Button } from "@bsn/ui/native";
 import { useTranslation } from "@bsn/i18n";
 import { QrCard } from "../components/booking/QrCard";
 import { dayLabel, formatVnd, hhmm, splitBookings } from "../lib/booking-format";
+import { refundsByBooking } from "../lib/payment-return";
 import { supabase } from "../lib/supabase";
 
 type T = (k: string, o?: Record<string, unknown>) => string;
@@ -25,7 +26,16 @@ export default function BookingsScreen() {
   const [message, setMessage] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
 
-  const load = useCallback(async () => setRows(await listMyBookings(supabase)), []);
+  const [refunds, setRefunds] = useState<Map<string, number>>(new Map());
+
+  const load = useCallback(async () => {
+    const [list, pays] = await Promise.all([
+      listMyBookings(supabase),
+      supabase.from("payments").select("booking_id,status,refund_amount_vnd,refunded_at"),
+    ]);
+    setRefunds(refundsByBooking(pays.data ?? []));
+    setRows(list);
+  }, []);
   useFocusEffect(
     useCallback(() => {
       void load();
@@ -56,6 +66,11 @@ export default function BookingsScreen() {
           {tt(`status.${b.status}`)} · {tt(`payment.${b.payment_method}`)} ·{" "}
           {tt(`payment.${b.payment_status}`)}
         </Text>
+        {refunds.has(b.id) ? (
+          <Text className="text-caption font-semibold text-foreground" testID="booking-refunded">
+            {tt("pay.statusRefunded", { amount: formatVnd(refunds.get(b.id) ?? 0) })}
+          </Text>
+        ) : null}
         {b.status === "confirmed" &&
         b.payment_method === "vietqr" &&
         b.payment_status === "unpaid" ? (
