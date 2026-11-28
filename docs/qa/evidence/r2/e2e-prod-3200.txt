@@ -1,0 +1,173 @@
+
+Running 36 tests using 1 worker
+
+  ✓   1 e2e/auth.e2e.ts:12:1 › sign-up with email confirmation lands on the feed with the chosen locale (2.5s)
+  ✓   2 e2e/auth.e2e.ts:29:1 › sign-up validates input in the UI language (752ms)
+  ✓   3 e2e/auth.e2e.ts:39:1 › wrong password shows a translated error (vi and en) (1.4s)
+  ✓   4 e2e/auth.e2e.ts:47:1 › protected route redirects to sign-in and returns after sign-in; sign-out works (1.8s)
+  ✓   5 e2e/auth.e2e.ts:64:1 › each seeded test account can sign in (2.9s)
+  ✓   6 e2e/auth.e2e.ts:75:1 › signing in applies profiles.locale, switching language updates it (1.1s)
+  ✓   7 e2e/auth.e2e.ts:93:1 › forgot password sends a reset link and the new password works (5.8s)
+  ✓   8 e2e/auth.e2e.ts:124:1 › forgot password does not reveal whether the email exists (1.0s)
+  ✓   9 e2e/booking.e2e.ts:8:1 › player holds, pays by mock VietQR and cancels; owner confirms the transfer and blocks a slot (11.5s)
+  ✓  10 e2e/booking.e2e.ts:102:1 › a non-owner cannot open the owner console of a venue (2.5s)
+  ✓  11 e2e/clubs-sessions.e2e.ts:22:1 › M4 demo: find people, create a session, someone joins it (5.5s)
+  ✓  12 e2e/clubs-sessions.e2e.ts:56:1 › club: create, request to join, admin approves (5.1s)
+  ✘  13 e2e/court-discovery.e2e.ts:7:1 › map shows seeded courts as markers with no API key, and filters narrow the list (11.9s)
+  ✓  14 e2e/court-discovery.e2e.ts:37:1 › court page has Call/Zalo links and a rating summary; one review per user, editable, reportable (2.3s)
+  ✓  15 e2e/court-discovery.e2e.ts:75:1 › a seeded review can be reported by another user (3.7s)
+  ✓  16 e2e/court-discovery.e2e.ts:95:1 › suggest a court: admin-only queue, approval creates a draft court (5.4s)
+  ✓  17 e2e/courts.e2e.ts:4:1 › public list shows only published sample courts; a plain user cannot use the admin editor (2.5s)
+  ✓  18 e2e/courts.e2e.ts:14:1 › admin creates a draft court, is warned about a duplicate, then publishes it (3.3s)
+  ✓  19 e2e/feed.e2e.ts:55:1 › post with image reaches followers and same-province Near me, not other provinces (6.4s)
+  ✓  20 e2e/feed.e2e.ts:108:1 › like is idempotent per user, comments take one level of replies, reports reach the admin (7.2s)
+  ✓  21 e2e/feed.e2e.ts:161:1 › keyword filter: hint while typing (accent-less too), the post still publishes and is auto-reported (4.0s)
+  ✓  22 e2e/moderation.e2e.ts:14:1 › a player does not see the Admin entry (1.6s)
+  ✓  23 e2e/moderation.e2e.ts:20:1 › admin reaches the report queue from the nav, hides a reported post, and gates destructive actions (5.2s)
+  ✓  24 e2e/notifications.e2e.ts:25:1 › notification rows show actor, sentence, time, unread state; likes group; click marks read; load more (4.0s)
+  ✓  25 e2e/profile.e2e.ts:24:1 › new user is sent to onboarding, must give level + district, and the data persists (3.2s)
+  ✓  26 e2e/profile.e2e.ts:57:1 › avatar: wrong type and >5 MB are rejected, a large image is resized to <= 512px (2.8s)
+  ✓  27 e2e/profile.e2e.ts:100:1 › hidden district and members-only visibility are enforced; follow/unfollow works (3.7s)
+  ✓  28 e2e/profile.e2e.ts:135:1 › blocked users cannot view each other's profiles (6.7s)
+  ✓  29 e2e/profile.e2e.ts:173:1 › seeded users can open their own profile (vi labels) (1.6s)
+  ✓  30 e2e/profile.e2e.ts:180:3 › /profile fits a 375 px viewport without horizontal scroll (1.6s)
+  ✓  31 e2e/profile.e2e.ts:180:3 › /profile fits a 320 px viewport without horizontal scroll (1.5s)
+  ✓  32 e2e/profile.e2e.ts:193:1 › avatar file control is a keyboard-reachable styled button (1.6s)
+  ✓  33 e2e/rankings.e2e.ts:4:1 › leaderboards are non-empty for HN and HCM, filter by discipline and level, profile shows rating (2.1s)
+  ✓  34 e2e/realtime-inbox.e2e.ts:4:1 › /messages and /notifications render with header badges mounted (D2) and survive navigation (5.1s)
+  ✓  35 e2e/tournaments.e2e.ts:27:1 › seeded tournaments are listed with their states (1.8s)
+  ✘  36 e2e/tournaments.e2e.ts:40:1 › organiser creates a tournament, 8 players register, bracket is generated, a score is confirmed (24.2s)
+
+
+  1) e2e/court-discovery.e2e.ts:7:1 › map shows seeded courts as markers with no API key, and filters narrow the list 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('map-marker').first()
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByTestId('map-marker').first() with timeout 10000ms
+      - waiting for getByTestId('map-marker').first()
+
+
+      17 |   await page.getByTestId("view-map").click();
+      18 |   await expect(page.getByTestId("court-map")).toBeVisible();
+    > 19 |   await expect(page.getByTestId("map-marker").first()).toBeVisible();
+         |                                                        ^
+      20 |   expect(await page.getByTestId("map-marker").count()).toBe(total);
+      21 |   // Attribution for the default keyless OSM tiles is shown.
+      22 |   await expect(page.getByText("OpenStreetMap contributors").first()).toBeVisible();
+        at /Users/ominext/Documents/AI_Repo/IT_Apartment/badminton-social/apps/web/e2e/court-discovery.e2e.ts:19:56
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/court-discovery.e2e.ts-map-4a8a5-and-filters-narrow-the-list/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/court-discovery.e2e.ts-map-4a8a5-and-filters-narrow-the-list/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/court-discovery.e2e.ts-map-4a8a5-and-filters-narrow-the-list/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/court-discovery.e2e.ts-map-4a8a5-and-filters-narrow-the-list/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) e2e/tournaments.e2e.ts:40:1 › organiser creates a tournament, 8 players register, bracket is generated, a score is confirmed 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  getByTestId('group-1').getByTestId('tournament-match').first()
+    Expected: "confirmed"
+    Received: "awaiting_confirmation"
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveAttribute" getByTestId('group-1').getByTestId('tournament-match').first() with timeout 10000ms
+      - waiting for getByTestId('group-1').getByTestId('tournament-match').first()
+        24 × locator resolved to <li data-testid="tournament-match" data-status="awaiting_confirmation" class="flex flex-col gap-2 rounded-lg border border-border bg-background p-4 border-primary">…</li>
+           - unexpected value "awaiting_confirmation"
+
+
+      103 |   await expect(bMatch.getByTestId("confirm-score")).toBeVisible();
+      104 |   await bMatch.getByTestId("confirm-score").click({ force: true });
+    > 105 |   await expect(bMatch).toHaveAttribute("data-status", "confirmed");
+          |                        ^
+      106 |   await expect(b.getByTestId("standings").first()).toBeVisible();
+      107 |   for (const pg of [org, a, b]) await pg.context().close();
+      108 | });
+        at /Users/ominext/Documents/AI_Repo/IT_Apartment/badminton-social/apps/web/e2e/tournaments.e2e.ts:105:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/tournaments.e2e.ts-organis-86581-erated-a-score-is-confirmed/test-failed-6.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/tournaments.e2e.ts-organis-86581-erated-a-score-is-confirmed/test-failed-3.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/tournaments.e2e.ts-organis-86581-erated-a-score-is-confirmed/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #4: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/tournaments.e2e.ts-organis-86581-erated-a-score-is-confirmed/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #5: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/tournaments.e2e.ts-organis-86581-erated-a-score-is-confirmed/test-failed-4.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #6: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/tournaments.e2e.ts-organis-86581-erated-a-score-is-confirmed/test-failed-5.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #7: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/tournaments.e2e.ts-organis-86581-erated-a-score-is-confirmed/test-failed-7.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #8: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/tournaments.e2e.ts-organis-86581-erated-a-score-is-confirmed/test-failed-8.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #9: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/tournaments.e2e.ts-organis-86581-erated-a-score-is-confirmed/test-failed-10.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #10: screenshot (image/png) ─────────────────────────────────────────────────────────
+    test-results/tournaments.e2e.ts-organis-86581-erated-a-score-is-confirmed/test-failed-9.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #11: screenshot (image/png) ─────────────────────────────────────────────────────────
+    test-results/tournaments.e2e.ts-organis-86581-erated-a-score-is-confirmed/test-failed-11.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #12: screenshot (image/png) ─────────────────────────────────────────────────────────
+    test-results/tournaments.e2e.ts-organis-86581-erated-a-score-is-confirmed/test-failed-12.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #13: screenshot (image/png) ─────────────────────────────────────────────────────────
+    test-results/tournaments.e2e.ts-organis-86581-erated-a-score-is-confirmed/test-failed-13.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #14: screenshot (image/png) ─────────────────────────────────────────────────────────
+    test-results/tournaments.e2e.ts-organis-86581-erated-a-score-is-confirmed/test-failed-14.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/tournaments.e2e.ts-organis-86581-erated-a-score-is-confirmed/error-context.md
+
+    attachment #16: trace (application/zip) ────────────────────────────────────────────────────────
+    test-results/tournaments.e2e.ts-organis-86581-erated-a-score-is-confirmed/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/tournaments.e2e.ts-organis-86581-erated-a-score-is-confirmed/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    e2e/court-discovery.e2e.ts:7:1 › map shows seeded courts as markers with no API key, and filters narrow the list 
+    e2e/tournaments.e2e.ts:40:1 › organiser creates a tournament, 8 players register, bracket is generated, a score is confirmed 
+  34 passed (2.6m)

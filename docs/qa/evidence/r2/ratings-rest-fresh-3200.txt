@@ -1,0 +1,27 @@
+[WebServer] $ next build
+[WebServer] $ next start --hostname 127.0.0.1 --port 3200
+[WebServer] ⨯ Error: ENOENT: no such file or directory, open '/Users/ominext/Documents/AI_Repo/IT_Apartment/badminton-social/apps/web/.next/prerender-manifest.json'
+[WebServer]     at ignore-listed frames {
+[WebServer]   errno: -2,
+[WebServer]   code: 'ENOENT',
+[WebServer]   syscall: 'open',
+[WebServer]   path: '/Users/ominext/Documents/AI_Repo/IT_Apartment/badminton-social/apps/web/.next/prerender-manifest.json'
+[WebServer] }
+[WebServer] ⨯ Error: ENOENT: no such file or directory, open '/Users/ominext/Documents/AI_Repo/IT_Apartment/badminton-social/apps/web/.next/prerender-manifest.json'
+[WebServer]     at ignore-listed frames {
+[WebServer]   errno: -2,
+[WebServer]   code: 'ENOENT',
+[WebServer]   syscall: 'open',
+[WebServer]   path: '/Users/ominext/Documents/AI_Repo/IT_Apartment/badminton-social/apps/web/.next/prerender-manifest.json'
+[WebServer] }
+
+Running 1 test using 1 worker
+
+  ✓  1 e2e/ratings-rest.e2e.ts:19:1 › confirming a match over REST succeeds and updates ratings (215ms)
+
+  1 passed (7.6s)
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
