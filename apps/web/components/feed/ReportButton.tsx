@@ -30,7 +30,7 @@ export function ReportButton({
     return (
       <button
         type="button"
-        className="min-h-touch font-semibold text-primary"
+        className="min-h-touch min-w-touch px-2 font-semibold text-primary"
         onClick={() => setOpen(true)}
         data-testid={testId}
       >

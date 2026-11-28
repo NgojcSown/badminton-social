@@ -15,12 +15,27 @@ for (const width of [375, 1280])
     await p.locator("input[type=password]").fill("Password123!");
     await p.locator("form button[type=submit]").click();
     await p.waitForURL((u) => !u.pathname.startsWith("/sign-in"), { timeout: 20000 });
+    // The profile language wins over the cookie, so switch through the header menu and verify.
+    await p.goto(`${BASE}/feed`, { waitUntil: "networkidle" });
+    if ((await p.locator("html").getAttribute("lang")) !== loc) {
+      await p.getByTestId("user-menu").click();
+      await p.getByTestId(`language-${loc}`).click();
+      await p.waitForTimeout(1500);
+      await p.reload({ waitUntil: "networkidle" });
+    }
+    if ((await p.locator("html").getAttribute("lang")) !== loc)
+      throw new Error(`locale ${loc} not applied`);
     for (const r of ["feed", "partners", "clubs", "courts"]) {
       await p.goto(`${BASE}/${r}`, { waitUntil: "networkidle" });
       await p.screenshot({
         path: `docs/qa/evidence/ITA-87/${r}-${loc}-${width}.png`,
         fullPage: false,
       });
+    }
+    if (loc === "en") {
+      await p.getByTestId("user-menu").click();
+      await p.getByTestId("language-vi").click();
+      await p.waitForTimeout(1500);
     }
     await c.close();
   }

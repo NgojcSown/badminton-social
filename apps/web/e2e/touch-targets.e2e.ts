@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { SEED_PASSWORD, open, signInAndWait } from "./helpers";
+import { SEED_PASSWORD, open, openUserMenu, signInAndWait } from "./helpers";
 
 /** UX-018 / WCAG 2.5.8: no interactive element under 24x24 px at 375 px (inline text links are exempt). */
 const MIN = 24;
@@ -58,6 +58,19 @@ async function measure(page: Page): Promise<Small[]> {
   });
 }
 
+/** Switches the UI language through the header menu (it also saves it on the profile) and checks it took effect. */
+async function useLocale(page: Page, locale: "vi" | "en") {
+  if ((await page.locator("html").getAttribute("lang")) !== locale) {
+    await openUserMenu(page);
+    await page.getByTestId(`language-${locale}`).click();
+    await expect(page.locator("html")).toHaveAttribute("lang", locale);
+    await page.waitForTimeout(1500); // let the profile save finish
+    await page.reload();
+    await page.waitForLoadState("networkidle");
+  }
+  await expect(page.locator("html")).toHaveAttribute("lang", locale);
+}
+
 for (const locale of ["vi", "en"] as const) {
   test(`touch targets at 375 px (${locale})`, async ({ browser }) => {
     const ctx = await browser.newContext({
@@ -69,10 +82,12 @@ for (const locale of ["vi", "en"] as const) {
     ]);
     const page = await ctx.newPage();
     await signInAndWait(page, "player1@test.local", SEED_PASSWORD);
+    await useLocale(page, locale);
     const report: string[] = [];
     const failures: string[] = [];
     for (const path of PAGES) {
       await open(page, path);
+      await expect(page.locator("html")).toHaveAttribute("lang", locale);
       for (const s of await measure(page)) {
         const line = `${path} ${s.desc} ${s.w}x${s.h}`;
         if (s.w < MIN || s.h < MIN) failures.push(line);
@@ -81,6 +96,7 @@ for (const locale of ["vi", "en"] as const) {
     }
     console.log(`[${locale}] under 44 px but >= 24 px: ${report.length}\n${report.join("\n")}`);
     expect(failures, `interactive elements under ${MIN}x${MIN}px (aim ${AIM})`).toEqual([]);
+    if (locale === "en") await useLocale(page, "vi"); // restore the seed account's language
     await ctx.close();
   });
 }
