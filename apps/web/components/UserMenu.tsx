@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { LOCALES, useTranslation } from "@bsn/i18n";
 import { getBrowserClient } from "../lib/supabase/browser";
+import { useReducedTransparency } from "./DisplayPrefs";
 import { useLocaleChoice } from "./LanguageSwitcher";
 import { Menu, type MenuItem } from "./ui/Menu";
 
@@ -19,6 +20,8 @@ export function UserMenu({ name, links }: { name: string; links: UserMenuLink[] 
   const { t: tAuth } = useTranslation("auth");
   const router = useRouter();
   const { current, choose } = useLocaleChoice();
+  const { t: tDisplay } = useTranslation("display");
+  const transparency = useReducedTransparency();
 
   async function signOut() {
     await getBrowserClient().auth.signOut();
@@ -40,6 +43,15 @@ export function UserMenu({ name, links }: { name: string; links: UserMenuLink[] 
       onSelect: () => choose(l),
     })),
     {
+      key: "reduce-transparency",
+      label: tDisplay("reduceTransparency"),
+      testID: "menu-reduce-transparency",
+      checked: transparency.reduced,
+      stateLabel: transparency.reduced ? tDisplay("on") : tDisplay("off"),
+      // The OS flag cannot be switched off from here; the row then stays on.
+      onSelect: () => transparency.setUser(!transparency.user),
+    },
+    {
       key: "sign-out",
       label: tAuth("signOut"),
       testID: "sign-out",
@@ -57,7 +69,7 @@ export function UserMenu({ name, links }: { name: string; links: UserMenuLink[] 
       trigger={
         <span
           aria-hidden="true"
-          className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-body font-bold uppercase text-primary-foreground"
+          className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-body font-bold uppercase text-primary-foreground"
         >
           {Array.from(name.trim())[0] ?? "?"}
         </span>

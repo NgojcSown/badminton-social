@@ -23,13 +23,13 @@ export function MessageBadge({ userId, label }: { userId: string; label: string 
       aria-label={count > 0 ? `${label} (${count})` : label}
       aria-current={active ? "page" : undefined}
       data-testid="message-badge"
-      className={`inline-flex min-h-touch min-w-touch items-center justify-center gap-1 rounded-md px-2 ${active ? "text-primary" : "text-foreground"}`}
+      className={`inline-flex min-h-touch min-w-touch items-center justify-center gap-1 rounded-full px-2 ${active ? "bg-primary text-primary-foreground" : "text-foreground"}`}
     >
       <ChatIcon />
       {count > 0 ? (
         <span
           data-testid="message-badge-count"
-          className="rounded-full bg-primary px-1.5 text-caption font-bold text-primary-foreground"
+          className="rounded-full bg-danger px-1.5 text-caption font-bold text-danger-foreground"
         >
           {unreadLabel(count)}
         </span>

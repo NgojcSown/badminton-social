@@ -91,7 +91,7 @@ function DialogBody({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-4 sm:items-center"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-foreground/40 p-4 sm:items-center"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onCancel();
       }}
@@ -104,7 +104,7 @@ function DialogBody({
         aria-describedby={description ? descId : undefined}
         data-testid={testID}
         onKeyDown={onKeyDown}
-        className="flex w-full max-w-md flex-col gap-3 rounded-lg border border-border bg-background p-5 shadow-lg"
+        className="glass-strong flex w-full max-w-md flex-col gap-3 rounded-sheet p-5"
       >
         <h2 id={titleId} className="text-h3 font-bold text-foreground">
           {title}

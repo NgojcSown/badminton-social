@@ -40,7 +40,7 @@ export async function AppShell({ children }: { children: ReactNode }) {
       : []),
   ];
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="bg-canvas-wash flex min-h-screen flex-col">
       <a
         href="#main"
         data-testid="skip-link"
@@ -48,11 +48,13 @@ export async function AppShell({ children }: { children: ReactNode }) {
       >
         {t("nav:skipToContent")}
       </a>
-      <header className="relative h-16 shrink-0 border-b border-border bg-surface">
-        <div className="mx-auto flex h-full max-w-5xl items-center gap-2 px-4 lg:gap-4">
+      <header className="pointer-events-none fixed inset-x-0 top-2 z-30 h-16 px-2 sm:px-4">
+        <div className="pointer-events-auto relative mx-auto flex h-full max-w-5xl items-center gap-2 px-4 lg:gap-4">
+          {/* Glass is a sibling layer, not an ancestor, so menus inside the bar get their own backdrop. */}
+          <div aria-hidden="true" className="glass-regular absolute inset-0 -z-10 rounded-full" />
           <Link
             href="/feed"
-            className="inline-flex min-h-touch min-w-0 items-center truncate text-lead font-bold text-primary"
+            className="inline-flex min-h-touch min-w-0 items-center truncate text-lead font-bold text-foreground"
           >
             <span className="truncate">{t("common:appName")}</span>
           </Link>
@@ -84,7 +86,7 @@ export async function AppShell({ children }: { children: ReactNode }) {
         </div>
       </header>
       <ProfileLocaleSync />
-      <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
+      <main id="main" tabIndex={-1} className="flex-1 pt-20 focus:outline-none">
         {children}
       </main>
     </div>

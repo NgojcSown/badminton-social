@@ -15,9 +15,9 @@ export type NavEntry = NavLink | { label: string; children: NavLink[] };
 
 const isGroup = (e: NavEntry): e is { label: string; children: NavLink[] } => "children" in e;
 
-const LINK = "inline-flex h-full items-center px-3 text-body underline-offset-[10px] decoration-2";
+const LINK = "inline-flex h-10 items-center self-center rounded-full px-3 text-body";
 const focus =
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary";
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
 /**
  * One fixed-height row from `lg` up (group entries open a small menu). Below that a menu button opens
@@ -39,7 +39,7 @@ export function MainNav({
   const [open, setOpen] = useState(false);
   const on = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
   const cls = (active: boolean) =>
-    `${LINK} ${focus} ${active ? "text-primary underline" : "text-foreground"}`;
+    `${LINK} ${focus} ${active ? "bg-primary text-primary-foreground" : "text-foreground"}`;
 
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
@@ -51,7 +51,7 @@ export function MainNav({
 
   return (
     <>
-      <nav aria-label={navLabel} className="hidden h-full lg:flex" data-testid="main-nav">
+      <nav aria-label={navLabel} className="hidden h-full gap-1 lg:flex" data-testid="main-nav">
         {items.map((item) =>
           isGroup(item) ? (
             <div key={item.label} className="flex h-full items-center">
@@ -59,7 +59,7 @@ export function MainNav({
                 label={item.label}
                 align="left"
                 testID="nav-group"
-                triggerClassName={`${cls(item.children.some((c) => on(c.href)))} h-full`}
+                triggerClassName={`${cls(item.children.some((c) => on(c.href)))}`}
                 trigger={<span>{item.label} ▾</span>}
                 items={item.children.map((c) => ({
                   key: c.href,
@@ -88,7 +88,7 @@ export function MainNav({
         aria-label={open ? closeLabel : menuLabel}
         data-testid="menu-button"
         onClick={() => setOpen((o) => !o)}
-        className="inline-flex min-h-touch min-w-touch items-center justify-center rounded-md text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary lg:order-none lg:hidden order-last"
+        className="inline-flex min-h-touch min-w-touch items-center justify-center rounded-full text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary lg:order-none lg:hidden order-last"
       >
         <MenuIcon open={open} />
       </button>
@@ -97,7 +97,7 @@ export function MainNav({
           id="mobile-nav"
           aria-label={navLabel}
           data-testid="mobile-nav"
-          className="absolute inset-x-0 top-full z-30 max-h-[calc(100vh-4rem)] overflow-y-auto border-b border-border bg-surface px-4 py-2 shadow-md lg:hidden"
+          className="glass-strong absolute inset-x-0 top-full z-30 mt-2 max-h-[calc(100vh-6rem)] overflow-y-auto rounded-card px-2 py-2 lg:hidden"
         >
           {items.map((item) => (
             <div key={isGroup(item) ? item.label : item.href}>
@@ -111,7 +111,7 @@ export function MainNav({
                   key={l.href}
                   href={l.href}
                   aria-current={on(l.href) ? "page" : undefined}
-                  className={`flex min-h-touch items-center rounded-md px-3 text-body underline-offset-4 decoration-2 ${focus} ${on(l.href) ? "text-primary underline" : "text-foreground"}`}
+                  className={`flex min-h-touch items-center rounded-md px-3 text-body ${focus} ${on(l.href) ? "bg-primary text-primary-foreground" : "text-foreground"}`}
                 >
                   {l.label}
                 </Link>

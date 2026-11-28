@@ -10,6 +10,12 @@ export interface MenuItem {
   testID?: string;
   /** Marks the item for the page being viewed (aria-current). */
   current?: boolean;
+  /** Renders a menuitemcheckbox (switch row) with this state; the menu stays open on select. */
+  checked?: boolean;
+  /** Small text under the label (switch rows). */
+  hint?: string;
+  /** Visible state text of a switch row, e.g. "On"/"Off" (translated by the caller). */
+  stateLabel?: string;
 }
 
 /** "⋯" actions menu: Enter/Space/ArrowDown opens, arrows and Home/End move, Esc closes and refocuses the trigger. */
@@ -102,10 +108,13 @@ export function Menu({
           id={id}
           role="menu"
           aria-label={label}
-          className={`absolute ${align === "right" ? "right-0" : "left-0"} z-40 mt-1 flex min-w-48 flex-col rounded-md border border-border bg-background p-1 shadow-md`}
+          className={`glass-strong absolute ${align === "right" ? "right-0" : "left-0"} z-40 mt-2 flex w-max min-w-48 max-w-[calc(100vw-2rem)] flex-col rounded-lg p-1`}
         >
           {header ? (
-            <li role="presentation" className="px-3 py-2 text-body text-muted">
+            <li
+              role="presentation"
+              className="border-b border-border px-3 py-2 text-body text-muted"
+            >
               {header}
             </li>
           ) : null}
@@ -116,17 +125,31 @@ export function Menu({
                   refs.current[i] = el;
                 }}
                 type="button"
-                role="menuitem"
+                role={item.checked === undefined ? "menuitem" : "menuitemcheckbox"}
+                aria-checked={item.checked}
                 tabIndex={-1}
                 data-testid={item.testID}
                 aria-current={item.current ? "page" : undefined}
                 onClick={() => {
-                  close(false);
+                  if (item.checked === undefined) close(false);
                   item.onSelect();
                 }}
-                className={`flex min-h-touch w-full items-center rounded-md px-3 text-left text-body focus-visible:bg-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${item.danger ? "text-danger" : "text-foreground"}`}
+                className={`flex min-h-touch w-full items-center gap-4 rounded-md px-3 text-left text-body focus-visible:bg-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${item.danger ? "text-danger" : "text-foreground"}`}
               >
-                {item.label}
+                <span className="flex min-w-0 flex-1 flex-col py-1">
+                  <span className={item.checked === undefined ? undefined : "whitespace-nowrap"}>
+                    {item.label}
+                  </span>
+                  {item.hint ? <span className="text-caption text-muted">{item.hint}</span> : null}
+                </span>
+                {item.checked === undefined ? null : (
+                  <span
+                    aria-hidden="true"
+                    className={`shrink-0 rounded-full border px-3 text-caption font-semibold ${item.checked ? "border-primary bg-primary text-primary-foreground" : "border-control text-foreground"}`}
+                  >
+                    {item.stateLabel}
+                  </span>
+                )}
               </button>
             </li>
           ))}

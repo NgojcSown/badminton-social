@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { Avatar, Button, EmptyState, Heading, Screen, Text, TextInput } from "@bsn/ui/web";
+import { GlassPrimitives } from "../../../components/GlassPrimitives";
 import { GlassSwatches } from "../../../components/GlassSwatches";
 import { colorNames, colors, rgb } from "@bsn/ui/tokens";
 
@@ -25,6 +26,9 @@ export default function DevUiPage() {
 
       <Heading level={2}>Liquid Glass</Heading>
       <GlassSwatches />
+
+      <Heading level={2}>Glass primitives</Heading>
+      <GlassPrimitives />
 
       <Heading level={2}>Typography</Heading>
       <Heading level={1}>Heading 1</Heading>
