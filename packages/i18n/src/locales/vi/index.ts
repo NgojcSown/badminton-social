@@ -1,4 +1,5 @@
 import { auth } from "./auth";
+import { clubs } from "./clubs";
 import { common } from "./common";
 import { courts } from "./courts";
 import { errors } from "./errors";
@@ -8,4 +9,15 @@ import { partners } from "./partners";
 import { player } from "./player";
 import { safety } from "./safety";
 
-export const vi = { common, auth, nav, errors, safety, courts, player, feed, partners } as const;
+export const vi = {
+  common,
+  auth,
+  nav,
+  errors,
+  safety,
+  courts,
+  player,
+  feed,
+  partners,
+  clubs,
+} as const;

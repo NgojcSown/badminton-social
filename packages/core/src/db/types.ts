@@ -1,6 +1,11 @@
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
 
 export type Database = {
+  // Allows to automatically instantiate createClient with right options
+  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
+  __InternalSupabase: {
+    PostgrestVersion: "14";
+  };
   graphql_public: {
     Tables: {
       [_ in never]: never;
@@ -10,7 +15,12 @@ export type Database = {
     };
     Functions: {
       graphql: {
-        Args: { extensions?: Json; operationName?: string; query?: string; variables?: Json };
+        Args: {
+          extensions?: Json;
+          operationName?: string;
+          query?: string;
+          variables?: Json;
+        };
         Returns: Json;
       };
     };
@@ -119,6 +129,109 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: "profiles";
             referencedColumns: ["id"];
+          },
+        ];
+      };
+      club_members: {
+        Row: {
+          club_id: string;
+          joined_at: string;
+          role: string;
+          status: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          club_id: string;
+          joined_at?: string;
+          role?: string;
+          status?: string;
+          user_id: string;
+        };
+        Update: {
+          club_id?: string;
+          joined_at?: string;
+          role?: string;
+          status?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "club_members_club_id_fkey";
+            columns: ["club_id"];
+            isOneToOne: false;
+            referencedRelation: "clubs";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "club_members_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "player_profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "club_members_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      clubs: {
+        Row: {
+          created_at: string;
+          created_by: string | null;
+          description: string | null;
+          district_code: string;
+          id: string;
+          join_policy: string;
+          name: string;
+          province_code: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          created_by?: string | null;
+          description?: string | null;
+          district_code: string;
+          id?: string;
+          join_policy?: string;
+          name: string;
+          province_code: string;
+        };
+        Update: {
+          created_at?: string;
+          created_by?: string | null;
+          description?: string | null;
+          district_code?: string;
+          id?: string;
+          join_policy?: string;
+          name?: string;
+          province_code?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "clubs_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "player_profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "clubs_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "clubs_province_code_district_code_fkey";
+            columns: ["province_code", "district_code"];
+            isOneToOne: false;
+            referencedRelation: "regions";
+            referencedColumns: ["province_code", "district_code"];
           },
         ];
       };
@@ -399,6 +512,91 @@ export type Database = {
           },
         ];
       };
+      match_games: {
+        Row: {
+          game_no: number;
+          match_id: string;
+          score_a: number;
+          score_b: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          game_no: number;
+          match_id: string;
+          score_a: number;
+          score_b: number;
+        };
+        Update: {
+          game_no?: number;
+          match_id?: string;
+          score_a?: number;
+          score_b?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "match_games_match_id_fkey";
+            columns: ["match_id"];
+            isOneToOne: false;
+            referencedRelation: "rating_input_matches";
+            referencedColumns: ["match_id"];
+          },
+          {
+            foreignKeyName: "match_games_match_id_fkey";
+            columns: ["match_id"];
+            isOneToOne: false;
+            referencedRelation: "session_matches";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      match_players: {
+        Row: {
+          match_id: string;
+          side: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          match_id: string;
+          side: string;
+          user_id: string;
+        };
+        Update: {
+          match_id?: string;
+          side?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "match_players_match_id_fkey";
+            columns: ["match_id"];
+            isOneToOne: false;
+            referencedRelation: "rating_input_matches";
+            referencedColumns: ["match_id"];
+          },
+          {
+            foreignKeyName: "match_players_match_id_fkey";
+            columns: ["match_id"];
+            isOneToOne: false;
+            referencedRelation: "session_matches";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "match_players_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "player_profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "match_players_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       moderated_content: {
         Row: {
           created_at: string;
@@ -616,6 +814,96 @@ export type Database = {
           {
             foreignKeyName: "play_invites_sender_id_fkey";
             columns: ["sender_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      play_sessions: {
+        Row: {
+          cancel_cutoff_minutes: number;
+          club_id: string | null;
+          court_id: string;
+          created_at: string;
+          ends_at: string;
+          host_id: string | null;
+          id: string;
+          max_level: number | null;
+          max_slots: number;
+          min_level: number | null;
+          notes: string | null;
+          starts_at: string;
+          status: string;
+          title: string | null;
+          total_cost_vnd: number;
+          updated_at: string;
+          visibility: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          cancel_cutoff_minutes?: number;
+          club_id?: string | null;
+          court_id: string;
+          created_at?: string;
+          ends_at: string;
+          host_id?: string | null;
+          id?: string;
+          max_level?: number | null;
+          max_slots: number;
+          min_level?: number | null;
+          notes?: string | null;
+          starts_at: string;
+          status?: string;
+          title?: string | null;
+          total_cost_vnd?: number;
+          updated_at?: string;
+          visibility?: string;
+        };
+        Update: {
+          cancel_cutoff_minutes?: number;
+          club_id?: string | null;
+          court_id?: string;
+          created_at?: string;
+          ends_at?: string;
+          host_id?: string | null;
+          id?: string;
+          max_level?: number | null;
+          max_slots?: number;
+          min_level?: number | null;
+          notes?: string | null;
+          starts_at?: string;
+          status?: string;
+          title?: string | null;
+          total_cost_vnd?: number;
+          updated_at?: string;
+          visibility?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "play_sessions_club_id_fkey";
+            columns: ["club_id"];
+            isOneToOne: false;
+            referencedRelation: "clubs";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "play_sessions_court_id_fkey";
+            columns: ["court_id"];
+            isOneToOne: false;
+            referencedRelation: "courts";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "play_sessions_host_id_fkey";
+            columns: ["host_id"];
+            isOneToOne: false;
+            referencedRelation: "player_profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "play_sessions_host_id_fkey";
+            columns: ["host_id"];
             isOneToOne: false;
             referencedRelation: "profiles";
             referencedColumns: ["id"];
@@ -955,6 +1243,144 @@ export type Database = {
           },
         ];
       };
+      session_matches: {
+        Row: {
+          confirmed_by: string | null;
+          created_at: string;
+          id: string;
+          recorded_by: string;
+          resolved_at: string | null;
+          session_id: string;
+          status: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          confirmed_by?: string | null;
+          created_at?: string;
+          id?: string;
+          recorded_by: string;
+          resolved_at?: string | null;
+          session_id: string;
+          status?: string;
+        };
+        Update: {
+          confirmed_by?: string | null;
+          created_at?: string;
+          id?: string;
+          recorded_by?: string;
+          resolved_at?: string | null;
+          session_id?: string;
+          status?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "session_matches_confirmed_by_fkey";
+            columns: ["confirmed_by"];
+            isOneToOne: false;
+            referencedRelation: "player_profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "session_matches_confirmed_by_fkey";
+            columns: ["confirmed_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "session_matches_recorded_by_fkey";
+            columns: ["recorded_by"];
+            isOneToOne: false;
+            referencedRelation: "player_profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "session_matches_recorded_by_fkey";
+            columns: ["recorded_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "session_matches_session_id_fkey";
+            columns: ["session_id"];
+            isOneToOne: false;
+            referencedRelation: "play_sessions";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      session_participants: {
+        Row: {
+          created_at: string;
+          session_id: string;
+          status: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          session_id: string;
+          status: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          session_id?: string;
+          status?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "session_participants_session_id_fkey";
+            columns: ["session_id"];
+            isOneToOne: false;
+            referencedRelation: "play_sessions";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "session_participants_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "player_profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "session_participants_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      session_reminders_sent: {
+        Row: {
+          kind: string;
+          sent_at: string;
+          session_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          kind: string;
+          sent_at?: string;
+          session_id: string;
+        };
+        Update: {
+          kind?: string;
+          sent_at?: string;
+          session_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "session_reminders_sent_session_id_fkey";
+            columns: ["session_id"];
+            isOneToOne: false;
+            referencedRelation: "play_sessions";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       user_blocks: {
         Row: {
           blocked_id: string;
@@ -1108,17 +1534,100 @@ export type Database = {
         };
         Relationships: [];
       };
+      rating_input_matches: {
+        Row: {
+          confirmed_at: string | null;
+          games_lost: number | null;
+          games_won: number | null;
+          match_id: string | null;
+          session_id: string | null;
+          side: string | null;
+          user_id: string | null;
+        };
+        ComputedFields: never;
+        Relationships: [
+          {
+            foreignKeyName: "match_players_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "player_profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "match_players_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "session_matches_session_id_fkey";
+            columns: ["session_id"];
+            isOneToOne: false;
+            referencedRelation: "play_sessions";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
     };
     Functions: {
-      clear_home_location: { Args: Record<PropertyKey, never>; Returns: undefined };
+      assert_active_user: { Args: Record<PropertyKey, never>; Returns: string };
+      can_manage_session: { Args: { p_session: string }; Returns: boolean };
+      can_view_session: { Args: { p_session: string }; Returns: boolean };
+      cancel_session: { Args: { p_session: string }; Returns: undefined };
+      clear_home_location: {
+        Args: Record<PropertyKey, never>;
+        Returns: undefined;
+      };
       content_flag_hits: { Args: { p_text: string }; Returns: string[] };
-      content_norm: { Args: { p_strict?: boolean; p_text: string }; Returns: string };
-      create_notification: {
-        Args: { p_actor_id?: string; p_data?: Json; p_type: string; p_user_id: string };
+      content_norm: {
+        Args: { p_strict?: boolean; p_text: string };
         Returns: string;
       };
+      create_club: {
+        Args: {
+          p_description: string;
+          p_district_code: string;
+          p_join_policy?: string;
+          p_name: string;
+          p_province_code: string;
+        };
+        Returns: string;
+      };
+      create_notification: {
+        Args: {
+          p_actor_id?: string;
+          p_data?: Json;
+          p_type: string;
+          p_user_id: string;
+        };
+        Returns: string;
+      };
+      create_session: {
+        Args: {
+          p_cancel_cutoff_minutes?: number;
+          p_club?: string;
+          p_court: string;
+          p_ends_at: string;
+          p_max_level?: number;
+          p_max_slots: number;
+          p_min_level?: number;
+          p_notes?: string;
+          p_starts_at: string;
+          p_title?: string;
+          p_total_cost_vnd?: number;
+          p_visibility?: string;
+        };
+        Returns: string;
+      };
+      delete_match: { Args: { p_match: string }; Returns: undefined };
       feed_posts: {
-        Args: { p_before_at?: string; p_before_id?: string; p_limit?: number; p_tab: string };
+        Args: {
+          p_before_at?: string;
+          p_before_id?: string;
+          p_limit?: number;
+          p_tab: string;
+        };
         Returns: {
           author_avatar: string;
           author_id: string;
@@ -1135,7 +1644,12 @@ export type Database = {
         }[];
       };
       find_duplicate_courts: {
-        Args: { except_id?: string; p_lat: number; p_lng: number; p_name: string };
+        Args: {
+          except_id?: string;
+          p_lat: number;
+          p_lng: number;
+          p_name: string;
+        };
         Returns: {
           address: string;
           court_count: number;
@@ -1170,8 +1684,71 @@ export type Database = {
       has_home_location: { Args: Record<PropertyKey, never>; Returns: boolean };
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
       is_blocked_between: { Args: { a: string; b: string }; Returns: boolean };
+      is_club_admin: { Args: { p_club: string }; Returns: boolean };
+      is_club_member: { Args: { p_club: string }; Returns: boolean };
       is_moderator: { Args: Record<PropertyKey, never>; Returns: boolean };
       is_user_banned: { Args: { p_user_id: string }; Returns: boolean };
+      join_club: { Args: { p_club: string }; Returns: string };
+      join_session: { Args: { p_session: string }; Returns: string };
+      leave_club: { Args: { p_club: string }; Returns: undefined };
+      leave_session: { Args: { p_session: string }; Returns: undefined };
+      list_clubs: {
+        Args: {
+          p_district?: string;
+          p_limit?: number;
+          p_mine?: boolean;
+          p_offset?: number;
+          p_province?: string;
+          p_query?: string;
+        };
+        Returns: {
+          description: string;
+          district_code: string;
+          id: string;
+          join_policy: string;
+          member_count: number;
+          my_role: string;
+          my_status: string;
+          name: string;
+          province_code: string;
+        }[];
+      };
+      list_sessions: {
+        Args: {
+          p_club?: string;
+          p_from?: string;
+          p_limit?: number;
+          p_mine?: boolean;
+          p_offset?: number;
+          p_session?: string;
+        };
+        Returns: {
+          can_manage: boolean;
+          cancel_cutoff_minutes: number;
+          club_id: string;
+          club_name: string;
+          cost_if_full_vnd: number;
+          cost_per_person_vnd: number;
+          court_id: string;
+          court_name: string;
+          ends_at: string;
+          host_id: string;
+          host_name: string;
+          id: string;
+          joined_count: number;
+          max_level: number;
+          max_slots: number;
+          min_level: number;
+          my_status: string;
+          notes: string;
+          starts_at: string;
+          status: string;
+          title: string;
+          total_cost_vnd: number;
+          visibility: string;
+          waitlist_count: number;
+        }[];
+      };
       moderate: {
         Args: {
           p_action: string;
@@ -1184,8 +1761,33 @@ export type Database = {
         Returns: string;
       };
       my_province: { Args: Record<PropertyKey, never>; Returns: string };
+      promote_waitlist: { Args: { p_session: string }; Returns: number };
+      record_match: {
+        Args: {
+          p_games: Json;
+          p_session: string;
+          p_side_a: string[];
+          p_side_b: string[];
+        };
+        Returns: string;
+      };
       refresh_court_rating: { Args: { p_court_id: string }; Returns: undefined };
-      review_court_submission: { Args: { p_approve: boolean; p_id: string }; Returns: string };
+      remove_club_member: {
+        Args: { p_club: string; p_user: string };
+        Returns: undefined;
+      };
+      resolve_match: {
+        Args: { p_confirm: boolean; p_match: string };
+        Returns: undefined;
+      };
+      review_club_member: {
+        Args: { p_approve: boolean; p_club: string; p_user: string };
+        Returns: undefined;
+      };
+      review_court_submission: {
+        Args: { p_approve: boolean; p_id: string };
+        Returns: string;
+      };
       search_partners: {
         Args: {
           p_from?: string;
@@ -1211,9 +1813,31 @@ export type Database = {
           skill_level: number;
         }[];
       };
-      set_home_from_district: { Args: Record<PropertyKey, never>; Returns: boolean };
-      set_home_location: { Args: { p_lat: number; p_lng: number }; Returns: undefined };
-      set_post_like: { Args: { p_liked: boolean; p_post_id: string }; Returns: number };
+      send_session_reminders: { Args: { p_now?: string }; Returns: number };
+      session_cost_per_person: {
+        Args: { p_people: number; p_total: number };
+        Returns: number;
+      };
+      session_leave_for_club: {
+        Args: { p_club: string; p_user: string };
+        Returns: undefined;
+      };
+      set_club_member_role: {
+        Args: { p_club: string; p_role: string; p_user: string };
+        Returns: undefined;
+      };
+      set_home_from_district: {
+        Args: Record<PropertyKey, never>;
+        Returns: boolean;
+      };
+      set_home_location: {
+        Args: { p_lat: number; p_lng: number };
+        Returns: undefined;
+      };
+      set_post_like: {
+        Args: { p_liked: boolean; p_post_id: string };
+        Returns: number;
+      };
       storage_objects_of: {
         Args: { p_user_id: string };
         Returns: {
@@ -1221,6 +1845,7 @@ export type Database = {
           name: string;
         }[];
       };
+      valid_badminton_game: { Args: { a: number; b: number }; Returns: boolean };
     };
     Enums: {
       [_ in never]: never;
@@ -1245,7 +1870,9 @@ export type Tables<
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
     : never) = never,
-> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals;
+}
   ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
       DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
       Row: infer R;
@@ -1268,7 +1895,9 @@ export type TablesInsert<
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
     : never) = never,
-> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals;
+}
   ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
       Insert: infer I;
     }
@@ -1290,7 +1919,9 @@ export type TablesUpdate<
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
     : never) = never,
-> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals;
+}
   ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
       Update: infer U;
     }
@@ -1312,7 +1943,9 @@ export type Enums<
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
     : never) = never,
-> = DefaultSchemaEnumNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+> = DefaultSchemaEnumNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals;
+}
   ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
   : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
     ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
@@ -1326,7 +1959,9 @@ export type CompositeTypes<
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
     : never) = never,
-> = PublicCompositeTypeNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+> = PublicCompositeTypeNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals;
+}
   ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
   : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
     ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]

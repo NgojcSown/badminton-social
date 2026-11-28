@@ -11,6 +11,7 @@ function RootStack() {
   const { t: tCourts } = useTranslation("courts");
   const session = useSession();
   const { t: tPlayer } = useTranslation("player");
+  const { t: tClubs } = useTranslation("clubs");
   const { onboarded } = useOnboarding();
   // Restoring the stored session: render nothing instead of flashing the sign-in screen.
   if (session === undefined || (session !== null && onboarded === undefined)) return null;
@@ -27,6 +28,7 @@ function RootStack() {
         <Stack.Screen name="player/[id]" options={{ title: tPlayer("title") }} />
         <Stack.Screen name="court/[id]" options={{ title: tCourts("title") }} />
         <Stack.Screen name="court/suggest" options={{ title: tCourts("suggestTitle") }} />
+        <Stack.Screen name="session/[id]" options={{ title: tClubs("tabSessions") }} />
         <Stack.Screen name="notifications" options={{ title: tSafety("notifications") }} />
       </Stack.Protected>
       <Stack.Protected guard={!signedIn}>

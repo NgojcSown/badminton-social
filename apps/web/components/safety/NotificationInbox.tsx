@@ -12,7 +12,7 @@ import { useTranslation } from "@bsn/i18n";
 import { getBrowserClient } from "../../lib/supabase/browser";
 
 export function NotificationInbox({ userId }: { userId: string }) {
-  const { t } = useTranslation("safety");
+  const { t, i18n } = useTranslation("safety");
   const [items, setItems] = useState<NotificationRow[] | null>(null);
 
   useEffect(() => {
@@ -51,8 +51,14 @@ export function NotificationInbox({ userId }: { userId: string }) {
                 data-unread={n.read_at ? "false" : "true"}
                 className={`rounded-md border border-border p-3 text-body ${n.read_at ? "text-muted" : "font-semibold text-foreground"}`}
               >
-                {t(`type.${n.type}` as "type.invite")}
-                {typeof (n.data as { title?: string }).title === "string"
+                {typeof (n.data as { event?: string }).event === "string" &&
+                i18n.exists(`clubs:notif.${(n.data as { event: string }).event}`)
+                  ? (i18n.t as unknown as (k: string) => string)(
+                      `clubs:notif.${(n.data as { event: string }).event}`,
+                    )
+                  : t(`type.${n.type}` as "type.invite")}
+                {typeof (n.data as { title?: string }).title === "string" &&
+                (n.data as { title: string }).title
                   ? ` — ${(n.data as { title: string }).title}`
                   : ""}
               </li>
