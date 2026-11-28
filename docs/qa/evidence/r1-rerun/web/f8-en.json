@@ -1,0 +1,34 @@
+[
+  {
+    "id": "F8-notifications-vi",
+    "flow": "8 Notifications",
+    "locale": "vi",
+    "status": "PASS",
+    "note": "list 50 -> 50 items without reload after another user followed; newest: Có người xin vào CLB — QC club vi 1795861198205",
+    "shot": "f8-vi-notification-realtime.png"
+  },
+  {
+    "id": "F8-admin-hide-vi",
+    "flow": "8 Moderation",
+    "locale": "vi",
+    "status": "PASS",
+    "note": "queue has 7 open reports",
+    "shot": "f8-vi-admin-queue.png"
+  },
+  {
+    "id": "F8-notifications-en",
+    "flow": "8 Notifications",
+    "locale": "en",
+    "status": "PASS",
+    "note": "list 50 -> 50 items without reload after another user followed; newest: Someone asked to join your club — QC club vi 1795861198205",
+    "shot": "f8-en-notification-realtime.png"
+  },
+  {
+    "id": "F8-admin-hide-en",
+    "flow": "8 Moderation",
+    "locale": "en",
+    "status": "PASS",
+    "note": "queue has 9 open reports",
+    "shot": "f8-en-admin-queue.png"
+  }
+]

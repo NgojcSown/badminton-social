@@ -1,0 +1,66 @@
+[
+  {
+    "id": "F4-filters-vi",
+    "flow": "4 Partners",
+    "locale": "vi",
+    "status": "PASS",
+    "note": "results 17 -> 4 (3 km, level>=5, doubles)",
+    "shot": "f4-vi-filters.png"
+  },
+  {
+    "id": "F4-time-filter-vi",
+    "flow": "4 Partners",
+    "locale": "vi",
+    "status": "PASS",
+    "note": "time options Bất kỳ|Trùng lịch của tôi|Khung giờ cụ thể; overlap-mine results=12",
+    "shot": "f4-vi-time.png"
+  },
+  {
+    "id": "F4-send-invite-vi",
+    "flow": "4 Partners",
+    "locale": "vi",
+    "status": "PASS",
+    "note": "POST play_invites 201 (confirmation toast closes the form after ~1.2s)",
+    "shot": "f4-vi-invite-sent.png"
+  },
+  {
+    "id": "F4-accept-vi",
+    "flow": "4 Partners",
+    "locale": "vi",
+    "status": "PASS",
+    "note": "recipient: Player One mời bạn chơi |  | Đã chấp nhận |  | QC invite vi 1795860819939 ; sender: Bạn mời Tạ Hải Yến |  | Đã chấp nhận |  | QC invite vi 1795860819939",
+    "shot": "f4-vi-accepted.png"
+  },
+  {
+    "id": "F4-filters-en",
+    "flow": "4 Partners",
+    "locale": "en",
+    "status": "PASS",
+    "note": "results 17 -> 4 (3 km, level>=5, doubles)",
+    "shot": "f4-en-filters.png"
+  },
+  {
+    "id": "F4-time-filter-en",
+    "flow": "4 Partners",
+    "locale": "en",
+    "status": "PASS",
+    "note": "time options Any time|Matches my slots|Specific time; overlap-mine results=12",
+    "shot": "f4-en-time.png"
+  },
+  {
+    "id": "F4-send-invite-en",
+    "flow": "4 Partners",
+    "locale": "en",
+    "status": "PASS",
+    "note": "POST play_invites 201 (confirmation toast closes the form after ~1.2s)",
+    "shot": "f4-en-invite-sent.png"
+  },
+  {
+    "id": "F4-accept-en",
+    "flow": "4 Partners",
+    "locale": "en",
+    "status": "PASS",
+    "note": "recipient: Player One invited you to play |  | Accepted |  | QC invite en 1795860833074 ; sender: You invited Lương Hà My |  | Accepted |  | QC invite en 1795860833074",
+    "shot": "f4-en-accepted.png"
+  }
+]

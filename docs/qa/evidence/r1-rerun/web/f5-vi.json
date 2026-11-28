@@ -1,0 +1,42 @@
+[
+  {
+    "id": "F5-club-create-join-vi",
+    "flow": "5 Clubs",
+    "locale": "vi",
+    "status": "PASS",
+    "note": "club created (approval), B requested, owner approved -> roster 2",
+    "shot": "f5-vi-club-approved.png"
+  },
+  {
+    "id": "F5-session-create-vi",
+    "flow": "5 Clubs",
+    "locale": "vi",
+    "status": "PASS",
+    "note": "session created: 2 slots, 100.000 ₫",
+    "shot": "f5-vi-session-created.png"
+  },
+  {
+    "id": "F5-session-join-vi",
+    "flow": "5 Clubs",
+    "locale": "vi",
+    "status": "PASS",
+    "note": "B joined; 50.000 ₫ / người · 50.000 ₫ / người khi đủ 2 người",
+    "shot": "f5-vi-session-joined.png"
+  },
+  {
+    "id": "F5-waitlist-vi",
+    "flow": "5 Clubs",
+    "locale": "vi",
+    "status": "PASS",
+    "note": "C on waitlist (QC clubC vi); after B left C promoted (waitlist element count 0); roster: Player One,QC clubC vi",
+    "shot": "f5-vi-promoted.png"
+  },
+  {
+    "id": "F5-match-record-confirm-vi",
+    "flow": "5 Clubs",
+    "locale": "vi",
+    "status": "PASS",
+    "note": "recorded 21-15 (pending). Opponent confirm -> seed3: Player One + Nguyễn Minh Anh vs Lê Thu Hà + Hoàng Mai Linh |  | 21-15 |  | Chờ xác nhận |  | Xác nhận | Không đồng ý",
+    "shot": "f5-vi-match-confirmed.png"
+  }
+]

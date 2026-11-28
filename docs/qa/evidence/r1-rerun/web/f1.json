@@ -1,0 +1,114 @@
+[
+  {
+    "id": "F1-signup-vi",
+    "flow": "1 Auth",
+    "locale": "vi",
+    "status": "PASS",
+    "note": "check-email screen shown",
+    "shot": "f1-vi-signup-check-email.png"
+  },
+  {
+    "id": "F1-confirm-vi",
+    "flow": "1 Auth",
+    "locale": "vi",
+    "status": "PASS",
+    "note": "mail subject \"Xác nhận email / Confirm your email\" -> http://localhost:3000/onboarding",
+    "shot": "f1-vi-after-confirm.png"
+  },
+  {
+    "id": "F1-onboarding-vi",
+    "flow": "2 Profile",
+    "locale": "vi",
+    "status": "PASS",
+    "note": "",
+    "shot": "f1-vi-feed-first.png"
+  },
+  {
+    "id": "F1-signout-vi",
+    "flow": "1 Auth",
+    "locale": "vi",
+    "status": "PASS",
+    "note": "",
+    "shot": "f1-vi-signed-out.png"
+  },
+  {
+    "id": "F1-signin-vi",
+    "flow": "1 Auth",
+    "locale": "vi",
+    "status": "PASS",
+    "note": "",
+    "shot": ""
+  },
+  {
+    "id": "F1-reset-vi",
+    "flow": "1 Auth",
+    "locale": "vi",
+    "status": "FAIL",
+    "note": "no reset mail: Xác nhận email / Confirm your email",
+    "shot": ""
+  },
+  {
+    "id": "F1-seed-signin-vi",
+    "flow": "1 Auth",
+    "locale": "vi",
+    "status": "PASS",
+    "note": "",
+    "shot": "f1-vi-player1-feed.png"
+  },
+  {
+    "id": "F1-signup-en",
+    "flow": "1 Auth",
+    "locale": "en",
+    "status": "PASS",
+    "note": "check-email screen shown",
+    "shot": "f1-en-signup-check-email.png"
+  },
+  {
+    "id": "F1-confirm-en",
+    "flow": "1 Auth",
+    "locale": "en",
+    "status": "PASS",
+    "note": "mail subject \"Xác nhận email / Confirm your email\" -> http://localhost:3000/onboarding",
+    "shot": "f1-en-after-confirm.png"
+  },
+  {
+    "id": "F1-onboarding-en",
+    "flow": "2 Profile",
+    "locale": "en",
+    "status": "PASS",
+    "note": "",
+    "shot": "f1-en-feed-first.png"
+  },
+  {
+    "id": "F1-signout-en",
+    "flow": "1 Auth",
+    "locale": "en",
+    "status": "PASS",
+    "note": "",
+    "shot": "f1-en-signed-out.png"
+  },
+  {
+    "id": "F1-signin-en",
+    "flow": "1 Auth",
+    "locale": "en",
+    "status": "PASS",
+    "note": "",
+    "shot": ""
+  },
+  {
+    "id": "F1-reset-en",
+    "flow": "1 Auth",
+    "locale": "en",
+    "status": "FAIL",
+    "note": "no reset mail: Xác nhận email / Confirm your email",
+    "shot": ""
+  },
+  {
+    "id": "F1-seed-signin-en",
+    "flow": "1 Auth",
+    "locale": "en",
+    "status": "PASS",
+    "note": "",
+    "shot": "f1-en-player1-feed.png"
+  }
+]

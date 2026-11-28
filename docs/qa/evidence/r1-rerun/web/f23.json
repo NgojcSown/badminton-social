@@ -1,0 +1,82 @@
+[
+  {
+    "id": "F2-profile-edit-vi",
+    "flow": "2 Profile",
+    "locale": "vi",
+    "status": "PASS",
+    "note": "level/style/bio persisted after reload",
+    "shot": "f2-vi-profile-edit.png"
+  },
+  {
+    "id": "F2-avatar-vi",
+    "flow": "2 Profile",
+    "locale": "vi",
+    "status": "PASS",
+    "note": "upload ok; pdf rejected: Chỉ hỗ trợ ảnh JPG, PNG hoặc WebP.",
+    "shot": "f2-vi-avatar.png"
+  },
+  {
+    "id": "F2-follow-vi",
+    "flow": "2 Profile",
+    "locale": "vi",
+    "status": "PASS",
+    "note": "follow then unfollow toggles",
+    "shot": "f2-vi-follow.png"
+  },
+  {
+    "id": "F3-post-image-vi",
+    "flow": "3 Feed",
+    "locale": "vi",
+    "status": "PASS",
+    "note": "",
+    "shot": "f3-vi-post.png"
+  },
+  {
+    "id": "F3-like-comment-report-vi",
+    "flow": "3 Feed",
+    "locale": "vi",
+    "status": "PASS",
+    "note": "like count 1, comment shown, report sent",
+    "shot": "f3-vi-like-comment-report.png"
+  },
+  {
+    "id": "F2-profile-edit-en",
+    "flow": "2 Profile",
+    "locale": "en",
+    "status": "PASS",
+    "note": "level/style/bio persisted after reload",
+    "shot": "f2-en-profile-edit.png"
+  },
+  {
+    "id": "F2-avatar-en",
+    "flow": "2 Profile",
+    "locale": "en",
+    "status": "PASS",
+    "note": "upload ok; pdf rejected: Only JPG, PNG or WebP images are supported.",
+    "shot": "f2-en-avatar.png"
+  },
+  {
+    "id": "F2-follow-en",
+    "flow": "2 Profile",
+    "locale": "en",
+    "status": "PASS",
+    "note": "follow then unfollow toggles",
+    "shot": "f2-en-follow.png"
+  },
+  {
+    "id": "F3-post-image-en",
+    "flow": "3 Feed",
+    "locale": "en",
+    "status": "PASS",
+    "note": "",
+    "shot": "f3-en-post.png"
+  },
+  {
+    "id": "F3-like-comment-report-en",
+    "flow": "3 Feed",
+    "locale": "en",
+    "status": "PASS",
+    "note": "like count 1, comment shown, report sent",
+    "shot": "f3-en-like-comment-report.png"
+  }
+]

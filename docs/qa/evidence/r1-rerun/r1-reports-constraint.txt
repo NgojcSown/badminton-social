@@ -1,0 +1,4 @@
+CHECK ((char_length(details) <= 1000))
+CHECK ((reason = ANY (ARRAY['spam'::text, 'harassment'::text, 'inappropriate'::text, 'other'::text])))
+CHECK ((status = ANY (ARRAY['open'::text, 'actioned'::text, 'dismissed'::text])))
+CHECK ((target_type = ANY (ARRAY['user'::text, 'post'::text, 'comment'::text, 'message'::text, 'review'::text, 'conversation'::text])))

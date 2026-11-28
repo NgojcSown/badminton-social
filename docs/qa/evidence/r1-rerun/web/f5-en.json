@@ -1,0 +1,42 @@
+[
+  {
+    "id": "F5-club-create-join-en",
+    "flow": "5 Clubs",
+    "locale": "en",
+    "status": "PASS",
+    "note": "club created (approval), B requested, owner approved -> roster 2",
+    "shot": "f5-en-club-approved.png"
+  },
+  {
+    "id": "F5-session-create-en",
+    "flow": "5 Clubs",
+    "locale": "en",
+    "status": "PASS",
+    "note": "session created: 2 slots, 100.000 ₫",
+    "shot": "f5-en-session-created.png"
+  },
+  {
+    "id": "F5-session-join-en",
+    "flow": "5 Clubs",
+    "locale": "en",
+    "status": "PASS",
+    "note": "B joined; 50.000 ₫ / person · 50.000 ₫ / person when all 2 slots are filled",
+    "shot": "f5-en-session-joined.png"
+  },
+  {
+    "id": "F5-waitlist-en",
+    "flow": "5 Clubs",
+    "locale": "en",
+    "status": "PASS",
+    "note": "C on waitlist (QC clubC en); after B left C promoted (waitlist element count 0); roster: Player One,QC clubC en",
+    "shot": "f5-en-promoted.png"
+  },
+  {
+    "id": "F5-match-record-confirm-en",
+    "flow": "5 Clubs",
+    "locale": "en",
+    "status": "PASS",
+    "note": "recorded 21-14 (pending). Opponent confirm -> seed3: Player One + Nguyễn Minh Anh vs Lê Thu Hà + Hoàng Mai Linh |  | 21-14 |  | Awaiting confirmation |  | Confirm | Dispute",
+    "shot": "f5-en-match-confirmed.png"
+  }
+]

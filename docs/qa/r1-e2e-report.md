@@ -1,11 +1,77 @@
 # R1 end-to-end QC report – ITA-32
 
-**Verdict:** FAIL (open blocker/major defects below; no product code was changed)
+**Verdict (after re-run, ITA-49, 2026-11-28): FAIL** — all blockers D1–D7 are fixed, but one **major** is open (R-1, review reports rejected, found by ITA-58 and reproduced again here). See section 0. Original ITA-32 verdict was FAIL (D1–D11); no product code was changed by QC.
 **Commit tested:** `f7d4db9` (ITA-31), fresh clone, README Quickstart only (`docs/qa/r1-e2e-quickstart-transcript.md`)
 **Date:** 2026-11-28
 **Test plan:** `docs/qa/m1-test-plan.md`, `docs/qa/regression-checklist.md`, evidence template `docs/qa/evidence-template.md`
 
-## 1. Environment
+## 0. Re-run (2026-11-28, ITA-49, tested on main from `d4e290e`; `c8ba79d` landed during the run and only touches the avatar input CSS)
+
+Scope per CTO/board: owner flows on web and mobile (vi/en). D8–D11 are deferred minors (ITA-39). Environment: clean `pnpm install --frozen-lockfile`, `pnpm db:reset` (DB reset again before the last web script), `pnpm dev` (web `localhost:3000`, Metro 8081), production build `next build` + `next start` on **3200** (never 3100). Web: Playwright Chrome 158 with the R1 scripts (`docs/qa/r1-e2e-scripts/web/`, new `reset.mjs`, `d7.mjs`). Mobile: iPhone 17, iOS 26.2, Expo Go, driven with AXe (taps by accessibility id). Evidence: `docs/qa/evidence/r1-rerun/` (`web/`, `mobile/`, `e2e-prod-3200.txt`).
+
+### 0.1 Defects
+
+| #   | Verdict now                            | Evidence                                                                                                                                                                                                          |
+| --- | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| D1  | **Fixed**                              | Mobile: un-onboarded user reaches onboarding, saves, lands on feed (ITA-58 `r1-e2e-evidence/retro/ita23-onboarding-*.png`, same code; no code change to mobile auth since)                                        |
+| D2  | **Fixed**                              | Prod build on 3200: `realtime-inbox.e2e.ts` passes; dev: `/messages` inbox + `/notifications` render (`web/f6-*-inbox*`, F8-notifications vi/en PASS)                                                             |
+| D3  | **Fixed**                              | Mail link is an http bridge link, no `#ZgotmplZ`; deep link opened in Expo Go signs in (ITA-58 `retro/ita11-*`; today I signed in the simulator via a generated token through `/auth/confirm`, vi locale applied) |
+| D4  | **Fixed**                              | Mobile chat image message sent from the simulator, row in `messages` with `.jpg` path (`mobile/6d-after-pick.png`); text send: see 0.4                                                                            |
+| D5  | **Fixed**                              | Photo picked from the simulator library (not hand-made PNG) uploaded as JPEG: chat image and profile avatar (`mobile/2c-avatar.png`, `profiles.avatar_path = .../1795861759551.jpg`); ITA-45 unit test            |
+| D6  | **Fixed**                              | Tap `language-vi` / `language-en` on sign-in and in Profile: UI switches immediately, 0 `AsyncStorageError` in Metro (`mobile/d6-vi.png`, `d6-en.png`, `d6-profile-en.png`)                                       |
+| D7  | **Fixed**                              | `http://127.0.0.1:3000` sign-in -> feed -> `/messages` list renders (`web/d7-127-messages.png`)                                                                                                                   |
+| D8  | Fixed (deferred item, verified)        | Mobile "Mark all as read": 64 unread -> 0 in DB (`mobile/8c-before.png`, `8c-after.png`)                                                                                                                          |
+| D9  | Still open (minor, deferred ITA-48/59) | not re-checked in detail; ITA-59 simulator evidence shows back label "Home"                                                                                                                                       |
+| D10 | **Fixed**                              | `clubs-sessions.e2e.ts` 2/2 pass on the production build                                                                                                                                                          |
+| D11 | Still open (minor, deferred)           | README wording unchanged                                                                                                                                                                                          |
+
+### 0.2 Row-by-row (rows that were FAIL / NOT RUN / not run, plus smoke)
+
+| Row                                     | Web vi        | Web en        | Mobile                                                    | Evidence                                                                                                           |
+| --------------------------------------- | ------------- | ------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| 1a sign-up + confirm                    | PASS          | PASS          | PASS (ITA-58, same code, typed in app)                    | `web/f1-*`; `retro/ita11-*`                                                                                        |
+| 1b/1d sign-in, seeded                   | PASS          | PASS          | PASS (token deep link)                                    | `web/f1-*-player1-feed`                                                                                            |
+| 1c reset password                       | PASS          | PASS          | PASS (ITA-44 evidence `r1-fixes/d3-*`, not retyped today) | `web/f1c-*`. NOTE: `f1.mjs` F1-reset step is a script race (reads mail before it arrives), `reset.mjs` replaces it |
+| 2a onboarding                           | PASS          | PASS          | PASS (ITA-58)                                             | `web/f1-*-onboarding`                                                                                              |
+| 2b edit profile / 2d follow             | PASS          | PASS          | PASS (ITA-58 `ita23-profile-saved`)                       | `web/f23.json`                                                                                                     |
+| 2c avatar                               | PASS          | PASS          | **PASS**                                                  | `mobile/2c-avatar.png`                                                                                             |
+| 3a post with image                      | PASS          | PASS          | PASS (ITA-43 `r1-fixes/d4-post-photo.png`)                | `web/f23.json`                                                                                                     |
+| 3b/3c/3d like, comment, report          | PASS          | PASS          | not run today (typing, see 0.4)                           | web `f3-*`                                                                                                         |
+| 4 filters, invite, accept               | PASS          | PASS          | PASS (ITA-32)                                             | `web/f4.json`                                                                                                      |
+| 5a–5e clubs, sessions, waitlist, result | PASS          | PASS          | not run (mobile has no create screens, O1)                | `web/f5-*.json` (vi needed clean DB, see note)                                                                     |
+| 6a inbox                                | PASS          | PASS          | PASS                                                      | `web/f6-*`, `mobile/`                                                                                              |
+| 6b realtime                             | PASS (803 ms) | PASS (809 ms) | live push to mobile PASS (ITA-58 1 s)                     | `web/f6.json`                                                                                                      |
+| 6c send text from mobile                | –             | –             | PASS (ITA-58, same code); not retyped today               | 0.4                                                                                                                |
+| 6d image message                        | PASS          | PASS          | **PASS**                                                  | `mobile/6d-after-pick.png`                                                                                         |
+| 6e block                                | PASS          | PASS          | **PASS** (toggle Block -> Unblock -> Block)               | `mobile/6e-block.png`                                                                                              |
+| 6f report conversation                  | PASS          | PASS          | **PASS** (`reports` row `conversation` at 10:28:11)       | `mobile/6f-report.png`                                                                                             |
+| 7a–7c courts, map, review               | PASS          | PASS          | PASS (ITA-58)                                             | `web/f7.json`                                                                                                      |
+| **7d report a review**                  | **FAIL**      | **FAIL**      | **FAIL** (ITA-58)                                         | **R-1**, `e2e-prod-3200.txt` `court-discovery.e2e.ts:75`                                                           |
+| 8a–8c notifications, mark all read      | PASS          | PASS          | **PASS** (64 -> 0)                                        | `web/f8-*.json`, `mobile/8c-*`                                                                                     |
+| 8d–8f admin hide/ban, delete account    | PASS          | PASS          | PASS (ITA-32)                                             | `web/f8-*.json`                                                                                                    |
+| Language switch                         | PASS          | PASS          | **PASS**                                                  | `mobile/d6-*`                                                                                                      |
+
+Note: the first `f5.mjs vi` run on a dirty DB failed `confirm-match` with a Playwright strict-mode error (two matches rows); after `pnpm db:reset` it passes (`web/f5-vi.json`). This is script/state accumulation, not a product defect.
+
+### 0.3 Production build (port 3200)
+
+`E2E_PORT=3200 pnpm e2e` after `db:reset`: **26 passed, 2 failed** (`e2e-prod-3200.txt`): `court-discovery.e2e.ts:75` (R-1, still failing, major) and `tournaments.e2e.ts:40` (R2 tournament write test, out of R1 scope, as in ITA-58). `clubs-sessions.e2e.ts` 2/2 and `realtime-inbox.e2e.ts` pass. Playwright needed `PLAYWRIGHT_BROWSERS_PATH=~/Library/Caches/ms-playwright` in the agent sandbox (first run failed for missing browser binary, not a product problem).
+
+### 0.4 Not re-run today / limits
+
+- Typing in the simulator did not register this session (`axe type` and clipboard paste into the chat input produced no text; taps and swipes work). Typed flows (mobile sign-up, onboarding, sending a text message, comment, post text) are therefore taken from ITA-58 evidence on the same code (`r1-e2e-evidence/retro/ita11-*`, `ita23-*`, `ita28-mobile-sent.png`), not repeated today. Board offer to drive the simulator is accepted for these steps, see the task comment.
+- Mobile comment / post report were not run in either session.
+
+### 0.5 New / open defects after re-run
+
+| Id      | Sev             | Title                                                                                                                                                                                                               | Repro                                                                                                                             |
+| ------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| R-1     | **major**       | Reporting a review fails (web and mobile): "Không gửi được báo cáo.", `POST /rest/v1/reports 400`, 0 report rows of type `review`. Raised by ITA-58 (`docs/qa/r1-retro-review.md`), still failing on today's build. | `pnpm db:reset`; player1 -> Courts -> open court with other users' reviews -> "Báo cáo" on a review. `court-discovery.e2e.ts:75`. |
+| D9, D11 | minor, deferred | see 0.1                                                                                                                                                                                                             |                                                                                                                                   |
+
+**Verdict: FAIL** — D1–D7 fixed and all owner flows pass except reporting a court review (R-1, major, courts + reviews flow). PASS requires R-1 fixed and the typed mobile steps in 0.4 confirmed. Open minors: D9, D11, and the O-1 Expo Go crash observed by ITA-58.
+
+## 1. Environment (original ITA-32 run)
 
 | Item                | Value                                                                                                                                                                                    |
 | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
