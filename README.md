@@ -72,6 +72,15 @@ Password for every account: `Password123!`. All are pre-confirmed and onboarded.
 12. **No double booking** — open the same free slot as `player1` and `player2` in two browsers: the first hold wins, the second gets "Khung giờ này vừa có người đặt". Holds expire after 10 minutes and free the slot. Concurrency is also tested against the DB: `SUPABASE_INTEGRATION=1 pnpm --filter @bsn/core test`.
 13. **Notifications** — booking confirmed / cancelled (by player or owner) / transfer reported / payment confirmed reach the inbox of the right account.
 
+### What to try (R3: mock online payment, sandbox only)
+
+14. **Pay online (sandbox)** — as `player1`, hold a slot and choose **Thanh toán online (sandbox)** with **Đặt cọc 30%** or **Trả toàn bộ**, then **Tiếp tục thanh toán**. The page `/pay/checkout?payment=<id>` is labelled **SANDBOX – không dùng tiền thật** and has three buttons: **Thanh toán thành công** (booking becomes `confirmed`, payment `succeeded`), **Thanh toán thất bại** and **Hủy thanh toán** (the slot is released). You land on **Lịch đặt sân** with the result. No real money, merchant account or external payment API is involved: the buttons post an HMAC-signed event to the local Edge Function `payment-webhook`.
+15. **Refund** — cancel a paid booking before the cutoff in `/bookings`: the payment becomes `refunded` (the deposit or the full amount that was paid) and the player gets a notification. The venue owner can also refund a paid payment from the **Thanh toán** tab.
+16. **Reconciliation** — as `owner@test.local`, open `/owner/<venue>` → **Thanh toán**: payments by date and venue with totals (count, refunded, net), per-venue/status summary and **Xuất CSV**. As `admin@test.local`, `/admin/payments` shows every venue. The seed has succeeded (full and deposit), refunded and failed payments.
+17. **Replay and bad signature** — `supabase/functions/payment-webhook` is idempotent (a second delivery of the same `event_id` changes nothing) and returns 401 for a bad signature; both are tested (`supabase/tests/payments.test.sql`, `SUPABASE_INTEGRATION=1 pnpm --filter @bsn/core test`).
+
+Edge Function: `supabase start` lists the functions present at start. If you added or pulled `payment-webhook` after starting, run `pnpm exec supabase functions serve` (or restart the stack). The webhook secret defaults to a built-in dev value that only works against the local stack; to change it set `PAYMENT_WEBHOOK_SECRET` in `apps/web/.env.local` and `supabase/functions/.env`. A VNPay/PayOS sandbox adapter would implement `PaymentProvider` (`packages/core/src/payments.ts`); none is implemented.
+
 Seed files: `supabase/seed*.sql` (loaded in the order listed in `supabase/config.jsonc`; `seed_r1.sql` consolidates the R1 data and `seed_tournaments.sql`, `seed_ratings.sql` and `seed_booking.sql` run last) and `scripts/seed-media.mjs` (uploads placeholder PNGs for seeded post and chat images; local stack only).
 
 ## Board brief

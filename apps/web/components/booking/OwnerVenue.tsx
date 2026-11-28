@@ -8,6 +8,7 @@ import { useTranslation } from "@bsn/i18n";
 import { getBrowserClient } from "../../lib/supabase/browser";
 import { OwnerCalendar } from "./OwnerCalendar";
 import { OwnerPrices } from "./OwnerPrices";
+import { Reconciliation } from "./Reconciliation";
 import { OwnerSettings } from "./OwnerSettings";
 import { OwnerUnits } from "./OwnerUnits";
 import type { T } from "./format";
@@ -37,7 +38,7 @@ export interface OwnerData {
   account: AccountRow | null;
 }
 
-const TABS = ["calendar", "units", "prices", "settings"] as const;
+const TABS = ["calendar", "units", "prices", "payments", "settings"] as const;
 
 export function OwnerVenue({ courtId }: { courtId: string }) {
   const { t } = useTranslation("booking");
@@ -112,6 +113,7 @@ export function OwnerVenue({ courtId }: { courtId: string }) {
         {tab === "calendar" ? <OwnerCalendar data={data} /> : null}
         {tab === "units" ? <OwnerUnits data={data} reload={load} /> : null}
         {tab === "prices" ? <OwnerPrices data={data} reload={load} /> : null}
+        {tab === "payments" ? <Reconciliation courtId={courtId} /> : null}
         {tab === "settings" ? <OwnerSettings data={data} reload={load} /> : null}
       </div>
     </Screen>

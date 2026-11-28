@@ -647,6 +647,64 @@ isOneToOne: true
       referencedColumns: ["id"]
     }
                   ]
+                },"payment_events": {
+                  Row: {
+                    "created_at": string,"event_id": string,"id": number,"outcome": string,"payload": NonNullable<Json>,"payment_id": string,"type": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"event_id": string,"id"?: never,"outcome"?: string,"payload"?: NonNullable<Json>,"payment_id": string,"type": string
+                  }
+                  Update: {
+                    "created_at"?: string,"event_id"?: string,"id"?: never,"outcome"?: string,"payload"?: NonNullable<Json>,"payment_id"?: string,"type"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "payment_events_payment_id_fkey"
+      columns: ["payment_id"]
+isOneToOne: false
+      referencedRelation: "payments"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"payments": {
+                  Row: {
+                    "amount_vnd": number,"booking_id": string,"court_id": string,"created_at": string,"id": string,"idempotency_key": string,"provider": string,"provider_ref": string,"refund_amount_vnd": number,"refund_reason": string | null,"refunded_at": string | null,"status": string,"succeeded_at": string | null,"type": string,"updated_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "amount_vnd": number,"booking_id": string,"court_id": string,"created_at"?: string,"id": string,"idempotency_key": string,"provider"?: string,"provider_ref": string,"refund_amount_vnd"?: number,"refund_reason"?: string | null,"refunded_at"?: string | null,"status"?: string,"succeeded_at"?: string | null,"type": string,"updated_at"?: string,"user_id": string
+                  }
+                  Update: {
+                    "amount_vnd"?: number,"booking_id"?: string,"court_id"?: string,"created_at"?: string,"id"?: string,"idempotency_key"?: string,"provider"?: string,"provider_ref"?: string,"refund_amount_vnd"?: number,"refund_reason"?: string | null,"refunded_at"?: string | null,"status"?: string,"succeeded_at"?: string | null,"type"?: string,"updated_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "payments_booking_id_fkey"
+      columns: ["booking_id"]
+isOneToOne: false
+      referencedRelation: "court_bookings"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "payments_court_id_fkey"
+      columns: ["court_id"]
+isOneToOne: false
+      referencedRelation: "courts"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "payments_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "player_profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "payments_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"play_invites": {
                   Row: {
                     "court_id": string | null,"created_at": string,"id": string,"message": string | null,"proposed_at": string | null,"recipient_id": string,"responded_at": string | null,"sender_id": string,"status": string
@@ -1373,7 +1431,10 @@ isOneToOne: true
                 }
           }
           Functions: {
-            "assert_active_user":
+            "apply_payment_event":
+{ Args: { "p_event": string,"p_event_id": string,"p_payload"?: Json,"p_provider_ref": string }; Returns: string
+                           },
+"assert_active_user":
 { Args: Record<PropertyKey, never>; Returns: string
                            },
 "assert_court_owner":
@@ -1498,6 +1559,11 @@ isOneToOne: true
 "generate_tournament_bracket":
 { Args: { "p_plan": Json,"p_tournament": string }; Returns: undefined
                            },
+"get_checkout":
+{ Args: { "p_payment": string }; Returns: {
+              "amount_vnd": number,"booking_id": string,"booking_status": string,"booking_total_vnd": number,"court_name": string,"ends_at": string,"payment_id": string,"provider_ref": string,"refund_amount_vnd": number,"starts_at": string,"status": string,"type": string,"unit_name": string
+            }[]
+                           },
 "glicko2_update":
 { Args: { "p_opp_rating": (number)[],"p_opp_rd": (number)[],"p_rating": number,"p_rd": number,"p_score": (number)[],"p_tau"?: number,"p_vol": number }; Returns: {
               "new_rating": number,"new_rd": number,"new_vol": number
@@ -1611,6 +1677,9 @@ isOneToOne: true
 "owner_mark_booking":
 { Args: { "p_booking": string,"p_status": string }; Returns: undefined
                            },
+"owner_refund_payment":
+{ Args: { "p_amount"?: number,"p_payment": string }; Returns: undefined
+                           },
 "owner_save_unit":
 { Args: { "p_active": boolean,"p_court": string,"p_name": string,"p_unit": string }; Returns: string
                            },
@@ -1625,6 +1694,12 @@ isOneToOne: true
                            },
 "owns_court":
 { Args: { "p_court": string }; Returns: boolean
+                           },
+"payment_log":
+{ Args: { "p_event_id"?: string,"p_outcome"?: string,"p_payload": Json,"p_payment": string,"p_type": string }; Returns: boolean
+                           },
+"payment_net":
+{ Args: { "p_amount": number,"p_refund": number,"p_status": string }; Returns: number
                            },
 "player_rated_matches":
 { Args: { "p_limit"?: number,"p_user": string }; Returns: {
@@ -1658,11 +1733,24 @@ isOneToOne: true
 "recompute_ratings":
 { Args: Record<PropertyKey, never>; Returns: number
                            },
+"reconciliation":
+{ Args: { "p_court": string,"p_from": string,"p_to": string }; Returns: {
+              "amount_vnd": number,"booking_id": string,"court_id": string,"court_name": string,"created_at": string,"net_vnd": number,"payment_id": string,"player_name": string,"refund_amount_vnd": number,"starts_at": string,"status": string,"type": string,"unit_name": string
+            }[]
+                           },
+"reconciliation_summary":
+{ Args: { "p_court": string,"p_from": string,"p_to": string }; Returns: {
+              "amount_vnd": number,"court_id": string,"court_name": string,"net_vnd": number,"payments": number,"refunded_vnd": number,"status": string
+            }[]
+                           },
 "record_match":
 { Args: { "p_games": Json,"p_session": string,"p_side_a": (string)[],"p_side_b": (string)[] }; Returns: string
                            },
 "refresh_court_rating":
 { Args: { "p_court_id": string }; Returns: undefined
+                           },
+"refund_payment_internal":
+{ Args: { "p_actor": string,"p_amount": number,"p_payment": string,"p_reason": string }; Returns: undefined
                            },
 "register_tournament":
 { Args: { "p_partner"?: string,"p_tournament": string }; Returns: string
@@ -1749,12 +1837,40 @@ isOneToOne: true
 "set_post_like":
 { Args: { "p_liked": boolean,"p_post_id": string }; Returns: number
                            },
+"settle_payment_on_cancel":
+{ Args: { "p_actor": string,"p_booking": string,"p_reason": string }; Returns: undefined
+                           },
 "slot_price":
 { Args: { "p_court": string,"p_start": string }; Returns: number
                            },
 "start_conversation":
 { Args: { "p_other": string }; Returns: string
                            },
+"start_online_payment":
+{ Args: { "p_booking": string,"p_idempotency_key": string,"p_payment_id": string,"p_type": string }; Returns: {
+              "amount_vnd": number,
+"booking_id": string,
+"court_id": string,
+"created_at": string,
+"id": string,
+"idempotency_key": string,
+"provider": string,
+"provider_ref": string,
+"refund_amount_vnd": number,
+"refund_reason": string | null,
+"refunded_at": string | null,
+"status": string,
+"succeeded_at": string | null,
+"type": string,
+"updated_at": string,
+"user_id": string
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "payments"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
 "storage_objects_of":
 { Args: { "p_user_id": string }; Returns: {
               "bucket_id": string,"name": string

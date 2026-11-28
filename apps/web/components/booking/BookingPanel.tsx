@@ -5,6 +5,9 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   HOLD_MINUTES,
   MAX_BOOKING_SLOTS,
+  MockPaymentProvider,
+  paymentAmount,
+  startOnlinePayment,
   bookingErrorKey,
   cancelBooking,
   confirmBooking,
@@ -15,6 +18,7 @@ import {
   vnDay,
   type CourtSlot,
   type PaymentMethod,
+  type PaymentType,
   type SlotRef,
 } from "@bsn/core";
 import { Button, Heading, Text } from "@bsn/ui/web";
@@ -48,7 +52,9 @@ export function BookingPanel({ courtId, signedIn }: { courtId: string; signedIn:
   const [slots, setSlots] = useState<CourtSlot[] | null>(null);
   const [sel, setSel] = useState<SlotRef[]>([]);
   const [hold, setHold] = useState<Hold | null>(null);
-  const [method, setMethod] = useState<PaymentMethod>("cash");
+  const [method, setMethod] = useState<PaymentMethod | "online">("cash");
+  const [payType, setPayType] = useState<PaymentType>("deposit");
+  const [redirecting, setRedirecting] = useState(false);
   const [done, setDone] = useState<{ id: string; method: PaymentMethod } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [now, setNow] = useState(() => Date.now());
@@ -110,6 +116,26 @@ export function BookingPanel({ courtId, signedIn }: { courtId: string; signedIn:
   async function confirm() {
     if (!hold) return;
     setError(null);
+    if (method === "online") {
+      // Sandbox payment: the booking stays held until the signed webhook confirms it.
+      const started = await startOnlinePayment(client, new MockPaymentProvider(), {
+        bookingId: hold.id,
+        type: payType,
+        checkoutBaseUrl: window.location.origin,
+      });
+      if (!started.ok) {
+        setError(tt(bookingErrorKey(started.error)));
+        if (started.error === "hold_expired" || started.error === "invalid_state") {
+          setHold(null);
+          setSel([]);
+          await load();
+        }
+        return;
+      }
+      setRedirecting(true);
+      window.location.assign(started.value.checkoutUrl);
+      return;
+    }
     const res = await confirmBooking(client, hold.id, method);
     if (!res.ok) {
       setError(tt(bookingErrorKey(res.error)));
@@ -261,7 +287,7 @@ export function BookingPanel({ courtId, signedIn }: { courtId: string; signedIn:
           </Text>
           <fieldset className="flex flex-col gap-2">
             <legend className="text-body font-medium">{t("chooseMethod")}</legend>
-            {(["cash", "vietqr"] as const).map((m) => (
+            {(["cash", "vietqr", "online"] as const).map((m) => (
               <label key={m} className="flex min-h-touch items-center gap-2 text-body">
                 <input
                   type="radio"
@@ -271,13 +297,33 @@ export function BookingPanel({ courtId, signedIn }: { courtId: string; signedIn:
                   onChange={() => setMethod(m)}
                   data-testid={`pay-${m}`}
                 />
-                {m === "cash" ? t("payAtCourt") : t("vietqr")}
+                {m === "cash" ? t("payAtCourt") : m === "vietqr" ? t("vietqr") : t("payOnline")}
               </label>
             ))}
           </fieldset>
+          {method === "online" ? (
+            <fieldset className="flex flex-col gap-2" data-testid="pay-online-options">
+              <legend className="text-caption text-muted">{t("payOnlineHint")}</legend>
+              {(["deposit", "full"] as const).map((k) => (
+                <label key={k} className="flex min-h-touch items-center gap-2 text-body">
+                  <input
+                    type="radio"
+                    name="pay-type"
+                    value={k}
+                    checked={payType === k}
+                    onChange={() => setPayType(k)}
+                    data-testid={`pay-type-${k}`}
+                  />
+                  {tt(k === "deposit" ? "payDeposit" : "payFull", {
+                    amount: formatVnd(paymentAmount(hold.total, k)),
+                  })}
+                </label>
+              ))}
+            </fieldset>
+          ) : null}
           <div className="flex flex-wrap gap-2">
-            <Button testID="confirm-booking" onPress={confirm}>
-              {t("confirm")}
+            <Button testID="confirm-booking" onPress={confirm} disabled={redirecting}>
+              {redirecting ? t("payRedirect") : method === "online" ? t("payStart") : t("confirm")}
             </Button>
             <Button variant="secondary" testID="release-hold" onPress={release}>
               {t("release")}

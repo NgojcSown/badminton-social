@@ -9,7 +9,7 @@ import { getBrowserClient } from "../../lib/supabase/browser";
 import { QrCard } from "./QrCard";
 import { cardClass, formatVnd, rangeLabel, type T } from "./format";
 
-export function MyBookings() {
+export function MyBookings({ paymentResult }: { paymentResult?: string }) {
   const { t, i18n } = useTranslation("booking");
   const tt = t as unknown as T;
   const client = getBrowserClient();
@@ -67,6 +67,15 @@ export function MyBookings() {
   return (
     <Screen>
       <Heading level={1}>{t("myBookings")}</Heading>
+      {paymentResult ? (
+        <p
+          role="status"
+          className="rounded-md border border-border p-3 text-body font-semibold"
+          data-testid="payment-result"
+        >
+          {tt(`pay.result${paymentResult[0]!.toUpperCase()}${paymentResult.slice(1)}`)}
+        </p>
+      ) : null}
       {msg ? (
         <p
           role={msg.kind === "error" ? "alert" : "status"}

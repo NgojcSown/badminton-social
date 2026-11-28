@@ -120,6 +120,7 @@ export const clubs: Widen<typeof vi> = {
     booking_cancelled: "You cancelled a booking",
     booking_cancelled_by_player: "A player cancelled a booking",
     booking_cancelled_by_owner: "The owner cancelled your booking",
+    booking_refunded: "Your payment was refunded",
     match_disputed: "Your match result was disputed",
   },
 };

@@ -9,8 +9,10 @@ describe("isPublicPath", () => {
     "/reset-password",
     "/auth/confirm",
     "/dev/ui",
+    "/pay/checkout",
+    "/pay/return",
   ])("%s is public", (p) => expect(isPublicPath(p)).toBe(true));
-  it.each(["/", "/feed", "/courts", "/profile", "/sign-in-evil", "/authors"])(
+  it.each(["/", "/feed", "/courts", "/profile", "/sign-in-evil", "/authors", "/payments"])(
     "%s is protected",
     (p) => expect(isPublicPath(p)).toBe(false),
   );

@@ -470,6 +470,11 @@
     // },
   },
 
+  // The mock payment webhook (ITA-37) authenticates by HMAC signature, not by a user JWT.
+  "functions": {
+    "payment-webhook": { "verify_jwt": false }
+  },
+
   "analytics": {
     "enabled": true,
     "port": 54327,

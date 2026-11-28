@@ -117,6 +117,7 @@ export const clubs = {
     booking_cancelled: "Bạn đã hủy đặt sân",
     booking_cancelled_by_player: "Người chơi đã hủy đặt sân",
     booking_cancelled_by_owner: "Chủ sân đã hủy đặt sân của bạn",
+    booking_refunded: "Khoản thanh toán của bạn đã được hoàn tiền",
     match_disputed: "Kết quả trận bị phản đối",
   },
 } as const;

@@ -1,7 +1,7 @@
 const TYPES = ["signup", "recovery", "email", "email_change", "invite"];
 
 /** Hosts a dev machine / phone on the same network can have: loopback, private ranges, `.local`. */
-function isLocalHost(host: string): boolean {
+export function isLocalHost(host: string): boolean {
   if (host === "localhost" || host === "127.0.0.1" || host.endsWith(".local")) return true;
   const m = /^(\d{1,3})\.(\d{1,3})\.\d{1,3}\.\d{1,3}$/.exec(host);
   if (!m) return false;

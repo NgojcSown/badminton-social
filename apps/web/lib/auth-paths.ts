@@ -6,6 +6,8 @@ const PUBLIC_PREFIXES = [
   "/reset-password",
   "/auth",
   "/dev",
+  // Sandbox checkout: opened from the mobile in-app browser, which has no web session. The payment id is the capability.
+  "/pay",
 ];
 
 export function isPublicPath(pathname: string): boolean {

@@ -72,3 +72,40 @@ begin
     from public.court_units cu where cu.id = rec.unit;
   end loop;
 end $$;
+
+-- Mock online payments (ITA-37): succeeded (full + deposit), refunded, failed. Sandbox data only.
+do $$
+declare
+  d0 timestamptz := (now() at time zone 'Asia/Ho_Chi_Minh')::date::timestamp at time zone 'Asia/Ho_Chi_Minh';
+  court uuid := 'b00c0000-0000-4000-8000-000000000001';
+  u2 uuid := 'b00d0000-0000-4000-8000-000000000012';
+  u3 uuid := 'b00d0000-0000-4000-8000-000000000013';
+  rec record;
+  price integer;
+begin
+  for rec in
+    select * from (values
+      -- n, unit, user, day offset, hour, booking status, booking payment_status, cancel_reason, payment type, payment status
+      (1, u2, '11111111-1111-4111-8111-111111111111', 4, 18, 'confirmed', 'paid',    null,             'full',    'succeeded'),
+      (2, u3, '22222222-2222-4222-8222-222222222222', 4, 19, 'confirmed', 'partial', null,             'deposit', 'succeeded'),
+      (3, u2, '44444444-4444-4444-8444-444444444444', 5, 18, 'cancelled', 'unpaid',  'player',         'full',    'refunded'),
+      (4, u3, '11111111-1111-4111-8111-111111111111', 5, 17, 'cancelled', 'unpaid',  'payment_failed', 'full',    'failed'),
+      (5, u2, '22222222-2222-4222-8222-222222222222', -3, 18, 'completed', 'paid',   null,             'full',    'succeeded')
+    ) t (n, unit, usr, off, hr, bst, bps, cr, ptype, pst)
+  loop
+    price := public.slot_price(court, d0 + make_interval(days => rec.off, hours => rec.hr));
+    insert into public.court_bookings (id, court_id, court_unit_id, user_id, starts_at, ends_at, status, payment_method, payment_status,
+                                       price_vnd, cancel_reason, cancelled_at, created_at)
+    values (('b00b0000-0000-4000-8000-00000000000' || rec.n)::uuid, court, rec.unit, rec.usr::uuid,
+      d0 + make_interval(days => rec.off, hours => rec.hr), d0 + make_interval(days => rec.off, hours => rec.hr + 1),
+      rec.bst, 'online', rec.bps, price, rec.cr, case when rec.bst = 'cancelled' then now() end, now() - interval '2 days');
+    insert into public.payments (id, booking_id, court_id, user_id, amount_vnd, type, status, provider_ref, idempotency_key,
+                                 refund_amount_vnd, refund_reason, succeeded_at, refunded_at, created_at)
+    values (('b00e0000-0000-4000-8000-00000000000' || rec.n)::uuid, ('b00b0000-0000-4000-8000-00000000000' || rec.n)::uuid, court, rec.usr::uuid,
+      case rec.ptype when 'full' then price else round(price * 0.3)::integer end, rec.ptype, rec.pst,
+      'mock_b00e0000-0000-4000-8000-00000000000' || rec.n, 'seed-payment-' || rec.n,
+      case when rec.pst = 'refunded' then price else 0 end, case when rec.pst = 'refunded' then 'booking_cancelled' end,
+      case when rec.pst in ('succeeded', 'refunded') then now() - interval '2 days' end,
+      case when rec.pst = 'refunded' then now() - interval '1 day' end, now() - interval '2 days');
+  end loop;
+end $$;
