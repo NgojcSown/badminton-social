@@ -175,7 +175,12 @@ export default function CourtsScreen() {
         </View>
       </View>
       {view === "map" ? (
-        <CourtMapView courts={visible} selectedId={selected} onSelect={setSelected} />
+        <CourtMapView
+          courts={visible}
+          selectedId={selected}
+          onSelect={setSelected}
+          onOpen={(id) => router.push({ pathname: "/court/[id]", params: { id } })}
+        />
       ) : null}
       <Pressable
         onPress={() => router.push("/court/suggest")}
