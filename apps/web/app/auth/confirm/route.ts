@@ -9,7 +9,12 @@ const TYPES: readonly EmailOtpType[] = ["signup", "recovery", "email", "email_ch
 
 /** Target of the links in the confirmation and reset emails: exchanges the token hash for a session. */
 export async function GET(request: NextRequest) {
-  const { searchParams, origin } = request.nextUrl;
+  const { searchParams } = request.nextUrl;
+  // Use the host the browser called (not the server's configured hostname) so the session cookie
+  // set here stays valid for the redirect target (127.0.0.1 and localhost are different cookie jars).
+  const proto =
+    request.headers.get("x-forwarded-proto") ?? request.nextUrl.protocol.replace(":", "");
+  const origin = `${proto}://${request.headers.get("host") ?? request.nextUrl.host}`;
   const tokenHash = searchParams.get("token_hash");
   const type = searchParams.get("type") as EmailOtpType | null;
   const failure = NextResponse.redirect(`${origin}/sign-in?error=confirm`);
