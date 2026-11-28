@@ -1,5 +1,5 @@
 begin;
-select plan(19);
+select plan(26);
 
 -- ===== Glicko-2 reference example (Glickman 2013): 1464.06 / 151.52 / 0.05999 =====
 select ok(abs((select new_rating from public.glicko2_update(1500, 200, 0.06, array[1400, 1550, 1700]::float8[], array[30, 100, 300]::float8[], array[1, 0, 0]::float8[])) - 1464.06) < 1, 'reference rating within 1 point');
@@ -68,6 +68,18 @@ select is((select count(*)::int from public.rating_leaderboard('01', 'singles') 
 -- ===== writes are job-only =====
 select throws_ok($$insert into public.player_ratings (user_id, discipline, rating, rd, volatility) values ('11111111-1111-4111-8111-111111111111', 'singles', 3000, 1, 0.01)$$, '42501', null, 'clients cannot write ratings');
 select throws_ok($$select public.recompute_ratings()$$, '42501', null, 'clients cannot run the recompute');
+
+-- ===== privacy: no direct table reads; RPCs honour blocks =====
+select throws_ok($$select count(*) from public.player_ratings$$, '42501', null, 'direct select on player_ratings is denied');
+select throws_ok($$select count(*) from public.rating_history$$, '42501', null, 'direct select on rating_history is denied');
+select cmp_ok((select count(*)::int from public.rating_leaderboard('01', 'singles')), '>=', 15, 'leaderboard still returns data after the revoke');
+select cmp_ok((select count(*)::int from public.player_rating_summary('5eed0000-0000-4000-8000-000000000001')), '>', 0, 'summary returns data for a visible player');
+select set_config('request.jwt.claims', '{"sub":"5eed0000-0000-4000-8000-000000000001","role":"authenticated"}', true);
+insert into public.user_blocks (blocker_id, blocked_id) values ('5eed0000-0000-4000-8000-000000000001', '11111111-1111-4111-8111-111111111111');
+select set_config('request.jwt.claims', '{"sub":"11111111-1111-4111-8111-111111111111","role":"authenticated"}', true);
+select is((select count(*)::int from public.player_rating_summary('5eed0000-0000-4000-8000-000000000001')), 0, 'summary returns nothing for a player who blocked the caller');
+select is((select count(*)::int from public.rating_leaderboard('01', 'singles') where user_id = '5eed0000-0000-4000-8000-000000000001'), 0, 'leaderboard omits a player who blocked the caller');
+select is((select count(*)::int from public.player_rating_history('5eed0000-0000-4000-8000-000000000001', 'singles')), 0, 'history returns nothing for a player who blocked the caller');
 
 select * from finish();
 rollback;
