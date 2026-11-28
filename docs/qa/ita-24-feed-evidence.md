@@ -2,29 +2,34 @@
 
 Run date: 2026-11-28, local stack, web served from `next build` + `next start`.
 
-## Automated
+## Automated (re-run after QC rejection, 2026-11-28)
 
-| Check                                                                        | Result                                                                     |
-| ---------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| `prettier --check .`, `eslint`, `tsc --noEmit` (core, i18n, ui, web, mobile) | pass                                                                       |
-| unit (`vitest`): core 47, i18n 12, ui 18, web 35                             | pass (core includes `content-filter.test.ts`, `feed.test.ts`)              |
-| `supabase db reset` + `supabase test db` (8 files)                           | pass, `feed.test.sql` 41/41                                                |
-| `pnpm db:types` regenerated and committed                                    | done                                                                       |
-| `next build` (web)                                                           | pass                                                                       |
-| Playwright `feed.e2e.ts`                                                     | 2 of 3 passed (see "Not verified"); the other 19 e2e tests were not re-run |
+Run from a clean worktree of the commit plus the patch (the shared checkout had uncommitted ITA-28 work that does
+not typecheck), on a healthy stack after `supabase db reset`.
 
-`pnpm` could not be started in this sandbox (corepack cannot download it), so the steps above were run per package
-with `npx`; `pnpm verify` / `pnpm e2e` were not run as such.
+| Check                                                                           | Result                                                           |
+| ------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| `prettier --check`, `eslint`, `tsc --noEmit` (core, i18n, ui, web, mobile)      | pass (ITA-24 files)                                              |
+| unit (`vitest`): core 61, i18n 12, ui 18, web 35                                | pass                                                             |
+| `supabase db reset` + `supabase test db` (10 files, 242 assertions)             | pass; `feed.test.sql` 48/48                                      |
+| `node scripts/test-concurrent-likes.mjs` (26 parallel connections, then unlike) | pass: `like_count=26 rows=26`, then 0                            |
+| Playwright `feed.e2e.ts` (3 tests incl. image upload, edit, delete)             | 3 passed                                                         |
+| Playwright, full suite (`npx playwright test`, 24 tests)                        | 22 passed, 2 failed: `clubs-sessions.e2e.ts` (ITA-27, see below) |
+| `pnpm db:types` regenerated and committed                                       | done                                                             |
+
+`pnpm` cannot start in this sandbox (corepack cannot download it), so each step ran per package with `npx`.
+Note: pgTAP assumes the seeded state; running it after the e2e suite without a reset fails unrelated tests.
 
 ## Acceptance criteria
 
 1. **Post with images reaches followers' feed and same-province Near me; stable pagination.** pgTAP: a followed
    player's post with an image appears in the follower's Following and Near me, not in another province's Near me;
-   two pages of 10 with an insert between them have 20 distinct ids and no leak of the new row. e2e (image upload
-   through the browser): see "Not verified".
+   two pages of 10 with an insert between them have 20 distinct ids and no leak of the new row. e2e uploads an image through the
+   browser, checks it in the follower's Following and Near me, and not in another province's Near me.
 2. **Like/unlike idempotent, counts right under concurrency.** pgTAP: like twice = count 1, duplicate insert hits the
    primary key (23505), unlike twice = count 0, cannot like as someone else. The count is one atomic `UPDATE` in a
-   trigger. A real parallel-connection test was not written. e2e: like, reload (state kept), unlike.
+   trigger. `scripts/test-concurrent-likes.mjs` runs 25 players plus 5 duplicate likes from one player on separate
+   connections: 26 likes, 26 rows, back to 0 after parallel unlikes. e2e: like, reload (state kept), unlike.
 3. **Report creates a `reports` row visible only to admin/moderator.** pgTAP: a user's report of a comment and the
    keyword auto-flag are invisible to another user and visible to admin. e2e: report a post, admin sees a "Post" item.
 4. **Keyword filter unit tests incl. accent-less and teencode.** `content-filter.test.ts` (diacritics, accent-less,
@@ -32,21 +37,22 @@ with `npx`; `pnpm verify` / `pnpm e2e` were not run as such.
    pgTAP repeats six of them against the SQL function; a parity test fails if the TS and SQL term lists differ.
 5. **RLS: only the author edits/deletes; deleted posts vanish from all feeds.** pgTAP: another user's UPDATE/DELETE
    changes nothing, author edit shows in the feed, delete removes the post from Following and Near me. Blocked users
-   (both directions) do not see each other's posts. Moderator hide/remove is enforced by the same policy (policy
-   covered by reading; hidden-post visibility has no dedicated pgTAP case, only reviews do).
+   (both directions) do not see each other's posts. pgTAP: a moderator hide
+   removes the post from other members, the author and moderators still see it; a removed comment is hidden.
 6. **First page < 1 s with 1,000 seeded posts.** `seed_posts.sql` seeds 1,002 posts. `EXPLAIN ANALYZE select * from
 feed_posts('following')` as player1: 3.9 ms execution. End-to-end browser timing was not measured.
 
-## Not verified
+## Findings from the full run
 
-- **Web e2e, image upload test** (`post with image reaches followers…`): fails at the composer image preview
-  (`composer-images img` never appears) and then times out. Cause not established. In this sandbox a 1200×800
-  canvas `toDataURL` also hangs in headless Chromium, so the in-browser resize (`resizePostImage`, canvas) is the
-  prime suspect rather than the feed code, but I could not confirm it: the local Supabase gateway (Kong) hung
-  afterwards and Docker Desktop could not kill the container, so no further browser runs were possible. The steps
-  after the upload (near-me exclusion for another province, edit, delete, delete visible to followers) are
-  therefore not exercised by e2e either; the first four are covered by pgTAP. Re-run `pnpm e2e` on a healthy stack.
-- Moderator hide/remove of a post/comment in the feed UI.
+- The image-upload e2e failed earlier in the sandbox at the composer preview. `resizePostImage` now falls back to the
+  original file (already validated for type and size) when the canvas step throws or stalls for 8 s, and the upload uses
+  the blob's own content type. The test passes on a healthy stack. I did not establish whether the canvas step itself
+  was the cause of the earlier hang (a 1200x800 canvas also hung headless Chromium in that sandbox).
+- `clubs-sessions.e2e.ts` (ITA-27) fails twice, reproducibly, with and without the feed code in play: "M4 demo"
+  (`toContainText`) and "club: create, request to join" (the `club-search` fill does not narrow the list, so
+  `join-club` matches several clubs). Not touched here; proposed as a separate ticket for CTO.
+- Showing the reported text in `/admin/reports` for user-filed reports is left as a follow-up ticket (that file has
+  uncommitted changes from ITA-28 in the shared checkout).
 
 ## Pending manual checks (mobile, Expo Go on a device or simulator)
 

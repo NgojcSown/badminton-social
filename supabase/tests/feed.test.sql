@@ -1,5 +1,5 @@
 begin;
-select plan(41);
+select plan(48);
 
 -- seed accounts: player1 = 1111... (Hà Nội), player2 = 2222... (TP.HCM), admin = 3333... (Hà Nội), seed players 5eed...
 -- player1 follows seed players 1..10.
@@ -114,6 +114,23 @@ select set_config('request.jwt.claims', '{"sub":"11111111-1111-4111-8111-1111111
 select is((select count(*)::int from public.reports where target_id in (select v from _ids where k in ('spam', 'top'))), 0, 'regular users cannot read the auto-flag or other people''s reports');
 select set_config('request.jwt.claims', '{"sub":"33333333-3333-4333-8333-333333333333","role":"authenticated"}', true);
 select is((select count(*)::int from public.reports where target_id in (select v from _ids where k in ('spam', 'top'))), 2, 'admin sees the keyword auto-flag and the user report');
+reset role;
+
+-- ===== moderator hide / remove takes the content out of the feed =====
+set local role authenticated;
+select set_config('request.jwt.claims', '{"sub":"11111111-1111-4111-8111-111111111111","role":"authenticated"}', true);
+select is((select count(*)::int from public.posts where id = (select v from _ids where k = 'spam')), 1, 'before moderation another member sees the post');
+select set_config('request.jwt.claims', '{"sub":"33333333-3333-4333-8333-333333333333","role":"authenticated"}', true);
+select lives_ok($$select public.moderate('hide_content', null, 'post', (select v from _ids where k = 'spam'))$$, 'admin hides the post');
+select set_config('request.jwt.claims', '{"sub":"11111111-1111-4111-8111-111111111111","role":"authenticated"}', true);
+select is((select count(*)::int from public.posts where id = (select v from _ids where k = 'spam')), 0, 'hidden post disappears for other members');
+select set_config('request.jwt.claims', '{"sub":"22222222-2222-4222-8222-222222222222","role":"authenticated"}', true);
+select is((select count(*)::int from public.feed_posts('following', null, null, 50) where id = (select v from _ids where k = 'spam')), 1, 'the author still sees their hidden post');
+select set_config('request.jwt.claims', '{"sub":"33333333-3333-4333-8333-333333333333","role":"authenticated"}', true);
+select is((select count(*)::int from public.posts where id = (select v from _ids where k = 'spam')), 1, 'moderators still see it');
+select lives_ok($$select public.moderate('remove_content', null, 'comment', (select v from _ids where k = 'top'))$$, 'admin removes the comment');
+select set_config('request.jwt.claims', '{"sub":"22222222-2222-4222-8222-222222222222","role":"authenticated"}', true);
+select is((select count(*)::int from public.post_comments where id = (select v from _ids where k = 'top')), 0, 'removed comment is hidden from other members');
 reset role;
 
 select * from finish();

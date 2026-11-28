@@ -40,12 +40,8 @@ export function Composer({ userId, onPosted }: { userId: string; onPosted: () =>
         continue;
       }
       try {
-        const path = await uploadPostImage(
-          client,
-          userId,
-          await resizePostImage(file),
-          "image/jpeg",
-        );
+        const blob = await resizePostImage(file);
+        const path = await uploadPostImage(client, userId, blob, blob.type || "image/jpeg");
         if (path) {
           added.push(path);
           count += 1;
