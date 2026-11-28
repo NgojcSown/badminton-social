@@ -1,9 +1,12 @@
 "use client";
 
 import "maplibre-gl/dist/maplibre-gl.css";
-import { useEffect, useRef, useState } from "react";
-import { courtBounds, resolveMapConfig, type CourtRow } from "@bsn/core";
+import Link from "next/link";
+import { useEffect, useMemo, useRef, useState } from "react";
+import Supercluster from "supercluster";
+import { courtBounds, ratingLabel, resolveMapConfig, type CourtRow } from "@bsn/core";
 import { useTranslation } from "@bsn/i18n";
+import { priceLine } from "./format";
 
 // Literal env access so Next.js inlines the values. Default: keyless OpenStreetMap raster tiles.
 const MAP_CONFIG = resolveMapConfig({
@@ -12,6 +15,8 @@ const MAP_CONFIG = resolveMapConfig({
 });
 
 const HANOI: [number, number] = [105.8342, 21.0278];
+const MARKER_CLASS =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
 export function CourtMap({
   courts,
@@ -20,9 +25,9 @@ export function CourtMap({
 }: {
   courts: CourtRow[];
   selectedId: string | null;
-  onSelect: (id: string) => void;
+  onSelect: (id: string | null) => void;
 }) {
-  const { t } = useTranslation("courts");
+  const { t, i18n } = useTranslation("courts");
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<import("maplibre-gl").Map | null>(null);
   const markersRef = useRef<import("maplibre-gl").Marker[]>([]);
@@ -31,6 +36,22 @@ export function CourtMap({
   const [failed, setFailed] = useState(false);
   const onSelectRef = useRef(onSelect);
   onSelectRef.current = onSelect;
+  const tRef = useRef(t);
+  tRef.current = t;
+  const selectedRef = useRef(selectedId);
+  selectedRef.current = selectedId;
+
+  const index = useMemo(() => {
+    const sc = new Supercluster<{ id: string; name: string }>({ radius: 56, maxZoom: 16 });
+    sc.load(
+      courts.map((c) => ({
+        type: "Feature" as const,
+        properties: { id: c.id, name: c.name },
+        geometry: { type: "Point" as const, coordinates: [c.lng, c.lat] },
+      })),
+    );
+    return sc;
+  }, [courts]);
 
   useEffect(() => {
     let cancelled = false;
@@ -70,38 +91,75 @@ export function CourtMap({
     };
   }, []);
 
-  // One DOM marker per court (focusable buttons, so they are testable and keyboard-reachable).
+  // Clusters and single courts are focusable buttons (keyboard-reachable, testable). Re-rendered whenever the view moves.
   useEffect(() => {
     const map = mapRef.current;
     const ml = mlRef.current;
     if (!ready || !map || !ml) return;
-    markersRef.current.forEach((m) => m.remove());
-    markersRef.current = courts.map((c) => {
-      const el = document.createElement("button");
-      el.type = "button";
-      el.setAttribute("data-testid", "map-marker");
-      el.setAttribute("data-court-id", c.id);
-      el.setAttribute("aria-label", c.name);
-      el.className =
-        "h-6 w-6 rounded-full border-2 border-white bg-primary shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
-      el.addEventListener("click", () => onSelectRef.current(c.id));
-      return new ml.Marker({ element: el }).setLngLat([c.lng, c.lat]).addTo(map);
-    });
+    const render = () => {
+      markersRef.current.forEach((m) => m.remove());
+      markersRef.current = index
+        .getClusters([-180, -85, 180, 85], Math.round(map.getZoom()))
+        .map((f) => {
+          const [lng, lat] = f.geometry.coordinates as [number, number];
+          const el = document.createElement("button");
+          el.type = "button";
+          const props = f.properties;
+          if ("cluster" in props && props.cluster) {
+            const count = props.point_count;
+            const size = count < 10 ? 32 : count < 50 ? 40 : 48;
+            el.setAttribute("data-testid", "map-cluster");
+            el.setAttribute("data-count", String(count));
+            el.setAttribute("aria-label", tRef.current("mapCluster", { count }));
+            el.className = `flex items-center justify-center rounded-full border-2 border-white bg-primary text-caption font-semibold text-primary-foreground shadow-md ${MARKER_CLASS}`;
+            el.style.width = el.style.height = `${size}px`;
+            el.textContent = String(count);
+            el.addEventListener("click", () => {
+              const zoom = index.getClusterExpansionZoom(props.cluster_id);
+              map.easeTo({
+                center: [lng, lat],
+                zoom: Math.min(zoom, MAP_CONFIG.maxZoom),
+                duration: 300,
+              });
+            });
+          } else {
+            const { id, name } = props as { id: string; name: string };
+            const active = id === selectedRef.current;
+            el.setAttribute("data-testid", "map-marker");
+            el.setAttribute("data-court-id", id);
+            el.setAttribute("aria-label", name);
+            el.style.zIndex = active ? "2" : "";
+            el.className = `h-6 w-6 rounded-full border-2 border-white shadow-md ${active ? "bg-danger" : "bg-primary"} ${MARKER_CLASS}`;
+            el.addEventListener("click", () => onSelectRef.current(id));
+          }
+          return new ml.Marker({ element: el }).setLngLat([lng, lat]).addTo(map);
+        });
+    };
+    render();
+    map.on("moveend", render);
+    return () => {
+      map.off("moveend", render);
+    };
+  }, [ready, index, selectedId]);
+
+  // Fit to the current filter result; a single court gets a street-level zoom, not max zoom.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!ready || !map) return;
     const bounds = courtBounds(courts);
-    if (bounds) map.fitBounds(bounds, { padding: 48, maxZoom: 15, duration: 0 });
+    if (!bounds) return;
+    if (courts.length === 1) map.jumpTo({ center: [courts[0]!.lng, courts[0]!.lat], zoom: 14 });
+    else map.fitBounds(bounds, { padding: 48, maxZoom: 15, duration: 0 });
   }, [ready, courts]);
 
   useEffect(() => {
-    markersRef.current.forEach((m) => {
-      const el = m.getElement();
-      const active = el.getAttribute("data-court-id") === selectedId;
-      el.style.zIndex = active ? "2" : "";
-      el.classList.toggle("bg-danger", active);
-      el.classList.toggle("bg-primary", !active);
-    });
     const c = courts.find((x) => x.id === selectedId);
     if (c && mapRef.current) mapRef.current.easeTo({ center: [c.lng, c.lat], duration: 300 });
   }, [selectedId, courts]);
+
+  const card = courts.find((x) => x.id === selectedId);
+  const rating = card ? ratingLabel(card) : null;
+  const price = card ? priceLine(card, t as never, i18n.language) : null;
 
   if (failed) {
     return (
@@ -111,12 +169,43 @@ export function CourtMap({
     );
   }
   return (
-    <div
-      ref={container}
-      role="region"
-      aria-label={t("mapLabel")}
-      data-testid="court-map"
-      className="h-[420px] w-full overflow-hidden rounded-md border border-border"
-    />
+    <div className="relative">
+      <div
+        ref={container}
+        role="region"
+        aria-label={t("mapLabel")}
+        data-testid="court-map"
+        className="h-[420px] w-full overflow-hidden rounded-md border border-border"
+      />
+      {card ? (
+        <div
+          role="group"
+          aria-label={card.name}
+          data-testid="map-card"
+          className="absolute bottom-3 left-3 right-3 z-10 flex flex-col gap-1 rounded-md border border-border bg-background p-3 shadow-md sm:right-auto sm:w-72"
+        >
+          <button
+            type="button"
+            aria-label={t("mapCardClose")}
+            data-testid="map-card-close"
+            onClick={() => onSelect(null)}
+            className="absolute right-1 top-1 flex min-h-touch min-w-touch items-center justify-center rounded-md text-body"
+          >
+            ×
+          </button>
+          <Link
+            href={`/courts/${card.id}`}
+            data-testid="map-card-link"
+            className="pr-10 text-body font-semibold text-primary"
+          >
+            {card.name}
+          </Link>
+          <p className="text-caption text-muted">{price ?? t("mapNoPrice")}</p>
+          <p className="text-caption text-muted">
+            {rating ? `★ ${rating} (${card.rating_count})` : t("mapNoRating")}
+          </p>
+        </div>
+      ) : null}
+    </div>
   );
 }

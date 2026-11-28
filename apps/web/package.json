@@ -15,12 +15,14 @@
     "@bsn/core": "workspace:*",
     "@bsn/i18n": "workspace:*",
     "@bsn/ui": "workspace:*",
+    "@types/supercluster": "^7.1.3",
     "i18next": "^27.2.9",
     "maplibre-gl": "^6.19.0",
     "next": "^16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "react-i18next": "^18.0.3"
+    "react-i18next": "^18.0.3",
+    "supercluster": "^9.1.0"
   },
   "devDependencies": {
     "@bsn/config": "workspace:*",

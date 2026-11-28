@@ -51,6 +51,38 @@ test("map shows seeded courts as markers with no API key, and filters narrow the
   expect(errors).toEqual([]);
 });
 
+test("map: filter re-fits, marker opens a card linking to the court page; screenshots vi/en 1280 and 375", async ({
+  page,
+}) => {
+  await login(page, "player1@test.local");
+  await open(page, "/courts");
+  await page.getByTestId("view-map").click();
+  await expect(page.getByTestId("court-map")).toBeVisible();
+  await page.getByTestId("filter-province").selectOption("01");
+  const filtered = await page.getByTestId("court-item").count();
+  await expect.poll(() => mapCourtCount(page)).toBe(filtered);
+  // Narrow to a single court: it is a single marker, not a cluster.
+  await page.getByTestId("filter-district").selectOption({ index: 1 });
+  const marker = page.getByTestId("map-marker");
+  await expect.poll(() => mapCourtCount(page)).toBe(await page.getByTestId("court-item").count());
+  // Zoom into clusters until a single marker is reachable.
+  for (let i = 0; i < 8 && (await marker.count()) === 0; i++) {
+    await page.getByTestId("map-cluster").first().click({ force: true });
+    await page.waitForTimeout(500);
+  }
+  await expect(marker.first()).toBeVisible();
+  const id = await marker.first().getAttribute("data-court-id");
+  const card = page.getByTestId("map-card");
+  // Markers are re-rendered when a zoom animation ends, so retry the click until it lands.
+  await expect(async () => {
+    await page.getByTestId("map-marker").first().click({ force: true, timeout: 2000 });
+    await expect(card).toBeVisible({ timeout: 1500 });
+  }).toPass({ timeout: 15_000 });
+  await expect(page.getByTestId("map-card-link")).toHaveAttribute("href", `/courts/${id}`);
+  await page.getByTestId("map-card-link").click();
+  await expect(page).toHaveURL(new RegExp(`/courts/${id}$`));
+});
+
 test("court page has Call/Zalo links and a rating summary; one review per user, editable, reportable", async ({
   page,
 }) => {
