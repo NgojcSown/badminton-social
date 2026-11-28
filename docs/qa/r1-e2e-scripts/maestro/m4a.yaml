@@ -1,0 +1,20 @@
+appId: host.exp.Exponent
+---
+- tapOn:
+    id: "tab-find"
+- waitForAnimationToEnd
+- takeScreenshot: m4-${LOC}-find
+- tapOn:
+    id: "partners-tab-availability"
+- waitForAnimationToEnd
+- takeScreenshot: m4-${LOC}-availability
+- tapOn:
+    id: "partners-tab-invites"
+- waitForAnimationToEnd
+- takeScreenshot: m4-${LOC}-invites
+- tapOn:
+    id: "partners-tab-search"
+- tapOn:
+    id: "invite-5eed0000-0000-4000-8000-000000000015"
+- waitForAnimationToEnd
+- takeScreenshot: m4-${LOC}-invite-sent

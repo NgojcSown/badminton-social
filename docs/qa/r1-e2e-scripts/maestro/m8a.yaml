@@ -1,0 +1,20 @@
+appId: host.exp.Exponent
+---
+- tapOn:
+    point: "16%,10%"
+- waitForAnimationToEnd
+- tapOn:
+    id: "header-profile"
+- waitForAnimationToEnd
+- takeScreenshot: m8-${LOC}-profile
+- scrollUntilVisible:
+    element:
+      id: "open-notifications"
+- tapOn:
+    id: "open-notifications"
+- waitForAnimationToEnd
+- takeScreenshot: m8-${LOC}-notifications
+- tapOn:
+    id: "mark-all-read"
+- waitForAnimationToEnd
+- takeScreenshot: m8-${LOC}-notifications-read

@@ -1,0 +1,56 @@
+appId: host.exp.Exponent
+---
+- tapOn:
+    id: "tab-feed"
+- waitForAnimationToEnd
+- takeScreenshot: mvi-1-feed
+- tapOn:
+    id: "composer-body"
+- inputText: "MQC bai vi"
+- hideKeyboard
+- tapOn:
+    id: "composer-submit"
+- waitForAnimationToEnd
+- takeScreenshot: mvi-2-posted
+- tapOn:
+    id: "tab-find"
+- waitForAnimationToEnd
+- scroll
+- waitForAnimationToEnd
+- tapOn:
+    point: "50%,47%"
+- waitForAnimationToEnd
+- takeScreenshot: mvi-4-invite
+- tapOn:
+    id: "partners-tab-invites"
+- waitForAnimationToEnd
+- takeScreenshot: mvi-5-invites
+- tapOn:
+    id: "tab-clubs"
+- tapOn:
+    id: "clubs-tab-sessions"
+- waitForAnimationToEnd
+- takeScreenshot: mvi-6-sessions
+- tapOn:
+    id: "session-card"
+    index: 1
+- waitForAnimationToEnd
+- takeScreenshot: mvi-6b-session-detail
+- tapOn:
+    point: "16%,10%"
+- tapOn:
+    id: "tab-courts"
+- waitForAnimationToEnd
+- takeScreenshot: mvi-7-courts
+- tapOn:
+    id: "view-map"
+- waitForAnimationToEnd
+- takeScreenshot: mvi-7b-map
+- tapOn:
+    id: "tab-messages"
+- waitForAnimationToEnd
+- takeScreenshot: mvi-8-messages
+- tapOn:
+    id: "header-profile"
+- waitForAnimationToEnd
+- takeScreenshot: mvi-9-profile

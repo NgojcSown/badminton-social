@@ -1,0 +1,11 @@
+appId: host.exp.Exponent
+---
+- takeScreenshot: m2-en-player
+- tapOn:
+    id: "follow-toggle"
+- waitForAnimationToEnd
+- takeScreenshot: m2-en-followed
+- tapOn:
+    id: "report-user"
+- waitForAnimationToEnd
+- takeScreenshot: m2-en-report-user

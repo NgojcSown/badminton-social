@@ -1,0 +1,20 @@
+import * as L from "./lib.mjs";
+const b = await L.browser();
+const r = await L.login(b, "en", "seed1@test.local");
+await L.setLocale(r.p, "en");
+await r.p.goto(L.BASE + "/sessions/a5e55100-0000-4000-8000-000000000004");
+await r.p.waitForLoadState("networkidle");
+await r.p.getByTestId("record-match").click({ force: true });
+const pick = async (tid, name) => {
+  const o = await r.p.getByTestId(tid).locator("option").allInnerTexts();
+  await r.p.getByTestId(tid).selectOption({ index: o.findIndex((x) => x.includes(name)) });
+};
+await pick("side-a-1", "Lê Thu Hà");
+await pick("side-b-0", "Player One");
+await pick("side-b-1", "Hoàng Mai Linh");
+await r.p.getByTestId("game-0-a").fill("21");
+await r.p.getByTestId("game-0-b").fill("9");
+await r.p.getByTestId("match-submit").click({ force: true });
+await r.p.waitForTimeout(2000);
+console.log((await r.p.getByTestId("matches").innerText()).replace(/\n/g, " | "));
+await b.close();

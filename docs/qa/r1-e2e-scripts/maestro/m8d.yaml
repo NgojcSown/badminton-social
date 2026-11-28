@@ -1,0 +1,5 @@
+appId: host.exp.Exponent
+---
+- tapOn: "Permanently delete account"
+- waitForAnimationToEnd
+- takeScreenshot: m8-en-after-delete

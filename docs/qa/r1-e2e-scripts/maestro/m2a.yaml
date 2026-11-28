@@ -1,0 +1,23 @@
+appId: host.exp.Exponent
+---
+- tapOn:
+    id: "header-profile"
+- waitForAnimationToEnd
+- takeScreenshot: m2-en-profile
+- tapOn:
+    id: "profile-bio"
+- inputText: "Mobile bio QC"
+- hideKeyboard
+- tapOn:
+    id: "profile-style-doubles"
+- scrollUntilVisible:
+    element:
+      id: "profile-save"
+- tapOn:
+    id: "profile-save"
+- waitForAnimationToEnd
+- takeScreenshot: m2-en-profile-saved
+- tapOn:
+    id: "language-vi"
+- waitForAnimationToEnd
+- takeScreenshot: m2-vi-profile

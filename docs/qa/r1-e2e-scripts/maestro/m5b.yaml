@@ -1,0 +1,10 @@
+appId: host.exp.Exponent
+---
+- tapOn:
+    id: "leave-session"
+- waitForAnimationToEnd
+- takeScreenshot: m5-${LOC}-left
+- tapOn:
+    id: "join-session"
+- waitForAnimationToEnd
+- takeScreenshot: m5-${LOC}-rejoined

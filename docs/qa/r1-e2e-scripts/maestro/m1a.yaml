@@ -1,0 +1,28 @@
+appId: host.exp.Exponent
+---
+- tapOn: "${LANGBTN}"
+- tapOn:
+    id: "to-sign-up"
+- tapOn:
+    id: "display-name"
+- inputText: "MQC ${LOC}"
+- tapOn:
+    id: "email"
+- inputText: "${EMAIL}"
+- tapOn:
+    id: "password"
+- tapOn:
+    point: "91%,58%"
+    optional: true
+- tapOn:
+    id: "password"
+- inputText: "Password123!"
+- hideKeyboard
+- takeScreenshot: m1-${LOC}-signup-form
+- tapOn:
+    id: "submit"
+- extendedWaitUntil:
+    visible:
+      id: "check-email"
+    timeout: 20000
+- takeScreenshot: m1-${LOC}-check-email

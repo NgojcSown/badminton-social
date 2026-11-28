@@ -1,0 +1,12 @@
+appId: host.exp.Exponent
+---
+- tapOn:
+    point: "17%,28%"
+- tapOn:
+    point: "91%,17%"
+- waitForAnimationToEnd
+- takeScreenshot: m3-${LOC}-attached
+- tapOn:
+    id: "composer-submit"
+- waitForAnimationToEnd
+- takeScreenshot: m3-${LOC}-posted

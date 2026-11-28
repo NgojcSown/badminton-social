@@ -1,0 +1,29 @@
+appId: host.exp.Exponent
+---
+- tapOn:
+    point: "91%,17%"
+- waitForAnimationToEnd
+- takeScreenshot: m3-${LOC}-attached
+- tapOn:
+    id: "composer-submit"
+- waitForAnimationToEnd
+- tapOn:
+    id: "tab-near"
+- tapOn:
+    id: "tab-following"
+- extendedWaitUntil:
+    visible:
+      id: "post-card"
+    timeout: 15000
+- takeScreenshot: m3-${LOC}-posted
+- tapOn:
+    id: "like-button"
+- tapOn:
+    id: "comments-toggle"
+- tapOn:
+    id: "comment-input"
+- inputText: "MQC comment ${LOC}"
+- tapOn:
+    id: "comment-send"
+- waitForAnimationToEnd
+- takeScreenshot: m3-${LOC}-liked-commented

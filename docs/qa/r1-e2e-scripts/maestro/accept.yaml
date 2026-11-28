@@ -1,0 +1,15 @@
+appId: com.apple.springboard
+---
+- tapOn:
+    text: "Not Now"
+    optional: true
+- tapOn:
+    text: "Để sau"
+    optional: true
+- tapOn:
+    text: "Open"
+    optional: true
+- tapOn:
+    text: "Mở"
+    optional: true
+- waitForAnimationToEnd

@@ -1,0 +1,15 @@
+appId: host.exp.Exponent
+---
+- tapOn:
+    id: "tab-clubs"
+- waitForAnimationToEnd
+- takeScreenshot: m5-${LOC}-clubs
+- tapOn:
+    id: "clubs-tab-sessions"
+- waitForAnimationToEnd
+- takeScreenshot: m5-${LOC}-sessions
+- tapOn:
+    id: "session-card"
+    index: 1
+- waitForAnimationToEnd
+- takeScreenshot: m5-${LOC}-session-detail

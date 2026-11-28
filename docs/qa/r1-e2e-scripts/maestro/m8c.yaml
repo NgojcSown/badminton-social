@@ -1,0 +1,12 @@
+appId: host.exp.Exponent
+---
+- tapOn:
+    point: "16%,10%"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      id: "delete-account"
+- tapOn:
+    id: "delete-account"
+- waitForAnimationToEnd
+- takeScreenshot: m8-en-delete-alert

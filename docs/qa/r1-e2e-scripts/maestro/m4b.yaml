@@ -1,0 +1,8 @@
+appId: host.exp.Exponent
+---
+- tapOn:
+    id: "tab-find"
+- tapOn: "20 km"
+- tapOn: "Doubles"
+- waitForAnimationToEnd
+- takeScreenshot: m4-${LOC}-filtered

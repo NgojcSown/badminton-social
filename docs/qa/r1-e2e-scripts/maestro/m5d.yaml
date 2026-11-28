@@ -1,0 +1,11 @@
+appId: host.exp.Exponent
+---
+- takeScreenshot: m5-${LOC}-played
+- scrollUntilVisible:
+    element:
+      id: "confirm-match"
+- takeScreenshot: m5-${LOC}-confirm-visible
+- tapOn:
+    id: "confirm-match"
+- waitForAnimationToEnd
+- takeScreenshot: m5-${LOC}-confirmed
