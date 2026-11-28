@@ -8,6 +8,7 @@ import { feed } from "./feed";
 import { nav } from "./nav";
 import { partners } from "./partners";
 import { player } from "./player";
+import { ratings } from "./ratings";
 import { safety } from "./safety";
 import { tournaments } from "./tournaments";
 
@@ -24,4 +25,5 @@ export const vi = {
   clubs,
   chat,
   tournaments,
+  ratings,
 } as const;

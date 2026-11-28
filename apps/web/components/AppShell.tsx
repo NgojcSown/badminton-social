@@ -35,6 +35,7 @@ export async function AppShell({ children }: { children: ReactNode }) {
                 { href: "/partners", label: t("nav:findPartners") },
                 { href: "/clubs", label: t("nav:clubs") },
                 { href: "/tournaments", label: t("nav:tournaments") },
+                { href: "/rankings", label: t("nav:rankings") },
                 { href: "/courts", label: t("nav:courts") },
                 { href: "/messages", label: t("nav:messages") },
                 { href: "/profile", label: t("nav:profile") },

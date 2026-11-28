@@ -2,6 +2,7 @@ import Link from "next/link";
 import { avatarUrl, fetchPlayerProfile, fetchRegions } from "@bsn/core";
 import { EmptyState, Screen } from "@bsn/ui/web";
 import { ProfileActions } from "../../../components/profile/ProfileActions";
+import { RatingSection } from "../../../components/ratings/RatingSection";
 import { ProfileCard } from "../../../components/profile/ProfileCard";
 import { getServerI18n } from "../../../lib/i18n-server";
 import { getServerClient } from "../../../lib/supabase/server";
@@ -44,6 +45,9 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         }
         vi={locale === "vi"}
       />
+      {auth.user ? (
+        <RatingSection userId={profile.id} provinceCode={profile.province_code} />
+      ) : null}
       {profile.is_self ? (
         <Link href="/profile" className="text-body font-semibold text-primary">
           {t("player:edit")}

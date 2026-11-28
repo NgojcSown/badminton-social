@@ -17,3 +17,5 @@ export * from "./tournament-bracket";
 export * from "./tournaments";
 export * from "./route-decision";
 export * from "./ids";
+export * from "./glicko2";
+export * from "./ratings";
