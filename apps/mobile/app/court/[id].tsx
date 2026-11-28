@@ -25,6 +25,7 @@ import {
 } from "@bsn/core";
 import { Button } from "@bsn/ui/native";
 import { useTranslation } from "@bsn/i18n";
+import { BookingSection } from "../../components/booking/BookingSection";
 import { useSession } from "../../lib/auth";
 import { photoToJpeg } from "../../lib/photo-to-jpeg";
 import { supabase } from "../../lib/supabase";
@@ -164,6 +165,8 @@ export default function CourtScreen() {
           {t(`day.${d}`)}: {hours[d] ? `${hours[d]!.open} – ${hours[d]!.close}` : t("field.closed")}
         </Text>
       ))}
+
+      {userId ? <BookingSection courtId={id} /> : null}
 
       <Text className="text-heading font-semibold text-foreground">{t("photos")}</Text>
       {court.photos.length === 0 ? (

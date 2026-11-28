@@ -14,6 +14,7 @@ export default function ProfileScreen() {
   const { t } = useTranslation("auth");
   const { t: tSafety } = useTranslation("safety");
   const { t: tPlayer } = useTranslation("player");
+  const { t: tBooking } = useTranslation("booking");
   const router = useRouter();
   const session = useSession();
   const [busy, setBusy] = useState(false);
@@ -74,6 +75,13 @@ export default function ProfileScreen() {
             testID="open-notifications"
           >
             {tSafety("notifications")}
+          </Button>
+          <Button
+            variant="secondary"
+            onPress={() => router.push("/bookings")}
+            testID="open-bookings"
+          >
+            {tBooking("myBookings")}
           </Button>
           <Button variant="secondary" onPress={confirmDelete} testID="delete-account">
             {tSafety("deleteAccount")}

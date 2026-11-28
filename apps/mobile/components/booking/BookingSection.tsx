@@ -1,0 +1,366 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { ActivityIndicator, Pressable, Text, View, ScrollView } from "react-native";
+import { useRouter } from "expo-router";
+import {
+  HOLD_MINUTES,
+  MAX_BOOKING_SLOTS,
+  bookingErrorKey,
+  cancelBooking,
+  confirmBooking,
+  extendSelection,
+  fetchAvailability,
+  holdBooking,
+  selectionRange,
+  vnDay,
+  type CourtSlot,
+  type PaymentMethod,
+  type SlotRef,
+} from "@bsn/core";
+import { Button } from "@bsn/ui/native";
+import { useTranslation } from "@bsn/i18n";
+import {
+  addDays,
+  dayLabel,
+  formatVnd,
+  groupByUnit,
+  hhmm,
+  mmss,
+  selectionTotal,
+} from "../../lib/booking-format";
+import { supabase } from "../../lib/supabase";
+import { QrCard } from "./QrCard";
+
+const slotStyle: Record<string, string> = {
+  free: "border-primary bg-background",
+  selected: "border-primary bg-primary",
+  taken: "border-border bg-secondary",
+  blocked: "border-border bg-secondary",
+  mine: "border-primary bg-secondary",
+  past: "border-border bg-background opacity-60",
+  unavailable: "border-border bg-background opacity-60",
+};
+
+interface Hold {
+  id: string;
+  expiresAt: number;
+  range: { unit_id: string; start: string; end: string };
+  total: number;
+}
+
+type T = (k: string, o?: Record<string, unknown>) => string;
+
+/** Player booking flow on the court screen: date, availability grid, price, hold, pay option, QR. */
+export function BookingSection({ courtId }: { courtId: string }) {
+  const { t, i18n } = useTranslation("booking");
+  const { t: tCommon } = useTranslation("common");
+  const tt = t as unknown as T;
+  const router = useRouter();
+  const today = vnDay();
+  // `fetchCourt` does not select this column, so read it here.
+  const [bookingEnabled, setBookingEnabled] = useState<boolean | null>(null);
+  useEffect(() => {
+    void supabase
+      .from("courts")
+      .select("booking_enabled")
+      .eq("id", courtId)
+      .maybeSingle()
+      .then(({ data }) => setBookingEnabled(data?.booking_enabled ?? false));
+  }, [courtId]);
+  const [day, setDay] = useState(today);
+  const [slots, setSlots] = useState<CourtSlot[] | null>(null);
+  const [sel, setSel] = useState<SlotRef[]>([]);
+  const [hold, setHold] = useState<Hold | null>(null);
+  const [method, setMethod] = useState<PaymentMethod>("cash");
+  const [done, setDone] = useState<{ id: string; method: PaymentMethod } | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [now, setNow] = useState(() => Date.now());
+
+  // Only the latest request may set the grid, so a slow answer for a previous day cannot overwrite it.
+  const loadSeq = useRef(0);
+  const load = useCallback(
+    async (d: string = day) => {
+      const seq = ++loadSeq.current;
+      const rows = await fetchAvailability(supabase, courtId, d);
+      if (seq === loadSeq.current) setSlots(rows);
+    },
+    [courtId, day],
+  );
+  useEffect(() => {
+    if (bookingEnabled === true) void load();
+  }, [bookingEnabled, load]);
+  useEffect(() => {
+    if (!hold) return;
+    const timer = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(timer);
+  }, [hold]);
+
+  const units = useMemo(() => groupByUnit(slots ?? []), [slots]);
+  const range = selectionRange(sel);
+  const total = selectionTotal(slots ?? [], sel);
+  const unitName = range ? units.find((u) => u.unitId === range.unit_id)?.name : "";
+  const holdLeft = hold ? hold.expiresAt - now : 0;
+
+  // An expired hold is gone on the server; drop it locally and refresh the grid.
+  useEffect(() => {
+    if (hold && holdLeft <= 0) {
+      setHold(null);
+      setSel([]);
+      setError(tt("holdExpired"));
+      void load();
+    }
+  }, [hold, holdLeft, load, tt]);
+
+  if (bookingEnabled === null) {
+    return <ActivityIndicator accessibilityLabel={tCommon("loading")} />;
+  }
+  if (!bookingEnabled) {
+    return <Text className="text-body text-muted">{tt("notBookable")}</Text>;
+  }
+
+  async function startHold() {
+    if (!range) return;
+    setError(null);
+    setDone(null);
+    setMethod("cash");
+    setBusy(true);
+    const res = await holdBooking(supabase, range.unit_id, range.start, range.end);
+    setBusy(false);
+    if (!res.ok) {
+      setError(tt(bookingErrorKey(res.error)));
+      setSel([]);
+      await load();
+      return;
+    }
+    setNow(Date.now());
+    setHold({ id: res.value, expiresAt: Date.now() + HOLD_MINUTES * 60_000, range, total });
+    await load();
+  }
+
+  async function confirm() {
+    if (!hold) return;
+    setError(null);
+    setBusy(true);
+    const res = await confirmBooking(supabase, hold.id, method);
+    setBusy(false);
+    if (!res.ok) {
+      setError(tt(bookingErrorKey(res.error)));
+      if (res.error === "hold_expired" || res.error === "invalid_state") {
+        setHold(null);
+        setSel([]);
+        await load();
+      }
+      return;
+    }
+    setDone({ id: hold.id, method });
+    setHold(null);
+    setSel([]);
+    await load();
+  }
+
+  async function release() {
+    if (!hold) return;
+    await cancelBooking(supabase, hold.id);
+    setHold(null);
+    setSel([]);
+    await load();
+  }
+
+  function changeDay(delta: number) {
+    const next = addDays(day, delta);
+    if (next < today || hold) return;
+    setDay(next);
+    setSel([]);
+    setDone(null);
+    setError(null);
+    setSlots(null);
+  }
+
+  const dayIso = `${day}T12:00:00+07:00`;
+
+  return (
+    <View className="gap-3" testID="booking-section">
+      <Text className="text-heading font-semibold text-foreground" accessibilityRole="header">
+        {tt("panelTitle")}
+      </Text>
+
+      <View className="flex-row items-center justify-between">
+        <Pressable
+          onPress={() => changeDay(-1)}
+          disabled={day <= today || hold !== null}
+          accessibilityRole="button"
+          accessibilityLabel="‹"
+          testID="day-prev"
+          className="min-h-touch min-w-touch items-center justify-center"
+        >
+          <Text className={`text-heading ${day <= today ? "text-muted" : "text-primary"}`}>‹</Text>
+        </Pressable>
+        <Text className="text-body font-semibold text-foreground" testID="booking-day">
+          {tt("pickDate")}: {dayLabel(dayIso, i18n.language)}
+        </Text>
+        <Pressable
+          onPress={() => changeDay(1)}
+          disabled={hold !== null}
+          accessibilityRole="button"
+          accessibilityLabel="›"
+          testID="day-next"
+          className="min-h-touch min-w-touch items-center justify-center"
+        >
+          <Text className="text-heading text-primary">›</Text>
+        </Pressable>
+      </View>
+
+      {slots === null ? (
+        <ActivityIndicator accessibilityLabel={tCommon("loading")} testID="booking-loading" />
+      ) : units.length === 0 ? (
+        <Text className="text-body text-muted" testID="booking-closed">
+          {tt("closed")}
+        </Text>
+      ) : (
+        <View className="gap-3" accessibilityLabel={tt("gridLabel")} testID="availability-grid">
+          {units.map((u) => (
+            <View key={u.unitId} className="gap-1">
+              <Text className="text-body font-semibold text-foreground">{u.name}</Text>
+              <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+                <View className="flex-row gap-2">
+                  {u.slots.map((s) => {
+                    const picked = sel.some(
+                      (r) => r.unit_id === u.unitId && r.start === s.slot_start,
+                    );
+                    const state = picked ? "selected" : s.state;
+                    const free = s.state === "free" && hold === null;
+                    return (
+                      <Pressable
+                        key={s.slot_start}
+                        disabled={!free}
+                        testID={`slot-${u.name}-${hhmm(s.slot_start)}`}
+                        accessibilityRole="button"
+                        accessibilityState={{ selected: picked, disabled: !free }}
+                        accessibilityLabel={`${u.name} ${hhmm(s.slot_start)} ${tt(`legend.${s.state}`)}`}
+                        onPress={() => {
+                          setError(null);
+                          setSel((cur) =>
+                            extendSelection(cur, {
+                              unit_id: u.unitId,
+                              start: s.slot_start,
+                              end: s.slot_end,
+                            }),
+                          );
+                        }}
+                        className={`min-h-touch min-w-touch items-center justify-center rounded-md border px-2 ${slotStyle[state]}`}
+                      >
+                        <Text
+                          className={`text-caption font-semibold ${picked ? "text-primary-foreground" : s.state === "free" ? "text-foreground" : "text-muted"} ${s.state === "blocked" ? "line-through" : ""}`}
+                        >
+                          {hhmm(s.slot_start)}
+                        </Text>
+                        <Text
+                          className={`text-caption ${picked ? "text-primary-foreground" : "text-muted"}`}
+                        >
+                          {s.price_vnd !== null ? `${Math.round(s.price_vnd / 1000)}k` : "–"}
+                        </Text>
+                      </Pressable>
+                    );
+                  })}
+                </View>
+              </ScrollView>
+            </View>
+          ))}
+          <View className="flex-row flex-wrap gap-3">
+            {(["free", "taken", "blocked", "mine"] as const).map((k) => (
+              <View key={k} className="flex-row items-center gap-1">
+                <View className={`h-3 w-3 rounded-sm border ${slotStyle[k]}`} />
+                <Text className="text-caption text-muted">{tt(`legend.${k}`)}</Text>
+              </View>
+            ))}
+          </View>
+        </View>
+      )}
+
+      {error ? (
+        <Text accessibilityRole="alert" className="text-body text-danger" testID="booking-error">
+          {error}
+        </Text>
+      ) : null}
+
+      {!hold && range ? (
+        <View className="gap-2 rounded-md border border-border p-3" testID="booking-summary">
+          <Text className="text-body text-foreground">
+            {tt("summary", { unit: unitName, from: hhmm(range.start), to: hhmm(range.end) })}
+          </Text>
+          <Text className="text-heading font-semibold text-foreground" testID="booking-total">
+            {tt("total", { amount: formatVnd(total) })}
+          </Text>
+          <Button
+            loading={busy}
+            loadingLabel={tt("holdButton", { minutes: HOLD_MINUTES })}
+            onPress={() => void startHold()}
+            testID="hold-slot"
+          >
+            {tt("holdButton", { minutes: HOLD_MINUTES })}
+          </Button>
+        </View>
+      ) : null}
+      {!hold && !range && !done && slots !== null && units.length > 0 ? (
+        <Text className="text-caption text-muted">
+          {tt("selectHint", { max: MAX_BOOKING_SLOTS })}
+        </Text>
+      ) : null}
+
+      {hold ? (
+        <View className="gap-2 rounded-md border border-border p-3" testID="booking-hold">
+          <Text accessibilityRole="timer" className="text-body font-semibold text-foreground">
+            {tt("holding", { time: mmss(holdLeft) })}
+          </Text>
+          <Text className="text-body text-foreground">
+            {dayLabel(hold.range.start, i18n.language)} {hhmm(hold.range.start)}–
+            {hhmm(hold.range.end)} · {formatVnd(hold.total)}
+          </Text>
+          <Text className="text-body font-medium text-foreground">{tt("chooseMethod")}</Text>
+          <View accessibilityRole="radiogroup" className="gap-1">
+            {(["cash", "vietqr"] as const).map((m) => (
+              <Pressable
+                key={m}
+                onPress={() => setMethod(m)}
+                testID={`pay-${m}`}
+                accessibilityRole="radio"
+                accessibilityState={{ checked: method === m }}
+                className="min-h-touch flex-row items-center gap-2"
+              >
+                <Text className="text-heading text-primary">{method === m ? "◉" : "○"}</Text>
+                <Text className="text-body text-foreground">
+                  {m === "cash" ? tt("payAtCourt") : tt("vietqr")}
+                </Text>
+              </Pressable>
+            ))}
+          </View>
+          <View className="flex-row flex-wrap gap-2">
+            <Button
+              loading={busy}
+              loadingLabel={tt("confirm")}
+              onPress={() => void confirm()}
+              testID="confirm-booking"
+            >
+              {tt("confirm")}
+            </Button>
+            <Button variant="secondary" onPress={() => void release()} testID="release-hold">
+              {tt("release")}
+            </Button>
+          </View>
+        </View>
+      ) : null}
+
+      {done ? (
+        <View className="gap-2 rounded-md border border-border p-3" testID="booking-done">
+          <Text accessibilityRole="alert" className="text-heading font-semibold text-foreground">
+            {tt("confirmed")}
+          </Text>
+          {done.method === "vietqr" ? <QrCard bookingId={done.id} paymentStatus="unpaid" /> : null}
+          <Button variant="secondary" onPress={() => router.push("/bookings")} testID="view-mine">
+            {tt("viewMine")}
+          </Button>
+        </View>
+      ) : null}
+    </View>
+  );
+}
