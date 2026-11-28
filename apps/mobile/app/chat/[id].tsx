@@ -3,7 +3,8 @@ import {
   AppState,
   FlatList,
   Image,
-  KeyboardAvoidingView,
+  Keyboard,
+  type KeyboardEvent,
   Platform,
   Text,
   TextInput,
@@ -65,6 +66,21 @@ export default function ChatScreen() {
   const [iBlocked, setIBlocked] = useState(false);
   const [more, setMore] = useState(false);
   const [text, setText] = useState("");
+  const [keyboardHeight, setKeyboardHeight] = useState(0);
+
+  // KeyboardAvoidingView mis-measures under the stack header and left the composer behind the
+  // iOS keyboard, so pad by the real keyboard height instead (Android resizes the window itself).
+  useEffect(() => {
+    if (Platform.OS !== "ios") return;
+    const onShow = (e: KeyboardEvent) => setKeyboardHeight(Math.max(0, e.endCoordinates.height));
+    const subs = [
+      Keyboard.addListener("keyboardWillShow", onShow),
+      Keyboard.addListener("keyboardDidShow", onShow),
+      Keyboard.addListener("keyboardWillHide", () => setKeyboardHeight(0)),
+      Keyboard.addListener("keyboardDidHide", () => setKeyboardHeight(0)),
+    ];
+    return () => subs.forEach((sub) => sub.remove());
+  }, []);
   const [error, setError] = useState<UiError | null>(null);
   const [info, setInfo] = useState<string | null>(null);
   const [uploading, setUploading] = useState(false);
@@ -200,10 +216,7 @@ export default function ChatScreen() {
   ];
 
   return (
-    <KeyboardAvoidingView
-      className="flex-1 bg-background"
-      behavior={Platform.OS === "ios" ? "padding" : undefined}
-    >
+    <View className="flex-1 bg-background" style={{ paddingBottom: keyboardHeight }}>
       <View className="flex-row justify-end gap-2 px-4 pt-2">
         <Button
           variant="ghost"
@@ -301,6 +314,6 @@ export default function ChatScreen() {
           {t("send")}
         </Button>
       </View>
-    </KeyboardAvoidingView>
+    </View>
   );
 }
