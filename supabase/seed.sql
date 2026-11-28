@@ -94,3 +94,21 @@ update public.profiles set role = 'admin' where id = '33333333-3333-4333-8333-33
 -- ===== courts (added by later tasks) =====
 
 -- ===== clubs (added by later tasks) =====
+
+-- ===== reports: open items so the moderation queue is not empty for admin@test.local =====
+insert into public.reports (id, reporter_id, target_type, target_id, target_user_id, reason, details, created_at) values
+  ('aaaaaaaa-0000-4000-8000-000000000001', '11111111-1111-4111-8111-111111111111', 'user',
+   '22222222-2222-4222-8222-222222222222', '22222222-2222-4222-8222-222222222222', 'harassment',
+   'Keeps sending unwanted invites after I declined.', now() - interval '2 hours'),
+  ('aaaaaaaa-0000-4000-8000-000000000002', '22222222-2222-4222-8222-222222222222', 'post',
+   'bbbbbbbb-0000-4000-8000-000000000001', '11111111-1111-4111-8111-111111111111', 'spam',
+   'Advertises a shuttlecock shop in every thread.', now() - interval '1 hour'),
+  ('aaaaaaaa-0000-4000-8000-000000000003', '22222222-2222-4222-8222-222222222222', 'comment',
+   'bbbbbbbb-0000-4000-8000-000000000002', '11111111-1111-4111-8111-111111111111', 'inappropriate',
+   null, now() - interval '20 minutes')
+on conflict (id) do nothing;
+
+-- ===== notifications: a couple of unread items for player1 =====
+insert into public.notifications (user_id, actor_id, type, data) values
+  ('11111111-1111-4111-8111-111111111111', '22222222-2222-4222-8222-222222222222', 'invite', '{"title":"Player Two invited you to play"}'),
+  ('11111111-1111-4111-8111-111111111111', null, 'session_reminder', '{"title":"Your session starts in 1 hour"}');

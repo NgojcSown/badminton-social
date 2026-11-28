@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { getServerI18n } from "../lib/i18n-server";
 import { getServerClient } from "../lib/supabase/server";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { NotificationBadge } from "./safety/NotificationBadge";
 import { MainNav } from "./MainNav";
 import { ProfileLocaleSync } from "./ProfileLocaleSync";
 import { SignOutButton } from "./SignOutButton";
@@ -40,6 +41,7 @@ export async function AppShell({ children }: { children: ReactNode }) {
           ) : null}
           {/* Language switcher slot */}
           <div className="ml-auto flex items-center gap-3" data-slot="language-switcher">
+            {user ? <NotificationBadge userId={user.id} label={t("safety:notifications")} /> : null}
             <LanguageSwitcher />
             {user ? <SignOutButton name={name} /> : null}
           </div>

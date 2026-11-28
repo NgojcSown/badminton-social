@@ -1,6 +1,8 @@
 import { useState } from "react";
-import { Text } from "react-native";
+import { Alert, Text } from "react-native";
+import { useRouter } from "expo-router";
 import { Button, Screen } from "@bsn/ui/native";
+import { deleteAccount, DELETE_ACCOUNT_CONFIRMATION } from "@bsn/core";
 import { useTranslation } from "@bsn/i18n";
 import { PlaceholderScreen } from "../components/PlaceholderScreen";
 import { LanguageSwitcher } from "../components/LanguageSwitcher";
@@ -9,6 +11,8 @@ import { supabase } from "../lib/supabase";
 
 export default function ProfileScreen() {
   const { t } = useTranslation("auth");
+  const { t: tSafety } = useTranslation("safety");
+  const router = useRouter();
   const session = useSession();
   const [busy, setBusy] = useState(false);
   const name =
@@ -18,6 +22,21 @@ export default function ProfileScreen() {
     setBusy(true);
     await supabase.auth.signOut();
     // The session listener swaps the app tabs for the auth stack.
+  }
+
+  function confirmDelete() {
+    Alert.alert(tSafety("deleteAccount"), tSafety("deleteAccountWarning"), [
+      { text: t("cancel", { defaultValue: "Cancel" }), style: "cancel" },
+      {
+        text: tSafety("deleteAccountConfirm"),
+        style: "destructive",
+        onPress: () => {
+          void deleteAccount(supabase, DELETE_ACCOUNT_CONFIRMATION).then((ok) => {
+            if (!ok) Alert.alert(tSafety("deleteAccountFailed"));
+          });
+        },
+      },
+    ]);
   }
 
   return (
@@ -37,6 +56,16 @@ export default function ProfileScreen() {
           testID="sign-out"
         >
           {t("signOut")}
+        </Button>
+        <Button
+          variant="secondary"
+          onPress={() => router.push("/notifications")}
+          testID="open-notifications"
+        >
+          {tSafety("notifications")}
+        </Button>
+        <Button variant="secondary" onPress={confirmDelete} testID="delete-account">
+          {tSafety("deleteAccount")}
         </Button>
       </Screen>
     </>

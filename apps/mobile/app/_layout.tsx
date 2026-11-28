@@ -6,6 +6,7 @@ import { AppI18nProvider } from "../lib/i18n";
 
 function RootStack() {
   const { t } = useTranslation("nav");
+  const { t: tSafety } = useTranslation("safety");
   const session = useSession();
   // Restoring the stored session: render nothing instead of flashing the sign-in screen.
   if (session === undefined) return null;
@@ -16,6 +17,7 @@ function RootStack() {
       <Stack.Protected guard={signedIn}>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="profile" options={{ title: t("profile") }} />
+        <Stack.Screen name="notifications" options={{ title: tSafety("notifications") }} />
       </Stack.Protected>
       <Stack.Protected guard={!signedIn}>
         <Stack.Screen name="(auth)" options={{ headerShown: false }} />
