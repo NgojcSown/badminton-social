@@ -23,6 +23,7 @@ const TABS = [
   { name: "feed", label: "feed" },
   { name: "find", label: "findPartners" },
   { name: "clubs", label: "clubs" },
+  { name: "tournaments", label: "tournaments" },
   { name: "courts", label: "courts" },
   { name: "messages", label: "messages" },
 ] as const;

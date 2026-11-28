@@ -442,7 +442,7 @@ export async function fetchSessionMatches(
     .order("created_at");
   return (data ?? []).map((m) => ({
     id: m.id,
-    session_id: m.session_id,
+    session_id: m.session_id ?? "",
     recorded_by: m.recorded_by,
     status: m.status as MatchStatus,
     created_at: m.created_at,

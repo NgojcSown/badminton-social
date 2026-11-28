@@ -3,6 +3,7 @@ export const nav = {
   feed: "Bảng tin",
   findPartners: "Tìm bạn chơi",
   clubs: "Câu lạc bộ",
+  tournaments: "Giải đấu",
   courts: "Sân cầu",
   messages: "Tin nhắn",
   menu: "Menu",

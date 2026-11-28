@@ -13,3 +13,5 @@ export * from "./feed";
 export * from "./partners";
 export * from "./clubs";
 export * from "./chat";
+export * from "./tournament-bracket";
+export * from "./tournaments";

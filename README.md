@@ -57,7 +57,15 @@ Password for every account: `Password123!`. All are pre-confirmed and onboarded.
 7. **Notifications** — bell/inbox for player1 (unread and read items, realtime when another account acts).
 8. **Moderation and safety** — as admin: work the queue; as player4: see the block of player5 in settings; delete-account lives in settings.
 
-Seed files: `supabase/seed*.sql` (loaded in the order listed in `supabase/config.jsonc`; `seed_r1.sql` is last and consolidates the R1 data) and `scripts/seed-media.mjs` (uploads placeholder PNGs for seeded post and chat images; local stack only).
+### What to try (R2: tournaments)
+
+9. **Tournaments** — open **Giải đấu / Tournaments** (web nav, mobile tab). Three seeded tournaments:
+   - `Hà Nội Open 2026` (finished, HN): 8 singles, 2 groups + knockout, every result confirmed, champion shown, standings per group. Results are also in the match-results tables (`rating_input_matches`).
+   - `Sài Gòn Mùa Mưa Cup` (in progress, HCM; organiser `player2`): 8 group matches confirmed, one score waiting for confirmation, one disputed (log in as `player2` and use "Organiser: set final score"), two ready to play. Players are `seed2/4/6/…@test.local`.
+   - `Cầu Giấy Doubles Open` (registration open, HN doubles, level 2–6; organiser `player3`): 4 approved pairs, 1 pending pair to approve/reject, and `player1` has a partner invite to accept.
+   - Create your own as `player1` (web: "Create a tournament", open registration), register players from other accounts (`seed1…seed8@test.local`), approve them, "Generate bracket and start", then enter a score as one player and confirm or dispute it as the opponent. Tournament creation is on web; mobile lists, registers, shows brackets and enters/confirms scores.
+
+Seed files: `supabase/seed*.sql` (loaded in the order listed in `supabase/config.jsonc`; `seed_r1.sql` consolidates the R1 data and `seed_tournaments.sql` is last) and `scripts/seed-media.mjs` (uploads placeholder PNGs for seeded post and chat images; local stack only).
 
 ## Board brief
 

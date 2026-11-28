@@ -9,6 +9,7 @@ import { nav } from "./nav";
 import { partners } from "./partners";
 import { player } from "./player";
 import { safety } from "./safety";
+import { tournaments } from "./tournaments";
 
 export const vi = {
   common,
@@ -22,4 +23,5 @@ export const vi = {
   partners,
   clubs,
   chat,
+  tournaments,
 } as const;

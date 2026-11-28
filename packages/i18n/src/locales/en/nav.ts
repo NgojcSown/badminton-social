@@ -6,6 +6,7 @@ export const nav: Widen<typeof vi> = {
   feed: "Feed",
   findPartners: "Find partners",
   clubs: "Clubs",
+  tournaments: "Tournaments",
   courts: "Courts",
   messages: "Messages",
   menu: "Menu",
