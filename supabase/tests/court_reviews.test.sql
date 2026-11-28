@@ -1,5 +1,5 @@
 begin;
-select plan(23);
+select plan(26);
 
 -- seed accounts: player1 = 1111..., player2 = 2222..., admin = 3333...
 create temp table _c as select id from public.courts c where status = 'published' and not exists (select 1 from public.court_reviews r where r.court_id = c.id) order by name offset 5 limit 1;
@@ -75,6 +75,20 @@ set local role authenticated;
 select set_config('request.jwt.claims', '{"sub":"33333333-3333-4333-8333-333333333333","role":"authenticated"}', true);
 select cmp_ok((select count(*)::int from public.court_submissions), '>=', 2, 'admin sees pending submissions');
 select isnt((select public.review_court_submission('dddddddd-0000-4000-8000-000000000001', true)), null, 'admin approves: a draft court is created');
+
+-- ===== reporting a review (ITA-67 regression) =====
+reset role;
+create temp table _rv as select id, user_id from public.court_reviews where user_id = '11111111-1111-4111-8111-111111111111' limit 1;
+grant select on _rv to authenticated;
+set local role authenticated;
+select set_config('request.jwt.claims', '{"sub":"22222222-2222-4222-8222-222222222222","role":"authenticated"}', true);
+select lives_ok($$insert into public.reports (reporter_id, target_type, target_id, target_user_id, reason)
+  select '22222222-2222-4222-8222-222222222222', 'review', id, user_id, 'spam' from _rv$$, 'user reports a court review');
+select throws_ok($$insert into public.reports (reporter_id, target_type, target_id, reason) values ('22222222-2222-4222-8222-222222222222', 'bogus', gen_random_uuid(), 'spam')$$, '23514', null, 'unknown report target still rejected');
+reset role;
+set local role authenticated;
+select set_config('request.jwt.claims', '{"sub":"33333333-3333-4333-8333-333333333333","role":"authenticated"}', true);
+select is((select count(*)::int from public.reports where target_type = 'review' and status = 'open'), 1, 'review report is open in the moderation queue');
 
 select * from finish();
 rollback;
