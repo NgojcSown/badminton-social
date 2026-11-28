@@ -17,7 +17,7 @@ cp .env.example apps/web/.env.local && cp .env.example apps/mobile/.env.local   
 pnpm dev          # web + Metro (mobile)
 ```
 
-That is 5 commands; `pnpm dev` starts everything. Web is `http://localhost:3000` (use `127.0.0.1:3000` if sign-in redirects look odd).
+That is 5 commands; `pnpm dev` starts everything. Web is `http://localhost:3000` (primary URL; use it in docs and bookmarks). `http://127.0.0.1:3000` works too (dev `allowedDevOrigins` and the Supabase redirect list allow both), but cookies are per host, so stay on one of them per session. Port 3100 is used by Paperclip on this machine; for a production build check use port 3200 (`PORT=3200 pnpm --filter web start`, E2E: `E2E_PORT=3200`).
 
 | What                     | URL                                                  |
 | ------------------------ | ---------------------------------------------------- |
