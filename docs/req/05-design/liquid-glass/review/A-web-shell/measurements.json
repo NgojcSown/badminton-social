@@ -1,0 +1,2834 @@
+{
+  "vi-1280": {
+    "shellBlur": [
+      {
+        "tag": "DIV",
+        "testid": null,
+        "role": null,
+        "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+        "bf": "blur(20px) saturate(1.6)",
+        "bg": "rgba(255, 255, 255, 0.72)",
+        "visible": true,
+        "rect": [128, 8, 1024, 64],
+        "radius": "9999px"
+      }
+    ],
+    "cls": 0.000160797119140625,
+    "scrollPadTop": "88px",
+    "header": {
+      "pos": "fixed",
+      "h": 64,
+      "top": 8,
+      "bg": "rgba(0, 0, 0, 0)",
+      "radius": "0px",
+      "shadow": "none",
+      "border": "0px solid rgb(229, 231, 235)"
+    },
+    "focusOrder": [
+      {
+        "t": "Bỏ qua đến nội dung",
+        "href": "#main",
+        "outline": "auto 1px rgb(0, 95, 204) off 1px",
+        "shadow": "none",
+        "w": 187,
+        "h": 48,
+        "top": 8
+      },
+      {
+        "t": "Badminton Social Network",
+        "href": "/feed",
+        "outline": "auto 1px rgb(0, 95, 204) off 1px",
+        "shadow": "none",
+        "w": 227,
+        "h": 44,
+        "top": 18
+      },
+      {
+        "t": "Bảng tin",
+        "href": "/feed",
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 84,
+        "h": 40,
+        "top": 20
+      },
+      {
+        "t": "Bạn chơi",
+        "href": "/partners",
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 86,
+        "h": 40,
+        "top": 20
+      },
+      {
+        "t": "Câu lạc bộ",
+        "href": "/clubs",
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 101,
+        "h": 40,
+        "top": 20
+      },
+      {
+        "t": "Sân cầu",
+        "href": "/courts",
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 82,
+        "h": 40,
+        "top": 20
+      },
+      {
+        "t": "Thi đấu",
+        "href": null,
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 90,
+        "h": 40,
+        "top": 20
+      },
+      {
+        "t": "Tin nhắn",
+        "href": "/messages",
+        "outline": "auto 1px rgb(0, 95, 204) off 1px",
+        "shadow": "none",
+        "w": 44,
+        "h": 44,
+        "top": 18
+      },
+      {
+        "t": "Thông báo (20)",
+        "href": "/notifications",
+        "outline": "auto 1px rgb(0, 95, 204) off 1px",
+        "shadow": "none",
+        "w": 72,
+        "h": 44,
+        "top": 18
+      },
+      {
+        "t": "Tài khoản",
+        "href": null,
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 44,
+        "h": 44,
+        "top": 18
+      },
+      {
+        "t": "TEXTAREA",
+        "href": null,
+        "outline": "auto 1px rgb(0, 95, 204) off 0px",
+        "shadow": "none",
+        "w": 958,
+        "h": 90,
+        "top": 175
+      },
+      {
+        "t": "Thêm ảnh",
+        "href": null,
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 107,
+        "h": 44,
+        "top": 273
+      },
+      {
+        "t": "Đăng bài",
+        "href": null,
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 99,
+        "h": 44,
+        "top": 273
+      },
+      {
+        "t": "Đang theo dõi",
+        "href": null,
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 128,
+        "h": 44,
+        "top": 350
+      }
+    ],
+    "navPopover": {
+      "role": "menu",
+      "bg": "rgba(255, 255, 255, 0.92)",
+      "bf": "blur(28px) saturate(1.6)",
+      "rect": [756, 68, 192, 98]
+    },
+    "menuBlur": [
+      {
+        "tag": "DIV",
+        "testid": null,
+        "role": null,
+        "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+        "bf": "blur(20px) saturate(1.6)",
+        "bg": "rgba(255, 255, 255, 0.72)",
+        "visible": true,
+        "rect": [128, 8, 1024, 64],
+        "radius": "9999px"
+      },
+      {
+        "tag": "UL",
+        "testid": null,
+        "role": "menu",
+        "cls": "glass-strong absolute right-0 z-40 mt-2 flex w-max min-w-48 max-w-[calc(100vw-2r",
+        "bf": "blur(28px) saturate(1.6)",
+        "bg": "rgba(255, 255, 255, 0.92)",
+        "visible": true,
+        "rect": [925, 70, 211, 315],
+        "radius": "16px"
+      }
+    ],
+    "menu": {
+      "bg": "rgba(255, 255, 255, 0.92)",
+      "radius": "16px",
+      "rect": [925, 70, 211, 315],
+      "vw": 1280,
+      "items": [
+        {
+          "t": "Hồ sơ",
+          "h": 44,
+          "w": 201,
+          "lines": 2,
+          "color": "rgb(17, 24, 39)"
+        },
+        {
+          "t": "Lịch đặt sân",
+          "h": 44,
+          "w": 201,
+          "lines": 2,
+          "color": "rgb(17, 24, 39)"
+        },
+        {
+          "t": "Tiếng Việt ✓",
+          "h": 44,
+          "w": 201,
+          "lines": 2,
+          "color": "rgb(17, 24, 39)"
+        },
+        {
+          "t": "English",
+          "h": 44,
+          "w": 201,
+          "lines": 2,
+          "color": "rgb(17, 24, 39)"
+        },
+        {
+          "t": "Giảm trong suốtTắt",
+          "h": 44,
+          "w": 201,
+          "lines": 2,
+          "color": "rgb(17, 24, 39)"
+        },
+        {
+          "t": "Đăng xuất",
+          "h": 44,
+          "w": 201,
+          "lines": 2,
+          "color": "rgb(185, 28, 28)"
+        }
+      ],
+      "active": "Hồ sơ"
+    },
+    "afterEscapeFocus": "user-menu"
+  },
+  "vi-1280-rt": {
+    "shellBlur": [
+      {
+        "tag": "DIV",
+        "testid": null,
+        "role": null,
+        "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+        "bf": "blur(20px) saturate(1.6)",
+        "bg": "rgb(255, 255, 255)",
+        "visible": true,
+        "rect": [128, 8, 1024, 64],
+        "radius": "9999px"
+      }
+    ],
+    "cls": 0.000160797119140625,
+    "scrollPadTop": "88px",
+    "header": {
+      "pos": "fixed",
+      "h": 64,
+      "top": 8,
+      "bg": "rgba(0, 0, 0, 0)",
+      "radius": "0px",
+      "shadow": "none",
+      "border": "0px solid rgb(229, 231, 235)"
+    },
+    "focusOrder": [
+      {
+        "t": "Bỏ qua đến nội dung",
+        "href": "#main",
+        "outline": "auto 1px rgb(0, 95, 204) off 1px",
+        "shadow": "none",
+        "w": 187,
+        "h": 48,
+        "top": 8
+      },
+      {
+        "t": "Badminton Social Network",
+        "href": "/feed",
+        "outline": "auto 1px rgb(0, 95, 204) off 1px",
+        "shadow": "none",
+        "w": 227,
+        "h": 44,
+        "top": 18
+      },
+      {
+        "t": "Bảng tin",
+        "href": "/feed",
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 84,
+        "h": 40,
+        "top": 20
+      },
+      {
+        "t": "Bạn chơi",
+        "href": "/partners",
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 86,
+        "h": 40,
+        "top": 20
+      },
+      {
+        "t": "Câu lạc bộ",
+        "href": "/clubs",
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 101,
+        "h": 40,
+        "top": 20
+      },
+      {
+        "t": "Sân cầu",
+        "href": "/courts",
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 82,
+        "h": 40,
+        "top": 20
+      },
+      {
+        "t": "Thi đấu",
+        "href": null,
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 90,
+        "h": 40,
+        "top": 20
+      },
+      {
+        "t": "Tin nhắn",
+        "href": "/messages",
+        "outline": "auto 1px rgb(0, 95, 204) off 1px",
+        "shadow": "none",
+        "w": 44,
+        "h": 44,
+        "top": 18
+      },
+      {
+        "t": "Thông báo (20)",
+        "href": "/notifications",
+        "outline": "auto 1px rgb(0, 95, 204) off 1px",
+        "shadow": "none",
+        "w": 72,
+        "h": 44,
+        "top": 18
+      },
+      {
+        "t": "Tài khoản",
+        "href": null,
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 44,
+        "h": 44,
+        "top": 18
+      },
+      {
+        "t": "TEXTAREA",
+        "href": null,
+        "outline": "auto 1px rgb(0, 95, 204) off 0px",
+        "shadow": "none",
+        "w": 958,
+        "h": 90,
+        "top": 175
+      },
+      {
+        "t": "Thêm ảnh",
+        "href": null,
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 107,
+        "h": 44,
+        "top": 273
+      },
+      {
+        "t": "Đăng bài",
+        "href": null,
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 99,
+        "h": 44,
+        "top": 273
+      },
+      {
+        "t": "Đang theo dõi",
+        "href": null,
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 128,
+        "h": 44,
+        "top": 350
+      }
+    ],
+    "navPopover": {
+      "role": "menu",
+      "bg": "rgb(255, 255, 255)",
+      "bf": "blur(28px) saturate(1.6)",
+      "rect": [756, 68, 192, 98]
+    },
+    "menuBlur": [
+      {
+        "tag": "DIV",
+        "testid": null,
+        "role": null,
+        "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+        "bf": "blur(20px) saturate(1.6)",
+        "bg": "rgb(255, 255, 255)",
+        "visible": true,
+        "rect": [128, 8, 1024, 64],
+        "radius": "9999px"
+      },
+      {
+        "tag": "UL",
+        "testid": null,
+        "role": "menu",
+        "cls": "glass-strong absolute right-0 z-40 mt-2 flex w-max min-w-48 max-w-[calc(100vw-2r",
+        "bf": "blur(28px) saturate(1.6)",
+        "bg": "rgb(255, 255, 255)",
+        "visible": true,
+        "rect": [924, 70, 212, 315],
+        "radius": "16px"
+      }
+    ],
+    "menu": {
+      "bg": "rgb(255, 255, 255)",
+      "radius": "16px",
+      "rect": [924, 70, 212, 315],
+      "vw": 1280,
+      "items": [
+        {
+          "t": "Hồ sơ",
+          "h": 44,
+          "w": 202,
+          "lines": 2,
+          "color": "rgb(17, 24, 39)"
+        },
+        {
+          "t": "Lịch đặt sân",
+          "h": 44,
+          "w": 202,
+          "lines": 2,
+          "color": "rgb(17, 24, 39)"
+        },
+        {
+          "t": "Tiếng Việt ✓",
+          "h": 44,
+          "w": 202,
+          "lines": 2,
+          "color": "rgb(17, 24, 39)"
+        },
+        {
+          "t": "English",
+          "h": 44,
+          "w": 202,
+          "lines": 2,
+          "color": "rgb(17, 24, 39)"
+        },
+        {
+          "t": "Giảm trong suốtBật",
+          "h": 44,
+          "w": 202,
+          "lines": 2,
+          "color": "rgb(17, 24, 39)"
+        },
+        {
+          "t": "Đăng xuất",
+          "h": 44,
+          "w": 202,
+          "lines": 2,
+          "color": "rgb(185, 28, 28)"
+        }
+      ],
+      "active": "Hồ sơ"
+    },
+    "afterEscapeFocus": "user-menu"
+  },
+  "vi-375": {
+    "shellBlur": [
+      {
+        "tag": "DIV",
+        "testid": null,
+        "role": null,
+        "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+        "bf": "blur(20px) saturate(1.6)",
+        "bg": "rgba(255, 255, 255, 0.72)",
+        "visible": true,
+        "rect": [8, 8, 359, 64],
+        "radius": "9999px"
+      }
+    ],
+    "cls": 0.0008524027922702969,
+    "scrollPadTop": "88px",
+    "header": {
+      "pos": "fixed",
+      "h": 64,
+      "top": 8,
+      "bg": "rgba(0, 0, 0, 0)",
+      "radius": "0px",
+      "shadow": "none",
+      "border": "0px solid rgb(229, 231, 235)"
+    },
+    "focusOrder": [
+      {
+        "t": "Bỏ qua đến nội dung",
+        "href": "#main",
+        "outline": "auto 1px rgb(0, 95, 204) off 1px",
+        "shadow": "none",
+        "w": 187,
+        "h": 48,
+        "top": 8
+      },
+      {
+        "t": "Badminton Social Network",
+        "href": "/feed",
+        "outline": "auto 1px rgb(0, 95, 204) off 1px",
+        "shadow": "none",
+        "w": 107,
+        "h": 44,
+        "top": 18
+      },
+      {
+        "t": "Menu",
+        "href": null,
+        "outline": "solid 2px rgb(15, 118, 110) off 0px",
+        "shadow": "none",
+        "w": 44,
+        "h": 44,
+        "top": 18
+      },
+      {
+        "t": "Tin nhắn",
+        "href": "/messages",
+        "outline": "auto 1px rgb(0, 95, 204) off 1px",
+        "shadow": "none",
+        "w": 44,
+        "h": 44,
+        "top": 18
+      },
+      {
+        "t": "Thông báo (20)",
+        "href": "/notifications",
+        "outline": "auto 1px rgb(0, 95, 204) off 1px",
+        "shadow": "none",
+        "w": 72,
+        "h": 44,
+        "top": 18
+      },
+      {
+        "t": "Tài khoản",
+        "href": null,
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 44,
+        "h": 44,
+        "top": 18
+      },
+      {
+        "t": "TEXTAREA",
+        "href": null,
+        "outline": "auto 1px rgb(0, 95, 204) off 0px",
+        "shadow": "none",
+        "w": 309,
+        "h": 90,
+        "top": 175
+      },
+      {
+        "t": "Thêm ảnh",
+        "href": null,
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 107,
+        "h": 44,
+        "top": 273
+      },
+      {
+        "t": "Đăng bài",
+        "href": null,
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 99,
+        "h": 44,
+        "top": 273
+      },
+      {
+        "t": "Đang theo dõi",
+        "href": null,
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 128,
+        "h": 44,
+        "top": 350
+      },
+      {
+        "t": "Gần tôi",
+        "href": null,
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 82,
+        "h": 44,
+        "top": 350
+      },
+      {
+        "t": "Nguyễn Minh Anh",
+        "href": "/players/5eed0000-0000-4000-8000-000000000001",
+        "outline": "auto 1px rgb(0, 95, 204) off 1px",
+        "shadow": "none",
+        "w": 134,
+        "h": 44,
+        "top": 427
+      },
+      {
+        "t": "♡ Thích",
+        "href": null,
+        "outline": "auto 1px rgb(0, 95, 204) off 0px",
+        "shadow": "none",
+        "w": 64,
+        "h": 44,
+        "top": 527
+      },
+      {
+        "t": "0 bình luận",
+        "href": null,
+        "outline": "auto 1px rgb(0, 95, 204) off 0px",
+        "shadow": "none",
+        "w": 81,
+        "h": 44,
+        "top": 527
+      }
+    ],
+    "navPopover": {
+      "role": null,
+      "bg": "rgba(255, 255, 255, 0.92)",
+      "bf": "blur(28px) saturate(1.6)",
+      "rect": [8, 80, 359, 306]
+    },
+    "menuBlur": [
+      {
+        "tag": "DIV",
+        "testid": null,
+        "role": null,
+        "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+        "bf": "blur(20px) saturate(1.6)",
+        "bg": "rgba(255, 255, 255, 0.72)",
+        "visible": true,
+        "rect": [8, 8, 359, 64],
+        "radius": "9999px"
+      },
+      {
+        "tag": "UL",
+        "testid": null,
+        "role": "menu",
+        "cls": "glass-strong absolute right-0 z-40 mt-2 flex w-max min-w-48 max-w-[calc(100vw-2r",
+        "bf": "blur(28px) saturate(1.6)",
+        "bg": "rgba(255, 255, 255, 0.92)",
+        "visible": true,
+        "rect": [88, 70, 211, 315],
+        "radius": "16px"
+      }
+    ],
+    "menu": {
+      "bg": "rgba(255, 255, 255, 0.92)",
+      "radius": "16px",
+      "rect": [88, 70, 211, 315],
+      "vw": 375,
+      "items": [
+        {
+          "t": "Hồ sơ",
+          "h": 44,
+          "w": 201,
+          "lines": 2,
+          "color": "rgb(17, 24, 39)"
+        },
+        {
+          "t": "Lịch đặt sân",
+          "h": 44,
+          "w": 201,
+          "lines": 2,
+          "color": "rgb(17, 24, 39)"
+        },
+        {
+          "t": "Tiếng Việt ✓",
+          "h": 44,
+          "w": 201,
+          "lines": 2,
+          "color": "rgb(17, 24, 39)"
+        },
+        {
+          "t": "English",
+          "h": 44,
+          "w": 201,
+          "lines": 2,
+          "color": "rgb(17, 24, 39)"
+        },
+        {
+          "t": "Giảm trong suốtTắt",
+          "h": 44,
+          "w": 201,
+          "lines": 2,
+          "color": "rgb(17, 24, 39)"
+        },
+        {
+          "t": "Đăng xuất",
+          "h": 44,
+          "w": 201,
+          "lines": 2,
+          "color": "rgb(185, 28, 28)"
+        }
+      ],
+      "active": "Hồ sơ"
+    },
+    "afterEscapeFocus": "user-menu"
+  },
+  "vi-375-rt": {
+    "shellBlur": [
+      {
+        "tag": "DIV",
+        "testid": null,
+        "role": null,
+        "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+        "bf": "blur(20px) saturate(1.6)",
+        "bg": "rgb(255, 255, 255)",
+        "visible": true,
+        "rect": [8, 8, 359, 64],
+        "radius": "9999px"
+      }
+    ],
+    "cls": 0.0008524027922702969,
+    "scrollPadTop": "88px",
+    "header": {
+      "pos": "fixed",
+      "h": 64,
+      "top": 8,
+      "bg": "rgba(0, 0, 0, 0)",
+      "radius": "0px",
+      "shadow": "none",
+      "border": "0px solid rgb(229, 231, 235)"
+    },
+    "focusOrder": [
+      {
+        "t": "Bỏ qua đến nội dung",
+        "href": "#main",
+        "outline": "auto 1px rgb(0, 95, 204) off 1px",
+        "shadow": "none",
+        "w": 187,
+        "h": 48,
+        "top": 8
+      },
+      {
+        "t": "Badminton Social Network",
+        "href": "/feed",
+        "outline": "auto 1px rgb(0, 95, 204) off 1px",
+        "shadow": "none",
+        "w": 107,
+        "h": 44,
+        "top": 18
+      },
+      {
+        "t": "Menu",
+        "href": null,
+        "outline": "solid 2px rgb(15, 118, 110) off 0px",
+        "shadow": "none",
+        "w": 44,
+        "h": 44,
+        "top": 18
+      },
+      {
+        "t": "Tin nhắn",
+        "href": "/messages",
+        "outline": "auto 1px rgb(0, 95, 204) off 1px",
+        "shadow": "none",
+        "w": 44,
+        "h": 44,
+        "top": 18
+      },
+      {
+        "t": "Thông báo (20)",
+        "href": "/notifications",
+        "outline": "auto 1px rgb(0, 95, 204) off 1px",
+        "shadow": "none",
+        "w": 72,
+        "h": 44,
+        "top": 18
+      },
+      {
+        "t": "Tài khoản",
+        "href": null,
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 44,
+        "h": 44,
+        "top": 18
+      },
+      {
+        "t": "TEXTAREA",
+        "href": null,
+        "outline": "auto 1px rgb(0, 95, 204) off 0px",
+        "shadow": "none",
+        "w": 309,
+        "h": 90,
+        "top": 175
+      },
+      {
+        "t": "Thêm ảnh",
+        "href": null,
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 107,
+        "h": 44,
+        "top": 273
+      },
+      {
+        "t": "Đăng bài",
+        "href": null,
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 99,
+        "h": 44,
+        "top": 273
+      },
+      {
+        "t": "Đang theo dõi",
+        "href": null,
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 128,
+        "h": 44,
+        "top": 350
+      },
+      {
+        "t": "Gần tôi",
+        "href": null,
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 82,
+        "h": 44,
+        "top": 350
+      },
+      {
+        "t": "Nguyễn Minh Anh",
+        "href": "/players/5eed0000-0000-4000-8000-000000000001",
+        "outline": "auto 1px rgb(0, 95, 204) off 1px",
+        "shadow": "none",
+        "w": 134,
+        "h": 44,
+        "top": 427
+      },
+      {
+        "t": "♡ Thích",
+        "href": null,
+        "outline": "auto 1px rgb(0, 95, 204) off 0px",
+        "shadow": "none",
+        "w": 64,
+        "h": 44,
+        "top": 527
+      },
+      {
+        "t": "0 bình luận",
+        "href": null,
+        "outline": "auto 1px rgb(0, 95, 204) off 0px",
+        "shadow": "none",
+        "w": 81,
+        "h": 44,
+        "top": 527
+      }
+    ],
+    "navPopover": {
+      "role": null,
+      "bg": "rgb(255, 255, 255)",
+      "bf": "blur(28px) saturate(1.6)",
+      "rect": [8, 80, 359, 306]
+    },
+    "menuBlur": [
+      {
+        "tag": "DIV",
+        "testid": null,
+        "role": null,
+        "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+        "bf": "blur(20px) saturate(1.6)",
+        "bg": "rgb(255, 255, 255)",
+        "visible": true,
+        "rect": [8, 8, 359, 64],
+        "radius": "9999px"
+      },
+      {
+        "tag": "UL",
+        "testid": null,
+        "role": "menu",
+        "cls": "glass-strong absolute right-0 z-40 mt-2 flex w-max min-w-48 max-w-[calc(100vw-2r",
+        "bf": "blur(28px) saturate(1.6)",
+        "bg": "rgb(255, 255, 255)",
+        "visible": true,
+        "rect": [87, 70, 212, 315],
+        "radius": "16px"
+      }
+    ],
+    "menu": {
+      "bg": "rgb(255, 255, 255)",
+      "radius": "16px",
+      "rect": [87, 70, 212, 315],
+      "vw": 375,
+      "items": [
+        {
+          "t": "Hồ sơ",
+          "h": 44,
+          "w": 202,
+          "lines": 2,
+          "color": "rgb(17, 24, 39)"
+        },
+        {
+          "t": "Lịch đặt sân",
+          "h": 44,
+          "w": 202,
+          "lines": 2,
+          "color": "rgb(17, 24, 39)"
+        },
+        {
+          "t": "Tiếng Việt ✓",
+          "h": 44,
+          "w": 202,
+          "lines": 2,
+          "color": "rgb(17, 24, 39)"
+        },
+        {
+          "t": "English",
+          "h": 44,
+          "w": 202,
+          "lines": 2,
+          "color": "rgb(17, 24, 39)"
+        },
+        {
+          "t": "Giảm trong suốtBật",
+          "h": 44,
+          "w": 202,
+          "lines": 2,
+          "color": "rgb(17, 24, 39)"
+        },
+        {
+          "t": "Đăng xuất",
+          "h": 44,
+          "w": 202,
+          "lines": 2,
+          "color": "rgb(185, 28, 28)"
+        }
+      ],
+      "active": "Hồ sơ"
+    },
+    "afterEscapeFocus": "user-menu"
+  },
+  "vi-1280-dark": {
+    "shellBlur": [
+      {
+        "tag": "DIV",
+        "testid": null,
+        "role": null,
+        "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+        "bf": "blur(20px) saturate(1.6)",
+        "bg": "rgba(22, 31, 49, 0.72)",
+        "visible": true,
+        "rect": [128, 8, 1024, 64],
+        "radius": "9999px"
+      }
+    ],
+    "cls": 0.000160797119140625,
+    "scrollPadTop": "88px",
+    "header": {
+      "pos": "fixed",
+      "h": 64,
+      "top": 8,
+      "bg": "rgba(0, 0, 0, 0)",
+      "radius": "0px",
+      "shadow": "none",
+      "border": "0px solid rgb(229, 231, 235)"
+    },
+    "focusOrder": [
+      {
+        "t": "Bỏ qua đến nội dung",
+        "href": "#main",
+        "outline": "auto 1px rgb(0, 95, 204) off 1px",
+        "shadow": "none",
+        "w": 187,
+        "h": 48,
+        "top": 8
+      },
+      {
+        "t": "Badminton Social Network",
+        "href": "/feed",
+        "outline": "auto 1px rgb(0, 95, 204) off 1px",
+        "shadow": "none",
+        "w": 227,
+        "h": 44,
+        "top": 18
+      },
+      {
+        "t": "Bảng tin",
+        "href": "/feed",
+        "outline": "solid 2px rgb(45, 212, 191) off 2px",
+        "shadow": "none",
+        "w": 84,
+        "h": 40,
+        "top": 20
+      },
+      {
+        "t": "Bạn chơi",
+        "href": "/partners",
+        "outline": "solid 2px rgb(45, 212, 191) off 2px",
+        "shadow": "none",
+        "w": 86,
+        "h": 40,
+        "top": 20
+      },
+      {
+        "t": "Câu lạc bộ",
+        "href": "/clubs",
+        "outline": "solid 2px rgb(45, 212, 191) off 2px",
+        "shadow": "none",
+        "w": 101,
+        "h": 40,
+        "top": 20
+      },
+      {
+        "t": "Sân cầu",
+        "href": "/courts",
+        "outline": "solid 2px rgb(45, 212, 191) off 2px",
+        "shadow": "none",
+        "w": 82,
+        "h": 40,
+        "top": 20
+      },
+      {
+        "t": "Thi đấu",
+        "href": null,
+        "outline": "solid 2px rgb(45, 212, 191) off 2px",
+        "shadow": "none",
+        "w": 90,
+        "h": 40,
+        "top": 20
+      },
+      {
+        "t": "Tin nhắn",
+        "href": "/messages",
+        "outline": "auto 1px rgb(0, 95, 204) off 1px",
+        "shadow": "none",
+        "w": 44,
+        "h": 44,
+        "top": 18
+      },
+      {
+        "t": "Thông báo (20)",
+        "href": "/notifications",
+        "outline": "auto 1px rgb(0, 95, 204) off 1px",
+        "shadow": "none",
+        "w": 72,
+        "h": 44,
+        "top": 18
+      },
+      {
+        "t": "Tài khoản",
+        "href": null,
+        "outline": "solid 2px rgb(45, 212, 191) off 2px",
+        "shadow": "none",
+        "w": 44,
+        "h": 44,
+        "top": 18
+      },
+      {
+        "t": "TEXTAREA",
+        "href": null,
+        "outline": "auto 1px rgb(0, 95, 204) off 0px",
+        "shadow": "none",
+        "w": 958,
+        "h": 90,
+        "top": 175
+      },
+      {
+        "t": "Thêm ảnh",
+        "href": null,
+        "outline": "solid 2px rgb(45, 212, 191) off 2px",
+        "shadow": "none",
+        "w": 107,
+        "h": 44,
+        "top": 273
+      },
+      {
+        "t": "Đăng bài",
+        "href": null,
+        "outline": "solid 2px rgb(45, 212, 191) off 2px",
+        "shadow": "none",
+        "w": 99,
+        "h": 44,
+        "top": 273
+      },
+      {
+        "t": "Đang theo dõi",
+        "href": null,
+        "outline": "solid 2px rgb(45, 212, 191) off 2px",
+        "shadow": "none",
+        "w": 128,
+        "h": 44,
+        "top": 350
+      }
+    ],
+    "navPopover": {
+      "role": "menu",
+      "bg": "rgba(22, 31, 49, 0.92)",
+      "bf": "blur(28px) saturate(1.6)",
+      "rect": [756, 68, 192, 98]
+    },
+    "menuBlur": [
+      {
+        "tag": "DIV",
+        "testid": null,
+        "role": null,
+        "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+        "bf": "blur(20px) saturate(1.6)",
+        "bg": "rgba(22, 31, 49, 0.72)",
+        "visible": true,
+        "rect": [128, 8, 1024, 64],
+        "radius": "9999px"
+      },
+      {
+        "tag": "UL",
+        "testid": null,
+        "role": "menu",
+        "cls": "glass-strong absolute right-0 z-40 mt-2 flex w-max min-w-48 max-w-[calc(100vw-2r",
+        "bf": "blur(28px) saturate(1.6)",
+        "bg": "rgba(22, 31, 49, 0.92)",
+        "visible": true,
+        "rect": [925, 70, 211, 315],
+        "radius": "16px"
+      }
+    ],
+    "menu": {
+      "bg": "rgba(22, 31, 49, 0.92)",
+      "radius": "16px",
+      "rect": [925, 70, 211, 315],
+      "vw": 1280,
+      "items": [
+        {
+          "t": "Hồ sơ",
+          "h": 44,
+          "w": 201,
+          "lines": 2,
+          "color": "rgb(243, 244, 246)"
+        },
+        {
+          "t": "Lịch đặt sân",
+          "h": 44,
+          "w": 201,
+          "lines": 2,
+          "color": "rgb(243, 244, 246)"
+        },
+        {
+          "t": "Tiếng Việt ✓",
+          "h": 44,
+          "w": 201,
+          "lines": 2,
+          "color": "rgb(243, 244, 246)"
+        },
+        {
+          "t": "English",
+          "h": 44,
+          "w": 201,
+          "lines": 2,
+          "color": "rgb(243, 244, 246)"
+        },
+        {
+          "t": "Giảm trong suốtTắt",
+          "h": 44,
+          "w": 201,
+          "lines": 2,
+          "color": "rgb(243, 244, 246)"
+        },
+        {
+          "t": "Đăng xuất",
+          "h": 44,
+          "w": 201,
+          "lines": 2,
+          "color": "rgb(248, 113, 113)"
+        }
+      ],
+      "active": "Hồ sơ"
+    },
+    "afterEscapeFocus": "user-menu"
+  },
+  "vi-375-dark": {
+    "shellBlur": [
+      {
+        "tag": "DIV",
+        "testid": null,
+        "role": null,
+        "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+        "bf": "blur(20px) saturate(1.6)",
+        "bg": "rgba(22, 31, 49, 0.72)",
+        "visible": true,
+        "rect": [8, 8, 359, 64],
+        "radius": "9999px"
+      }
+    ],
+    "cls": 0.0008524027922702969,
+    "scrollPadTop": "88px",
+    "header": {
+      "pos": "fixed",
+      "h": 64,
+      "top": 8,
+      "bg": "rgba(0, 0, 0, 0)",
+      "radius": "0px",
+      "shadow": "none",
+      "border": "0px solid rgb(229, 231, 235)"
+    },
+    "focusOrder": [
+      {
+        "t": "Bỏ qua đến nội dung",
+        "href": "#main",
+        "outline": "auto 1px rgb(0, 95, 204) off 1px",
+        "shadow": "none",
+        "w": 187,
+        "h": 48,
+        "top": 8
+      },
+      {
+        "t": "Badminton Social Network",
+        "href": "/feed",
+        "outline": "auto 1px rgb(0, 95, 204) off 1px",
+        "shadow": "none",
+        "w": 107,
+        "h": 44,
+        "top": 18
+      },
+      {
+        "t": "Menu",
+        "href": null,
+        "outline": "solid 2px rgb(45, 212, 191) off 0px",
+        "shadow": "none",
+        "w": 44,
+        "h": 44,
+        "top": 18
+      },
+      {
+        "t": "Tin nhắn",
+        "href": "/messages",
+        "outline": "auto 1px rgb(0, 95, 204) off 1px",
+        "shadow": "none",
+        "w": 44,
+        "h": 44,
+        "top": 18
+      },
+      {
+        "t": "Thông báo (20)",
+        "href": "/notifications",
+        "outline": "auto 1px rgb(0, 95, 204) off 1px",
+        "shadow": "none",
+        "w": 72,
+        "h": 44,
+        "top": 18
+      },
+      {
+        "t": "Tài khoản",
+        "href": null,
+        "outline": "solid 2px rgb(45, 212, 191) off 2px",
+        "shadow": "none",
+        "w": 44,
+        "h": 44,
+        "top": 18
+      },
+      {
+        "t": "TEXTAREA",
+        "href": null,
+        "outline": "auto 1px rgb(0, 95, 204) off 0px",
+        "shadow": "none",
+        "w": 309,
+        "h": 90,
+        "top": 175
+      },
+      {
+        "t": "Thêm ảnh",
+        "href": null,
+        "outline": "solid 2px rgb(45, 212, 191) off 2px",
+        "shadow": "none",
+        "w": 107,
+        "h": 44,
+        "top": 273
+      },
+      {
+        "t": "Đăng bài",
+        "href": null,
+        "outline": "solid 2px rgb(45, 212, 191) off 2px",
+        "shadow": "none",
+        "w": 99,
+        "h": 44,
+        "top": 273
+      },
+      {
+        "t": "Đang theo dõi",
+        "href": null,
+        "outline": "solid 2px rgb(45, 212, 191) off 2px",
+        "shadow": "none",
+        "w": 128,
+        "h": 44,
+        "top": 350
+      },
+      {
+        "t": "Gần tôi",
+        "href": null,
+        "outline": "solid 2px rgb(45, 212, 191) off 2px",
+        "shadow": "none",
+        "w": 82,
+        "h": 44,
+        "top": 350
+      },
+      {
+        "t": "Nguyễn Minh Anh",
+        "href": "/players/5eed0000-0000-4000-8000-000000000001",
+        "outline": "auto 1px rgb(0, 95, 204) off 1px",
+        "shadow": "none",
+        "w": 134,
+        "h": 44,
+        "top": 427
+      },
+      {
+        "t": "♡ Thích",
+        "href": null,
+        "outline": "auto 1px rgb(0, 95, 204) off 0px",
+        "shadow": "none",
+        "w": 64,
+        "h": 44,
+        "top": 527
+      },
+      {
+        "t": "0 bình luận",
+        "href": null,
+        "outline": "auto 1px rgb(0, 95, 204) off 0px",
+        "shadow": "none",
+        "w": 81,
+        "h": 44,
+        "top": 527
+      }
+    ],
+    "navPopover": {
+      "role": null,
+      "bg": "rgba(22, 31, 49, 0.92)",
+      "bf": "blur(28px) saturate(1.6)",
+      "rect": [8, 80, 359, 306]
+    },
+    "menuBlur": [
+      {
+        "tag": "DIV",
+        "testid": null,
+        "role": null,
+        "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+        "bf": "blur(20px) saturate(1.6)",
+        "bg": "rgba(22, 31, 49, 0.72)",
+        "visible": true,
+        "rect": [8, 8, 359, 64],
+        "radius": "9999px"
+      },
+      {
+        "tag": "UL",
+        "testid": null,
+        "role": "menu",
+        "cls": "glass-strong absolute right-0 z-40 mt-2 flex w-max min-w-48 max-w-[calc(100vw-2r",
+        "bf": "blur(28px) saturate(1.6)",
+        "bg": "rgba(22, 31, 49, 0.92)",
+        "visible": true,
+        "rect": [88, 70, 211, 315],
+        "radius": "16px"
+      }
+    ],
+    "menu": {
+      "bg": "rgba(22, 31, 49, 0.92)",
+      "radius": "16px",
+      "rect": [88, 70, 211, 315],
+      "vw": 375,
+      "items": [
+        {
+          "t": "Hồ sơ",
+          "h": 44,
+          "w": 201,
+          "lines": 2,
+          "color": "rgb(243, 244, 246)"
+        },
+        {
+          "t": "Lịch đặt sân",
+          "h": 44,
+          "w": 201,
+          "lines": 2,
+          "color": "rgb(243, 244, 246)"
+        },
+        {
+          "t": "Tiếng Việt ✓",
+          "h": 44,
+          "w": 201,
+          "lines": 2,
+          "color": "rgb(243, 244, 246)"
+        },
+        {
+          "t": "English",
+          "h": 44,
+          "w": 201,
+          "lines": 2,
+          "color": "rgb(243, 244, 246)"
+        },
+        {
+          "t": "Giảm trong suốtTắt",
+          "h": 44,
+          "w": 201,
+          "lines": 2,
+          "color": "rgb(243, 244, 246)"
+        },
+        {
+          "t": "Đăng xuất",
+          "h": 44,
+          "w": 201,
+          "lines": 2,
+          "color": "rgb(248, 113, 113)"
+        }
+      ],
+      "active": "Hồ sơ"
+    },
+    "afterEscapeFocus": "user-menu"
+  },
+  "en-1280": {
+    "shellBlur": [
+      {
+        "tag": "DIV",
+        "testid": null,
+        "role": null,
+        "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+        "bf": "blur(20px) saturate(1.6)",
+        "bg": "rgba(255, 255, 255, 0.72)",
+        "visible": true,
+        "rect": [128, 8, 1024, 64],
+        "radius": "9999px"
+      }
+    ],
+    "cls": 0.000160797119140625,
+    "scrollPadTop": "88px",
+    "header": {
+      "pos": "fixed",
+      "h": 64,
+      "top": 8,
+      "bg": "rgba(0, 0, 0, 0)",
+      "radius": "0px",
+      "shadow": "none",
+      "border": "0px solid rgb(229, 231, 235)"
+    },
+    "focusOrder": [
+      {
+        "t": "Skip to content",
+        "href": "#main",
+        "outline": "auto 1px rgb(0, 95, 204) off 1px",
+        "shadow": "none",
+        "w": 147,
+        "h": 48,
+        "top": 8
+      },
+      {
+        "t": "Badminton Social Network",
+        "href": "/feed",
+        "outline": "auto 1px rgb(0, 95, 204) off 1px",
+        "shadow": "none",
+        "w": 227,
+        "h": 44,
+        "top": 18
+      },
+      {
+        "t": "Feed",
+        "href": "/feed",
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 60,
+        "h": 40,
+        "top": 20
+      },
+      {
+        "t": "Find",
+        "href": "/partners",
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 55,
+        "h": 40,
+        "top": 20
+      },
+      {
+        "t": "Clubs",
+        "href": "/clubs",
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 65,
+        "h": 40,
+        "top": 20
+      },
+      {
+        "t": "Courts",
+        "href": "/courts",
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 73,
+        "h": 40,
+        "top": 20
+      },
+      {
+        "t": "Compete",
+        "href": null,
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 102,
+        "h": 40,
+        "top": 20
+      },
+      {
+        "t": "Messages",
+        "href": "/messages",
+        "outline": "auto 1px rgb(0, 95, 204) off 1px",
+        "shadow": "none",
+        "w": 44,
+        "h": 44,
+        "top": 18
+      },
+      {
+        "t": "Notifications (20)",
+        "href": "/notifications",
+        "outline": "auto 1px rgb(0, 95, 204) off 1px",
+        "shadow": "none",
+        "w": 72,
+        "h": 44,
+        "top": 18
+      },
+      {
+        "t": "Account",
+        "href": null,
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 44,
+        "h": 44,
+        "top": 18
+      },
+      {
+        "t": "TEXTAREA",
+        "href": null,
+        "outline": "auto 1px rgb(0, 95, 204) off 0px",
+        "shadow": "none",
+        "w": 958,
+        "h": 90,
+        "top": 175
+      },
+      {
+        "t": "Add photos",
+        "href": null,
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 119,
+        "h": 44,
+        "top": 273
+      },
+      {
+        "t": "Post",
+        "href": null,
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 66,
+        "h": 44,
+        "top": 273
+      },
+      {
+        "t": "Following",
+        "href": null,
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 98,
+        "h": 44,
+        "top": 350
+      }
+    ],
+    "navPopover": {
+      "role": "menu",
+      "bg": "rgba(255, 255, 255, 0.92)",
+      "bf": "blur(28px) saturate(1.6)",
+      "rect": [656, 68, 192, 98]
+    },
+    "menuBlur": [
+      {
+        "tag": "DIV",
+        "testid": null,
+        "role": null,
+        "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+        "bf": "blur(20px) saturate(1.6)",
+        "bg": "rgba(255, 255, 255, 0.72)",
+        "visible": true,
+        "rect": [128, 8, 1024, 64],
+        "radius": "9999px"
+      },
+      {
+        "tag": "UL",
+        "testid": null,
+        "role": "menu",
+        "cls": "glass-strong absolute right-0 z-40 mt-2 flex w-max min-w-48 max-w-[calc(100vw-2r",
+        "bf": "blur(28px) saturate(1.6)",
+        "bg": "rgba(255, 255, 255, 0.92)",
+        "visible": true,
+        "rect": [887, 70, 249, 315],
+        "radius": "16px"
+      }
+    ],
+    "menu": {
+      "bg": "rgba(255, 255, 255, 0.92)",
+      "radius": "16px",
+      "rect": [887, 70, 249, 315],
+      "vw": 1280,
+      "items": [
+        {
+          "t": "Profile",
+          "h": 44,
+          "w": 239,
+          "lines": 2,
+          "color": "rgb(17, 24, 39)"
+        },
+        {
+          "t": "Bookings",
+          "h": 44,
+          "w": 239,
+          "lines": 2,
+          "color": "rgb(17, 24, 39)"
+        },
+        {
+          "t": "Tiếng Việt",
+          "h": 44,
+          "w": 239,
+          "lines": 2,
+          "color": "rgb(17, 24, 39)"
+        },
+        {
+          "t": "English ✓",
+          "h": 44,
+          "w": 239,
+          "lines": 2,
+          "color": "rgb(17, 24, 39)"
+        },
+        {
+          "t": "Reduce transparencyOff",
+          "h": 44,
+          "w": 239,
+          "lines": 2,
+          "color": "rgb(17, 24, 39)"
+        },
+        {
+          "t": "Sign out",
+          "h": 44,
+          "w": 239,
+          "lines": 2,
+          "color": "rgb(185, 28, 28)"
+        }
+      ],
+      "active": "Profile"
+    },
+    "afterEscapeFocus": "user-menu"
+  },
+  "en-1280-rt": {
+    "shellBlur": [
+      {
+        "tag": "DIV",
+        "testid": null,
+        "role": null,
+        "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+        "bf": "blur(20px) saturate(1.6)",
+        "bg": "rgb(255, 255, 255)",
+        "visible": true,
+        "rect": [128, 8, 1024, 64],
+        "radius": "9999px"
+      }
+    ],
+    "cls": 0.000160797119140625,
+    "scrollPadTop": "88px",
+    "header": {
+      "pos": "fixed",
+      "h": 64,
+      "top": 8,
+      "bg": "rgba(0, 0, 0, 0)",
+      "radius": "0px",
+      "shadow": "none",
+      "border": "0px solid rgb(229, 231, 235)"
+    },
+    "focusOrder": [
+      {
+        "t": "Skip to content",
+        "href": "#main",
+        "outline": "auto 1px rgb(0, 95, 204) off 1px",
+        "shadow": "none",
+        "w": 147,
+        "h": 48,
+        "top": 8
+      },
+      {
+        "t": "Badminton Social Network",
+        "href": "/feed",
+        "outline": "auto 1px rgb(0, 95, 204) off 1px",
+        "shadow": "none",
+        "w": 227,
+        "h": 44,
+        "top": 18
+      },
+      {
+        "t": "Feed",
+        "href": "/feed",
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 60,
+        "h": 40,
+        "top": 20
+      },
+      {
+        "t": "Find",
+        "href": "/partners",
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 55,
+        "h": 40,
+        "top": 20
+      },
+      {
+        "t": "Clubs",
+        "href": "/clubs",
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 65,
+        "h": 40,
+        "top": 20
+      },
+      {
+        "t": "Courts",
+        "href": "/courts",
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 73,
+        "h": 40,
+        "top": 20
+      },
+      {
+        "t": "Compete",
+        "href": null,
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 102,
+        "h": 40,
+        "top": 20
+      },
+      {
+        "t": "Messages",
+        "href": "/messages",
+        "outline": "auto 1px rgb(0, 95, 204) off 1px",
+        "shadow": "none",
+        "w": 44,
+        "h": 44,
+        "top": 18
+      },
+      {
+        "t": "Notifications (20)",
+        "href": "/notifications",
+        "outline": "auto 1px rgb(0, 95, 204) off 1px",
+        "shadow": "none",
+        "w": 72,
+        "h": 44,
+        "top": 18
+      },
+      {
+        "t": "Account",
+        "href": null,
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 44,
+        "h": 44,
+        "top": 18
+      },
+      {
+        "t": "TEXTAREA",
+        "href": null,
+        "outline": "auto 1px rgb(0, 95, 204) off 0px",
+        "shadow": "none",
+        "w": 958,
+        "h": 90,
+        "top": 175
+      },
+      {
+        "t": "Add photos",
+        "href": null,
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 119,
+        "h": 44,
+        "top": 273
+      },
+      {
+        "t": "Post",
+        "href": null,
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 66,
+        "h": 44,
+        "top": 273
+      },
+      {
+        "t": "Following",
+        "href": null,
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 98,
+        "h": 44,
+        "top": 350
+      }
+    ],
+    "navPopover": {
+      "role": "menu",
+      "bg": "rgb(255, 255, 255)",
+      "bf": "blur(28px) saturate(1.6)",
+      "rect": [656, 68, 192, 98]
+    },
+    "menuBlur": [
+      {
+        "tag": "DIV",
+        "testid": null,
+        "role": null,
+        "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+        "bf": "blur(20px) saturate(1.6)",
+        "bg": "rgb(255, 255, 255)",
+        "visible": true,
+        "rect": [128, 8, 1024, 64],
+        "radius": "9999px"
+      },
+      {
+        "tag": "UL",
+        "testid": null,
+        "role": "menu",
+        "cls": "glass-strong absolute right-0 z-40 mt-2 flex w-max min-w-48 max-w-[calc(100vw-2r",
+        "bf": "blur(28px) saturate(1.6)",
+        "bg": "rgb(255, 255, 255)",
+        "visible": true,
+        "rect": [889, 70, 247, 315],
+        "radius": "16px"
+      }
+    ],
+    "menu": {
+      "bg": "rgb(255, 255, 255)",
+      "radius": "16px",
+      "rect": [889, 70, 247, 315],
+      "vw": 1280,
+      "items": [
+        {
+          "t": "Profile",
+          "h": 44,
+          "w": 237,
+          "lines": 2,
+          "color": "rgb(17, 24, 39)"
+        },
+        {
+          "t": "Bookings",
+          "h": 44,
+          "w": 237,
+          "lines": 2,
+          "color": "rgb(17, 24, 39)"
+        },
+        {
+          "t": "Tiếng Việt",
+          "h": 44,
+          "w": 237,
+          "lines": 2,
+          "color": "rgb(17, 24, 39)"
+        },
+        {
+          "t": "English ✓",
+          "h": 44,
+          "w": 237,
+          "lines": 2,
+          "color": "rgb(17, 24, 39)"
+        },
+        {
+          "t": "Reduce transparencyOn",
+          "h": 44,
+          "w": 237,
+          "lines": 2,
+          "color": "rgb(17, 24, 39)"
+        },
+        {
+          "t": "Sign out",
+          "h": 44,
+          "w": 237,
+          "lines": 2,
+          "color": "rgb(185, 28, 28)"
+        }
+      ],
+      "active": "Profile"
+    },
+    "afterEscapeFocus": "user-menu"
+  },
+  "en-375": {
+    "shellBlur": [
+      {
+        "tag": "DIV",
+        "testid": null,
+        "role": null,
+        "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+        "bf": "blur(20px) saturate(1.6)",
+        "bg": "rgba(255, 255, 255, 0.72)",
+        "visible": true,
+        "rect": [8, 8, 359, 64],
+        "radius": "9999px"
+      }
+    ],
+    "cls": 0.0008524027922702969,
+    "scrollPadTop": "88px",
+    "header": {
+      "pos": "fixed",
+      "h": 64,
+      "top": 8,
+      "bg": "rgba(0, 0, 0, 0)",
+      "radius": "0px",
+      "shadow": "none",
+      "border": "0px solid rgb(229, 231, 235)"
+    },
+    "focusOrder": [
+      {
+        "t": "Skip to content",
+        "href": "#main",
+        "outline": "auto 1px rgb(0, 95, 204) off 1px",
+        "shadow": "none",
+        "w": 147,
+        "h": 48,
+        "top": 8
+      },
+      {
+        "t": "Badminton Social Network",
+        "href": "/feed",
+        "outline": "auto 1px rgb(0, 95, 204) off 1px",
+        "shadow": "none",
+        "w": 107,
+        "h": 44,
+        "top": 18
+      },
+      {
+        "t": "Menu",
+        "href": null,
+        "outline": "solid 2px rgb(15, 118, 110) off 0px",
+        "shadow": "none",
+        "w": 44,
+        "h": 44,
+        "top": 18
+      },
+      {
+        "t": "Messages",
+        "href": "/messages",
+        "outline": "auto 1px rgb(0, 95, 204) off 1px",
+        "shadow": "none",
+        "w": 44,
+        "h": 44,
+        "top": 18
+      },
+      {
+        "t": "Notifications (20)",
+        "href": "/notifications",
+        "outline": "auto 1px rgb(0, 95, 204) off 1px",
+        "shadow": "none",
+        "w": 72,
+        "h": 44,
+        "top": 18
+      },
+      {
+        "t": "Account",
+        "href": null,
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 44,
+        "h": 44,
+        "top": 18
+      },
+      {
+        "t": "TEXTAREA",
+        "href": null,
+        "outline": "auto 1px rgb(0, 95, 204) off 0px",
+        "shadow": "none",
+        "w": 309,
+        "h": 90,
+        "top": 175
+      },
+      {
+        "t": "Add photos",
+        "href": null,
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 119,
+        "h": 44,
+        "top": 273
+      },
+      {
+        "t": "Post",
+        "href": null,
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 66,
+        "h": 44,
+        "top": 273
+      },
+      {
+        "t": "Following",
+        "href": null,
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 98,
+        "h": 44,
+        "top": 350
+      },
+      {
+        "t": "Near me",
+        "href": null,
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 91,
+        "h": 44,
+        "top": 350
+      },
+      {
+        "t": "Nguyễn Minh Anh",
+        "href": "/players/5eed0000-0000-4000-8000-000000000001",
+        "outline": "auto 1px rgb(0, 95, 204) off 1px",
+        "shadow": "none",
+        "w": 134,
+        "h": 44,
+        "top": 427
+      },
+      {
+        "t": "♡ Like",
+        "href": null,
+        "outline": "auto 1px rgb(0, 95, 204) off 0px",
+        "shadow": "none",
+        "w": 55,
+        "h": 44,
+        "top": 527
+      },
+      {
+        "t": "0 comments",
+        "href": null,
+        "outline": "auto 1px rgb(0, 95, 204) off 0px",
+        "shadow": "none",
+        "w": 89,
+        "h": 44,
+        "top": 527
+      }
+    ],
+    "navPopover": {
+      "role": null,
+      "bg": "rgba(255, 255, 255, 0.92)",
+      "bf": "blur(28px) saturate(1.6)",
+      "rect": [8, 80, 359, 306]
+    },
+    "menuBlur": [
+      {
+        "tag": "DIV",
+        "testid": null,
+        "role": null,
+        "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+        "bf": "blur(20px) saturate(1.6)",
+        "bg": "rgba(255, 255, 255, 0.72)",
+        "visible": true,
+        "rect": [8, 8, 359, 64],
+        "radius": "9999px"
+      },
+      {
+        "tag": "UL",
+        "testid": null,
+        "role": "menu",
+        "cls": "glass-strong absolute right-0 z-40 mt-2 flex w-max min-w-48 max-w-[calc(100vw-2r",
+        "bf": "blur(28px) saturate(1.6)",
+        "bg": "rgba(255, 255, 255, 0.92)",
+        "visible": true,
+        "rect": [50, 70, 249, 315],
+        "radius": "16px"
+      }
+    ],
+    "menu": {
+      "bg": "rgba(255, 255, 255, 0.92)",
+      "radius": "16px",
+      "rect": [50, 70, 249, 315],
+      "vw": 375,
+      "items": [
+        {
+          "t": "Profile",
+          "h": 44,
+          "w": 239,
+          "lines": 2,
+          "color": "rgb(17, 24, 39)"
+        },
+        {
+          "t": "Bookings",
+          "h": 44,
+          "w": 239,
+          "lines": 2,
+          "color": "rgb(17, 24, 39)"
+        },
+        {
+          "t": "Tiếng Việt",
+          "h": 44,
+          "w": 239,
+          "lines": 2,
+          "color": "rgb(17, 24, 39)"
+        },
+        {
+          "t": "English ✓",
+          "h": 44,
+          "w": 239,
+          "lines": 2,
+          "color": "rgb(17, 24, 39)"
+        },
+        {
+          "t": "Reduce transparencyOff",
+          "h": 44,
+          "w": 239,
+          "lines": 2,
+          "color": "rgb(17, 24, 39)"
+        },
+        {
+          "t": "Sign out",
+          "h": 44,
+          "w": 239,
+          "lines": 2,
+          "color": "rgb(185, 28, 28)"
+        }
+      ],
+      "active": "Profile"
+    },
+    "afterEscapeFocus": "user-menu"
+  },
+  "en-375-rt": {
+    "shellBlur": [
+      {
+        "tag": "DIV",
+        "testid": null,
+        "role": null,
+        "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+        "bf": "blur(20px) saturate(1.6)",
+        "bg": "rgb(255, 255, 255)",
+        "visible": true,
+        "rect": [8, 8, 359, 64],
+        "radius": "9999px"
+      }
+    ],
+    "cls": 0.0008524027922702969,
+    "scrollPadTop": "88px",
+    "header": {
+      "pos": "fixed",
+      "h": 64,
+      "top": 8,
+      "bg": "rgba(0, 0, 0, 0)",
+      "radius": "0px",
+      "shadow": "none",
+      "border": "0px solid rgb(229, 231, 235)"
+    },
+    "focusOrder": [
+      {
+        "t": "Skip to content",
+        "href": "#main",
+        "outline": "auto 1px rgb(0, 95, 204) off 1px",
+        "shadow": "none",
+        "w": 147,
+        "h": 48,
+        "top": 8
+      },
+      {
+        "t": "Badminton Social Network",
+        "href": "/feed",
+        "outline": "auto 1px rgb(0, 95, 204) off 1px",
+        "shadow": "none",
+        "w": 107,
+        "h": 44,
+        "top": 18
+      },
+      {
+        "t": "Menu",
+        "href": null,
+        "outline": "solid 2px rgb(15, 118, 110) off 0px",
+        "shadow": "none",
+        "w": 44,
+        "h": 44,
+        "top": 18
+      },
+      {
+        "t": "Messages",
+        "href": "/messages",
+        "outline": "auto 1px rgb(0, 95, 204) off 1px",
+        "shadow": "none",
+        "w": 44,
+        "h": 44,
+        "top": 18
+      },
+      {
+        "t": "Notifications (20)",
+        "href": "/notifications",
+        "outline": "auto 1px rgb(0, 95, 204) off 1px",
+        "shadow": "none",
+        "w": 72,
+        "h": 44,
+        "top": 18
+      },
+      {
+        "t": "Account",
+        "href": null,
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 44,
+        "h": 44,
+        "top": 18
+      },
+      {
+        "t": "TEXTAREA",
+        "href": null,
+        "outline": "auto 1px rgb(0, 95, 204) off 0px",
+        "shadow": "none",
+        "w": 309,
+        "h": 90,
+        "top": 175
+      },
+      {
+        "t": "Add photos",
+        "href": null,
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 119,
+        "h": 44,
+        "top": 273
+      },
+      {
+        "t": "Post",
+        "href": null,
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 66,
+        "h": 44,
+        "top": 273
+      },
+      {
+        "t": "Following",
+        "href": null,
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 98,
+        "h": 44,
+        "top": 350
+      },
+      {
+        "t": "Near me",
+        "href": null,
+        "outline": "solid 2px rgb(15, 118, 110) off 2px",
+        "shadow": "none",
+        "w": 91,
+        "h": 44,
+        "top": 350
+      },
+      {
+        "t": "Nguyễn Minh Anh",
+        "href": "/players/5eed0000-0000-4000-8000-000000000001",
+        "outline": "auto 1px rgb(0, 95, 204) off 1px",
+        "shadow": "none",
+        "w": 134,
+        "h": 44,
+        "top": 427
+      },
+      {
+        "t": "♡ Like",
+        "href": null,
+        "outline": "auto 1px rgb(0, 95, 204) off 0px",
+        "shadow": "none",
+        "w": 55,
+        "h": 44,
+        "top": 527
+      },
+      {
+        "t": "0 comments",
+        "href": null,
+        "outline": "auto 1px rgb(0, 95, 204) off 0px",
+        "shadow": "none",
+        "w": 89,
+        "h": 44,
+        "top": 527
+      }
+    ],
+    "navPopover": {
+      "role": null,
+      "bg": "rgb(255, 255, 255)",
+      "bf": "blur(28px) saturate(1.6)",
+      "rect": [8, 80, 359, 306]
+    },
+    "menuBlur": [
+      {
+        "tag": "DIV",
+        "testid": null,
+        "role": null,
+        "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+        "bf": "blur(20px) saturate(1.6)",
+        "bg": "rgb(255, 255, 255)",
+        "visible": true,
+        "rect": [8, 8, 359, 64],
+        "radius": "9999px"
+      },
+      {
+        "tag": "UL",
+        "testid": null,
+        "role": "menu",
+        "cls": "glass-strong absolute right-0 z-40 mt-2 flex w-max min-w-48 max-w-[calc(100vw-2r",
+        "bf": "blur(28px) saturate(1.6)",
+        "bg": "rgb(255, 255, 255)",
+        "visible": true,
+        "rect": [52, 70, 247, 315],
+        "radius": "16px"
+      }
+    ],
+    "menu": {
+      "bg": "rgb(255, 255, 255)",
+      "radius": "16px",
+      "rect": [52, 70, 247, 315],
+      "vw": 375,
+      "items": [
+        {
+          "t": "Profile",
+          "h": 44,
+          "w": 237,
+          "lines": 2,
+          "color": "rgb(17, 24, 39)"
+        },
+        {
+          "t": "Bookings",
+          "h": 44,
+          "w": 237,
+          "lines": 2,
+          "color": "rgb(17, 24, 39)"
+        },
+        {
+          "t": "Tiếng Việt",
+          "h": 44,
+          "w": 237,
+          "lines": 2,
+          "color": "rgb(17, 24, 39)"
+        },
+        {
+          "t": "English ✓",
+          "h": 44,
+          "w": 237,
+          "lines": 2,
+          "color": "rgb(17, 24, 39)"
+        },
+        {
+          "t": "Reduce transparencyOn",
+          "h": 44,
+          "w": 237,
+          "lines": 2,
+          "color": "rgb(17, 24, 39)"
+        },
+        {
+          "t": "Sign out",
+          "h": 44,
+          "w": 237,
+          "lines": 2,
+          "color": "rgb(185, 28, 28)"
+        }
+      ],
+      "active": "Profile"
+    },
+    "afterEscapeFocus": "user-menu"
+  },
+  "en-1280-dark": {
+    "shellBlur": [
+      {
+        "tag": "DIV",
+        "testid": null,
+        "role": null,
+        "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+        "bf": "blur(20px) saturate(1.6)",
+        "bg": "rgba(22, 31, 49, 0.72)",
+        "visible": true,
+        "rect": [128, 8, 1024, 64],
+        "radius": "9999px"
+      }
+    ],
+    "cls": 0.000160797119140625,
+    "scrollPadTop": "88px",
+    "header": {
+      "pos": "fixed",
+      "h": 64,
+      "top": 8,
+      "bg": "rgba(0, 0, 0, 0)",
+      "radius": "0px",
+      "shadow": "none",
+      "border": "0px solid rgb(229, 231, 235)"
+    },
+    "focusOrder": [
+      {
+        "t": "Skip to content",
+        "href": "#main",
+        "outline": "auto 1px rgb(0, 95, 204) off 1px",
+        "shadow": "none",
+        "w": 147,
+        "h": 48,
+        "top": 8
+      },
+      {
+        "t": "Badminton Social Network",
+        "href": "/feed",
+        "outline": "auto 1px rgb(0, 95, 204) off 1px",
+        "shadow": "none",
+        "w": 227,
+        "h": 44,
+        "top": 18
+      },
+      {
+        "t": "Feed",
+        "href": "/feed",
+        "outline": "solid 2px rgb(45, 212, 191) off 2px",
+        "shadow": "none",
+        "w": 60,
+        "h": 40,
+        "top": 20
+      },
+      {
+        "t": "Find",
+        "href": "/partners",
+        "outline": "solid 2px rgb(45, 212, 191) off 2px",
+        "shadow": "none",
+        "w": 55,
+        "h": 40,
+        "top": 20
+      },
+      {
+        "t": "Clubs",
+        "href": "/clubs",
+        "outline": "solid 2px rgb(45, 212, 191) off 2px",
+        "shadow": "none",
+        "w": 65,
+        "h": 40,
+        "top": 20
+      },
+      {
+        "t": "Courts",
+        "href": "/courts",
+        "outline": "solid 2px rgb(45, 212, 191) off 2px",
+        "shadow": "none",
+        "w": 73,
+        "h": 40,
+        "top": 20
+      },
+      {
+        "t": "Compete",
+        "href": null,
+        "outline": "solid 2px rgb(45, 212, 191) off 2px",
+        "shadow": "none",
+        "w": 102,
+        "h": 40,
+        "top": 20
+      },
+      {
+        "t": "Messages",
+        "href": "/messages",
+        "outline": "auto 1px rgb(0, 95, 204) off 1px",
+        "shadow": "none",
+        "w": 44,
+        "h": 44,
+        "top": 18
+      },
+      {
+        "t": "Notifications (20)",
+        "href": "/notifications",
+        "outline": "auto 1px rgb(0, 95, 204) off 1px",
+        "shadow": "none",
+        "w": 72,
+        "h": 44,
+        "top": 18
+      },
+      {
+        "t": "Account",
+        "href": null,
+        "outline": "solid 2px rgb(45, 212, 191) off 2px",
+        "shadow": "none",
+        "w": 44,
+        "h": 44,
+        "top": 18
+      },
+      {
+        "t": "TEXTAREA",
+        "href": null,
+        "outline": "auto 1px rgb(0, 95, 204) off 0px",
+        "shadow": "none",
+        "w": 958,
+        "h": 90,
+        "top": 175
+      },
+      {
+        "t": "Add photos",
+        "href": null,
+        "outline": "solid 2px rgb(45, 212, 191) off 2px",
+        "shadow": "none",
+        "w": 119,
+        "h": 44,
+        "top": 273
+      },
+      {
+        "t": "Post",
+        "href": null,
+        "outline": "solid 2px rgb(45, 212, 191) off 2px",
+        "shadow": "none",
+        "w": 66,
+        "h": 44,
+        "top": 273
+      },
+      {
+        "t": "Following",
+        "href": null,
+        "outline": "solid 2px rgb(45, 212, 191) off 2px",
+        "shadow": "none",
+        "w": 98,
+        "h": 44,
+        "top": 350
+      }
+    ],
+    "navPopover": {
+      "role": "menu",
+      "bg": "rgba(22, 31, 49, 0.92)",
+      "bf": "blur(28px) saturate(1.6)",
+      "rect": [656, 68, 192, 98]
+    },
+    "menuBlur": [
+      {
+        "tag": "DIV",
+        "testid": null,
+        "role": null,
+        "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+        "bf": "blur(20px) saturate(1.6)",
+        "bg": "rgba(22, 31, 49, 0.72)",
+        "visible": true,
+        "rect": [128, 8, 1024, 64],
+        "radius": "9999px"
+      },
+      {
+        "tag": "UL",
+        "testid": null,
+        "role": "menu",
+        "cls": "glass-strong absolute right-0 z-40 mt-2 flex w-max min-w-48 max-w-[calc(100vw-2r",
+        "bf": "blur(28px) saturate(1.6)",
+        "bg": "rgba(22, 31, 49, 0.92)",
+        "visible": true,
+        "rect": [887, 70, 249, 315],
+        "radius": "16px"
+      }
+    ],
+    "menu": {
+      "bg": "rgba(22, 31, 49, 0.92)",
+      "radius": "16px",
+      "rect": [887, 70, 249, 315],
+      "vw": 1280,
+      "items": [
+        {
+          "t": "Profile",
+          "h": 44,
+          "w": 239,
+          "lines": 2,
+          "color": "rgb(243, 244, 246)"
+        },
+        {
+          "t": "Bookings",
+          "h": 44,
+          "w": 239,
+          "lines": 2,
+          "color": "rgb(243, 244, 246)"
+        },
+        {
+          "t": "Tiếng Việt",
+          "h": 44,
+          "w": 239,
+          "lines": 2,
+          "color": "rgb(243, 244, 246)"
+        },
+        {
+          "t": "English ✓",
+          "h": 44,
+          "w": 239,
+          "lines": 2,
+          "color": "rgb(243, 244, 246)"
+        },
+        {
+          "t": "Reduce transparencyOff",
+          "h": 44,
+          "w": 239,
+          "lines": 2,
+          "color": "rgb(243, 244, 246)"
+        },
+        {
+          "t": "Sign out",
+          "h": 44,
+          "w": 239,
+          "lines": 2,
+          "color": "rgb(248, 113, 113)"
+        }
+      ],
+      "active": "Profile"
+    },
+    "afterEscapeFocus": "user-menu"
+  },
+  "en-375-dark": {
+    "shellBlur": [
+      {
+        "tag": "DIV",
+        "testid": null,
+        "role": null,
+        "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+        "bf": "blur(20px) saturate(1.6)",
+        "bg": "rgba(22, 31, 49, 0.72)",
+        "visible": true,
+        "rect": [8, 8, 359, 64],
+        "radius": "9999px"
+      }
+    ],
+    "cls": 0.0008524027922702969,
+    "scrollPadTop": "88px",
+    "header": {
+      "pos": "fixed",
+      "h": 64,
+      "top": 8,
+      "bg": "rgba(0, 0, 0, 0)",
+      "radius": "0px",
+      "shadow": "none",
+      "border": "0px solid rgb(229, 231, 235)"
+    },
+    "focusOrder": [
+      {
+        "t": "Skip to content",
+        "href": "#main",
+        "outline": "auto 1px rgb(0, 95, 204) off 1px",
+        "shadow": "none",
+        "w": 147,
+        "h": 48,
+        "top": 8
+      },
+      {
+        "t": "Badminton Social Network",
+        "href": "/feed",
+        "outline": "auto 1px rgb(0, 95, 204) off 1px",
+        "shadow": "none",
+        "w": 107,
+        "h": 44,
+        "top": 18
+      },
+      {
+        "t": "Menu",
+        "href": null,
+        "outline": "solid 2px rgb(45, 212, 191) off 0px",
+        "shadow": "none",
+        "w": 44,
+        "h": 44,
+        "top": 18
+      },
+      {
+        "t": "Messages",
+        "href": "/messages",
+        "outline": "auto 1px rgb(0, 95, 204) off 1px",
+        "shadow": "none",
+        "w": 44,
+        "h": 44,
+        "top": 18
+      },
+      {
+        "t": "Notifications (20)",
+        "href": "/notifications",
+        "outline": "auto 1px rgb(0, 95, 204) off 1px",
+        "shadow": "none",
+        "w": 72,
+        "h": 44,
+        "top": 18
+      },
+      {
+        "t": "Account",
+        "href": null,
+        "outline": "solid 2px rgb(45, 212, 191) off 2px",
+        "shadow": "none",
+        "w": 44,
+        "h": 44,
+        "top": 18
+      },
+      {
+        "t": "TEXTAREA",
+        "href": null,
+        "outline": "auto 1px rgb(0, 95, 204) off 0px",
+        "shadow": "none",
+        "w": 309,
+        "h": 90,
+        "top": 175
+      },
+      {
+        "t": "Add photos",
+        "href": null,
+        "outline": "solid 2px rgb(45, 212, 191) off 2px",
+        "shadow": "none",
+        "w": 119,
+        "h": 44,
+        "top": 273
+      },
+      {
+        "t": "Post",
+        "href": null,
+        "outline": "solid 2px rgb(45, 212, 191) off 2px",
+        "shadow": "none",
+        "w": 66,
+        "h": 44,
+        "top": 273
+      },
+      {
+        "t": "Following",
+        "href": null,
+        "outline": "solid 2px rgb(45, 212, 191) off 2px",
+        "shadow": "none",
+        "w": 98,
+        "h": 44,
+        "top": 350
+      },
+      {
+        "t": "Near me",
+        "href": null,
+        "outline": "solid 2px rgb(45, 212, 191) off 2px",
+        "shadow": "none",
+        "w": 91,
+        "h": 44,
+        "top": 350
+      },
+      {
+        "t": "Nguyễn Minh Anh",
+        "href": "/players/5eed0000-0000-4000-8000-000000000001",
+        "outline": "auto 1px rgb(0, 95, 204) off 1px",
+        "shadow": "none",
+        "w": 134,
+        "h": 44,
+        "top": 427
+      },
+      {
+        "t": "♡ Like",
+        "href": null,
+        "outline": "auto 1px rgb(0, 95, 204) off 0px",
+        "shadow": "none",
+        "w": 55,
+        "h": 44,
+        "top": 527
+      },
+      {
+        "t": "0 comments",
+        "href": null,
+        "outline": "auto 1px rgb(0, 95, 204) off 0px",
+        "shadow": "none",
+        "w": 89,
+        "h": 44,
+        "top": 527
+      }
+    ],
+    "navPopover": {
+      "role": null,
+      "bg": "rgba(22, 31, 49, 0.92)",
+      "bf": "blur(28px) saturate(1.6)",
+      "rect": [8, 80, 359, 306]
+    },
+    "menuBlur": [
+      {
+        "tag": "DIV",
+        "testid": null,
+        "role": null,
+        "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+        "bf": "blur(20px) saturate(1.6)",
+        "bg": "rgba(22, 31, 49, 0.72)",
+        "visible": true,
+        "rect": [8, 8, 359, 64],
+        "radius": "9999px"
+      },
+      {
+        "tag": "UL",
+        "testid": null,
+        "role": "menu",
+        "cls": "glass-strong absolute right-0 z-40 mt-2 flex w-max min-w-48 max-w-[calc(100vw-2r",
+        "bf": "blur(28px) saturate(1.6)",
+        "bg": "rgba(22, 31, 49, 0.92)",
+        "visible": true,
+        "rect": [50, 70, 249, 315],
+        "radius": "16px"
+      }
+    ],
+    "menu": {
+      "bg": "rgba(22, 31, 49, 0.92)",
+      "radius": "16px",
+      "rect": [50, 70, 249, 315],
+      "vw": 375,
+      "items": [
+        {
+          "t": "Profile",
+          "h": 44,
+          "w": 239,
+          "lines": 2,
+          "color": "rgb(243, 244, 246)"
+        },
+        {
+          "t": "Bookings",
+          "h": 44,
+          "w": 239,
+          "lines": 2,
+          "color": "rgb(243, 244, 246)"
+        },
+        {
+          "t": "Tiếng Việt",
+          "h": 44,
+          "w": 239,
+          "lines": 2,
+          "color": "rgb(243, 244, 246)"
+        },
+        {
+          "t": "English ✓",
+          "h": 44,
+          "w": 239,
+          "lines": 2,
+          "color": "rgb(243, 244, 246)"
+        },
+        {
+          "t": "Reduce transparencyOff",
+          "h": 44,
+          "w": 239,
+          "lines": 2,
+          "color": "rgb(243, 244, 246)"
+        },
+        {
+          "t": "Sign out",
+          "h": 44,
+          "w": 239,
+          "lines": 2,
+          "color": "rgb(248, 113, 113)"
+        }
+      ],
+      "active": "Profile"
+    },
+    "afterEscapeFocus": "user-menu"
+  }
+}
