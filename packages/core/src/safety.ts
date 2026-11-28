@@ -1,3 +1,4 @@
+import { uniqueChannelName } from "./realtime";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "./db/types";
 
@@ -46,7 +47,7 @@ export function subscribeToNotifications(
   onChange: (row: NotificationRow, event: "INSERT" | "UPDATE") => void,
 ): () => void {
   const channel = client
-    .channel(`notifications:${userId}`)
+    .channel(uniqueChannelName(`notifications:${userId}`))
     .on(
       "postgres_changes",
       { event: "*", schema: "public", table: "notifications", filter: `user_id=eq.${userId}` },

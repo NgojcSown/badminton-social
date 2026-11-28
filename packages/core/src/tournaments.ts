@@ -1,3 +1,4 @@
+import { uniqueChannelName } from "./realtime";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "./db/types";
 import { isValidGame, type MatchGameScore } from "./clubs";
@@ -359,7 +360,7 @@ export function subscribeToTournament(
   onChange: () => void,
 ): () => void {
   const channel = client
-    .channel(`tournament:${tournamentId}`)
+    .channel(uniqueChannelName(`tournament:${tournamentId}`))
     .on(
       "postgres_changes",
       {

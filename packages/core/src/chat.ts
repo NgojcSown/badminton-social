@@ -1,3 +1,4 @@
+import { uniqueChannelName } from "./realtime";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "./db/types";
 import type { ReportReason } from "./safety";
@@ -189,7 +190,7 @@ export function subscribeToConversation(
 ): () => void {
   let connectedBefore = false;
   const channel = client
-    .channel(`chat:${conversationId}`)
+    .channel(uniqueChannelName(`chat:${conversationId}`))
     .on(
       "postgres_changes",
       {
@@ -224,7 +225,7 @@ export function subscribeToConversation(
 /** Fires `onChange` on any message insert visible to the user (inbox list + unread badge refresh). */
 export function subscribeToInbox(client: Client, userId: string, onChange: () => void): () => void {
   const channel = client
-    .channel(`inbox:${userId}`)
+    .channel(uniqueChannelName(`inbox:${userId}`))
     .on("postgres_changes", { event: "INSERT", schema: "public", table: "messages" }, onChange)
     .on("postgres_changes", { event: "UPDATE", schema: "public", table: "conversations" }, onChange)
     .subscribe();
