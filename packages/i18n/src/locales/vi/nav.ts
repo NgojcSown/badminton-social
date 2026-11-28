@@ -5,6 +5,8 @@ export const nav = {
   clubs: "Câu lạc bộ",
   rankings: "Xếp hạng",
   tournaments: "Giải đấu",
+  bookings: "Lịch đặt sân",
+  owner: "Quản lý sân",
   courts: "Sân cầu",
   messages: "Tin nhắn",
   menu: "Menu",

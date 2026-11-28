@@ -9,6 +9,7 @@ export const safety = {
     comment: "Bình luận mới",
     like: "Lượt thích mới",
     message: "Tin nhắn mới",
+    booking: "Đặt sân",
     warning: "Cảnh báo từ quản trị viên",
   },
   adminReports: "Báo cáo vi phạm",

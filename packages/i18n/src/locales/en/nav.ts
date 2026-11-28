@@ -8,6 +8,8 @@ export const nav: Widen<typeof vi> = {
   clubs: "Clubs",
   rankings: "Rankings",
   tournaments: "Tournaments",
+  bookings: "Bookings",
+  owner: "Manage courts",
   courts: "Courts",
   messages: "Messages",
   menu: "Menu",

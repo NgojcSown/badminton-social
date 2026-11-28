@@ -211,6 +211,96 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"court_bookings": {
+                  Row: {
+                    "cancel_reason": string | null,"cancelled_at": string | null,"cancelled_by": string | null,"court_id": string,"court_unit_id": string,"created_at": string,"ends_at": string,"hold_expires_at": string | null,"id": string,"note": string | null,"payment_method": string | null,"payment_status": string,"price_vnd": number,"starts_at": string,"status": string,"user_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "cancel_reason"?: string | null,"cancelled_at"?: string | null,"cancelled_by"?: string | null,"court_id": string,"court_unit_id": string,"created_at"?: string,"ends_at": string,"hold_expires_at"?: string | null,"id"?: string,"note"?: string | null,"payment_method"?: string | null,"payment_status"?: string,"price_vnd"?: number,"starts_at": string,"status": string,"user_id"?: string | null
+                  }
+                  Update: {
+                    "cancel_reason"?: string | null,"cancelled_at"?: string | null,"cancelled_by"?: string | null,"court_id"?: string,"court_unit_id"?: string,"created_at"?: string,"ends_at"?: string,"hold_expires_at"?: string | null,"id"?: string,"note"?: string | null,"payment_method"?: string | null,"payment_status"?: string,"price_vnd"?: number,"starts_at"?: string,"status"?: string,"user_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "court_bookings_cancelled_by_fkey"
+      columns: ["cancelled_by"]
+isOneToOne: false
+      referencedRelation: "player_profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "court_bookings_cancelled_by_fkey"
+      columns: ["cancelled_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "court_bookings_court_id_fkey"
+      columns: ["court_id"]
+isOneToOne: false
+      referencedRelation: "courts"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "court_bookings_court_unit_id_court_id_fkey"
+      columns: ["court_unit_id","court_id"]
+isOneToOne: false
+      referencedRelation: "court_units"
+      referencedColumns: ["id","court_id"]
+    },{
+      foreignKeyName: "court_bookings_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "player_profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "court_bookings_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"court_payment_accounts": {
+                  Row: {
+                    "account_name": string,"account_no": string,"bank_bin": string,"court_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "account_name": string,"account_no": string,"bank_bin": string,"court_id": string
+                  }
+                  Update: {
+                    "account_name"?: string,"account_no"?: string,"bank_bin"?: string,"court_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "court_payment_accounts_court_id_fkey"
+      columns: ["court_id"]
+isOneToOne: true
+      referencedRelation: "courts"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"court_price_rules": {
+                  Row: {
+                    "court_id": string,"dow": number,"end_min": number,"id": string,"price_vnd": number,"start_min": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "court_id": string,"dow": number,"end_min": number,"id"?: string,"price_vnd": number,"start_min": number
+                  }
+                  Update: {
+                    "court_id"?: string,"dow"?: number,"end_min"?: number,"id"?: string,"price_vnd"?: number,"start_min"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "court_price_rules_court_id_fkey"
+      columns: ["court_id"]
+isOneToOne: false
+      referencedRelation: "courts"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"court_reviews": {
                   Row: {
                     "body": string | null,"court_id": string,"created_at": string,"id": string,"photos": (string)[],"rating": number,"updated_at": string,"user_id": string
@@ -293,16 +383,36 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
-                },"courts": {
+                },"court_units": {
                   Row: {
-                    "address": string,"court_count": number,"created_at": string,"created_by": string | null,"district_code": string,"id": string,"is_sample": boolean,"lat": number,"lng": number,"location": unknown,"name": string,"opening_hours": NonNullable<Json>,"phone": string | null,"photos": (string)[],"price_max_vnd": number | null,"price_min_vnd": number | null,"province_code": string,"rating_avg": number | null,"rating_count": number,"status": string,"updated_at": string,"zalo": string | null
+                    "active": boolean,"court_id": string,"created_at": string,"id": string,"name": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "address": string,"court_count"?: number,"created_at"?: string,"created_by"?: string | null,"district_code": string,"id"?: string,"is_sample"?: boolean,"lat": number,"lng": number,"location"?: never,"name": string,"opening_hours"?: NonNullable<Json>,"phone"?: string | null,"photos"?: (string)[],"price_max_vnd"?: number | null,"price_min_vnd"?: number | null,"province_code": string,"rating_avg"?: number | null,"rating_count"?: number,"status"?: string,"updated_at"?: string,"zalo"?: string | null
+                    "active"?: boolean,"court_id": string,"created_at"?: string,"id"?: string,"name": string
                   }
                   Update: {
-                    "address"?: string,"court_count"?: number,"created_at"?: string,"created_by"?: string | null,"district_code"?: string,"id"?: string,"is_sample"?: boolean,"lat"?: number,"lng"?: number,"location"?: never,"name"?: string,"opening_hours"?: NonNullable<Json>,"phone"?: string | null,"photos"?: (string)[],"price_max_vnd"?: number | null,"price_min_vnd"?: number | null,"province_code"?: string,"rating_avg"?: number | null,"rating_count"?: number,"status"?: string,"updated_at"?: string,"zalo"?: string | null
+                    "active"?: boolean,"court_id"?: string,"created_at"?: string,"id"?: string,"name"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "court_units_court_id_fkey"
+      columns: ["court_id"]
+isOneToOne: false
+      referencedRelation: "courts"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"courts": {
+                  Row: {
+                    "address": string,"booking_enabled": boolean,"cancel_cutoff_hours": number,"court_count": number,"created_at": string,"created_by": string | null,"district_code": string,"id": string,"is_sample": boolean,"lat": number,"lng": number,"location": unknown,"name": string,"opening_hours": NonNullable<Json>,"owner_id": string | null,"phone": string | null,"photos": (string)[],"price_max_vnd": number | null,"price_min_vnd": number | null,"province_code": string,"rating_avg": number | null,"rating_count": number,"slot_minutes": number,"status": string,"updated_at": string,"zalo": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "address": string,"booking_enabled"?: boolean,"cancel_cutoff_hours"?: number,"court_count"?: number,"created_at"?: string,"created_by"?: string | null,"district_code": string,"id"?: string,"is_sample"?: boolean,"lat": number,"lng": number,"location"?: never,"name": string,"opening_hours"?: NonNullable<Json>,"owner_id"?: string | null,"phone"?: string | null,"photos"?: (string)[],"price_max_vnd"?: number | null,"price_min_vnd"?: number | null,"province_code": string,"rating_avg"?: number | null,"rating_count"?: number,"slot_minutes"?: number,"status"?: string,"updated_at"?: string,"zalo"?: string | null
+                  }
+                  Update: {
+                    "address"?: string,"booking_enabled"?: boolean,"cancel_cutoff_hours"?: number,"court_count"?: number,"created_at"?: string,"created_by"?: string | null,"district_code"?: string,"id"?: string,"is_sample"?: boolean,"lat"?: number,"lng"?: number,"location"?: never,"name"?: string,"opening_hours"?: NonNullable<Json>,"owner_id"?: string | null,"phone"?: string | null,"photos"?: (string)[],"price_max_vnd"?: number | null,"price_min_vnd"?: number | null,"province_code"?: string,"rating_avg"?: number | null,"rating_count"?: number,"slot_minutes"?: number,"status"?: string,"updated_at"?: string,"zalo"?: string | null
                   }
                   Relationships: [
                     {
@@ -314,6 +424,18 @@ isOneToOne: false
     },{
       foreignKeyName: "courts_created_by_fkey"
       columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "courts_owner_id_fkey"
+      columns: ["owner_id"]
+isOneToOne: false
+      referencedRelation: "player_profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "courts_owner_id_fkey"
+      columns: ["owner_id"]
 isOneToOne: false
       referencedRelation: "profiles"
       referencedColumns: ["id"]
@@ -1254,6 +1376,23 @@ isOneToOne: true
             "assert_active_user":
 { Args: Record<PropertyKey, never>; Returns: string
                            },
+"assert_court_owner":
+{ Args: { "p_court": string }; Returns: string
+                           },
+"book_court":
+{ Args: { "p_end": string,"p_start": string,"p_unit": string }; Returns: string
+                           },
+"booking_err":
+{ Args: { "p_code": string }; Returns: undefined
+                           },
+"booking_notify":
+{ Args: { "p_actor": string,"p_booking": string,"p_event": string,"p_to": string }; Returns: undefined
+                           },
+"booking_payment_info":
+{ Args: { "p_booking": string }; Returns: {
+              "account_name": string,"account_no": string,"amount_vnd": number,"bank_bin": string,"memo": string
+            }[]
+                           },
 "can_manage_session":
 { Args: { "p_session": string }; Returns: boolean
                            },
@@ -1269,6 +1408,9 @@ isOneToOne: true
 "can_view_tournament":
 { Args: { "p_tournament": string }; Returns: boolean
                            },
+"cancel_booking":
+{ Args: { "p_booking": string }; Returns: undefined
+                           },
 "cancel_session":
 { Args: { "p_session": string }; Returns: undefined
                            },
@@ -1278,11 +1420,19 @@ isOneToOne: true
 "clear_home_location":
 { Args: Record<PropertyKey, never>; Returns: undefined
                            },
+"confirm_booking":
+{ Args: { "p_booking": string,"p_method": string }; Returns: undefined
+                           },
 "content_flag_hits":
 { Args: { "p_text": string }; Returns: (string)[]
                            },
 "content_norm":
 { Args: { "p_strict"?: boolean,"p_text": string }; Returns: string
+                           },
+"court_availability":
+{ Args: { "p_court": string,"p_day": string }; Returns: {
+              "price_vnd": number,"slot_end": string,"slot_start": string,"state": string,"unit_id": string,"unit_name": string
+            }[]
                            },
 "create_club":
 { Args: { "p_description": string,"p_district_code": string,"p_join_policy"?: string,"p_name": string,"p_province_code": string }; Returns: string
@@ -1313,6 +1463,8 @@ isOneToOne: true
 "find_duplicate_courts":
 { Args: { "except_id"?: string,"p_lat": number,"p_lng": number,"p_name": string }; Returns: {
               "address": string,
+"booking_enabled": boolean,
+"cancel_cutoff_hours": number,
 "court_count": number,
 "created_at": string,
 "created_by": string | null,
@@ -1324,6 +1476,7 @@ isOneToOne: true
 "location": unknown,
 "name": string,
 "opening_hours": NonNullable<Json>,
+"owner_id": string | null,
 "phone": string | null,
 "photos": (string)[],
 "price_max_vnd": number | null,
@@ -1331,6 +1484,7 @@ isOneToOne: true
 "province_code": string,
 "rating_avg": number | null,
 "rating_count": number,
+"slot_minutes": number,
 "status": string,
 "updated_at": string,
 "zalo": string | null
@@ -1408,11 +1562,25 @@ isOneToOne: true
               "bracket_type": string,"court_id": string,"court_name": string,"district_code": string,"ends_on": string,"entry_count": number,"format": string,"id": string,"level_max": number,"level_min": number,"max_entries": number,"my_entry_status": string,"name": string,"organiser_id": string,"organiser_name": string,"province_code": string,"starts_on": string,"status": string
             }[]
                            },
+"local_isodow":
+{ Args: { "p_ts": string }; Returns: number
+                           },
+"local_minutes":
+{ Args: { "p_ts": string }; Returns: number
+                           },
 "mark_conversation_read":
 { Args: { "p_conversation": string }; Returns: number
                            },
+"mark_transferred":
+{ Args: { "p_booking": string }; Returns: undefined
+                           },
 "moderate":
 { Args: { "p_action": string,"p_note"?: string,"p_report_id"?: string,"p_target_id"?: string,"p_target_type"?: string,"p_target_user_id"?: string }; Returns: string
+                           },
+"my_bookings":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "cancel_cutoff_hours": number,"cancel_reason": string,"court_id": string,"court_name": string,"ends_at": string,"hold_expires_at": string,"id": string,"payment_method": string,"payment_status": string,"price_vnd": number,"starts_at": string,"status": string,"unit_name": string
+            }[]
                            },
 "my_province":
 { Args: Record<PropertyKey, never>; Returns: string
@@ -1422,6 +1590,41 @@ isOneToOne: true
                            },
 "open_tournament_registration":
 { Args: { "p_tournament": string }; Returns: undefined
+                           },
+"opening_window":
+{ Args: { "p_court": string,"p_ts": string }; Returns: unknown
+                           },
+"owner_block_slot":
+{ Args: { "p_end": string,"p_note"?: string,"p_start": string,"p_unit": string }; Returns: string
+                           },
+"owner_bookings":
+{ Args: { "p_court": string,"p_from": string,"p_to": string }; Returns: {
+              "court_unit_id": string,"display_name": string,"ends_at": string,"id": string,"note": string,"payment_method": string,"payment_status": string,"price_vnd": number,"starts_at": string,"status": string,"unit_name": string,"user_id": string
+            }[]
+                           },
+"owner_cancel_booking":
+{ Args: { "p_booking": string }; Returns: undefined
+                           },
+"owner_confirm_payment":
+{ Args: { "p_booking": string }; Returns: undefined
+                           },
+"owner_mark_booking":
+{ Args: { "p_booking": string,"p_status": string }; Returns: undefined
+                           },
+"owner_save_unit":
+{ Args: { "p_active": boolean,"p_court": string,"p_name": string,"p_unit": string }; Returns: string
+                           },
+"owner_set_payment_account":
+{ Args: { "p_account_name": string,"p_account_no": string,"p_bank_bin": string,"p_court": string }; Returns: undefined
+                           },
+"owner_set_price_rules":
+{ Args: { "p_court": string,"p_rules": Json }; Returns: undefined
+                           },
+"owner_update_venue":
+{ Args: { "p_booking_enabled": boolean,"p_court": string,"p_cutoff_hours": number,"p_opening_hours": Json,"p_slot_minutes": number }; Returns: undefined
+                           },
+"owns_court":
+{ Args: { "p_court": string }; Returns: boolean
                            },
 "player_rated_matches":
 { Args: { "p_limit"?: number,"p_user": string }; Returns: {
@@ -1463,6 +1666,9 @@ isOneToOne: true
                            },
 "register_tournament":
 { Args: { "p_partner"?: string,"p_tournament": string }; Returns: string
+                           },
+"release_expired_holds":
+{ Args: { "p_unit"?: string }; Returns: number
                            },
 "remove_club_member":
 { Args: { "p_club": string,"p_user": string }; Returns: undefined
@@ -1542,6 +1748,9 @@ isOneToOne: true
                            },
 "set_post_like":
 { Args: { "p_liked": boolean,"p_post_id": string }; Returns: number
+                           },
+"slot_price":
+{ Args: { "p_court": string,"p_start": string }; Returns: number
                            },
 "start_conversation":
 { Args: { "p_other": string }; Returns: string

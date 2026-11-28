@@ -36,15 +36,15 @@ That is 5 commands; `pnpm dev` starts everything. Web is `http://localhost:3000`
 
 Password for every account: `Password123!`. All are pre-confirmed and onboarded. Seed players `seed1@test.local` … `seed30@test.local` (odd = Hà Nội, even = TP.HCM, levels 1–7) share the password too.
 
-| Email                | Role                   | City | What to try                                                                                        |
-| -------------------- | ---------------------- | ---- | -------------------------------------------------------------------------------------------------- |
-| `player1@test.local` | user                   | HN   | The main demo user: busy feed, partners, clubs (owner of Cầu Giấy Smash), sessions, chats, invites |
-| `player2@test.local` | user                   | HCM  | English UI, members-only profile, owner of Sài Gòn Shuttle                                         |
-| `player3@test.local` | user                   | HN   | Owner of Hồ Tây Rally, hosts today's session, chats with player1 (image message)                   |
-| `player4@test.local` | user                   | HCM  | Beginner (level 2), owner of Quận 7 Feather; **blocked player5**                                   |
-| `player5@test.local` | user                   | HCM  | Level 7, owner of Thủ Đức Smashers; blocked by player4 (cannot message them)                       |
-| `admin@test.local`   | admin / moderator      | HN   | Moderation queue (5 open reports), hide/remove content, warn/ban, court editor, audit log          |
-| `owner@test.local`   | user (reserved for R3) | HN   | Court-owner account for the R3 phase; behaves as a normal player today                             |
+| Email                | Role               | City | What to try                                                                                        |
+| -------------------- | ------------------ | ---- | -------------------------------------------------------------------------------------------------- |
+| `player1@test.local` | user               | HN   | The main demo user: busy feed, partners, clubs (owner of Cầu Giấy Smash), sessions, chats, invites |
+| `player2@test.local` | user               | HCM  | English UI, members-only profile, owner of Sài Gòn Shuttle                                         |
+| `player3@test.local` | user               | HN   | Owner of Hồ Tây Rally, hosts today's session, chats with player1 (image message)                   |
+| `player4@test.local` | user               | HCM  | Beginner (level 2), owner of Quận 7 Feather; **blocked player5**                                   |
+| `player5@test.local` | user               | HCM  | Level 7, owner of Thủ Đức Smashers; blocked by player4 (cannot message them)                       |
+| `admin@test.local`   | admin / moderator  | HN   | Moderation queue (5 open reports), hide/remove content, warn/ban, court editor, audit log          |
+| `owner@test.local`   | user + court owner | HN   | Owns the 3 `Demo ·` bookable venues: `/owner` console (calendar, courts, prices, settings)         |
 
 ### What to try (R1 flows)
 
@@ -65,7 +65,14 @@ Password for every account: `Password123!`. All are pre-confirmed and onboarded.
    - `Cầu Giấy Doubles Open` (registration open, HN doubles, level 2–6; organiser `player3`): 4 approved pairs, 1 pending pair to approve/reject, and `player1` has a partner invite to accept.
    - Create your own as `player1` (web: "Create a tournament", open registration), register players from other accounts (`seed1…seed8@test.local`), approve them, "Generate bracket and start", then enter a score as one player and confirm or dispute it as the opponent. Tournament creation is on web; mobile lists, registers, shows brackets and enters/confirms scores.
 
-Seed files: `supabase/seed*.sql` (loaded in the order listed in `supabase/config.jsonc`; `seed_r1.sql` consolidates the R1 data and `seed_tournaments.sql` is last) and `scripts/seed-media.mjs` (uploads placeholder PNGs for seeded post and chat images; local stack only).
+### What to try (R3: court booking)
+
+10. **Book a court (player)** — as `player1`, open a `Demo ·` venue from **Courts** (`Demo · Sân Cầu Lông Cầu Giấy` or `Đống Đa` in HN, `Quận 1` in HCM). Pick a date, click one or more back-to-back free slots on one court (weekday 06–16h 70k/h, 16–22h 120k/h, weekend 100k/h; HCM +25%), **Giữ chỗ 10 phút**, choose **Trả tại sân** or **VietQR (mô phỏng)** and confirm. VietQR shows a QR built locally from a sample account plus **Tôi đã chuyển khoản**. Find it in **Lịch đặt sân** (`/bookings`); cancel is free until 6 h before play, after that the translated refusal appears. Tomorrow evening already has bookings (player1, player2, player3), so the grid is not empty.
+11. **Run the venue (owner)** — as `owner@test.local`, open **Quản lý sân** (`/owner`): the calendar lists bookings and maintenance blocks per day (confirm a transferred payment, cancel, mark played or no-show once the slot started, block a unit for maintenance); the other tabs edit courts, weekday/time price bands (overlaps are refused), hours, slot length, cancel cutoff and the sample bank account.
+12. **No double booking** — open the same free slot as `player1` and `player2` in two browsers: the first hold wins, the second gets "Khung giờ này vừa có người đặt". Holds expire after 10 minutes and free the slot. Concurrency is also tested against the DB: `SUPABASE_INTEGRATION=1 pnpm --filter @bsn/core test`.
+13. **Notifications** — booking confirmed / cancelled (by player or owner) / transfer reported / payment confirmed reach the inbox of the right account.
+
+Seed files: `supabase/seed*.sql` (loaded in the order listed in `supabase/config.jsonc`; `seed_r1.sql` consolidates the R1 data and `seed_tournaments.sql`, `seed_ratings.sql` and `seed_booking.sql` run last) and `scripts/seed-media.mjs` (uploads placeholder PNGs for seeded post and chat images; local stack only).
 
 ## Board brief
 

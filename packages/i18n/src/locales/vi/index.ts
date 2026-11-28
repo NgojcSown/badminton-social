@@ -1,4 +1,5 @@
 import { auth } from "./auth";
+import { booking } from "./booking";
 import { chat } from "./chat";
 import { clubs } from "./clubs";
 import { common } from "./common";
@@ -26,4 +27,5 @@ export const vi = {
   chat,
   tournaments,
   ratings,
+  booking,
 } as const;

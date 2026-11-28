@@ -25,6 +25,7 @@ export const NAMESPACES = [
   "chat",
   "tournaments",
   "ratings",
+  "booking",
 ] as const;
 export const DEFAULT_NS = "common";
 

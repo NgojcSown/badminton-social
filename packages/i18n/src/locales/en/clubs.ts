@@ -113,6 +113,13 @@ export const clubs: Widen<typeof vi> = {
     tournament_disputed: "A tournament score was disputed",
     tournament_dispute_resolved: "The organiser settled a disputed score",
     tournament_finished: "The tournament has finished, see the results",
+    booking_confirmed: "Your booking is confirmed",
+    booking_received: "New booking at your venue",
+    booking_transferred: "A player reports a transfer — please check",
+    booking_paid: "The owner confirmed your payment",
+    booking_cancelled: "You cancelled a booking",
+    booking_cancelled_by_player: "A player cancelled a booking",
+    booking_cancelled_by_owner: "The owner cancelled your booking",
     match_disputed: "Your match result was disputed",
   },
 };

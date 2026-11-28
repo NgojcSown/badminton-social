@@ -15,6 +15,12 @@ export async function AppShell({ children }: { children: ReactNode }) {
   const {
     data: { user },
   } = await supabase.auth.getUser();
+  const { count: ownedCourts } = user
+    ? await supabase
+        .from("courts")
+        .select("id", { count: "exact", head: true })
+        .eq("owner_id", user.id)
+    : { count: 0 };
   const name = (user?.user_metadata?.display_name as string | undefined) ?? user?.email ?? "";
   return (
     <div className="flex min-h-screen flex-col">
@@ -37,6 +43,8 @@ export async function AppShell({ children }: { children: ReactNode }) {
                 { href: "/tournaments", label: t("nav:tournaments") },
                 { href: "/rankings", label: t("nav:rankings") },
                 { href: "/courts", label: t("nav:courts") },
+                { href: "/bookings", label: t("nav:bookings") },
+                ...((ownedCourts ?? 0) > 0 ? [{ href: "/owner", label: t("nav:owner") }] : []),
                 { href: "/messages", label: t("nav:messages") },
                 { href: "/profile", label: t("nav:profile") },
               ]}

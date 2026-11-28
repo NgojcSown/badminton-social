@@ -8,6 +8,7 @@ import {
   type OpeningHours,
 } from "@bsn/core";
 import { EmptyState, Heading, Screen } from "@bsn/ui/web";
+import { BookingPanel } from "../../../components/booking/BookingPanel";
 import { ContactButtons } from "../../../components/courts/ContactButtons";
 import { ReviewSection } from "../../../components/courts/ReviewSection";
 import { Stars } from "../../../components/courts/StarRating";
@@ -32,9 +33,10 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
       </Screen>
     );
   }
-  const [reviews, { data: auth }] = await Promise.all([
+  const [reviews, { data: auth }, { data: bookable }] = await Promise.all([
     fetchReviews(client, court.id),
     client.auth.getUser(),
+    client.from("courts").select("booking_enabled").eq("id", court.id).maybeSingle(),
   ]);
   const hours = court.opening_hours as OpeningHours;
   const rating = ratingLabel(court);
@@ -70,6 +72,10 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         zaloLabel={t("courts:zalo")}
         noneLabel={t("courts:contactNone")}
       />
+
+      {bookable?.booking_enabled ? (
+        <BookingPanel courtId={court.id} signedIn={auth.user !== null} />
+      ) : null}
 
       <section aria-labelledby="hours-heading" className="flex flex-col gap-1">
         <h2 id="hours-heading" className="text-heading font-semibold">

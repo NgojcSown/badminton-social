@@ -12,6 +12,7 @@ export const safety: Widen<typeof vi> = {
     comment: "New comment",
     like: "New like",
     message: "New message",
+    booking: "Court booking",
     warning: "Warning from a moderator",
   },
   adminReports: "Reports",

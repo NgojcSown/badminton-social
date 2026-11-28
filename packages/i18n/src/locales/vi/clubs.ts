@@ -110,6 +110,13 @@ export const clubs = {
     tournament_disputed: "Tỷ số trận giải bị phản đối",
     tournament_dispute_resolved: "Ban tổ chức đã chốt tỷ số tranh chấp",
     tournament_finished: "Giải đấu đã kết thúc, xem kết quả",
+    booking_confirmed: "Đặt sân đã được xác nhận",
+    booking_received: "Có đặt sân mới tại cơ sở của bạn",
+    booking_transferred: "Người chơi báo đã chuyển khoản, hãy kiểm tra",
+    booking_paid: "Chủ sân đã xác nhận thanh toán",
+    booking_cancelled: "Bạn đã hủy đặt sân",
+    booking_cancelled_by_player: "Người chơi đã hủy đặt sân",
+    booking_cancelled_by_owner: "Chủ sân đã hủy đặt sân của bạn",
     match_disputed: "Kết quả trận bị phản đối",
   },
 } as const;
