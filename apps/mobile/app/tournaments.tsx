@@ -11,8 +11,8 @@ import {
 } from "@bsn/core";
 import { EmptyState } from "@bsn/ui/native";
 import { useTranslation } from "@bsn/i18n";
-import { useSession } from "../../lib/auth";
-import { supabase } from "../../lib/supabase";
+import { useSession } from "../lib/auth";
+import { supabase } from "../lib/supabase";
 
 type Tab = "all" | "mine" | "matches";
 type T = (key: string, opts?: Record<string, unknown>) => string;

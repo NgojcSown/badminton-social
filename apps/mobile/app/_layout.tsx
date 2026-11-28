@@ -4,6 +4,7 @@ import { useTranslation } from "@bsn/i18n";
 import { AuthLocaleSync, AuthProvider, useSession } from "../lib/auth";
 import { AppI18nProvider } from "../lib/i18n";
 import { OnboardingProvider, useOnboarding } from "../lib/onboarding";
+import { useThemeColors } from "../lib/theme";
 
 function RootStack() {
   const { t } = useTranslation("nav");
@@ -15,21 +16,30 @@ function RootStack() {
   const { t: tChat } = useTranslation("chat");
   const { t: tTour } = useTranslation("tournaments");
   const { t: tBooking } = useTranslation("booking");
+  const theme = useThemeColors();
   const { onboarded } = useOnboarding();
   // Restoring the stored session: render nothing instead of flashing the sign-in screen.
   if (session === undefined || (session !== null && onboarded === undefined)) return null;
   const signedIn = session !== null;
   return (
     <Stack
-      screenOptions={{ headerTransparent: false, headerStyle: { backgroundColor: "#ffffff" } }}
+      screenOptions={{
+        // Opaque header from the design tokens and an arrow-only back button (no route names).
+        headerTransparent: false,
+        headerStyle: { backgroundColor: theme.background },
+        headerTintColor: theme.foreground,
+        headerBackButtonDisplayMode: "minimal",
+      }}
     >
       <Stack.Screen name="index" options={{ headerShown: false }} />
       <Stack.Protected guard={signedIn && onboarded === false}>
         <Stack.Screen name="onboarding" options={{ title: tPlayer("onboardingTitle") }} />
       </Stack.Protected>
       <Stack.Protected guard={signedIn && onboarded === true}>
-        {/* Its title is the back label of every stack screen opened from a tab. */}
         <Stack.Screen name="(tabs)" options={{ headerShown: false, title: t("home") }} />
+        <Stack.Screen name="more" options={{ title: t("more") }} />
+        <Stack.Screen name="rankings" options={{ title: t("rankings") }} />
+        <Stack.Screen name="tournaments" options={{ title: t("tournaments") }} />
         <Stack.Screen name="profile" options={{ title: t("profile") }} />
         <Stack.Screen name="player/[id]" options={{ title: tPlayer("title") }} />
         <Stack.Screen name="court/[id]" options={{ title: tCourts("title") }} />

@@ -98,9 +98,6 @@ export default function ClubsScreen() {
   return (
     <View className="flex-1 bg-background">
       <View className="gap-3 p-4">
-        <Text className="text-heading font-bold text-foreground" accessibilityRole="header">
-          {t("title")}
-        </Text>
         <View className="flex-row flex-wrap gap-2" accessibilityRole="tablist">
           {tabs.map(([k, label]) => (
             <Chip

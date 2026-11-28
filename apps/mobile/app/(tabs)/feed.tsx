@@ -64,9 +64,6 @@ export default function FeedScreen() {
       onEndReachedThreshold={0.5}
       ListHeaderComponent={
         <View className="gap-3">
-          <Text className="text-heading font-bold text-foreground" accessibilityRole="header">
-            {t("title")}
-          </Text>
           <Composer userId={userId} onPosted={() => void load(tab, null)} />
           <View className="flex-row gap-2" accessibilityRole="tablist">
             {FEED_TABS.map((k) => (

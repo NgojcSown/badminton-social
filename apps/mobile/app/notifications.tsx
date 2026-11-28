@@ -10,6 +10,7 @@ import {
 import { useTranslation } from "@bsn/i18n";
 import { useSession } from "../lib/auth";
 import { applyMarkAllRead } from "../lib/mark-all-read";
+import { emitUnreadChanged } from "../lib/nav-badge";
 import { supabase } from "../lib/supabase";
 
 export default function NotificationsScreen() {
@@ -28,7 +29,10 @@ export default function NotificationsScreen() {
 
   async function markAll() {
     const next = await applyMarkAllRead(items, () => markNotificationsRead(supabase));
-    if (next) setItems(next);
+    if (next) {
+      setItems(next);
+      emitUnreadChanged();
+    }
   }
 
   return (

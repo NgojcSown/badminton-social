@@ -15,7 +15,7 @@ import {
 } from "@bsn/core";
 import { Avatar, Button, EmptyState } from "@bsn/ui/native";
 import { useTranslation } from "@bsn/i18n";
-import { supabase } from "../../lib/supabase";
+import { supabase } from "../lib/supabase";
 
 type T = (key: string, opts?: Record<string, unknown>) => string;
 
