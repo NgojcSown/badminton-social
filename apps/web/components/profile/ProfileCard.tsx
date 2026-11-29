@@ -31,7 +31,10 @@ export function ProfileCard({
     profile.handedness ? tt(`handednesses.${profile.handedness}`) : null,
   ].filter(Boolean);
   return (
-    <section className="flex flex-col gap-3" data-testid="profile-card">
+    <section
+      className="flex flex-col gap-3 rounded-card border border-border bg-card p-4 shadow-e1"
+      data-testid="profile-card"
+    >
       <div className="flex items-center gap-4">
         {avatarSrc ? (
           <img

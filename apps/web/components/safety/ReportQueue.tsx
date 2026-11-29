@@ -61,7 +61,7 @@ export function ReportQueue({ initial, tab }: { initial: ReportCard[]; tab: "ope
           return (
             <li
               key={r.id}
-              className="flex flex-col gap-2 rounded-md border border-border p-3"
+              className="flex flex-col gap-2 rounded-card border border-border bg-card p-3 shadow-e1"
               data-testid="report-item"
             >
               <p className="text-body font-semibold">

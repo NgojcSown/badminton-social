@@ -38,7 +38,7 @@ import { Button, EmptyState, Heading, Screen, Text } from "@bsn/ui/web";
 import { useTranslation } from "@bsn/i18n";
 import { getBrowserClient } from "../../lib/supabase/browser";
 
-const selectClass = "min-h-touch rounded-md border border-control bg-background px-3 text-body";
+const selectClass = "min-h-touch rounded-input border border-control bg-background px-3 text-body";
 type Tab = "search" | "availability" | "invites";
 type T = (key: string, opts?: Record<string, unknown>) => string;
 
@@ -53,7 +53,11 @@ export function PartnersView({ userId }: { userId: string }) {
   return (
     <Screen>
       <Heading level={1}>{t("title")}</Heading>
-      <div role="tablist" aria-label={t("title")} className="flex flex-wrap gap-2">
+      <div
+        role="tablist"
+        aria-label={t("title")}
+        className="inline-flex flex-wrap gap-1 rounded-full border border-border bg-card p-1"
+      >
         {tabs.map(([k, label]) => (
           <button
             key={k}
@@ -62,10 +66,8 @@ export function PartnersView({ userId }: { userId: string }) {
             aria-selected={tab === k}
             data-testid={`partners-tab-${k}`}
             onClick={() => setTab(k)}
-            className={`min-h-touch rounded-md px-4 text-body font-semibold ${
-              tab === k
-                ? "bg-primary text-primary-foreground"
-                : "bg-secondary text-secondary-foreground"
+            className={`min-h-touch rounded-full px-4 text-label font-semibold ${
+              tab === k ? "bg-primary text-primary-foreground" : "text-foreground"
             }`}
           >
             {t(label as "title")}
@@ -334,7 +336,7 @@ function SearchTab({ userId }: { userId: string }) {
 
       <ul className="flex flex-col gap-3" data-testid="partners-list">
         {results.map((p) => (
-          <li key={p.id} className="rounded-lg border border-border bg-surface p-4">
+          <li key={p.id} className="rounded-card border border-border bg-card shadow-e1 p-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-col gap-1">
                 <Link
@@ -659,7 +661,7 @@ function InvitesTab({ userId }: { userId: string }) {
           return (
             <li
               key={i.id}
-              className="flex flex-col gap-2 rounded-lg border border-border bg-surface p-4"
+              className="flex flex-col gap-2 rounded-card border border-border bg-card shadow-e1 p-4"
             >
               <span className="text-body font-semibold">
                 {mine

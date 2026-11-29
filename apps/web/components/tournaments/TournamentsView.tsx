@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { StatusChip, type StatusTone } from "../ui/Chip";
 import { useCallback, useEffect, useState } from "react";
 import {
   MAX_ENTRIES_LIMIT,
@@ -45,7 +46,11 @@ export function TournamentsView({ userId }: { userId: string }) {
     <Screen>
       <Heading level={1}>{t("title")}</Heading>
       <div className="flex flex-wrap items-center gap-2">
-        <div role="tablist" aria-label={t("title")} className="flex flex-wrap gap-2">
+        <div
+          role="tablist"
+          aria-label={t("title")}
+          className="inline-flex flex-wrap gap-1 rounded-full border border-border bg-card p-1"
+        >
           {tabs.map(([k, label]) => (
             <button
               key={k}
@@ -54,10 +59,8 @@ export function TournamentsView({ userId }: { userId: string }) {
               aria-selected={tab === k}
               data-testid={`tournaments-tab-${k}`}
               onClick={() => setTab(k)}
-              className={`min-h-touch rounded-md px-4 text-body font-semibold ${
-                tab === k
-                  ? "bg-primary text-primary-foreground"
-                  : "bg-secondary text-secondary-foreground"
+              className={`min-h-touch rounded-full px-4 text-label font-semibold ${
+                tab === k ? "bg-primary text-primary-foreground" : "text-foreground"
               }`}
             >
               {t(label as "title")}
@@ -104,14 +107,23 @@ export function TournamentCard({ item, t }: { item: TournamentListItem; t: T }) 
         {t(`formats.${item.format}`)} · {t(`brackets.${item.bracket_type}`)} ·{" "}
         {t("levelRange", { min: item.level_min, max: item.level_max })}
       </Text>
-      <Text variant="caption">
-        {t(`statuses.${item.status}`)} ·{" "}
-        {t("entries", { count: item.entry_count, max: item.max_entries })}
-        {item.my_entry_status ? ` · ${t(`entryStatuses.${item.my_entry_status}`)}` : ""}
-      </Text>
+      <div className="flex flex-wrap items-center gap-2">
+        <StatusChip tone={STATUS_TONE[item.status]}>{t(`statuses.${item.status}`)}</StatusChip>
+        <Text variant="caption">
+          {t("entries", { count: item.entry_count, max: item.max_entries })}
+          {item.my_entry_status ? ` · ${t(`entryStatuses.${item.my_entry_status}`)}` : ""}
+        </Text>
+      </div>
     </li>
   );
 }
+
+const STATUS_TONE: Record<TournamentStatus, StatusTone> = {
+  draft: "info",
+  registration_open: "success",
+  in_progress: "warning",
+  finished: "info",
+};
 
 function TournamentList({ mine }: { mine: boolean }) {
   const { t, i18n } = useTranslation("tournaments");

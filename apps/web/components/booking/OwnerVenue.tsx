@@ -94,7 +94,11 @@ export function OwnerVenue({ courtId }: { courtId: string }) {
         {t("owner.back")}
       </Link>
       <Heading level={1}>{data.venue.name}</Heading>
-      <div role="tablist" aria-label={t("owner.title")} className="flex flex-wrap gap-1">
+      <div
+        role="tablist"
+        aria-label={t("owner.title")}
+        className="inline-flex flex-wrap gap-1 rounded-full border border-border bg-card p-1"
+      >
         {TABS.map((k) => (
           <button
             key={k}
@@ -103,7 +107,7 @@ export function OwnerVenue({ courtId }: { courtId: string }) {
             aria-selected={tab === k}
             data-testid={`tab-${k}`}
             onClick={() => setTab(k)}
-            className={`min-h-touch rounded-md px-3 text-body ${tab === k ? "bg-primary font-bold text-primary-foreground" : "border border-border"}`}
+            className={`min-h-touch rounded-full px-3 text-label ${tab === k ? "bg-primary font-bold text-primary-foreground" : "text-foreground"}`}
           >
             {tt(`owner.tabs.${k}`)}
           </button>

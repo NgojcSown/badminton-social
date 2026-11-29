@@ -19,7 +19,7 @@ import { useFocusFirstInvalid } from "../../lib/focus-invalid";
 import { AvatarUploader } from "./AvatarUploader";
 
 const selectClass =
-  "min-h-touch w-full min-w-0 max-w-full rounded-md border border-control bg-background px-3 text-body";
+  "min-h-touch w-full min-w-0 max-w-full rounded-input border border-control bg-background px-3 text-body";
 
 /** Onboarding (level + district required) and edit share this form. */
 export function ProfileForm({

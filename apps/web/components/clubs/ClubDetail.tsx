@@ -155,7 +155,7 @@ export function ClubDetail({ clubId, userId }: { clubId: string; userId: string 
           .map((m) => (
             <li
               key={m.user_id}
-              className="flex flex-wrap items-center gap-2 rounded-md border border-border p-3"
+              className="flex flex-wrap items-center gap-2 rounded-md border border-border bg-card p-3"
             >
               <span className="text-body font-semibold">
                 {m.display_name ?? m.user_id.slice(0, 8)}

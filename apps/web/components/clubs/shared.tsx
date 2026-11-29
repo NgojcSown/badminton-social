@@ -3,10 +3,12 @@
 import Link from "next/link";
 import { sessionAction, type SessionListItem } from "@bsn/core";
 import { Text } from "@bsn/ui/web";
+import { StatusChip, type StatusTone } from "../ui/Chip";
 
 export const selectClass =
-  "min-h-touch rounded-md border border-control bg-background px-3 text-body";
-export const cardClass = "flex flex-col gap-2 rounded-lg border border-border bg-background p-4";
+  "min-h-touch rounded-input border border-control bg-background px-3 text-body";
+export const cardClass =
+  "flex flex-col gap-2 rounded-card border border-border bg-card shadow-e1 p-4";
 export type T = (key: string, opts?: Record<string, unknown>) => string;
 
 const VN_OFFSET = "+07:00";
@@ -33,6 +35,16 @@ export function formatVnd(amount: number): string {
 
 export function SessionCard({ s, locale, t }: { s: SessionListItem; locale: string; t: T }) {
   const action = sessionAction(s);
+  const badge: { tone: StatusTone; label: string } | null =
+    s.status === "cancelled"
+      ? { tone: "danger", label: t("cancelled") }
+      : s.my_status === "joined"
+        ? { tone: "success", label: t("statusJoined") }
+        : s.my_status === "waitlist"
+          ? { tone: "warning", label: t("statusWaitlist") }
+          : action === "closed"
+            ? { tone: "info", label: t("closed") }
+            : null;
   return (
     <li className={cardClass} data-testid="session-card">
       <Link href={`/sessions/${s.id}`} className="text-h3 font-bold text-primary">
@@ -56,17 +68,7 @@ export function SessionCard({ s, locale, t }: { s: SessionListItem; locale: stri
             ? t("perPerson", { amount: formatVnd(s.cost_per_person_vnd) })
             : t("perPersonFull", { amount: formatVnd(s.cost_if_full_vnd), max: s.max_slots })}
       </Text>
-      <Text variant="caption">
-        {s.status === "cancelled"
-          ? t("cancelled")
-          : s.my_status === "joined"
-            ? t("statusJoined")
-            : s.my_status === "waitlist"
-              ? t("statusWaitlist")
-              : action === "closed"
-                ? t("closed")
-                : ""}
-      </Text>
+      {badge ? <StatusChip tone={badge.tone}>{badge.label}</StatusChip> : null}
     </li>
   );
 }

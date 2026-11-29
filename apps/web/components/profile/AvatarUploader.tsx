@@ -69,7 +69,7 @@ export function AvatarUploader({
           />
           <label
             htmlFor="avatar-file"
-            className="inline-flex min-h-touch cursor-pointer items-center rounded-md border border-control bg-background px-4 text-body font-medium peer-focus-visible:ring-2 peer-focus-visible:ring-primary peer-disabled:opacity-50"
+            className="inline-flex min-h-touch cursor-pointer items-center rounded-input border border-control bg-background px-4 text-body font-medium peer-focus-visible:ring-2 peer-focus-visible:ring-primary peer-disabled:opacity-50"
           >
             {t("avatarChange")}
           </label>
