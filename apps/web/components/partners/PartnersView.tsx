@@ -14,6 +14,7 @@ import {
   fetchMySlots,
   fetchRegions,
   formatTime,
+  getDiscoverable,
   hasHomeLocation,
   inviteActions,
   removeSlot,
@@ -392,12 +393,7 @@ function DiscoverableToggle({ userId, t }: { userId: string; t: T }) {
   const client = getBrowserClient();
   const [on, setOn] = useState(true);
   useEffect(() => {
-    void client
-      .from("profiles")
-      .select("discoverable")
-      .eq("id", userId)
-      .maybeSingle()
-      .then(({ data }) => data && setOn(data.discoverable));
+    void getDiscoverable(client).then((stored) => stored !== null && setOn(stored));
   }, [client, userId]);
   return (
     <label className="flex min-h-touch items-center gap-2 text-body">

@@ -108,6 +108,12 @@ export async function setHomeFromDistrict(client: Client): Promise<boolean> {
   return !error && data === true;
 }
 
+/** The caller's own opt-out flag; null when it cannot be read. profiles.discoverable has no SELECT grant. */
+export async function getDiscoverable(client: Client): Promise<boolean | null> {
+  const { data, error } = await client.rpc("get_my_discoverable");
+  return error || typeof data !== "boolean" ? null : data;
+}
+
 export async function setDiscoverable(
   client: Client,
   userId: string,

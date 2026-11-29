@@ -1,5 +1,11 @@
-import { describe, expect, it } from "vitest";
-import { inviteActions, inviteErrorFrom, validateFilters, validateSlot } from "./partners";
+import { describe, expect, it, vi } from "vitest";
+import {
+  getDiscoverable,
+  inviteActions,
+  inviteErrorFrom,
+  validateFilters,
+  validateSlot,
+} from "./partners";
 
 describe("partner filters", () => {
   it("accepts sane filters", () => {
@@ -36,5 +42,23 @@ describe("invites", () => {
     expect(inviteErrorFrom("23505")).toBe("duplicate");
     expect(inviteErrorFrom("42501")).toBe("not_allowed");
     expect(inviteErrorFrom(undefined)).toBe("unknown");
+  });
+});
+
+describe("discoverable switch", () => {
+  const client = (result: { data: unknown; error: unknown }) =>
+    ({ rpc: vi.fn().mockResolvedValue(result) }) as unknown as Parameters<
+      typeof getDiscoverable
+    >[0] & {
+      rpc: ReturnType<typeof vi.fn>;
+    };
+  it("reads the caller's own flag through the rpc, not the profiles table", async () => {
+    const c = client({ data: false, error: null });
+    expect(await getDiscoverable(c)).toBe(false);
+    expect(c.rpc).toHaveBeenCalledWith("get_my_discoverable");
+  });
+  it("returns null when the flag cannot be read", async () => {
+    expect(await getDiscoverable(client({ data: null, error: { code: "42501" } }))).toBeNull();
+    expect(await getDiscoverable(client({ data: null, error: null }))).toBeNull();
   });
 });

@@ -1,5 +1,5 @@
 begin;
-select plan(28);
+select plan(31);
 
 -- player1 = 1111... (Hà Nội), player2 = 2222... (TP.HCM), seed players 5eed...01-30 (odd = Hà Nội).
 create temp table _ids (k text primary key, v uuid);
@@ -55,6 +55,14 @@ select set_config('request.jwt.claims', '{"sub":"11111111-1111-4111-8111-1111111
 select is((select count(*)::int from public.search_partners(30, null, null, null, null, null, null, false, 50) where id = (select v from _ids where k = 'b')), 0, 'someone who blocked me is excluded');
 select is((select count(*)::int from public.search_partners(30, null, null, null, null, null, null, false, 50) where id = (select v from _ids where k = 'c')), 0, 'banned users are excluded');
 select is((select count(*)::int from public.search_partners(30, null, null, null, null, null, null, false, 50) where id = (select v from _ids where k = 'd')), 0, 'non-discoverable users are excluded');
+
+-- ===== own opt-out switch is readable (ITA-150) =====
+select is(public.get_my_discoverable(), true, 'get_my_discoverable returns the stored default');
+update public.profiles set discoverable = false where id = '11111111-1111-4111-8111-111111111111';
+select is(public.get_my_discoverable(), false, 'get_my_discoverable reflects an opt-out saved by the client');
+update public.profiles set discoverable = true where id = '11111111-1111-4111-8111-111111111111';
+select throws_ok($$select discoverable from public.profiles where id <> '11111111-1111-4111-8111-111111111111'$$,
+  '42501', null, 'other users'' discoverable flag stays unreadable');
 
 -- ===== invites: state machine =====
 insert into _ids select 'target', id from public.search_partners(30, null, null, null, null, null, null, false, 50) where id not in (select v from _ids) limit 1;

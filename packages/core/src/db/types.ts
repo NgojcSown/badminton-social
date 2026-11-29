@@ -1564,6 +1564,9 @@ isOneToOne: true
               "amount_vnd": number,"booking_id": string,"booking_status": string,"booking_total_vnd": number,"court_name": string,"ends_at": string,"payment_id": string,"provider_ref": string,"refund_amount_vnd": number,"starts_at": string,"status": string,"type": string,"unit_name": string
             }[]
                            },
+"get_my_discoverable":
+{ Args: Record<PropertyKey, never>; Returns: boolean
+                           },
 "glicko2_update":
 { Args: { "p_opp_rating": (number)[],"p_opp_rd": (number)[],"p_rating": number,"p_rd": number,"p_score": (number)[],"p_tau"?: number,"p_vol": number }; Returns: {
               "new_rating": number,"new_rd": number,"new_vol": number
