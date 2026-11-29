@@ -15,7 +15,9 @@ Naming: `<screen>-<locale>-<light|dark>[-rt][-DTmax].png`. `rt` = reduced transp
 
 Known deviation: on a simulator without the native glass view in Expo Go, chrome renders as BlurView + strong tint (iOS) or the solid card-rt fallback, so it is less refractive than the mockups.
 
-## Coverage (captured) and gaps (NOT captured)
+## Coverage (captured) and gaps — pending board check at final verification
+
+Per the board decision on ITA-132, the typed/tapped simulator flows and the Android emulator check do not block this task; the board runs them once at final verification.
 
 Complete for light, dark, rt, DTmax where listed in the folder: courts, feed, find, messages (see exceptions).
 Missing, not yet captured:
@@ -39,3 +41,11 @@ Metro `expo start --port 8082` on iPhone 17: bundle succeeded (2130 modules), th
 3. Appearance: `xcrun simctl ui booted appearance dark|light`. Text size: `xcrun simctl ui booted content_size accessibility-extra-extra-extra-large`. Reduced transparency: Profile > Display > "Reduce transparency" toggle (or Settings > Accessibility > Display & Text Size). Language: language switcher on Profile.
 4. Capture with `xcrun simctl io booted screenshot <name>.png` into this folder for the missing cases above; also the report alert (Feed > Report) and a "⋯" alert (chat or player).
 5. Android: `pnpm --filter mobile android` on an emulator (no Android SDK exists in the agent environment); capture the tab bar and a header to confirm the solid fallback.
+
+## Android solid fallback
+
+No emulator is installed and none will be in this phase. Covered by the unit test `is solid on Android and when transparency is reduced, even if opaque is asked` in `packages/ui/test/native-glass.test.ts` (`pickGlassMode`: Android → solid). On-device check: pending board check at final verification.
+
+## Checked in this phase
+
+`pnpm verify` green, Metro bundles with no ERROR, sign-in screen renders, tokens only in `GlassView` and the shell components.
