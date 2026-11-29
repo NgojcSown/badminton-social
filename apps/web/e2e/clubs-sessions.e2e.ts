@@ -96,6 +96,8 @@ test("host cancels a session only after confirming; Cancel keeps it open", async
   await host.getByTestId("session-submit").click({ force: true });
   await host.getByTestId("clubs-tab-mine").click();
   await host.getByText(title).click();
+  // The host is auto-joined, so they see the leave button until the session is cancelled.
+  await expect(host.getByTestId("leave-session")).toBeVisible();
 
   await host.getByTestId("cancel-session").click();
   await expect(host.getByRole("alertdialog")).toContainText(title);
@@ -105,7 +107,9 @@ test("host cancels a session only after confirming; Cancel keeps it open", async
 
   await host.getByTestId("cancel-session").click();
   await host.getByTestId("confirm-action").click();
-  await expect(host.getByText("This session was cancelled")).toBeVisible();
+  // PLAYER1's seeded profile locale is vi, which overrides the en-US browser context.
+  await expect(host.getByText(/This session was cancelled|Buổi chơi đã bị hủy/)).toBeVisible();
   await expect(host.getByTestId("cancel-session")).toHaveCount(0);
+  await expect(host.getByTestId("leave-session")).toHaveCount(0);
   await host.context().close();
 });

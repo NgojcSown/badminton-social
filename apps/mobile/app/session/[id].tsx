@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react";
-import { ScrollView, Text, View } from "react-native";
+import { Alert, ScrollView, Text, View } from "react-native";
 import { useFocusEffect, useLocalSearchParams } from "expo-router";
 import {
   canCancelNow,
@@ -20,6 +20,7 @@ import {
 import { Button, EmptyState } from "@bsn/ui/native";
 import { useTranslation } from "@bsn/i18n";
 import { useSession } from "../../lib/auth";
+import { cancelSessionConfirm } from "../../lib/cancel-session-confirm";
 import { supabase } from "../../lib/supabase";
 
 type T = (key: string, opts?: Record<string, unknown>) => string;
@@ -28,6 +29,7 @@ const vnd = (n: number) => `${new Intl.NumberFormat("vi-VN").format(n)} ₫`;
 export default function SessionScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { t, i18n } = useTranslation("clubs");
+  const { t: tm } = useTranslation("manage");
   const tt = t as unknown as T;
   const userId = useSession()?.user.id ?? null;
   const [s, setS] = useState<SessionListItem | null | undefined>(undefined);
@@ -58,6 +60,12 @@ export default function SessionScreen() {
     const r = await p;
     setError(r.ok ? null : (r.error ?? "unknown"));
     if (r.ok) void load();
+  }
+  function confirmCancel(name: string) {
+    const c = cancelSessionConfirm(tm as unknown as T, name, () => {
+      void run(cancelSession(supabase, id));
+    });
+    Alert.alert(c.title, c.message, c.buttons);
   }
   const when = new Intl.DateTimeFormat(i18n.language === "vi" ? "vi-VN" : "en-GB", {
     timeZone: "Asia/Ho_Chi_Minh",
@@ -117,7 +125,11 @@ export default function SessionScreen() {
           </Button>
         ) : null}
         {s.can_manage && s.status === "open" ? (
-          <Button variant="secondary" onPress={() => void run(cancelSession(supabase, id))}>
+          <Button
+            variant="secondary"
+            onPress={() => confirmCancel(s.title || s.court_name)}
+            testID="cancel-session"
+          >
             {t("cancelSession")}
           </Button>
         ) : null}

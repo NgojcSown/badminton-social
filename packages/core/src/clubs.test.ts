@@ -96,6 +96,16 @@ describe("session helpers", () => {
     expect(sessionAction({ ...s, my_status: "joined" }, now)).toBe("leave");
     expect(sessionAction({ ...s, status: "cancelled" }, now)).toBe("closed");
   });
+  it("offers no leave button once the host cancelled the session", () => {
+    const s = {
+      status: "cancelled" as const,
+      starts_at: "2026-12-02T00:00:00Z",
+      joined_count: 4,
+      max_slots: 4,
+    };
+    expect(sessionAction({ ...s, my_status: "joined" }, now)).toBe("closed");
+    expect(sessionAction({ ...s, my_status: "waitlist" }, now)).toBe("closed");
+  });
   it("honours the cancel cutoff", () => {
     const s = {
       starts_at: "2026-12-01T01:00:00Z",

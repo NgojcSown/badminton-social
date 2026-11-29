@@ -344,6 +344,8 @@ export function sessionAction(
   s: Pick<SessionListItem, "status" | "starts_at" | "my_status" | "joined_count" | "max_slots">,
   now = Date.now(),
 ): "join" | "join_waitlist" | "leave" | "closed" {
+  // A cancelled session keeps its participant rows, but there is no spot left to give up.
+  if (s.status === "cancelled") return "closed";
   if (s.my_status === "joined" || s.my_status === "waitlist") return "leave";
   if (s.status !== "open" || Date.parse(s.starts_at) <= now) return "closed";
   return s.joined_count >= s.max_slots ? "join_waitlist" : "join";
