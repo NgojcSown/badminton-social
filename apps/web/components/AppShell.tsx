@@ -3,6 +3,7 @@ import { countOpenReports, fetchIsModerator } from "@bsn/core";
 import type { ReactNode } from "react";
 import { getServerI18n } from "../lib/i18n-server";
 import { getServerClient } from "../lib/supabase/server";
+import { LogoIcon } from "./icons";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { MessageBadge } from "./chat/MessageBadge";
 import { NotificationBadge } from "./safety/NotificationBadge";
@@ -52,11 +53,26 @@ export async function AppShell({ children }: { children: ReactNode }) {
         <div className="pointer-events-auto relative mx-auto flex h-full max-w-5xl items-center gap-2 px-4 lg:gap-4">
           {/* Glass is a sibling layer, not an ancestor, so menus inside the bar get their own backdrop. */}
           <div aria-hidden="true" className="glass-regular absolute inset-0 -z-10 rounded-full" />
+          {/*
+           * Never truncate the brand (design direction §10): below lg the logo mark + short name,
+           * under 360 px the mark alone so the 44 px targets still fit. The link keeps the full name.
+           */}
           <Link
             href="/feed"
-            className="inline-flex min-h-touch min-w-0 items-center truncate text-lead font-bold text-foreground"
+            aria-label={t("common:appName")}
+            className="inline-flex min-h-touch shrink-0 items-center gap-2 whitespace-nowrap rounded-full text-lead font-bold text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
-            <span className="truncate">{t("common:appName")}</span>
+            <span
+              aria-hidden="true"
+              data-testid="brand-logo"
+              className="grid size-8 shrink-0 place-items-center rounded-[10px] bg-primary text-primary-foreground"
+            >
+              <LogoIcon />
+            </span>
+            <span data-testid="brand-name" className="hidden min-[360px]:inline lg:hidden">
+              {t("common:appShortName")}
+            </span>
+            <span className="hidden lg:inline">{t("common:appName")}</span>
           </Link>
           {user ? (
             <MainNav

@@ -1,5 +1,6 @@
 export const common = {
   appName: "Badminton Social Network",
+  appShortName: "Badminton",
   tagline: "Mạng xã hội dành riêng cho người chơi cầu lông",
   welcome: "Chào mừng đến với cộng đồng cầu lông",
   sharedFlag: "Cờ tính năng dùng chung: {{value}}",

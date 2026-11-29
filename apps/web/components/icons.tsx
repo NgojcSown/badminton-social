@@ -28,6 +28,15 @@ export function BellIcon() {
   );
 }
 
+/** The brand mark (trophy), drawn in the mockups' logo tile. */
+export function LogoIcon() {
+  return (
+    <svg {...base} width={18} height={18}>
+      <path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 20h8" />
+    </svg>
+  );
+}
+
 export function MenuIcon({ open }: { open: boolean }) {
   return (
     <svg {...base}>

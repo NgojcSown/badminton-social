@@ -70,3 +70,23 @@ test("avatar menu works from the keyboard and contains Sign out", async ({ page 
   await page.keyboard.press("End");
   await expect(page.getByTestId("sign-out")).toBeFocused();
 });
+
+// Design direction §10: never truncate the brand to fit the pill. Below lg: logo mark + "Badminton"
+// (the mark alone under 360 px); the link's accessible name stays the full name.
+for (const width of [375, 320]) {
+  test(`brand shows the logo and a short name, never truncated (${width} px)`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await signInAndWait(page, "player1@test.local", SEED_PASSWORD);
+    await open(page, "/feed");
+    const brand = page.getByRole("banner").getByRole("link", { name: "Badminton Social Network" });
+    await expect(brand).toHaveText(width >= 360 ? "Badminton" : "", { useInnerText: true });
+    await expect(brand.getByTestId("brand-logo")).toBeVisible();
+    if (width >= 360) {
+      const name = brand.getByTestId("brand-name");
+      expect(await name.evaluate((e) => e.scrollWidth <= e.clientWidth)).toBe(true);
+    }
+    expect((await brand.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    const menu = (await page.getByTestId("menu-button").boundingBox())!;
+    expect(menu.x + menu.width).toBeLessThanOrEqual(width);
+  });
+}
