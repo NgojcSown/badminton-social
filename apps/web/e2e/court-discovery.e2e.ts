@@ -13,11 +13,23 @@ async function mapCourtCount(page: Page): Promise<number> {
 
 const login = (page: Page, email: string) => signInAndWait(page, email, SEED_PASSWORD);
 
+/** MapLibre console errors (W-3: the production bundle pointed the tile worker at the wrong file). */
+function trackMapWorker(page: Page) {
+  const consoleErrors: string[] = [];
+  const workers: string[] = [];
+  page.on("console", (m) => {
+    if (m.type() === "error" && /worker/i.test(m.text())) consoleErrors.push(m.text());
+  });
+  page.on("worker", (w) => workers.push(w.url()));
+  return { consoleErrors, workers };
+}
+
 test("map shows seeded courts as markers with no API key, and filters narrow the list", async ({
   page,
 }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
+  const map = trackMapWorker(page);
   await login(page, "player1@test.local");
   await open(page, "/courts");
   const total = await page.getByTestId("court-item").count();
@@ -49,6 +61,9 @@ test("map shows seeded courts as markers with no API key, and filters narrow the
   await page.getByTestId("filter-open-now").check();
   await expect(page.getByTestId("court-count")).toBeVisible();
   expect(errors).toEqual([]);
+  // The tile worker loads the MapLibre worker script itself, and nothing logs "Worker failed to load".
+  expect(map.workers.some((u) => /maplibre-gl-worker/.test(u))).toBe(true);
+  expect(map.consoleErrors).toEqual([]);
 });
 
 test("map: filter re-fits, marker opens a card linking to the court page; screenshots vi/en 1280 and 375", async ({
@@ -162,10 +177,14 @@ test("suggest a court: admin-only queue, approval creates a draft court", async 
 
   await page.context().clearCookies();
   await login(page, "admin@test.local");
+  const map = trackMapWorker(page);
   // The previews load map tiles, so the network never goes idle here.
   await page.goto("/admin/court-submissions");
   const row = page.getByTestId("submission-item").filter({ hasText: name });
   await expect(row).toBeVisible();
+  await expect(page.getByTestId("court-map").first().locator("canvas")).toBeVisible();
+  await expect.poll(() => map.workers.some((u) => /maplibre-gl-worker/.test(u))).toBe(true);
+  expect(map.consoleErrors).toEqual([]);
   // Rejecting needs a reason; Cancel keeps the suggestion pending.
   await row.getByTestId("reject-submission").click();
   await expect(page.getByTestId("confirm-action")).toBeDisabled();

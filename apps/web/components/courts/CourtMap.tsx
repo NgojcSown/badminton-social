@@ -65,6 +65,9 @@ export function CourtMap({
       .then((ml) => {
         if (cancelled || !container.current) return;
         mlRef.current = ml;
+        // MapLibre derives its worker URL from a template Turbopack resolves to the wrong file
+        // (maplibre-gl-dev.mjs), so the worker fails to load; point it at the emitted worker asset.
+        ml.setWorkerUrl(new URL("maplibre-gl/dist/maplibre-gl-worker.mjs", import.meta.url).href);
         const map = new ml.Map({
           container: container.current,
           center: HANOI,
