@@ -19,11 +19,58 @@ const LINK = "inline-flex h-10 items-center self-center rounded-full px-3 text-b
 const focus =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
+function useIsOn() {
+  const pathname = usePathname();
+  return (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+}
+
+/** One fixed-height row from `lg` up (group entries open a small menu). Below that see `MobileNav`. */
+export function MainNav({ items, navLabel }: { items: NavEntry[]; navLabel: string }) {
+  const router = useRouter();
+  const on = useIsOn();
+  const cls = (active: boolean) =>
+    `${LINK} ${focus} ${active ? "bg-primary text-primary-foreground" : "text-foreground"}`;
+
+  return (
+    <nav aria-label={navLabel} className="hidden h-full gap-1 lg:flex" data-testid="main-nav">
+      {items.map((item) =>
+        isGroup(item) ? (
+          <div key={item.label} className="flex h-full items-center">
+            <Menu
+              label={item.label}
+              align="left"
+              testID="nav-group"
+              triggerClassName={`${cls(item.children.some((c) => on(c.href)))}`}
+              trigger={<span>{item.label} ▾</span>}
+              items={item.children.map((c) => ({
+                key: c.href,
+                label: c.label,
+                current: on(c.href),
+                onSelect: () => router.push(c.href),
+              }))}
+            />
+          </div>
+        ) : (
+          <Link
+            key={item.href}
+            href={item.href}
+            aria-current={on(item.href) ? "page" : undefined}
+            className={cls(on(item.href))}
+          >
+            {item.label}
+          </Link>
+        ),
+      )}
+    </nav>
+  );
+}
+
 /**
- * One fixed-height row from `lg` up (group entries open a small menu). Below that a menu button opens
- * a panel under the header, so the bar never grows taller.
+ * Below `lg`: a menu button that opens a panel under the header, so the bar never grows taller.
+ * Render it last in the header so DOM, tab and visual order match (WCAG 2.4.3); the panel follows
+ * its trigger in the DOM.
  */
-export function MainNav({
+export function MobileNav({
   items,
   menuLabel,
   closeLabel,
@@ -35,11 +82,8 @@ export function MainNav({
   navLabel: string;
 }) {
   const pathname = usePathname();
-  const router = useRouter();
+  const on = useIsOn();
   const [open, setOpen] = useState(false);
-  const on = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
-  const cls = (active: boolean) =>
-    `${LINK} ${focus} ${active ? "bg-primary text-primary-foreground" : "text-foreground"}`;
 
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
@@ -51,36 +95,6 @@ export function MainNav({
 
   return (
     <>
-      <nav aria-label={navLabel} className="hidden h-full gap-1 lg:flex" data-testid="main-nav">
-        {items.map((item) =>
-          isGroup(item) ? (
-            <div key={item.label} className="flex h-full items-center">
-              <Menu
-                label={item.label}
-                align="left"
-                testID="nav-group"
-                triggerClassName={`${cls(item.children.some((c) => on(c.href)))}`}
-                trigger={<span>{item.label} ▾</span>}
-                items={item.children.map((c) => ({
-                  key: c.href,
-                  label: c.label,
-                  current: on(c.href),
-                  onSelect: () => router.push(c.href),
-                }))}
-              />
-            </div>
-          ) : (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={on(item.href) ? "page" : undefined}
-              className={cls(on(item.href))}
-            >
-              {item.label}
-            </Link>
-          ),
-        )}
-      </nav>
       <button
         type="button"
         aria-expanded={open}
@@ -88,7 +102,7 @@ export function MainNav({
         aria-label={open ? closeLabel : menuLabel}
         data-testid="menu-button"
         onClick={() => setOpen((o) => !o)}
-        className="inline-flex min-h-touch min-w-touch items-center justify-center rounded-full text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary lg:order-none lg:hidden order-last"
+        className="inline-flex min-h-touch min-w-touch items-center justify-center rounded-full text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary lg:hidden"
       >
         <MenuIcon open={open} />
       </button>

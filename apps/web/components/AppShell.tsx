@@ -7,7 +7,7 @@ import { LogoIcon } from "./icons";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { MessageBadge } from "./chat/MessageBadge";
 import { NotificationBadge } from "./safety/NotificationBadge";
-import { MainNav } from "./MainNav";
+import { MainNav, MobileNav, type NavEntry } from "./MainNav";
 import { ProfileLocaleSync } from "./ProfileLocaleSync";
 import { UserMenu } from "./UserMenu";
 
@@ -39,6 +39,19 @@ export async function AppShell({ children }: { children: ReactNode }) {
           },
         ]
       : []),
+  ];
+  const navItems: NavEntry[] = [
+    { href: "/feed", label: t("nav:feed") },
+    { href: "/partners", label: t("nav:findShort") },
+    { href: "/clubs", label: t("nav:clubs") },
+    { href: "/courts", label: t("nav:courts") },
+    {
+      label: t("nav:compete"),
+      children: [
+        { href: "/tournaments", label: t("nav:tournaments") },
+        { href: "/rankings", label: t("nav:rankings") },
+      ],
+    },
   ];
   return (
     <div className="bg-canvas-wash flex min-h-screen flex-col">
@@ -74,31 +87,20 @@ export async function AppShell({ children }: { children: ReactNode }) {
             </span>
             <span className="hidden lg:inline">{t("common:appName")}</span>
           </Link>
-          {user ? (
-            <MainNav
-              menuLabel={t("nav:menu")}
-              closeLabel={t("nav:closeMenu")}
-              navLabel={t("nav:mainNav")}
-              items={[
-                { href: "/feed", label: t("nav:feed") },
-                { href: "/partners", label: t("nav:findShort") },
-                { href: "/clubs", label: t("nav:clubs") },
-                { href: "/courts", label: t("nav:courts") },
-                {
-                  label: t("nav:compete"),
-                  children: [
-                    { href: "/tournaments", label: t("nav:tournaments") },
-                    { href: "/rankings", label: t("nav:rankings") },
-                  ],
-                },
-              ]}
-            />
-          ) : null}
+          {user ? <MainNav navLabel={t("nav:mainNav")} items={navItems} /> : null}
           <div className="ml-auto flex shrink-0 items-center" data-slot="language-switcher">
             {user ? <MessageBadge userId={user.id} label={t("nav:messages")} /> : null}
             {user ? <NotificationBadge userId={user.id} label={t("safety:notifications")} /> : null}
             {user ? <UserMenu name={name} links={accountLinks} /> : <LanguageSwitcher />}
           </div>
+          {user ? (
+            <MobileNav
+              menuLabel={t("nav:menu")}
+              closeLabel={t("nav:closeMenu")}
+              navLabel={t("nav:mainNav")}
+              items={navItems}
+            />
+          ) : null}
         </div>
       </header>
       <ProfileLocaleSync />

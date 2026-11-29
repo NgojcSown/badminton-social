@@ -54,6 +54,39 @@ test("skip link is the first tab stop and moves focus to main", async ({ page })
   await expect(page.locator("main#main")).toBeFocused();
 });
 
+test("at 375 px tab order matches visual order: menu button is last, panel follows it", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await signInAndWait(page, "player1@test.local", SEED_PASSWORD);
+  await open(page, "/feed");
+  const stops: { id: string; x: number }[] = [];
+  for (let i = 0; i < 6; i++) {
+    await page.keyboard.press("Tab");
+    stops.push(
+      await page.evaluate(() => {
+        const el = document.activeElement as HTMLElement;
+        const r = el.getBoundingClientRect();
+        return { id: el.getAttribute("data-testid") ?? el.getAttribute("href") ?? "", x: r.left };
+      }),
+    );
+  }
+  expect(stops.map((s) => s.id)).toEqual([
+    "skip-link",
+    "/feed",
+    "message-badge",
+    "notification-badge",
+    "user-menu",
+    "menu-button",
+  ]);
+  const xs = stops.slice(1).map((s) => s.x);
+  expect(xs).toEqual([...xs].sort((a, b) => a - b));
+  await page.keyboard.press("Enter");
+  await expect(page.getByTestId("mobile-nav")).toBeVisible();
+  await page.keyboard.press("Tab");
+  await expect(page.getByTestId("mobile-nav").getByRole("link").first()).toBeFocused();
+});
+
 test("avatar menu works from the keyboard and contains Sign out", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await signInAndWait(page, "player1@test.local", SEED_PASSWORD);
