@@ -30,6 +30,7 @@ import { Button, EmptyState } from "@bsn/ui/native";
 import { useTranslation } from "@bsn/i18n";
 import { useSession } from "../../lib/auth";
 import { supabase } from "../../lib/supabase";
+import { useTabBarInset } from "../../lib/tab-bar-inset";
 
 type Tab = "search" | "availability" | "invites";
 type T = (key: string, opts?: Record<string, unknown>) => string;
@@ -98,6 +99,7 @@ export default function FindScreen() {
 }
 
 function SearchTab({ userId }: { userId: string }) {
+  const tabInset = useTabBarInset();
   const { t, i18n } = useTranslation("partners");
   const tt = t as unknown as T;
   const vi = i18n.language === "vi";
@@ -186,6 +188,7 @@ function SearchTab({ userId }: { userId: string }) {
   return (
     <FlatList
       className="flex-1"
+      contentContainerStyle={{ paddingBottom: tabInset }}
       contentContainerClassName="gap-3 p-4"
       data={results}
       keyExtractor={(p) => p.id}
@@ -287,6 +290,7 @@ const PRESETS = [
 ] as const;
 
 function AvailabilityTab({ userId }: { userId: string }) {
+  const tabInset = useTabBarInset();
   const { t } = useTranslation("partners");
   const tt = t as unknown as T;
   const [slots, setSlots] = useState<AvailabilitySlot[]>([]);
@@ -298,6 +302,7 @@ function AvailabilityTab({ userId }: { userId: string }) {
   return (
     <FlatList
       className="flex-1"
+      contentContainerStyle={{ paddingBottom: tabInset }}
       contentContainerClassName="gap-3 p-4"
       data={slots}
       keyExtractor={(s) => s.id}
@@ -363,6 +368,7 @@ const STATUS_KEY: Record<InviteStatus, string> = {
 const ACTION_KEY = { accepted: "accept", declined: "decline", cancelled: "cancel" } as const;
 
 function InvitesTab({ userId }: { userId: string }) {
+  const tabInset = useTabBarInset();
   const { t } = useTranslation("partners");
   const tt = t as unknown as T;
   const [invites, setInvites] = useState<InviteWithPeople[] | null>(null);
@@ -374,6 +380,7 @@ function InvitesTab({ userId }: { userId: string }) {
   return (
     <FlatList
       className="flex-1"
+      contentContainerStyle={{ paddingBottom: tabInset }}
       contentContainerClassName="gap-3 p-4"
       data={invites}
       keyExtractor={(i) => i.id}

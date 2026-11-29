@@ -7,8 +7,10 @@ import { Composer } from "../../components/feed/Composer";
 import { PostCard } from "../../components/feed/PostCard";
 import { useSession } from "../../lib/auth";
 import { supabase } from "../../lib/supabase";
+import { useTabBarInset } from "../../lib/tab-bar-inset";
 
 export default function FeedScreen() {
+  const tabInset = useTabBarInset();
   const { t } = useTranslation("feed");
   const session = useSession();
   const userId = session?.user.id ?? null;
@@ -46,6 +48,7 @@ export default function FeedScreen() {
   return (
     <FlatList
       className="flex-1 bg-background"
+      contentContainerStyle={{ paddingBottom: tabInset }}
       contentContainerClassName="gap-3 p-4"
       data={posts}
       keyExtractor={(p) => p.id}

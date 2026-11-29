@@ -13,8 +13,10 @@ import { Avatar, EmptyState } from "@bsn/ui/native";
 import { useTranslation } from "@bsn/i18n";
 import { useSession } from "../../lib/auth";
 import { supabase } from "../../lib/supabase";
+import { useTabBarInset } from "../../lib/tab-bar-inset";
 
 export default function MessagesScreen() {
+  const tabInset = useTabBarInset();
   const { t, i18n } = useTranslation("chat");
   const locale = i18n.language === "en" ? "en" : "vi";
   const router = useRouter();
@@ -34,6 +36,7 @@ export default function MessagesScreen() {
   return (
     <FlatList
       className="flex-1 bg-background"
+      contentContainerStyle={{ paddingBottom: tabInset }}
       contentContainerClassName="gap-2 p-4"
       data={rows ?? []}
       keyExtractor={(c) => c.id}

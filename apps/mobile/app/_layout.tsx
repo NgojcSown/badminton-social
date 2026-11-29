@@ -3,8 +3,9 @@ import { Stack } from "expo-router";
 import { useTranslation } from "@bsn/i18n";
 import { AuthLocaleSync, AuthProvider, useSession } from "../lib/auth";
 import { AppI18nProvider } from "../lib/i18n";
+import { DisplayPrefsProvider } from "../lib/display-prefs";
 import { OnboardingProvider, useOnboarding } from "../lib/onboarding";
-import { useThemeColors } from "../lib/theme";
+import { useStackScreenOptions } from "../components/GlassHeader";
 
 function RootStack() {
   const { t } = useTranslation("nav");
@@ -16,21 +17,13 @@ function RootStack() {
   const { t: tChat } = useTranslation("chat");
   const { t: tTour } = useTranslation("tournaments");
   const { t: tBooking } = useTranslation("booking");
-  const theme = useThemeColors();
+  const screenOptions = useStackScreenOptions();
   const { onboarded } = useOnboarding();
   // Restoring the stored session: render nothing instead of flashing the sign-in screen.
   if (session === undefined || (session !== null && onboarded === undefined)) return null;
   const signedIn = session !== null;
   return (
-    <Stack
-      screenOptions={{
-        // Opaque header from the design tokens and an arrow-only back button (no route names).
-        headerTransparent: false,
-        headerStyle: { backgroundColor: theme.background },
-        headerTintColor: theme.foreground,
-        headerBackButtonDisplayMode: "minimal",
-      }}
-    >
+    <Stack screenOptions={screenOptions}>
       <Stack.Screen name="index" options={{ headerShown: false }} />
       <Stack.Protected guard={signedIn && onboarded === false}>
         <Stack.Screen name="onboarding" options={{ title: tPlayer("onboardingTitle") }} />
@@ -66,9 +59,11 @@ export default function RootLayout() {
     <AppI18nProvider>
       <AuthProvider>
         <AuthLocaleSync />
-        <OnboardingProvider>
-          <RootStack />
-        </OnboardingProvider>
+        <DisplayPrefsProvider>
+          <OnboardingProvider>
+            <RootStack />
+          </OnboardingProvider>
+        </DisplayPrefsProvider>
       </AuthProvider>
     </AppI18nProvider>
   );

@@ -14,6 +14,7 @@ import { useTranslation } from "@bsn/i18n";
 import { RegionPicker } from "../../components/courts/RegionPicker";
 import { CourtMapView } from "../../components/courts/CourtMapView";
 import { supabase } from "../../lib/supabase";
+import { useTabBarInset } from "../../lib/tab-bar-inset";
 
 type Region = Awaited<ReturnType<typeof fetchRegions>>[number];
 const PRICE_STEPS = [80000, 120000, 200000];
@@ -47,6 +48,7 @@ function Chip({
 }
 
 export default function CourtsScreen() {
+  const tabInset = useTabBarInset();
   const { t, i18n } = useTranslation("courts");
   const router = useRouter();
   const vi = i18n.language === "vi";
@@ -181,6 +183,7 @@ export default function CourtsScreen() {
   return (
     <FlatList
       className="flex-1 bg-background"
+      contentContainerStyle={{ paddingBottom: tabInset }}
       contentContainerClassName="p-4 gap-3"
       data={visible}
       keyExtractor={(c) => c.id}

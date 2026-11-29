@@ -12,6 +12,7 @@ import {
 import { Button, EmptyState } from "@bsn/ui/native";
 import { useTranslation } from "@bsn/i18n";
 import { supabase } from "../../lib/supabase";
+import { useTabBarInset } from "../../lib/tab-bar-inset";
 
 type Tab = "clubs" | "sessions" | "mine";
 type T = (key: string, opts?: Record<string, unknown>) => string;
@@ -58,6 +59,7 @@ function Chip({
 }
 
 export default function ClubsScreen() {
+  const tabInset = useTabBarInset();
   const { t, i18n } = useTranslation("clubs");
   const tt = t as unknown as T;
   const router = useRouter();
@@ -121,6 +123,7 @@ export default function ClubsScreen() {
           ...(tab !== "clubs" ? sessions.map((s) => ({ kind: "session" as const, s })) : []),
         ]}
         keyExtractor={(item) => (item.kind === "club" ? `c${item.c.id}` : `s${item.s.id}`)}
+        contentContainerStyle={{ paddingBottom: tabInset }}
         contentContainerClassName="gap-3 px-4 pb-8"
         ListEmptyComponent={
           <EmptyState title={tab === "sessions" ? t("emptySessions") : t("empty")} />

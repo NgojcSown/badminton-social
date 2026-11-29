@@ -18,8 +18,11 @@ import {
   type TextProps,
 } from "../types";
 import { colors, rgb } from "../tokens";
+import { CHROME_MAX_FONT_SCALE } from "./display-prefs";
 
 export type * from "../types";
+export * from "./glass";
+export * from "./display-prefs";
 
 const buttonStyles = {
   primary: { box: "bg-primary", text: "text-primary-foreground" },
@@ -146,7 +149,10 @@ export function Avatar({ name, size = "md" }: AvatarProps) {
       accessibilityLabel={name}
       className={`items-center justify-center rounded-full bg-secondary ${s.box}`}
     >
-      <RNText className={`font-semibold text-secondary-foreground ${s.text}`}>
+      <RNText
+        maxFontSizeMultiplier={CHROME_MAX_FONT_SCALE}
+        className={`font-semibold text-secondary-foreground ${s.text}`}
+      >
         {initials(name)}
       </RNText>
     </View>

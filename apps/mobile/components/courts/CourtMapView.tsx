@@ -3,6 +3,8 @@ import { Platform, Pressable, StyleSheet, Text, View } from "react-native";
 import MapView, { Marker, UrlTile } from "react-native-maps";
 import { ratingLabel, resolveMapConfig, type CourtRow } from "@bsn/core";
 import { useTranslation } from "@bsn/i18n";
+import { GlassView } from "@bsn/ui/native";
+import { useThemeColors } from "../../lib/theme";
 import {
   FIT_EDGE_PADDING,
   clusterPoints,
@@ -37,6 +39,7 @@ export function CourtMapView({
 }) {
   const { t, i18n } = useTranslation("courts");
   const vi = i18n.language === "vi";
+  const theme = useThemeColors();
   const mapRef = useRef<MapView>(null);
   const [ready, setReady] = useState(false);
   const [region, setRegion] = useState<Region>(() => regionForPoints(courts));
@@ -98,8 +101,15 @@ export function CourtMapView({
                   mapRef.current?.animateToRegion(regionForCluster(members, region), 300);
                 }}
               >
-                <View style={styles.cluster}>
-                  <Text style={styles.clusterText}>{cl.ids.length}</Text>
+                <View
+                  style={[
+                    styles.cluster,
+                    { backgroundColor: theme.primary, borderColor: theme.primaryForeground },
+                  ]}
+                >
+                  <Text style={[styles.clusterText, { color: theme.primaryForeground }]}>
+                    {cl.ids.length}
+                  </Text>
                 </View>
               </Marker>
             );
@@ -121,38 +131,47 @@ export function CourtMapView({
         })}
       </MapView>
       {card ? (
-        <Pressable
-          style={styles.card}
-          testID="court-map-card"
-          accessibilityRole="link"
-          accessibilityLabel={`${card.name}. ${t("details")}`}
-          onPress={() => onOpen(card.id)}
-        >
-          <View style={{ flex: 1 }}>
-            <Text style={styles.cardTitle} numberOfLines={1}>
-              {card.name}
-            </Text>
-            <Text style={styles.cardMeta} numberOfLines={1}>
-              {lowest != null
-                ? `${lowest.toLocaleString(vi ? "vi-VN" : "en-US")} VND`
-                : t("mapNoPrice")}
-              {" · "}
-              {cardRating ? `★ ${cardRating} (${card.rating_count})` : t("mapNoRating")}
-            </Text>
-          </View>
+        <GlassView opaque radius="lg" style={styles.card} testID="court-map-card-surface">
           <Pressable
-            onPress={() => onSelect(null)}
-            accessibilityRole="button"
-            accessibilityLabel={t("mapCardClose")}
-            hitSlop={12}
-            style={styles.cardClose}
+            style={styles.cardRow}
+            testID="court-map-card"
+            accessibilityRole="link"
+            accessibilityLabel={`${card.name}. ${t("details")}`}
+            onPress={() => onOpen(card.id)}
           >
-            <Text style={styles.cardCloseText}>×</Text>
+            <View style={{ flex: 1 }}>
+              <Text numberOfLines={1} style={[styles.cardTitle, { color: theme.foreground }]}>
+                {card.name}
+              </Text>
+              <Text numberOfLines={1} style={[styles.cardMeta, { color: theme.muted }]}>
+                {lowest != null
+                  ? `${lowest.toLocaleString(vi ? "vi-VN" : "en-US")} VND`
+                  : t("mapNoPrice")}
+                {" · "}
+                {cardRating ? `★ ${cardRating} (${card.rating_count})` : t("mapNoRating")}
+              </Text>
+            </View>
+            <Pressable
+              onPress={() => onSelect(null)}
+              accessibilityRole="button"
+              accessibilityLabel={t("mapCardClose")}
+              hitSlop={12}
+              style={styles.cardClose}
+            >
+              <Text style={[styles.cardCloseText, { color: theme.muted }]}>×</Text>
+            </Pressable>
           </Pressable>
-        </Pressable>
+        </GlassView>
       ) : null}
       {MAP_CONFIG.attribution ? (
-        <Text style={styles.attribution}>{MAP_CONFIG.attribution}</Text>
+        <Text
+          style={[
+            styles.attribution,
+            { backgroundColor: theme.background, color: theme.foreground },
+          ]}
+        >
+          {MAP_CONFIG.attribution}
+        </Text>
       ) : null}
     </View>
   );
@@ -165,40 +184,22 @@ const styles = StyleSheet.create({
     height: 40,
     borderRadius: 20,
     paddingHorizontal: 6,
-    backgroundColor: "#0f766e",
     borderWidth: 2,
-    borderColor: "#fff",
     alignItems: "center",
     justifyContent: "center",
   },
-  clusterText: { color: "#fff", fontWeight: "700", fontSize: 14 },
-  card: {
-    position: "absolute",
-    left: 8,
-    right: 8,
-    bottom: 22,
-    minHeight: 48,
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 8,
-    padding: 10,
-    borderRadius: 8,
-    backgroundColor: "#fff",
-    elevation: 4,
-    shadowColor: "#000",
-    shadowOpacity: 0.2,
-    shadowRadius: 4,
-  },
-  cardTitle: { fontSize: 16, fontWeight: "600", color: "#111" },
-  cardMeta: { fontSize: 13, color: "#555" },
+  clusterText: { fontWeight: "700", fontSize: 14 },
+  card: { position: "absolute", left: 8, right: 8, bottom: 22 },
+  cardRow: { minHeight: 48, flexDirection: "row", alignItems: "center", gap: 8, padding: 10 },
+  cardTitle: { fontSize: 16, fontWeight: "600" },
+  cardMeta: { fontSize: 13 },
   cardClose: { width: 32, height: 32, alignItems: "center", justifyContent: "center" },
-  cardCloseText: { fontSize: 22, color: "#555" },
+  cardCloseText: { fontSize: 22 },
   attribution: {
     position: "absolute",
     right: 4,
     bottom: 4,
     fontSize: 10,
-    backgroundColor: "rgba(255,255,255,0.8)",
     paddingHorizontal: 4,
   },
 });

@@ -5,6 +5,7 @@ import { Button } from "@bsn/ui/native";
 import { deleteAccount, DELETE_ACCOUNT_CONFIRMATION } from "@bsn/core";
 import { useTranslation } from "@bsn/i18n";
 import { ProfileEditor } from "../components/profile/ProfileEditor";
+import { DisplayPrefsSection } from "../components/DisplayPrefsSection";
 import { LanguageSwitcher } from "../components/LanguageSwitcher";
 import { RatingSection } from "../components/RatingSection";
 import { useSession } from "../lib/auth";
@@ -53,6 +54,7 @@ export default function ProfileScreen() {
           </Text>
           {/* Language switcher slot */}
           <LanguageSwitcher />
+          <DisplayPrefsSection />
           <Button
             variant="secondary"
             loading={busy}

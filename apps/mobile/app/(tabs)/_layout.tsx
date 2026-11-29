@@ -1,8 +1,12 @@
 import { Link, Tabs } from "expo-router";
+import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useTranslation } from "@bsn/i18n";
-import { Avatar } from "@bsn/ui/native";
+import { Avatar, CHROME_MAX_FONT_SCALE } from "@bsn/ui/native";
+import { GlassHeaderBackground, GlassHeaderTitle } from "../../components/GlassHeader";
+import { GlassTabBar } from "../../components/GlassTabBar";
+import { DEFAULT_TAB_BAR_INSET, TabBarInsetContext } from "../../lib/tab-bar-inset";
 import { useSession } from "../../lib/auth";
 import { badgeText, labelWithCount } from "../../lib/nav-badge";
 import { useThemeColors } from "../../lib/theme";
@@ -29,7 +33,12 @@ function BellButton() {
             testID="header-bell-count"
             className="absolute right-1 top-1 min-w-[18px] items-center rounded-full bg-danger px-1"
           >
-            <Text className="text-caption font-bold text-danger-foreground">{text}</Text>
+            <Text
+              maxFontSizeMultiplier={CHROME_MAX_FONT_SCALE}
+              className="text-caption font-bold text-danger-foreground"
+            >
+              {text}
+            </Text>
           </View>
         ) : null}
       </Pressable>
@@ -111,41 +120,42 @@ function TabsInner() {
   const { t } = useTranslation("nav");
   const { messages } = useUnread();
   const theme = useThemeColors();
+  const [inset, setInset] = useState(DEFAULT_TAB_BAR_INSET);
   return (
-    <Tabs
-      screenOptions={{
-        headerRight: () => <HeaderRight />,
-        headerStyle: { backgroundColor: theme.background },
-        headerTintColor: theme.foreground,
-        headerShadowVisible: true,
-        tabBarActiveTintColor: theme.primary,
-        tabBarInactiveTintColor: theme.muted,
-        tabBarStyle: { backgroundColor: theme.background, borderTopColor: theme.border },
-        tabBarLabelStyle: { fontSize: 11, fontWeight: "600" },
-        tabBarAllowFontScaling: false,
-      }}
-    >
-      {TABS.map((tab) => (
-        <Tabs.Screen
-          key={tab.name}
-          name={tab.name}
-          options={{
-            title: t(tab.title),
-            tabBarLabel: t(tab.label),
-            tabBarButtonTestID: `tab-${tab.name}`,
-            tabBarIcon: ({ color, size, focused }) => (
-              <Ionicons
-                name={focused ? tab.iconActive : tab.icon}
-                size={size}
-                color={String(color)}
-              />
-            ),
-            tabBarBadge: tab.name === "messages" && messages > 0 ? badgeText(messages) : undefined,
-            tabBarBadgeStyle: { backgroundColor: theme.danger, color: theme.dangerForeground },
-          }}
-        />
-      ))}
-    </Tabs>
+    <TabBarInsetContext.Provider value={inset}>
+      <Tabs
+        tabBar={(props) => <GlassTabBar {...props} onHeight={setInset} />}
+        screenOptions={{
+          headerRight: () => <HeaderRight />,
+          headerBackground: () => <GlassHeaderBackground />,
+          headerTitle: ({ children }) => <GlassHeaderTitle>{children}</GlassHeaderTitle>,
+          headerStyle: { backgroundColor: "transparent" },
+          headerTintColor: theme.foreground,
+          headerShadowVisible: false,
+        }}
+      >
+        {TABS.map((tab) => (
+          <Tabs.Screen
+            key={tab.name}
+            name={tab.name}
+            options={{
+              title: t(tab.title),
+              tabBarLabel: t(tab.label),
+              tabBarButtonTestID: `tab-${tab.name}`,
+              tabBarIcon: ({ color, size, focused }) => (
+                <Ionicons
+                  name={focused ? tab.iconActive : tab.icon}
+                  size={size}
+                  color={String(color)}
+                />
+              ),
+              tabBarBadge:
+                tab.name === "messages" && messages > 0 ? badgeText(messages) : undefined,
+            }}
+          />
+        ))}
+      </Tabs>
+    </TabBarInsetContext.Provider>
   );
 }
 
