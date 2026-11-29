@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { KeyboardAvoidingView, Platform, ScrollView, Text, View } from "react-native";
 import { Heading } from "@bsn/ui/native";
+import { authScreenScrollProps } from "../lib/auth-screen-scroll";
 
 export function AuthScreen({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -8,7 +9,7 @@ export function AuthScreen({ title, children }: { title: string; children: React
       behavior={Platform.OS === "ios" ? "padding" : undefined}
       className="flex-1 bg-background"
     >
-      <ScrollView contentContainerClassName="gap-4 p-4" keyboardShouldPersistTaps="handled">
+      <ScrollView contentContainerClassName="gap-4 p-4" {...authScreenScrollProps}>
         <Heading level={1}>{title}</Heading>
         {children}
       </ScrollView>
