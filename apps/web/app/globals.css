@@ -37,3 +37,14 @@
   outline: 3px solid rgb(var(--color-primary)) !important;
   outline-offset: 2px !important;
 }
+
+/*
+ * Dark map: the keyless raster tiles are light, so invert only the tile canvas in dark mode
+ * (hue-rotate keeps water blue and parks green). A plain filter on the canvas, never a
+ * backdrop-filter, so panning stays smooth. Markers, controls and panels sit above it untouched.
+ */
+@media (prefers-color-scheme: dark) {
+  [data-testid="court-map"] .maplibregl-canvas {
+    filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9);
+  }
+}
