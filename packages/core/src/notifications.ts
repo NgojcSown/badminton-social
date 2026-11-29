@@ -102,18 +102,22 @@ interface NotificationData {
 
 const str = (v: unknown): string | null => (typeof v === "string" && v ? v : null);
 
-function target(n: Pick<NotificationBase, "type" | "data">): string | null {
+function target(n: Pick<NotificationItem, "type" | "data" | "actor">): string | null {
   const d = n.data as NotificationData;
   switch (n.type) {
     case "like":
     case "comment":
-      return d.post_id ? "/feed" : null;
+      return d.post_id ? `/posts/${d.post_id}` : "/feed";
     case "message":
       return d.conversation_id ? `/messages/${d.conversation_id}` : "/messages";
     case "booking":
       return "/bookings";
     case "invite":
-      return d.club_id ? `/clubs/${d.club_id}` : "/partners";
+      if (d.club_id) return `/clubs/${d.club_id}`;
+      // "X accepted / declined your invite" is about X: open their profile.
+      if ((d.event === "accepted" || d.event === "declined") && n.actor)
+        return `/players/${n.actor.id}`;
+      return "/partners";
     case "session_reminder":
       if (d.tournament_id) return `/tournaments/${d.tournament_id}`;
       return d.session_id ? `/sessions/${d.session_id}` : null;
@@ -131,7 +135,8 @@ export function describeNotification(
   const d = n.data as NotificationData;
   const event = str(d.event);
   const name = n.actor?.name || unknownName;
-  const shape = others > 0 ? "many" : "one";
+  // English needs "1 other" vs "2 others"; i18next plurals are not used by the shared keys.
+  const shape = others === 0 ? "one" : others === 1 ? "oneOther" : "many";
   const base = {
     fallbackKey: `safety:type.${n.type}`,
     title: str(d.title),

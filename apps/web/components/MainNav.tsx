@@ -125,6 +125,8 @@ export function MobileNav({
                   key={l.href}
                   href={l.href}
                   aria-current={on(l.href) ? "page" : undefined}
+                  // The pathname effect only closes on navigation; tapping the current page must close too.
+                  onClick={() => setOpen(false)}
                   className={`flex min-h-touch items-center rounded-md px-3 text-body ${focus} ${on(l.href) ? "bg-primary text-primary-foreground" : "text-foreground"}`}
                 >
                   {l.label}

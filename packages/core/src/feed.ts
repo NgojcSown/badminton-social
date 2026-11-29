@@ -92,6 +92,53 @@ export async function fetchFeed(
   };
 }
 
+type PostWithAuthor = PostRow & {
+  profiles: { display_name: string | null; avatar_path: string | null } | null;
+};
+
+/** A `posts` row with its author joined, in the `feed_posts` shape. Pure. */
+export function toFeedPost({ profiles, ...p }: PostWithAuthor, likedByMe: boolean): FeedPost {
+  return {
+    id: p.id,
+    author_id: p.author_id,
+    author_name: profiles?.display_name ?? null,
+    author_avatar: profiles?.avatar_path ?? null,
+    body: p.body,
+    images: p.images,
+    province_code: p.province_code,
+    like_count: p.like_count,
+    comment_count: p.comment_count,
+    liked_by_me: likedByMe,
+    created_at: p.created_at,
+    updated_at: p.updated_at,
+  };
+}
+
+/**
+ * One post by id (the target of a like / comment notification), or null when it does not exist,
+ * was deleted or RLS hides it.
+ */
+export async function fetchPost(
+  client: Client,
+  id: string,
+  userId: string,
+): Promise<FeedPost | null> {
+  const { data } = await client
+    .from("posts")
+    // `!posts_author_id_fkey`: `post_likes` is a second path from posts to profiles.
+    .select("*, profiles!posts_author_id_fkey(display_name, avatar_path)")
+    .eq("id", id)
+    .maybeSingle();
+  if (!data) return null;
+  const { data: like } = await client
+    .from("post_likes")
+    .select("post_id")
+    .eq("post_id", id)
+    .eq("user_id", userId)
+    .maybeSingle();
+  return toFeedPost(data as PostWithAuthor, !!like);
+}
+
 /** Creates the caller's post; resolves to the new row's id, or null on failure. */
 export async function createPost(
   client: Client,

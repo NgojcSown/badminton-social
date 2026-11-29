@@ -4,13 +4,12 @@
  */
 export function mobileNotificationRoute(href: string | null): string | null {
   if (!href) return null;
-  const m = /^\/(sessions|tournaments|messages|clubs)\/([^/]+)$/.exec(href);
+  const m = /^\/(sessions|tournaments|messages|clubs|posts|players)\/([^/]+)$/.exec(href);
   if (m) {
     const [, kind, id] = m;
-    if (kind === "sessions") return `/session/${id}`;
-    if (kind === "tournaments") return `/tournament/${id}`;
     if (kind === "messages") return `/chat/${id}`;
-    return "/clubs";
+    // The other detail screens use the singular: /sessions/x -> /session/x, /posts/x -> /post/x.
+    return `/${kind!.slice(0, -1)}/${id}`;
   }
   if (href === "/partners") return "/find";
   return href;

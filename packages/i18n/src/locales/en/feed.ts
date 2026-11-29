@@ -51,4 +51,8 @@ export const feed: Widen<typeof vi> = {
   anonymous: "Player",
   signIn: "Sign in to see the feed.",
   imageAlt: "Post photo",
+  postTitle: "Post",
+  postNotFound: "Post not found",
+  postNotFoundHint: "The post was deleted or you can't see it.",
+  backToFeed: "Back to the feed",
 };

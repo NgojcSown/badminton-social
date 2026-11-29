@@ -47,4 +47,8 @@ export const feed = {
   anonymous: "Người chơi",
   signIn: "Đăng nhập để xem bảng tin.",
   imageAlt: "Ảnh trong bài viết",
+  postTitle: "Bài viết",
+  postNotFound: "Không tìm thấy bài viết",
+  postNotFoundHint: "Bài viết đã bị xóa hoặc bạn không xem được.",
+  backToFeed: "Về bảng tin",
 } as const;

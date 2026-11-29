@@ -8,9 +8,11 @@ import { getBrowserClient } from "../../lib/supabase/browser";
 import { FormMessage, linkClass } from "./AuthCard";
 import { useFocusFirstInvalid } from "../../lib/focus-invalid";
 import { useAuthI18n } from "./useAuthI18n";
+import { useHydrated } from "../../lib/use-hydrated";
 
 export function ForgotPasswordForm() {
   const { t, validation, error: errorText } = useAuthI18n();
+  const hydrated = useHydrated();
   const [email, setEmail] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState<string | null>(null);
@@ -66,7 +68,13 @@ export function ForgotPasswordForm() {
           </FormMessage>
         ) : null}
       </div>
-      <Button submit loading={busy} loadingLabel={t("sendResetLink")} testID="submit">
+      <Button
+        submit
+        disabled={!hydrated}
+        loading={busy}
+        loadingLabel={t("sendResetLink")}
+        testID="submit"
+      >
         {t("sendResetLink")}
       </Button>
       <Link href="/sign-in" className={linkClass}>

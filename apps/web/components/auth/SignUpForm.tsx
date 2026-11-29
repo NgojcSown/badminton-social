@@ -9,9 +9,11 @@ import { getBrowserClient } from "../../lib/supabase/browser";
 import { FormMessage, linkClass } from "./AuthCard";
 import { useFocusFirstInvalid } from "../../lib/focus-invalid";
 import { useAuthI18n } from "./useAuthI18n";
+import { useHydrated } from "../../lib/use-hydrated";
 
 export function SignUpForm() {
   const { t, i18n, validation, error: errorText } = useAuthI18n();
+  const hydrated = useHydrated();
   const [displayName, setDisplayName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -130,7 +132,7 @@ export function SignUpForm() {
           </FormMessage>
         ) : null}
       </div>
-      <Button submit loading={busy} loadingLabel={t("signUp")} testID="submit">
+      <Button submit disabled={!hydrated} loading={busy} loadingLabel={t("signUp")} testID="submit">
         {t("signUp")}
       </Button>
       <p className="text-body">

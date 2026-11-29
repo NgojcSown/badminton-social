@@ -123,3 +123,16 @@ for (const width of [375, 320]) {
     expect(menu.x + menu.width).toBeLessThanOrEqual(width);
   });
 }
+
+test("at 375 px tapping the link of the current page closes the menu panel", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await signInAndWait(page, "player1@test.local", SEED_PASSWORD);
+  await open(page, "/feed");
+  await page.getByTestId("menu-button").click();
+  const panel = page.getByTestId("mobile-nav");
+  await expect(panel).toBeVisible();
+  await panel.locator('a[aria-current="page"]').click();
+  await expect(panel).toHaveCount(0);
+  await expect(page.getByTestId("menu-button")).toHaveAttribute("aria-expanded", "false");
+  await expect(page).toHaveURL(/\/feed$/);
+});

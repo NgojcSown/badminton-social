@@ -11,11 +11,13 @@ import { getBrowserClient } from "../../lib/supabase/browser";
 import { FormMessage, linkClass } from "./AuthCard";
 import { useFocusFirstInvalid } from "../../lib/focus-invalid";
 import { useAuthI18n } from "./useAuthI18n";
+import { useHydrated } from "../../lib/use-hydrated";
 
 const ONE_YEAR = 60 * 60 * 24 * 365;
 
 export function SignInForm({ next, initialError }: { next?: string; initialError?: "confirm" }) {
   const { t, validation, error: errorText } = useAuthI18n();
+  const hydrated = useHydrated();
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -81,7 +83,7 @@ export function SignInForm({ next, initialError }: { next?: string; initialError
           </FormMessage>
         ) : null}
       </div>
-      <Button submit loading={busy} loadingLabel={t("signIn")} testID="submit">
+      <Button submit disabled={!hydrated} loading={busy} loadingLabel={t("signIn")} testID="submit">
         {t("signIn")}
       </Button>
       <div className="flex flex-col gap-2">

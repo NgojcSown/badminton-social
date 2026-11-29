@@ -4,6 +4,7 @@ import {
   MAX_POST_BODY,
   threadComments,
   timeAgo,
+  toFeedPost,
   validateComment,
   validatePost,
   validatePostImageFile,
@@ -56,5 +57,33 @@ describe("timeAgo", () => {
     expect(timeAgo("2026-11-28T11:55:00Z", "vi", now)).toBe("5 phút trước");
     expect(timeAgo("2026-11-28T09:00:00Z", "en", now)).toBe("3h ago");
     expect(timeAgo("2026-11-26T12:00:00Z", "en", now)).toBe("2d ago");
+  });
+});
+
+describe("toFeedPost", () => {
+  const row = {
+    id: "p1",
+    author_id: "u1",
+    body: "Hi",
+    images: [],
+    province_code: "79",
+    like_count: 2,
+    comment_count: 1,
+    created_at: "2026-11-28T00:00:00Z",
+    updated_at: "2026-11-28T00:00:00Z",
+  };
+  it("maps a post row with its author into the feed shape", () => {
+    expect(
+      toFeedPost({ ...row, profiles: { display_name: "Lan", avatar_path: "a.png" } }, true),
+    ).toEqual({
+      ...row,
+      author_name: "Lan",
+      author_avatar: "a.png",
+      liked_by_me: true,
+    });
+  });
+  it("tolerates a missing author", () => {
+    const p = toFeedPost({ ...row, profiles: null }, false);
+    expect([p.author_name, p.author_avatar, p.liked_by_me]).toEqual([null, null, false]);
   });
 });

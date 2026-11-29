@@ -9,7 +9,9 @@ test("maps web routes to mobile routes", () => {
   assert.equal(mobileNotificationRoute("/messages"), "/messages");
   assert.equal(mobileNotificationRoute("/sessions/s1"), "/session/s1");
   assert.equal(mobileNotificationRoute("/tournaments/t1"), "/tournament/t1");
-  assert.equal(mobileNotificationRoute("/clubs/x"), "/clubs");
+  assert.equal(mobileNotificationRoute("/clubs/x"), "/club/x");
+  assert.equal(mobileNotificationRoute("/posts/p1"), "/post/p1");
+  assert.equal(mobileNotificationRoute("/players/u1"), "/player/u1");
   assert.equal(mobileNotificationRoute("/partners"), "/find");
   assert.equal(mobileNotificationRoute("/bookings"), "/bookings");
 });

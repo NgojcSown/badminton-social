@@ -8,10 +8,12 @@ export const notifications = {
   text: {
     like: {
       one: "{{name}} đã thích bài của bạn",
+      oneOther: "{{name}} và 1 người khác đã thích bài của bạn",
       many: "{{name}} và {{count}} người khác đã thích bài của bạn",
     },
     comment: {
       one: "{{name}} đã bình luận về bài viết",
+      oneOther: "{{name}} và 1 người khác đã bình luận",
       many: "{{name}} và {{count}} người khác đã bình luận",
     },
     message: "{{name}} đã nhắn tin cho bạn",

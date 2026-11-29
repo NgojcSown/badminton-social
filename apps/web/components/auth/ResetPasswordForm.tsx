@@ -8,9 +8,11 @@ import { getBrowserClient } from "../../lib/supabase/browser";
 import { FormMessage } from "./AuthCard";
 import { useFocusFirstInvalid } from "../../lib/focus-invalid";
 import { useAuthI18n } from "./useAuthI18n";
+import { useHydrated } from "../../lib/use-hydrated";
 
 export function ResetPasswordForm() {
   const { t, validation, error: errorText } = useAuthI18n();
+  const hydrated = useHydrated();
   const router = useRouter();
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -69,7 +71,13 @@ export function ResetPasswordForm() {
           </FormMessage>
         ) : null}
       </div>
-      <Button submit loading={busy} loadingLabel={t("resetSubmit")} testID="submit">
+      <Button
+        submit
+        disabled={!hydrated}
+        loading={busy}
+        loadingLabel={t("resetSubmit")}
+        testID="submit"
+      >
         {t("resetSubmit")}
       </Button>
     </form>

@@ -110,11 +110,64 @@ test("notification rows show actor, sentence, time, unread state; likes group; c
   const badge = page.getByTestId("notification-badge");
   await expect(badge).toHaveAttribute("aria-label", /\(9\)/); // 5 likes + 4 unread messages
   await list.filter({ hasText: "đã thích bài của bạn" }).click();
-  await expect(page).toHaveURL(/\/feed$/);
+  // The seeded post id does not exist: the post page says so instead of showing an empty feed.
+  await expect(page).toHaveURL(/\/posts\/11111111-1111-4111-8111-111111111111$/);
+  await expect(page.getByText("Không tìm thấy bài viết")).toBeVisible();
   await expect(badge).toHaveAttribute("aria-label", /\(4\)/);
   await open(page, "/notifications");
   await expect(list.filter({ hasText: "đã thích bài của bạn" })).toHaveAttribute(
     "data-unread",
     "false",
   );
+});
+
+test("a like from two people reads '1 other' and opens the post with its comments", async ({
+  page,
+}) => {
+  const email = uniqueEmail("notifpost");
+  const created = (await rest("/auth/v1/admin/users", {
+    method: "POST",
+    body: JSON.stringify({
+      email,
+      password: SEED_PASSWORD,
+      email_confirm: true,
+      user_metadata: { display_name: "Post Owner", locale: "en" },
+    }),
+  })) as { id: string };
+  const me = created.id;
+  await signIn(page, email, SEED_PASSWORD);
+  await expect(page).toHaveURL(/\/onboarding$/);
+  await completeOnboarding(page);
+  const body = `Post for notification ${Date.now()}`;
+  const [post] = (await rest("/rest/v1/posts", {
+    method: "POST",
+    headers: { Prefer: "return=representation" },
+    body: JSON.stringify({ author_id: me, body }),
+  })) as { id: string }[];
+  const actors = (await rest(
+    `/rest/v1/profiles?select=id,display_name&display_name=not.is.null&id=neq.${me}&limit=2`,
+  )) as { id: string; display_name: string }[];
+  const now = Date.now();
+  await rest("/rest/v1/notifications", {
+    method: "POST",
+    body: JSON.stringify(
+      actors.map((a, i) => ({
+        user_id: me,
+        actor_id: a.id,
+        type: "like",
+        data: { post_id: post!.id },
+        created_at: new Date(now - (i + 1) * 60_000).toISOString(),
+      })),
+    ),
+  });
+
+  await open(page, "/notifications");
+  const row = page.getByTestId("notification-row").filter({ hasText: "liked your post" });
+  await expect(row).toContainText(`${actors[0]!.display_name} and 1 other liked your post`);
+  await row.click();
+  await expect(page).toHaveURL(new RegExp(`/posts/${post!.id}$`));
+  const card = page.getByTestId("post-card");
+  await expect(card).toContainText(body);
+  await expect(card.getByRole("button", { expanded: true })).toBeVisible();
+  await page.screenshot({ path: "../../docs/qa/evidence/ITA-155/post-from-notification-en.png" });
 });

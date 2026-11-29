@@ -24,10 +24,13 @@ export function PostCard({
   post: initial,
   userId,
   onDeleted,
+  commentsOpen = false,
 }: {
   post: FeedPost;
   userId: string;
   onDeleted: (id: string) => void;
+  /** Start with the comments expanded (the post detail screen). */
+  commentsOpen?: boolean;
 }) {
   const { t, i18n } = useTranslation("feed");
   const router = useRouter();
@@ -35,7 +38,7 @@ export function PostCard({
   const [post, setPost] = useState(initial);
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(initial.body);
-  const [showComments, setShowComments] = useState(false);
+  const [showComments, setShowComments] = useState(commentsOpen);
   const [likeBusy, setLikeBusy] = useState(false);
   const mine = post.author_id === userId;
   const name = post.author_name ?? t("anonymous");

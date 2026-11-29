@@ -11,10 +11,12 @@ export const notifications: Widen<typeof vi> = {
   text: {
     like: {
       one: "{{name}} liked your post",
+      oneOther: "{{name}} and 1 other liked your post",
       many: "{{name}} and {{count}} others liked your post",
     },
     comment: {
       one: "{{name}} commented on a post",
+      oneOther: "{{name}} and 1 other commented",
       many: "{{name}} and {{count}} others commented",
     },
     message: "{{name}} sent you a message",

@@ -70,10 +70,43 @@ describe("describeNotification", () => {
     }
   });
 
+  it.each([1, 2])("like/comment with %i other(s) resolves in vi and en", (others) => {
+    for (const type of ["like", "comment"] as const) {
+      const d = describeNotification(
+        item({ id: "n", type, actor: lan, data: { post_id: "p" } }),
+        others,
+      );
+      for (const locale of [vi, en] as unknown as Dict[]) {
+        expect(typeof lookup(locale, d.textKey), `${d.textKey}`).toBe("string");
+      }
+    }
+  });
+
+  it("says '1 other' (singular) in English and 'N others' from two up", () => {
+    const text = (others: number) => {
+      const d = describeNotification(item({ id: "n", actor: lan, data: { post_id: "p" } }), others);
+      return (lookup(en as unknown as Dict, d.textKey) as string)
+        .replace("{{name}}", d.params.name ?? "")
+        .replace("{{count}}", String(d.params.count));
+    };
+    expect(text(1)).toBe("Lan and 1 other liked your post");
+    expect(text(2)).toBe("Lan and 2 others liked your post");
+  });
+
   it("routes each type to its target", () => {
     const href = (over: Partial<NotificationItem>) =>
       describeNotification(item({ id: "n", ...over })).href;
-    expect(href({ type: "like", data: { post_id: "p1" } })).toBe("/feed");
+    expect(href({ type: "like", data: { post_id: "p1" } })).toBe("/posts/p1");
+    expect(href({ type: "comment", data: { post_id: "p1" } })).toBe("/posts/p1");
+    expect(href({ type: "like", data: {} })).toBe("/feed");
+    // Accepted / declined: the row is about the other player, so it opens their profile.
+    expect(href({ type: "invite", actor: lan, data: { event: "accepted", invite_id: "i1" } })).toBe(
+      "/players/a1",
+    );
+    expect(href({ type: "invite", actor: lan, data: { event: "declined", invite_id: "i1" } })).toBe(
+      "/players/a1",
+    );
+    expect(href({ type: "invite", data: { event: "accepted" } })).toBe("/partners");
     expect(href({ type: "message", data: { conversation_id: "c1" } })).toBe("/messages/c1");
     expect(href({ type: "booking", data: { booking_id: "b1" } })).toBe("/bookings");
     expect(href({ type: "invite", data: { event: "received" } })).toBe("/partners");

@@ -137,3 +137,24 @@ test("forgot password does not reveal whether the email exists", async ({ page }
     "Nếu email này đã đăng ký, bạn sẽ nhận được liên kết đặt lại mật khẩu trong ít phút nữa.",
   );
 });
+
+test("auth forms keep Submit disabled until hydrated, so an early click cannot native-submit", async ({
+  browser,
+}) => {
+  // Without JavaScript the page never hydrates: this is the state a too-early click hits.
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  for (const path of ["/sign-in", "/sign-up", "/forgot-password"]) {
+    await page.goto(path);
+    await expect(page.getByTestId("submit")).toBeDisabled();
+  }
+  await context.close();
+});
+
+test("the favicon is served (no 404 on a fresh profile)", async ({ page }) => {
+  const res = await page.request.get("/favicon.ico");
+  expect(res.status()).toBe(200);
+  expect(res.headers()["content-type"]).toMatch(/icon/);
+  await page.goto("/sign-in");
+  await expect(page.locator('link[rel="icon"]').first()).toHaveAttribute("href", /icon|favicon/);
+});
