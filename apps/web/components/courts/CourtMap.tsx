@@ -14,6 +14,12 @@ const MAP_CONFIG = resolveMapConfig({
   attribution: process.env.NEXT_PUBLIC_MAP_ATTRIBUTION,
 });
 
+/** From md up the results panel floats over the left of the map; keep fitted courts clear of it. */
+function viewPadding(map: import("maplibre-gl").Map) {
+  const left = map.getContainer().clientWidth >= 768 ? 408 : 48;
+  return { top: 48, bottom: 48, right: 48, left };
+}
+
 const HANOI: [number, number] = [105.8342, 21.0278];
 const MARKER_CLASS =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
@@ -111,7 +117,7 @@ export function CourtMap({
             el.setAttribute("data-testid", "map-cluster");
             el.setAttribute("data-count", String(count));
             el.setAttribute("aria-label", tRef.current("mapCluster", { count }));
-            el.className = `flex items-center justify-center rounded-full border-2 border-white bg-primary text-caption font-semibold text-primary-foreground shadow-md ${MARKER_CLASS}`;
+            el.className = `flex items-center justify-center rounded-full border-2 border-card bg-primary text-caption font-semibold text-primary-foreground shadow-e2 ${MARKER_CLASS}`;
             el.style.width = el.style.height = `${size}px`;
             el.textContent = String(count);
             el.addEventListener("click", () => {
@@ -129,7 +135,7 @@ export function CourtMap({
             el.setAttribute("data-court-id", id);
             el.setAttribute("aria-label", name);
             el.style.zIndex = active ? "2" : "";
-            el.className = `h-6 w-6 rounded-full border-2 border-white shadow-md ${active ? "bg-danger" : "bg-primary"} ${MARKER_CLASS}`;
+            el.className = `${active ? "h-8 w-8 bg-danger" : "h-6 w-6 bg-primary"} rounded-full border-2 border-card shadow-e2 ${MARKER_CLASS}`;
             el.addEventListener("click", () => onSelectRef.current(id));
           }
           return new ml.Marker({ element: el }).setLngLat([lng, lat]).addTo(map);
@@ -148,13 +154,19 @@ export function CourtMap({
     if (!ready || !map) return;
     const bounds = courtBounds(courts);
     if (!bounds) return;
-    if (courts.length === 1) map.jumpTo({ center: [courts[0]!.lng, courts[0]!.lat], zoom: 14 });
-    else map.fitBounds(bounds, { padding: 48, maxZoom: 15, duration: 0 });
+    if (courts.length === 1)
+      map.jumpTo({ center: [courts[0]!.lng, courts[0]!.lat], zoom: 14, padding: viewPadding(map) });
+    else map.fitBounds(bounds, { padding: viewPadding(map), maxZoom: 15, duration: 0 });
   }, [ready, courts]);
 
   useEffect(() => {
     const c = courts.find((x) => x.id === selectedId);
-    if (c && mapRef.current) mapRef.current.easeTo({ center: [c.lng, c.lat], duration: 300 });
+    if (c && mapRef.current)
+      mapRef.current.easeTo({
+        center: [c.lng, c.lat],
+        duration: 300,
+        padding: viewPadding(mapRef.current),
+      });
   }, [selectedId, courts]);
 
   const card = courts.find((x) => x.id === selectedId);
@@ -163,40 +175,43 @@ export function CourtMap({
 
   if (failed) {
     return (
-      <p role="alert" className="rounded-md border border-border p-3 text-body text-muted">
+      <p
+        role="alert"
+        className="rounded-card border border-border bg-card p-3 text-body text-muted"
+      >
         {t("mapError")}
       </p>
     );
   }
   return (
-    <div className="relative">
+    <div className="relative h-[420px] md:h-full">
       <div
         ref={container}
         role="region"
         aria-label={t("mapLabel")}
         data-testid="court-map"
-        className="h-[420px] w-full overflow-hidden rounded-md border border-border"
+        className="h-full w-full overflow-hidden rounded-panel border border-border"
       />
       {card ? (
         <div
           role="group"
           aria-label={card.name}
           data-testid="map-card"
-          className="absolute bottom-3 left-3 right-3 z-10 flex flex-col gap-1 rounded-md border border-border bg-background p-3 shadow-md sm:right-auto sm:w-72"
+          className="absolute bottom-3 left-3 right-3 z-10 flex flex-col gap-1 rounded-card border border-border bg-card p-4 shadow-e3 sm:left-auto sm:right-3 sm:w-72"
         >
           <button
             type="button"
             aria-label={t("mapCardClose")}
             data-testid="map-card-close"
             onClick={() => onSelect(null)}
-            className="absolute right-1 top-1 flex min-h-touch min-w-touch items-center justify-center rounded-md text-body"
+            className="absolute right-1 top-1 flex min-h-touch min-w-touch items-center justify-center rounded-input text-body"
           >
             ×
           </button>
           <Link
             href={`/courts/${card.id}`}
             data-testid="map-card-link"
-            className="pr-10 text-body font-semibold text-primary"
+            className="pr-10 text-body font-semibold text-foreground"
           >
             {card.name}
           </Link>
@@ -204,6 +219,14 @@ export function CourtMap({
           <p className="text-caption text-muted">
             {rating ? `★ ${rating} (${card.rating_count})` : t("mapNoRating")}
           </p>
+          <Link
+            href={`/courts/${card.id}`}
+            tabIndex={-1}
+            aria-hidden="true"
+            className="mt-1 flex min-h-touch items-center justify-center rounded-full bg-primary px-4 text-body font-semibold text-primary-foreground"
+          >
+            {t("viewDetails")}
+          </Link>
         </div>
       ) : null}
     </div>

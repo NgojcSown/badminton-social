@@ -24,18 +24,64 @@ import {
 import { Button, Heading, Text } from "@bsn/ui/web";
 import { useTranslation } from "@bsn/i18n";
 import { getBrowserClient } from "../../lib/supabase/browser";
+import { GlassSurface } from "../ui/GlassSurface";
 import { QrCard } from "./QrCard";
 import { cardClass, formatVnd, hhmm, mmss, rangeLabel, selectClass, type T } from "./format";
 
 const slotStyle: Record<string, string> = {
-  free: "border-primary bg-background text-foreground",
+  free: "border-control bg-card text-foreground",
   selected: "border-primary bg-primary text-primary-foreground",
-  taken: "border-border bg-secondary text-muted",
+  taken: "border-border bg-secondary text-muted line-through",
   blocked: "border-border bg-secondary text-muted line-through",
-  mine: "border-primary bg-secondary text-foreground",
-  past: "border-border bg-background text-muted opacity-60",
-  unavailable: "border-border bg-background text-muted opacity-60",
+  mine: "border-primary bg-card text-foreground",
+  past: "border-border bg-card text-muted opacity-60",
+  unavailable: "border-border bg-card text-muted opacity-60",
 };
+
+// State is icon + text, never colour alone.
+const ICON_PATH: Record<string, string> = {
+  free: "M5 13l4 4L19 7",
+  selected: "M5 13l4 4L19 7",
+  mine: "M5 13l4 4L19 7",
+  taken: "M6 6l12 12M18 6L6 18",
+  blocked: "M6 6l12 12M18 6L6 18",
+  past: "M12 7v5l3 2",
+  unavailable: "M6 12h12",
+};
+
+function StateIcon({ state }: { state: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="12"
+      height="12"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d={ICON_PATH[state] ?? ICON_PATH.unavailable} />
+    </svg>
+  );
+}
+
+/** Seven days from `from` (YYYY-MM-DD, Vietnam day) for the date strip. */
+function weekFrom(from: string, lang: string): { iso: string; weekday: string; date: number }[] {
+  const base = new Date(`${from}T00:00:00Z`);
+  return Array.from({ length: 7 }, (_, i) => {
+    const d = new Date(base.getTime() + i * 86_400_000);
+    return {
+      iso: d.toISOString().slice(0, 10),
+      weekday: d.toLocaleDateString(lang === "vi" ? "vi-VN" : "en-GB", {
+        weekday: "short",
+        timeZone: "UTC",
+      }),
+      date: d.getUTCDate(),
+    };
+  });
+}
 
 interface Hold {
   id: string;
@@ -187,6 +233,26 @@ export function BookingPanel({ courtId, signedIn }: { courtId: string; signedIn:
           data-testid="booking-date"
         />
       </label>
+      <ul className="flex gap-2 overflow-x-auto" data-testid="date-strip">
+        {weekFrom(vnDay(), i18n.language).map((d) => (
+          <li key={d.iso}>
+            <button
+              type="button"
+              disabled={hold !== null}
+              aria-pressed={day === d.iso}
+              onClick={() => {
+                setDay(d.iso);
+                setSel([]);
+                setDone(null);
+              }}
+              className={`flex min-h-touch min-w-touch flex-col items-center justify-center rounded-card border px-3 text-caption ${day === d.iso ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card text-foreground"}`}
+            >
+              <span>{d.weekday}</span>
+              <span className="text-body font-semibold">{d.date}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
 
       {slots && slots.length === 0 ? <p className="text-body text-muted">{t("closed")}</p> : null}
 
@@ -223,13 +289,16 @@ export function BookingPanel({ courtId, signedIn }: { courtId: string; signedIn:
                             }),
                           )
                         }
-                        className={`flex min-h-touch min-w-touch flex-col items-center justify-center rounded-md border px-2 text-caption ${slotStyle[state]}`}
+                        className={`flex min-h-touch min-w-touch flex-col items-center justify-center rounded-input border px-2 text-caption ${slotStyle[state]}`}
                       >
                         <span className="font-semibold">{hhmm(s.slot_start)}</span>
                         <span>
                           {s.price_vnd !== null ? `${Math.round(s.price_vnd / 1000)}k` : "–"}
                         </span>
-                        <span className="sr-only">{tt(`legend.${s.state}`)}</span>
+                        <span className="flex items-center gap-1">
+                          <StateIcon state={state} />
+                          {tt(`legend.${state}`)}
+                        </span>
                       </button>
                     </li>
                   );
@@ -240,7 +309,11 @@ export function BookingPanel({ courtId, signedIn }: { courtId: string; signedIn:
           <ul className="flex flex-wrap gap-3 text-caption text-muted" aria-hidden="true">
             {(["free", "taken", "blocked", "mine"] as const).map((k) => (
               <li key={k} className="flex items-center gap-1">
-                <span className={`inline-block h-3 w-3 rounded-sm border ${slotStyle[k]}`} />
+                <span
+                  className={`inline-flex h-4 w-4 items-center justify-center rounded-sm border ${slotStyle[k]}`}
+                >
+                  <StateIcon state={k} />
+                </span>
                 {tt(`legend.${k}`)}
               </li>
             ))}
@@ -255,7 +328,11 @@ export function BookingPanel({ courtId, signedIn }: { courtId: string; signedIn:
       ) : null}
 
       {!hold && range ? (
-        <div className={cardClass} data-testid="booking-summary">
+        <GlassSurface
+          level="strong"
+          className="sticky bottom-24 z-10 flex flex-col gap-2 rounded-panel p-4"
+          data-testid="booking-summary"
+        >
           <Text>
             {tt("summary", { unit: unitName, from: hhmm(range.start), to: hhmm(range.end) })}
           </Text>
@@ -271,7 +348,7 @@ export function BookingPanel({ courtId, signedIn }: { courtId: string; signedIn:
               {t("signInToBook")}
             </Link>
           )}
-        </div>
+        </GlassSurface>
       ) : null}
       {!hold && !range && !done ? (
         <p className="text-caption text-muted">{tt("selectHint", { max: MAX_BOOKING_SLOTS })}</p>

@@ -70,7 +70,7 @@ export function MyBookings({ paymentResult }: { paymentResult?: string }) {
       {paymentResult ? (
         <p
           role="status"
-          className="rounded-md border border-border p-3 text-body font-semibold"
+          className="rounded-card border border-border bg-card p-4 shadow-e1 text-body font-semibold"
           data-testid="payment-result"
         >
           {tt(`pay.result${paymentResult[0]!.toUpperCase()}${paymentResult.slice(1)}`)}

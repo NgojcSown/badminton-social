@@ -46,7 +46,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Sea
   const pending = checkout.status === "pending";
   const statusKey = `booking:pay.status${checkout.status[0]!.toUpperCase()}${checkout.status.slice(1)}`;
   const appLink = to ? paymentDeepLink(to, id, checkout.status) : null;
-  const btn = "min-h-touch rounded-md px-4 text-body font-semibold";
+  const btn = "min-h-touch rounded-full px-4 text-body font-semibold";
 
   return (
     <Screen>
@@ -58,7 +58,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Sea
         {t("booking:pay.sandbox")}
       </p>
       <Heading level={1}>{t("booking:pay.title")}</Heading>
-      <dl className="flex flex-col gap-1 rounded-lg border border-border p-4 text-body">
+      <dl className="flex flex-col gap-1 rounded-card border border-border bg-card p-4 text-body shadow-e1">
         <div className="flex justify-between gap-4">
           <dt className="text-muted">{t("booking:pay.court")}</dt>
           <dd className="text-right font-semibold">

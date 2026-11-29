@@ -12,6 +12,7 @@ export const booking = {
     mine: "Của bạn",
     past: "Đã qua",
     unavailable: "Chưa có giá",
+    selected: "Đã chọn",
   },
   summary: "{{unit}} · {{from}}–{{to}}",
   total: "Tổng: {{amount}}",

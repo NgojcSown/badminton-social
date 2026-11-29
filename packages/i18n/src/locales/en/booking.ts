@@ -15,6 +15,7 @@ export const booking: Widen<typeof vi> = {
     mine: "Yours",
     past: "Past",
     unavailable: "No price",
+    selected: "Selected",
   },
   summary: "{{unit}} · {{from}}–{{to}}",
   total: "Total: {{amount}}",

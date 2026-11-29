@@ -11,8 +11,10 @@ import { EmptyState, Heading, Screen } from "@bsn/ui/web";
 import { BookingPanel } from "../../../components/booking/BookingPanel";
 import { ContactButtons } from "../../../components/courts/ContactButtons";
 import { ReviewSection } from "../../../components/courts/ReviewSection";
+import { ShareButton } from "../../../components/courts/ShareButton";
 import { Stars } from "../../../components/courts/StarRating";
 import { priceLine } from "../../../components/courts/format";
+import { GlassSurface } from "../../../components/ui/GlassSurface";
 import { getServerI18n } from "../../../lib/i18n-server";
 import { getServerClient } from "../../../lib/supabase/server";
 
@@ -43,9 +45,26 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   const price = priceLine(court, t as never, locale);
   return (
     <Screen>
-      <Link href="/courts" className="text-body font-semibold text-primary">
-        {t("courts:back")}
-      </Link>
+      <div className="relative flex min-h-40 items-start justify-between gap-2 overflow-hidden rounded-panel border border-border bg-secondary p-3 shadow-e1">
+        {court.photos[0] ? (
+          <img
+            src={court.photos[0]}
+            alt=""
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        ) : null}
+        <GlassSurface level="strong" className="relative rounded-full">
+          <Link
+            href="/courts"
+            className="inline-flex min-h-touch items-center rounded-full px-4 text-body font-semibold text-foreground"
+          >
+            {t("courts:back")}
+          </Link>
+        </GlassSurface>
+        <span className="relative">
+          <ShareButton title={court.name} />
+        </span>
+      </div>
       <Heading level={1}>{court.name}</Heading>
       <p className="text-body text-muted">{court.address}</p>
       <p className="flex items-center gap-2 text-body" data-testid="rating-summary">
@@ -102,13 +121,29 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         ) : (
           <div className="flex flex-wrap gap-2">
             {court.photos.map((src) => (
-              <img key={src} src={src} alt="" className="h-32 w-48 rounded-md object-cover" />
+              <img key={src} src={src} alt="" className="h-32 w-48 rounded-card object-cover" />
             ))}
           </div>
         )}
       </section>
 
       <ReviewSection courtId={court.id} userId={auth.user?.id ?? null} reviews={reviews} />
+
+      {bookable?.booking_enabled ? (
+        <GlassSurface
+          level="strong"
+          data-testid="booking-bar"
+          className="sticky bottom-3 z-10 flex items-center justify-between gap-3 rounded-panel p-3"
+        >
+          <span className="text-body font-semibold">{price ?? court.name}</span>
+          <a
+            href="#booking-heading"
+            className="inline-flex min-h-touch items-center rounded-full bg-primary px-5 text-body font-semibold text-primary-foreground"
+          >
+            {t("courts:bookNow")}
+          </a>
+        </GlassSurface>
+      ) : null}
     </Screen>
   );
 }

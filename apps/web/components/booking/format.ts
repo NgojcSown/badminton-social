@@ -1,7 +1,11 @@
 import type { T } from "../clubs/shared";
 
 export { formatVnd } from "../clubs/shared";
-export { cardClass, selectClass } from "../clubs/shared";
+
+/** Booking surfaces: solid card tokens (the sticky summary is the only glass element). */
+export const cardClass =
+  "flex flex-col gap-2 rounded-card border border-border bg-card p-4 shadow-e1";
+export const selectClass = "min-h-touch rounded-input border border-control bg-card px-3 text-body";
 
 const tz = "Asia/Ho_Chi_Minh";
 

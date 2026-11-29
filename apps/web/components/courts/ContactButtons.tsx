@@ -1,7 +1,7 @@
 import { telUrl, zaloUrl } from "@bsn/core";
 
 const link =
-  "inline-flex min-h-touch items-center justify-center rounded-md px-4 text-body font-semibold";
+  "inline-flex min-h-touch items-center justify-center rounded-full px-4 text-body font-semibold";
 
 /** Call (tel:) and Zalo (https://zalo.me/<number>) links; on phones these open the dialer / Zalo app. */
 export function ContactButtons({

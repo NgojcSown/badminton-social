@@ -118,7 +118,7 @@ export function ReviewSection({
 
       {showForm ? (
         <form
-          className="flex flex-col gap-2 rounded-md border border-border p-3"
+          className="flex flex-col gap-2 rounded-card border border-border bg-card p-4 shadow-e1"
           onSubmit={(e) => {
             e.preventDefault();
             void submit();
@@ -150,7 +150,7 @@ export function ReviewSection({
               rows={3}
               onChange={(e) => setBody(e.target.value)}
               data-testid="review-body"
-              className="rounded-md border border-control bg-background p-2 text-body"
+              className="rounded-input border border-control bg-card p-2 text-body"
             />
           </label>
           <div className="flex flex-wrap items-center gap-2">
@@ -159,7 +159,7 @@ export function ReviewSection({
                 <img
                   src={reviewPhotoUrl(client, p)}
                   alt=""
-                  className="h-16 w-16 rounded-md object-cover"
+                  className="h-16 w-16 rounded-input object-cover"
                 />
                 <button
                   type="button"
@@ -209,7 +209,7 @@ export function ReviewSection({
           {reviews.map((r) => (
             <li
               key={r.id}
-              className="rounded-md border border-border p-3"
+              className="rounded-card border border-border bg-card p-4 shadow-e1"
               data-testid="review-item"
             >
               <div className="flex items-center justify-between gap-2">
@@ -226,7 +226,7 @@ export function ReviewSection({
                       key={p}
                       src={reviewPhotoUrl(client, p)}
                       alt=""
-                      className="h-20 w-20 rounded-md object-cover"
+                      className="h-20 w-20 rounded-input object-cover"
                     />
                   ))}
                 </div>
