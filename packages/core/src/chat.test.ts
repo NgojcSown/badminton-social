@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   classifyChatError,
   createOutbox,
+  isConversationMember,
   isReadByOther,
   mergeMessages,
   unreadLabel,
@@ -32,6 +33,21 @@ describe("classifyChatError", () => {
     expect(classifyChatError({ code: "42501" })).toBe("forbidden");
     expect(classifyChatError({ message: "Failed to fetch" })).toBe("network");
     expect(classifyChatError(null)).toBe("network");
+  });
+});
+
+describe("isConversationMember", () => {
+  const conv = { user_a: "a", user_b: "b" };
+  it("is true only for one of the two participants", () => {
+    expect(isConversationMember(conv, "a")).toBe(true);
+    expect(isConversationMember(conv, "b")).toBe(true);
+    // A moderator can read a reported conversation (RLS) but is not a member: the chat UI's
+    // RPCs (mark read, report, send) would answer 403 "not a member" (ITA-151).
+    expect(isConversationMember(conv, "admin")).toBe(false);
+  });
+  it("is false for an unknown conversation or a signed-out user", () => {
+    expect(isConversationMember(null, "a")).toBe(false);
+    expect(isConversationMember(conv, null)).toBe(false);
   });
 });
 

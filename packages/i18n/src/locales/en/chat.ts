@@ -7,6 +7,7 @@ export const chat: Widen<typeof vi> = {
   emptyHint: "Open a player's profile and choose “Message” to start one.",
   message: "Message",
   back: "Back",
+  notFound: "This conversation was not found.",
   noMessages: "Say hello!",
   placeholder: "Type a message…",
   send: "Send",

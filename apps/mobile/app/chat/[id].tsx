@@ -23,6 +23,7 @@ import {
   fetchConversation,
   fetchConversations,
   fetchMessages,
+  isConversationMember,
   isReadByOther,
   markConversationRead,
   mergeMessages,
@@ -62,6 +63,8 @@ export default function ChatScreen() {
   const { t } = useTranslation("chat");
   const userId = useSession()?.user.id ?? null;
   const [conv, setConv] = useState<ConversationRow | null>(null);
+  // "none": unknown id or not a participant; the chat RPCs would answer 403, so show not found.
+  const [access, setAccess] = useState<"loading" | "member" | "none">("loading");
   const [messages, setMessages] = useState<MessageRow[]>([]);
   const [queued, setQueued] = useState<OutgoingMessage[]>([]);
   const [blocked, setBlocked] = useState(false);
@@ -112,7 +115,20 @@ export default function ChatScreen() {
   useEffect(() => {
     if (!userId) return;
     let live = true;
-    void fetchConversation(supabase, id).then((c) => live && setConv(c));
+    setAccess("loading");
+    void fetchConversation(supabase, id).then((c) => {
+      if (!live) return;
+      setConv(c);
+      setAccess(isConversationMember(c, userId) ? "member" : "none");
+    });
+    return () => {
+      live = false;
+    };
+  }, [id, userId]);
+
+  useEffect(() => {
+    if (!userId || access !== "member") return;
+    let live = true;
     void refreshMeta();
     void (async () => {
       const page = await fetchMessages(supabase, id);
@@ -147,7 +163,7 @@ export default function ChatScreen() {
       unsub();
       appState.remove();
     };
-  }, [id, userId, addMessages, flush, refreshMeta, outbox]);
+  }, [id, userId, access, addMessages, flush, refreshMeta, outbox]);
 
   useEffect(() => {
     if (!userId || !otherId) return;
@@ -159,7 +175,14 @@ export default function ChatScreen() {
       .then(({ data }) => setIBlocked((data?.length ?? 0) > 0));
   }, [userId, otherId]);
 
-  if (!userId) return null;
+  if (!userId || access === "loading") return null;
+  if (access === "none") {
+    return (
+      <Text testID="chat-not-found" className="p-4 text-body text-muted">
+        {t("notFound")}
+      </Text>
+    );
+  }
 
   async function submit(body: string, imagePath: string | null) {
     setError(null);

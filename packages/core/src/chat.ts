@@ -85,6 +85,17 @@ export async function fetchConversation(
   return data;
 }
 
+/**
+ * Only the two participants may use the chat screen. RLS also lets a moderator read a reported
+ * conversation, but the chat RPCs (mark read, send, report) reject non-members with 403.
+ */
+export function isConversationMember(
+  conv: Pick<ConversationRow, "user_a" | "user_b"> | null,
+  userId: string | null,
+): boolean {
+  return !!conv && !!userId && (conv.user_a === userId || conv.user_b === userId);
+}
+
 /** Newest-first page before `beforeSeq`, or everything after `afterSeq` (used to catch up after a reconnect). */
 export async function fetchMessages(
   client: Client,

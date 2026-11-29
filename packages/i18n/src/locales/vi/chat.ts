@@ -4,6 +4,7 @@ export const chat = {
   emptyHint: "Mở hồ sơ một người chơi và chọn “Nhắn tin” để bắt đầu.",
   message: "Nhắn tin",
   back: "Quay lại",
+  notFound: "Không tìm thấy cuộc trò chuyện này.",
   noMessages: "Hãy gửi lời chào đầu tiên!",
   placeholder: "Nhập tin nhắn…",
   send: "Gửi",
