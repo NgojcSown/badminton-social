@@ -148,15 +148,21 @@ for (const width of [1280, 375]) {
         const qr = page.getByTestId("vietqr-card").first();
         if (await qr.isVisible()) await shot(page, qr, `bookings-qr-${tag}.png`);
 
-        // W19: rankings table.
+        // W19: rankings table. "Wins" keeps clear of the screen edge: 8 px cell padding from sm up;
+        // below sm the outer cells have none so the table fits 320 px (LG-9, ITA-221) and the last
+        // column ends on the page's 16 px content edge instead.
         await open(page, "/rankings");
         const board = page.getByTestId("leaderboard");
         if (await board.isVisible()) {
-          const pad = await board
+          const last = await board
             .locator("th")
             .last()
-            .evaluate((el) => getComputedStyle(el).paddingRight);
-          expect(pad).toBe("8px");
+            .evaluate((el) => ({
+              pad: getComputedStyle(el).paddingRight,
+              right: el.getBoundingClientRect().right,
+            }));
+          expect(last.pad).toBe(width < 640 ? "0px" : "8px");
+          expect(last.right).toBeLessThanOrEqual(width - 16);
           await shot(page, board, `rankings-${tag}.png`);
         }
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
