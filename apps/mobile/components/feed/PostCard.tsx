@@ -16,10 +16,10 @@ import {
 } from "@bsn/core";
 import { Avatar, Button } from "@bsn/ui/native";
 import { useTranslation } from "@bsn/i18n";
-import { countKey } from "../../lib/plural-key";
+import { postCountsLine } from "../../lib/post-counts";
 import { supabase } from "../../lib/supabase";
 import { Comments } from "./Comments";
-import { ReportAction } from "./ReportAction";
+import { promptReport, useReportLabels } from "./ReportAction";
 
 export function PostCard({
   post: initial,
@@ -34,6 +34,7 @@ export function PostCard({
   commentsOpen?: boolean;
 }) {
   const { t, i18n } = useTranslation("feed");
+  const reportLabels = useReportLabels();
   const router = useRouter();
   const locale = i18n.language === "en" ? "en" : "vi";
   const [post, setPost] = useState(initial);
@@ -41,6 +42,7 @@ export function PostCard({
   const [draft, setDraft] = useState(initial.body);
   const [showComments, setShowComments] = useState(commentsOpen);
   const [likeBusy, setLikeBusy] = useState(false);
+  const [sent, setSent] = useState(false);
   const mine = post.author_id === userId;
   const name = post.author_name ?? t("anonymous");
   const avatar = avatarUrl(supabase, post.author_avatar);
@@ -80,6 +82,29 @@ export function PostCard({
         },
       },
     ]);
+  }
+
+  function openMenu() {
+    const report = {
+      text: t("report"),
+      onPress: () =>
+        promptReport(
+          reportLabels,
+          (reason) => reportPost(supabase, userId, post, reason),
+          () => setSent(true),
+        ),
+    };
+    Alert.alert(
+      t("postActions", { name }),
+      undefined,
+      mine
+        ? [
+            { text: t("edit"), onPress: () => setEditing(true) },
+            { text: t("delete"), style: "destructive", onPress: confirmDelete },
+            { text: t("cancel"), style: "cancel" },
+          ]
+        : [report, { text: t("cancel"), style: "cancel" }],
+    );
   }
 
   return (
@@ -155,59 +180,50 @@ export function PostCard({
         </View>
       ) : null}
 
-      <View className="flex-row flex-wrap items-center gap-4">
+      <Text className="text-caption text-muted" testID="post-counts">
+        {postCountsLine(t, post.like_count, post.comment_count)}
+      </Text>
+      <View className="flex-row items-center gap-2">
         <Pressable
-          className="min-h-touch justify-center"
+          className="min-h-touch flex-row items-center justify-center gap-2 rounded-full bg-secondary px-4"
           accessibilityRole="button"
           accessibilityState={{ selected: post.liked_by_me }}
           onPress={() => void toggleLike()}
           testID="like-button"
         >
           <Text
-            className={`text-caption font-semibold ${post.liked_by_me ? "text-primary" : "text-muted"}`}
+            className={`text-body font-semibold ${post.liked_by_me ? "text-primary" : "text-secondary-foreground"}`}
           >
             {post.liked_by_me ? "♥ " : "♡ "}
             {post.liked_by_me ? t("unlike") : t("like")}
           </Text>
         </Pressable>
-        <Text className="text-caption text-muted" testID="like-count">
-          {t(countKey(post.like_count, "likes", "likesOne"), { count: post.like_count })}
-        </Text>
         <Pressable
-          className="min-h-touch justify-center"
+          className="min-h-touch flex-row items-center justify-center gap-2 rounded-full bg-secondary px-4"
+          accessibilityRole="button"
+          accessibilityState={{ expanded: showComments }}
           onPress={() => setShowComments((s) => !s)}
           testID="comments-toggle"
         >
-          <Text className="text-caption font-semibold text-muted">
-            {t(countKey(post.comment_count, "comments", "commentsOne"), {
-              count: post.comment_count,
-            })}
+          <Text className="text-body font-semibold text-secondary-foreground">
+            {"💬 "}
+            {t("comment")}
           </Text>
         </Pressable>
-        {mine && !editing ? (
-          <>
-            <Pressable
-              className="min-h-touch justify-center"
-              onPress={() => setEditing(true)}
-              testID="edit-post"
-            >
-              <Text className="text-caption font-semibold text-primary">{t("edit")}</Text>
-            </Pressable>
-            <Pressable
-              className="min-h-touch justify-center"
-              onPress={confirmDelete}
-              testID="delete-post"
-            >
-              <Text className="text-caption font-semibold text-primary">{t("delete")}</Text>
-            </Pressable>
-          </>
-        ) : null}
-        {!mine ? (
-          <ReportAction
-            testID="report-post"
-            onReport={(reason) => reportPost(supabase, userId, post, reason)}
-          />
-        ) : null}
+        <View className="flex-1" />
+        {sent ? (
+          <Text className="text-caption text-muted">{t("reportSent")}</Text>
+        ) : editing ? null : (
+          <Pressable
+            testID="post-menu"
+            accessibilityRole="button"
+            accessibilityLabel={t("postActions", { name })}
+            onPress={openMenu}
+            className="min-h-touch min-w-touch items-center justify-center"
+          >
+            <Text className="text-heading font-bold text-foreground">⋯</Text>
+          </Pressable>
+        )}
       </View>
 
       {showComments ? (
