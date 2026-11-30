@@ -35,10 +35,10 @@ function Chip({
       accessibilityState={{ selected }}
       testID={testID}
       onPress={onPress}
-      className={`min-h-touch justify-center rounded-md px-4 ${selected ? "bg-primary" : "bg-secondary"}`}
+      className={`min-h-touch justify-center rounded-full border px-4 ${selected ? "border-primary bg-primary" : "border-control bg-card"}`}
     >
       <Text
-        className={`text-body font-semibold ${selected ? "text-primary-foreground" : "text-secondary-foreground"}`}
+        className={`text-body font-semibold ${selected ? "text-primary-foreground" : "text-foreground"}`}
       >
         {label}
       </Text>
@@ -123,7 +123,7 @@ export default function TournamentsScreen() {
   if (tab === "matches") {
     return (
       <FlatList
-        className="flex-1 bg-background"
+        className="flex-1 bg-canvas"
         contentContainerClassName="gap-3 p-4"
         ListHeaderComponent={header}
         data={matches ?? []}
@@ -134,7 +134,7 @@ export default function TournamentsScreen() {
             accessibilityRole="button"
             testID="my-match"
             onPress={() => router.push(`/tournament/${m.tournament_id}`)}
-            className="gap-1 rounded-lg border border-border bg-background p-4"
+            className="gap-1 rounded-card border border-border bg-card p-4"
           >
             <Text className="text-body font-bold text-primary">{m.tournament_name}</Text>
             <Text className="text-body text-foreground">vs {m.opponent_label || t("tbd")}</Text>
@@ -156,7 +156,7 @@ export default function TournamentsScreen() {
 
   return (
     <FlatList
-      className="flex-1 bg-background"
+      className="flex-1 bg-canvas"
       contentContainerClassName="gap-3 p-4"
       ListHeaderComponent={header}
       data={items ?? []}
@@ -167,7 +167,7 @@ export default function TournamentsScreen() {
           accessibilityRole="button"
           testID="tournament-card"
           onPress={() => router.push(`/tournament/${item.id}`)}
-          className="gap-1 rounded-lg border border-border bg-background p-4"
+          className="gap-1 rounded-card border border-border bg-card p-4"
         >
           <Text className="text-h3 font-bold text-primary">{item.name}</Text>
           <Text className="text-body text-muted">

@@ -135,7 +135,7 @@ export function ProfileEditor({
   const req = (f: string) => invalid.includes(f);
   const avatarSrc = avatarUrl(supabase, avatarPath);
   return (
-    <ScrollView className="flex-1 bg-background" contentContainerClassName="gap-4 p-4">
+    <ScrollView className="flex-1 bg-canvas" contentContainerClassName="gap-4 p-4">
       {mode === "onboarding" ? (
         <>
           <Heading level={1}>{t("onboardingTitle")}</Heading>

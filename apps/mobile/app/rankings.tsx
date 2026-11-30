@@ -43,10 +43,10 @@ function Chip({
       accessibilityState={{ selected }}
       testID={testID}
       onPress={onPress}
-      className={`min-h-touch justify-center rounded-md px-3 ${selected ? "bg-primary" : "bg-secondary"}`}
+      className={`min-h-touch justify-center rounded-full border px-3 ${selected ? "border-primary bg-primary" : "border-control bg-card"}`}
     >
       <Text
-        className={`text-body font-semibold ${selected ? "text-primary-foreground" : "text-secondary-foreground"}`}
+        className={`text-body font-semibold ${selected ? "text-primary-foreground" : "text-foreground"}`}
       >
         {label}
       </Text>
@@ -139,7 +139,7 @@ export default function RankingsScreen() {
 
   return (
     <FlatList
-      className="flex-1 bg-background"
+      className="flex-1 bg-canvas"
       contentContainerClassName="gap-2 p-4"
       testID="leaderboard"
       ListHeaderComponent={header}
@@ -174,7 +174,7 @@ export default function RankingsScreen() {
             accessibilityLabel={`${r.rank}. ${name}, ${r.rating}`}
             testID="leaderboard-row"
             onPress={() => router.push(`/player/${r.user_id}`)}
-            className="min-h-touch flex-row items-center gap-3 rounded-lg border border-border p-3"
+            className="min-h-touch flex-row items-center gap-3 rounded-card border border-border bg-card p-3"
           >
             <Text className="w-8 text-h3 font-bold text-foreground">{r.rank}</Text>
             {src ? (

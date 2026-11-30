@@ -105,7 +105,7 @@ export function RatingSection({
     }).format(new Date(iso));
 
   return (
-    <View className="gap-2 rounded-lg border border-border p-4" testID="rating-section">
+    <View className="gap-2 rounded-card border border-border bg-card p-4" testID="rating-section">
       <Text accessibilityRole="header" className="text-h3 font-bold text-foreground">
         {t("profileTitle")}
       </Text>

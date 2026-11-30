@@ -72,7 +72,7 @@ function ScoreForm({ t, onSubmit }: { t: T; onSubmit: (g: MatchGameScore[]) => P
                   ),
                 )
               }
-              className="min-h-touch w-20 rounded-md border border-border bg-background px-3 text-body text-foreground"
+              className="min-h-touch w-20 rounded-full border border-control bg-card px-4 text-body text-foreground"
             />
           ))}
         </View>
@@ -173,7 +173,7 @@ export default function TournamentScreen() {
       <View
         key={m.id}
         testID="tournament-match"
-        className="gap-1 rounded-lg border border-border bg-background p-3"
+        className="gap-1 rounded-card border border-border bg-card p-3"
       >
         <Text
           className={`text-body ${m.winner_entry_id && m.winner_entry_id === m.entry_a ? "font-bold" : ""} text-foreground`}
@@ -243,7 +243,7 @@ export default function TournamentScreen() {
   };
 
   return (
-    <ScrollView className="flex-1 bg-background" contentContainerClassName="gap-3 p-4">
+    <ScrollView className="flex-1 bg-canvas" contentContainerClassName="gap-3 p-4">
       <Text className="text-heading font-bold text-foreground" accessibilityRole="header">
         {tour.name}
       </Text>
@@ -260,7 +260,7 @@ export default function TournamentScreen() {
         <Text className="text-body text-foreground">{tour.description}</Text>
       ) : null}
       {champion ? (
-        <View testID="champion" className="gap-1 rounded-lg border border-primary p-4">
+        <View testID="champion" className="gap-1 rounded-card border border-primary bg-card p-4">
           <Text className="text-caption text-muted">🏆 {t("champion")}</Text>
           <Text className="text-h3 font-bold text-foreground">{entryLabel(champion)}</Text>
         </View>
@@ -288,7 +288,7 @@ export default function TournamentScreen() {
 
       {tour.status === "registration_open" ? (
         myEntry ? (
-          <View className="gap-2 rounded-lg border border-border p-3" testID="my-entry">
+          <View className="gap-2 rounded-card border border-border bg-card p-3" testID="my-entry">
             <Text className="text-body text-foreground">
               {tt(`entryStatuses.${myEntry.status}`)}
             </Text>
@@ -317,7 +317,10 @@ export default function TournamentScreen() {
             </Button>
           </View>
         ) : (
-          <View className="gap-2 rounded-lg border border-border p-3" testID="register-box">
+          <View
+            className="gap-2 rounded-card border border-border bg-card p-3"
+            testID="register-box"
+          >
             {pairs ? (
               <>
                 <Text className="text-body text-foreground">{t("partner")}</Text>
@@ -326,7 +329,7 @@ export default function TournamentScreen() {
                   accessibilityLabel={t("partner")}
                   value={query}
                   onChangeText={setQuery}
-                  className="min-h-touch rounded-md border border-border bg-background px-3 text-body text-foreground"
+                  className="min-h-touch rounded-full border border-control bg-card px-4 text-body text-foreground"
                 />
                 <Button
                   variant="secondary"
@@ -365,7 +368,7 @@ export default function TournamentScreen() {
         <View className="gap-2">
           <Text className="text-h3 font-bold text-foreground">{t("pendingEntries")}</Text>
           {pending.map((e) => (
-            <View key={e.id} className="gap-2 rounded-lg border border-border p-3">
+            <View key={e.id} className="gap-2 rounded-card border border-border bg-card p-3">
               <Text className="text-body text-foreground">{entryLabel(e)}</Text>
               <View className="flex-row gap-2">
                 <Button

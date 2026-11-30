@@ -47,10 +47,10 @@ function Chip({
       accessibilityState={{ selected }}
       testID={testID}
       onPress={onPress}
-      className={`min-h-touch justify-center rounded-md px-4 ${selected ? "bg-primary" : "bg-secondary"}`}
+      className={`min-h-touch justify-center rounded-full border px-4 ${selected ? "border-primary bg-primary" : "border-control bg-card"}`}
     >
       <Text
-        className={`text-body font-semibold ${selected ? "text-primary-foreground" : "text-secondary-foreground"}`}
+        className={`text-body font-semibold ${selected ? "text-primary-foreground" : "text-foreground"}`}
       >
         {label}
       </Text>
@@ -98,7 +98,7 @@ export default function ClubsScreen() {
   ];
 
   return (
-    <View className="flex-1 bg-background">
+    <View className="flex-1 bg-canvas">
       <View className="gap-3 p-4">
         <View className="flex-row flex-wrap gap-2" accessibilityRole="tablist">
           {tabs.map(([k, label]) => (
@@ -134,7 +134,7 @@ export default function ClubsScreen() {
               accessibilityRole="button"
               testID="club-card"
               onPress={() => router.push({ pathname: "/club/[id]", params: { id: item.c.id } })}
-              className="gap-1 rounded-lg border border-border p-4"
+              className="gap-1 rounded-card border border-border bg-card p-4"
             >
               <Text className="text-h3 font-bold text-foreground">{item.c.name}</Text>
               {item.c.description ? (
@@ -159,7 +159,7 @@ export default function ClubsScreen() {
               accessibilityRole="button"
               testID="session-card"
               onPress={() => router.push({ pathname: "/session/[id]", params: { id: item.s.id } })}
-              className="gap-1 rounded-lg border border-border p-4"
+              className="gap-1 rounded-card border border-border bg-card p-4"
             >
               <Text className="text-h3 font-bold text-primary">
                 {item.s.title || item.s.court_name}

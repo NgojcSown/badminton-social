@@ -70,7 +70,7 @@ export default function ClubDetailScreen() {
   if (club === undefined) return null;
   if (club === null) {
     return (
-      <View className="flex-1 bg-background p-4">
+      <View className="flex-1 bg-canvas p-4">
         <EmptyState title={t("clubNotFound")} />
       </View>
     );
@@ -95,7 +95,7 @@ export default function ClubDetailScreen() {
   }
 
   return (
-    <ScrollView className="flex-1 bg-background" contentContainerClassName="gap-4 p-4 pb-10">
+    <ScrollView className="flex-1 bg-canvas" contentContainerClassName="gap-4 p-4 pb-10">
       <View className="gap-2" testID="club-header">
         <View className="flex-row items-center gap-3">
           <Avatar name={club.name} size="lg" />
@@ -148,7 +148,7 @@ export default function ClubDetailScreen() {
               accessibilityRole="button"
               testID="club-member"
               onPress={() => router.push({ pathname: "/player/[id]", params: { id: m.user_id } })}
-              className="min-h-touch flex-row items-center gap-3 rounded-lg border border-border p-3"
+              className="min-h-touch flex-row items-center gap-3 rounded-card border border-border bg-card p-3"
             >
               <Avatar name={m.display_name ?? "?"} size="sm" />
               <Text className="flex-1 text-body text-foreground">{m.display_name ?? "—"}</Text>
@@ -171,7 +171,7 @@ export default function ClubDetailScreen() {
               accessibilityRole="button"
               testID="club-session"
               onPress={() => router.push({ pathname: "/session/[id]", params: { id: s.id } })}
-              className="gap-1 rounded-lg border border-border p-4"
+              className="gap-1 rounded-card border border-border bg-card p-4"
             >
               <Text className="text-h3 font-bold text-primary">{s.title || s.court_name}</Text>
               <Text className="text-body text-muted">

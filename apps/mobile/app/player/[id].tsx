@@ -48,7 +48,7 @@ export default function PlayerScreen() {
   const { profile, regions } = state;
   if (!profile) {
     return (
-      <View className="flex-1 gap-4 bg-background p-4">
+      <View className="flex-1 gap-4 bg-canvas p-4">
         <EmptyState title={t("notFound")} description={t("notFoundHint")} />
       </View>
     );
@@ -111,7 +111,7 @@ export default function PlayerScreen() {
   }
 
   return (
-    <ScrollView className="flex-1 bg-background" contentContainerClassName="gap-3 p-4">
+    <ScrollView className="flex-1 bg-canvas" contentContainerClassName="gap-3 p-4">
       <View className="flex-row items-center gap-4">
         {src ? (
           <Image

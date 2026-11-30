@@ -28,8 +28,8 @@ export default function MoreScreen() {
     },
   ];
   return (
-    <ScrollView className="flex-1 bg-background" contentContainerClassName="p-4">
-      <View className="overflow-hidden rounded-md border border-border">
+    <ScrollView className="flex-1 bg-canvas" contentContainerClassName="p-4">
+      <View className="overflow-hidden rounded-card border border-border bg-card">
         {items.map((item, i) => (
           <Link key={item.testID} href={item.href} asChild>
             <Pressable

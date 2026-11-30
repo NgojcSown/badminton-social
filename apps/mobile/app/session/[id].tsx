@@ -77,7 +77,7 @@ export default function SessionScreen() {
   }).format(new Date(s.starts_at));
 
   return (
-    <ScrollView className="flex-1 bg-background" contentContainerClassName="gap-3 p-4">
+    <ScrollView className="flex-1 bg-canvas" contentContainerClassName="gap-3 p-4">
       <Text className="text-heading font-bold text-foreground" accessibilityRole="header">
         {s.title || s.court_name}
       </Text>
@@ -159,7 +159,11 @@ export default function SessionScreen() {
       <Text className="text-h3 font-bold text-foreground">{t("results")}</Text>
       {matches.length === 0 ? <Text className="text-body text-muted">{t("noResults")}</Text> : null}
       {matches.map((m) => (
-        <View key={m.id} className="gap-1 rounded-lg border border-border p-3" testID="match-card">
+        <View
+          key={m.id}
+          className="gap-1 rounded-card border border-border bg-card p-3"
+          testID="match-card"
+        >
           <Text className="text-body text-foreground">
             {m.players
               .filter((p) => p.side === "a")
