@@ -41,3 +41,23 @@ test("ITA-151: a participant still opens the conversation without 403s", async (
   await expect(page.getByTestId("chat-input")).toBeVisible();
   expect(forbidden).toEqual([]);
 });
+
+test("ITA-145: two-pane messages at 1280, one pane at 375", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await signInAndWait(page, "player1@test.local", SEED_PASSWORD);
+  await open(page, "/messages");
+  await expect(page.getByTestId("messages-choose")).toBeVisible();
+  await expect(page.getByTestId("conversation-list")).toBeVisible();
+  await page.getByTestId("conversation-item").first().click();
+  await expect(page).toHaveURL(/\/messages\/[0-9a-f-]{36}$/);
+  await expect(page.getByTestId("chat-input")).toBeVisible();
+  await expect(page.getByTestId("conversation-list")).toBeVisible();
+  await expect(page.getByTestId("messages-choose")).toHaveCount(0);
+  await expect(page.locator('[data-testid="conversation-item"][aria-current="page"]')).toHaveCount(
+    1,
+  );
+  await expect(page.getByTestId("chat-thread")).toBeFocused();
+  await page.setViewportSize({ width: 375, height: 800 });
+  await expect(page.getByTestId("conversation-list")).toBeHidden();
+  await expect(page.getByTestId("chat-input")).toBeVisible();
+});

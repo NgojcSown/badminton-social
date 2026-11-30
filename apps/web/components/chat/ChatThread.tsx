@@ -27,7 +27,7 @@ import {
   type OutgoingMessage,
 } from "@bsn/core";
 import { newId } from "@bsn/core";
-import { Button, Heading, Screen } from "@bsn/ui/web";
+import { Button, Heading } from "@bsn/ui/web";
 import { useTranslation } from "@bsn/i18n";
 import { ConfirmDialog } from "../ui/ConfirmDialog";
 import { GlassSurface } from "../ui/GlassSurface";
@@ -73,6 +73,13 @@ export function ChatThread({ conversationId, userId }: { conversationId: string;
   const fileInput = useRef<HTMLInputElement>(null);
   const bottom = useRef<HTMLDivElement>(null);
   const lastSeq = useRef(0);
+  const pane = useRef<HTMLDivElement>(null);
+
+  // Two-pane layout (lg+): opening a conversation moves keyboard focus into the thread.
+  useEffect(() => {
+    if (window.matchMedia?.("(min-width: 1024px)").matches)
+      pane.current?.focus({ preventScroll: true });
+  }, [conversationId]);
 
   const outbox = useMemo(
     () => createOutbox(localStorageAdapter, (m) => sendMessage(client, m)),
@@ -231,9 +238,14 @@ export function ChatThread({ conversationId, userId }: { conversationId: string;
   const lastMineSeq = [...messages].reverse().find((m) => m.sender_id === userId)?.seq;
 
   return (
-    <Screen>
+    <div
+      className="flex flex-col gap-4 outline-none"
+      ref={pane}
+      tabIndex={-1}
+      data-testid="chat-thread"
+    >
       <div className="flex flex-wrap items-center gap-3">
-        <Link href="/messages" className="text-body font-semibold text-primary">
+        <Link href="/messages" className="text-body font-semibold text-primary lg:hidden">
           ← {t("back")}
         </Link>
         <Heading level={2}>{otherName}</Heading>
@@ -365,6 +377,6 @@ export function ChatThread({ conversationId, userId }: { conversationId: string;
           {t("send")}
         </Button>
       </GlassSurface>
-    </Screen>
+    </div>
   );
 }

@@ -15,6 +15,8 @@ export const chat: Widen<typeof vi> = {
   attach: "Send a photo",
   image: "Photo",
   imageSent: "[Photo]",
+  choose: "Choose a conversation",
+  chooseHint: "Open a conversation from the list on the left to read its messages.",
   noPreview: "No messages yet",
   you: "You: ",
   loadOlder: "Load older messages",

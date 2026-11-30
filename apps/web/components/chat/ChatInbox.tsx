@@ -10,11 +10,11 @@ import {
   unreadLabel,
   type ConversationSummary,
 } from "@bsn/core";
-import { Avatar, EmptyState, Heading, Screen } from "@bsn/ui/web";
+import { Avatar, EmptyState, Heading } from "@bsn/ui/web";
 import { useTranslation } from "@bsn/i18n";
 import { getBrowserClient } from "../../lib/supabase/browser";
 
-export function ChatInbox({ userId }: { userId: string }) {
+export function ChatInbox({ userId, activeId }: { userId: string; activeId?: string | null }) {
   const { t, i18n } = useTranslation("chat");
   const locale = i18n.language === "en" ? "en" : "vi";
   const [rows, setRows] = useState<ConversationSummary[] | null>(null);
@@ -26,7 +26,7 @@ export function ChatInbox({ userId }: { userId: string }) {
   }, [client, userId, load]);
 
   return (
-    <Screen>
+    <div className="flex flex-col gap-4">
       <Heading level={1}>{t("title")}</Heading>
       {rows && rows.length === 0 ? (
         <EmptyState title={t("empty")} description={t("emptyHint")} />
@@ -40,7 +40,10 @@ export function ChatInbox({ userId }: { userId: string }) {
                 <Link
                   href={`/messages/${c.id}`}
                   data-testid="conversation-item"
-                  className="flex min-h-touch items-center gap-3 rounded-card border border-border bg-card p-3 shadow-e1"
+                  aria-current={c.id === activeId ? "page" : undefined}
+                  className={`flex min-h-touch items-center gap-3 rounded-card border p-3 shadow-e1 ${
+                    c.id === activeId ? "border-primary bg-secondary" : "border-border bg-card"
+                  }`}
                 >
                   {src ? (
                     <img src={src} alt="" className="h-11 w-11 rounded-full object-cover" />
@@ -89,6 +92,6 @@ export function ChatInbox({ userId }: { userId: string }) {
           })}
         </ul>
       )}
-    </Screen>
+    </div>
   );
 }

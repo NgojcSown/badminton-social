@@ -12,6 +12,8 @@ export const chat = {
   attach: "Gửi ảnh",
   image: "Ảnh",
   imageSent: "[Ảnh]",
+  choose: "Chọn một cuộc trò chuyện",
+  chooseHint: "Mở một cuộc trò chuyện ở danh sách bên trái để xem tin nhắn.",
   noPreview: "Chưa có tin nhắn",
   you: "Bạn: ",
   loadOlder: "Tải tin cũ hơn",
