@@ -67,7 +67,7 @@ export function CourtExplorer({ courts, regions }: { courts: CourtRow[]; regions
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             data-testid="court-search"
-            className={`${field} min-w-[12rem] flex-1`}
+            className={`${field} min-w-[min(12rem,100%)] flex-1`}
           />
           <select
             aria-label={t("field.province")}

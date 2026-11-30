@@ -48,7 +48,7 @@ export function QrCard({
       <div
         role="img"
         aria-label={t("qrTitle")}
-        className="h-48 w-48 self-center bg-white"
+        className="aspect-square w-48 max-w-full self-center bg-white"
         dangerouslySetInnerHTML={{ __html: svg }}
       />
       <p className="text-caption text-muted">

@@ -45,7 +45,7 @@ function Chart({
         role="img"
         aria-label={`${label}. ${summary}`}
         viewBox={`0 0 ${W} ${H}`}
-        className="h-16 w-60 text-primary"
+        className="h-16 w-60 max-w-full text-primary"
         data-testid="rating-chart"
       >
         <title>{`${label}. ${summary}`}</title>
