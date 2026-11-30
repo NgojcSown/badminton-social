@@ -149,3 +149,18 @@ Reviewed the captures in `docs/qa/evidence/liquid-glass/mobile-gaps/` (ITA-174, 
 7. Court detail vi dark and en light, scrolled and default (ITA-200 only has en).
 
 Review B shell items (ITA-140): header sheet and tab labels are confirmed above; ITA-140 can close after R2-3 and the missing captures.
+
+### Round 2 addendum: ITA-205 captures (2026-12-01)
+
+Four captures arrived in `docs/qa/evidence/liquid-glass/mobile-gaps/ITA-205/` (en only: notifications light/dark, messages light, messages search).
+
+- **Closed:** n2 (compact outline "Mark all as read" with check icon, same in dark; bell icon for system events), m1 (search field with icon, filters by name).
+- R2-12 (minor). Notifications: the title and body run together as "Your payment was refunded · Demo ..." and the separator "·" is left dangling at the end of the line; the "club · E2E club 17960064057…" body is still cut with "…" next to the New chip (n1 half open). Put title and body on separate lines and let the body take two lines. `ITA-205/notifications-en-light.png`.
+- R2-13 (minor). Unread notification rows have the same fill as read rows (only the blue "New" chip differs) and the chip is blue while every other status chip is teal. `ITA-205/notifications-en-dark.png`.
+- R2-14 (minor). Notifications light: the back button circle is white on a near-white header and almost invisible; give it the same ring as dark. `ITA-205/notifications-en-light.png`.
+- R2-15 (minor). Messages: when a conversation has no preview line the name sits on the top line, about 18 pt above the avatar centre and the time on the right (misaligned). Centre the name vertically in the row. `ITA-205/messages-en-light.png`.
+- R2-16 (minor). Messages search border is darker and thicker than the card borders below it; use `border` token like the cards. Same capture.
+
+**Still missing for ITA-205 (board):** notifications and messages in vi (light and dark); messages in dark; a conversation with an unread message (m2 tint is not visible in any capture); player profile; profile with the Delete account row and wrapped District chips (m3, District).
+
+Verdict change: Notifications (en) and Messages (en light) **sign-off with R2-12 to R2-16 as tickets**; vi/dark and the other ITA-205 screens still not signed.
