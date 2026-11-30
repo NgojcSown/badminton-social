@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Image, Pressable, Text, TextInput, View } from "react-native";
+import { Image, Pressable, Text, TextInput, View, useWindowDimensions } from "react-native";
 import {
   MAX_POST_BODY,
   MAX_POST_IMAGES,
@@ -11,6 +11,7 @@ import {
 import { Avatar, Button } from "@bsn/ui/native";
 import { useTranslation } from "@bsn/i18n";
 import { useSession } from "../../lib/auth";
+import { collapsedComposerLayout } from "../../lib/large-text";
 import { pickAndUploadPostImages } from "../../lib/post-images";
 import { supabase } from "../../lib/supabase";
 
@@ -24,6 +25,7 @@ export function Composer({ userId, onPosted }: { userId: string; onPosted: () =>
   // Collapsed: avatar + one-line prompt + Post. Tapping either opens the full editor.
   const [open, setOpen] = useState(false);
   const session = useSession();
+  const collapsed = collapsedComposerLayout(useWindowDimensions().fontScale);
   const name =
     (session?.user.user_metadata?.display_name as string | undefined) ?? session?.user.email ?? "";
 
@@ -61,26 +63,44 @@ export function Composer({ userId, onPosted }: { userId: string; onPosted: () =>
   }
 
   if (!open && !body && images.length === 0) {
+    const prompt = (
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={t("composerLabel")}
+        onPress={() => setOpen(true)}
+        testID="composer-collapsed"
+        className="min-h-touch flex-1 justify-center rounded-full border border-control bg-background px-4"
+      >
+        <Text numberOfLines={collapsed.promptLines} className="text-body text-muted">
+          {t("composerPlaceholder")}
+        </Text>
+      </Pressable>
+    );
+    const post = (
+      <Button onPress={() => setOpen(true)} testID="composer-submit">
+        {t("post")}
+      </Button>
+    );
+    // At accessibility text sizes Post goes under the avatar + prompt row so the prompt can wrap.
+    if (collapsed.stacked) {
+      return (
+        <View className="gap-3 rounded-card border border-border bg-card p-3" testID="composer">
+          <View className="flex-row items-center gap-3">
+            <Avatar name={name} size="sm" />
+            {prompt}
+          </View>
+          {post}
+        </View>
+      );
+    }
     return (
       <View
         className="flex-row items-center gap-3 rounded-card border border-border bg-card p-3"
         testID="composer"
       >
         <Avatar name={name} size="sm" />
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t("composerLabel")}
-          onPress={() => setOpen(true)}
-          testID="composer-collapsed"
-          className="min-h-touch flex-1 justify-center rounded-full border border-control bg-background px-4"
-        >
-          <Text numberOfLines={1} className="text-body text-muted">
-            {t("composerPlaceholder")}
-          </Text>
-        </Pressable>
-        <Button onPress={() => setOpen(true)} testID="composer-submit">
-          {t("post")}
-        </Button>
+        {prompt}
+        {post}
       </View>
     );
   }
