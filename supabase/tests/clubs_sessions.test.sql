@@ -1,5 +1,5 @@
 begin;
-select plan(51);
+select plan(60);
 
 -- player1 = 1111 (Hà Nội), player2 = 2222 (TP.HCM), admin = 3333, seed players 5eed...01-30.
 create temp table _ids (k text primary key, v uuid);
@@ -162,6 +162,50 @@ select set_config('request.jwt.claims', '{"sub":"22222222-2222-4222-8222-2222222
 select lives_ok($$select public.resolve_match((select v from _ids where k = 'match'), true)$$, 'an opponent confirms');
 select is((select count(*)::int from public.rating_input_matches where match_id = (select v from _ids where k = 'match') and games_won = 1 and side = 'b'), 2, 'confirmed result feeds rating input (side b won one game)');
 select is((select games_won from public.rating_input_matches where match_id = (select v from _ids where k = 'match') and user_id = '11111111-1111-4111-8111-111111111111'), 2, 'recorder side won 2 games');
+
+-- ===== remove_club_member authorization (ITA-379 D1) =====
+select set_config('request.jwt.claims', '{"sub":"11111111-1111-4111-8111-111111111111","role":"authenticated"}', true);
+insert into _ids select 'rm_club', public.create_club('Removal Auth Club', null, '01', '005', 'approval');
+select set_config('request.jwt.claims', '{"sub":"22222222-2222-4222-8222-222222222222","role":"authenticated"}', true);
+select public.join_club((select v from _ids where k = 'rm_club'));
+select set_config('request.jwt.claims', '{"sub":"33333333-3333-4333-8333-333333333333","role":"authenticated"}', true);
+select public.join_club((select v from _ids where k = 'rm_club'));
+select set_config('request.jwt.claims', '{"sub":"5eed0000-0000-4000-8000-000000000001","role":"authenticated"}', true);
+select public.join_club((select v from _ids where k = 'rm_club'));
+select set_config('request.jwt.claims', '{"sub":"11111111-1111-4111-8111-111111111111","role":"authenticated"}', true);
+select public.review_club_member((select v from _ids where k = 'rm_club'), '33333333-3333-4333-8333-333333333333', true);
+select public.review_club_member((select v from _ids where k = 'rm_club'), '5eed0000-0000-4000-8000-000000000001', true);
+select public.set_club_member_role((select v from _ids where k = 'rm_club'), '33333333-3333-4333-8333-333333333333', 'admin');
+select public.set_club_member_role((select v from _ids where k = 'rm_club'), '5eed0000-0000-4000-8000-000000000001', 'admin');
+-- 2222 stays pending, 3333 and 5eed01 are admins; add a plain member 5eed03.
+select set_config('request.jwt.claims', '{"sub":"5eed0000-0000-4000-8000-000000000003","role":"authenticated"}', true);
+select public.join_club((select v from _ids where k = 'rm_club'));
+select set_config('request.jwt.claims', '{"sub":"11111111-1111-4111-8111-111111111111","role":"authenticated"}', true);
+select public.review_club_member((select v from _ids where k = 'rm_club'), '5eed0000-0000-4000-8000-000000000003', true);
+
+-- outsider (not in the club) is refused and nothing is deleted
+select set_config('request.jwt.claims', '{"sub":"5eed0000-0000-4000-8000-000000000005","role":"authenticated"}', true);
+select throws_ok($$select public.remove_club_member((select v from _ids where k = 'rm_club'), '5eed0000-0000-4000-8000-000000000003')$$, '42501', null, 'outsider cannot remove a member');
+select throws_ok($$select public.remove_club_member((select v from _ids where k = 'rm_club'), '22222222-2222-4222-8222-222222222222')$$, '42501', null, 'outsider cannot remove a pending request');
+-- pending requester is refused too
+select set_config('request.jwt.claims', '{"sub":"22222222-2222-4222-8222-222222222222","role":"authenticated"}', true);
+select throws_ok($$select public.remove_club_member((select v from _ids where k = 'rm_club'), '5eed0000-0000-4000-8000-000000000003')$$, '42501', null, 'pending member cannot remove a member');
+-- plain member is refused
+select set_config('request.jwt.claims', '{"sub":"5eed0000-0000-4000-8000-000000000003","role":"authenticated"}', true);
+select throws_ok($$select public.remove_club_member((select v from _ids where k = 'rm_club'), '22222222-2222-4222-8222-222222222222')$$, '42501', null, 'plain member cannot remove anyone');
+-- admin cannot remove another admin
+select set_config('request.jwt.claims', '{"sub":"33333333-3333-4333-8333-333333333333","role":"authenticated"}', true);
+select throws_ok($$select public.remove_club_member((select v from _ids where k = 'rm_club'), '5eed0000-0000-4000-8000-000000000001')$$, '42501', null, 'admin cannot remove another admin');
+reset role;
+select is((select count(*)::int from public.club_members where club_id = (select v from _ids where k = 'rm_club')), 5, 'all five rows survived the refused calls');
+set local role authenticated;
+-- admin removes a plain member and the pending request; owner removes an admin
+select set_config('request.jwt.claims', '{"sub":"33333333-3333-4333-8333-333333333333","role":"authenticated"}', true);
+select lives_ok($$select public.remove_club_member((select v from _ids where k = 'rm_club'), '5eed0000-0000-4000-8000-000000000003')$$, 'admin removes a plain member');
+select set_config('request.jwt.claims', '{"sub":"11111111-1111-4111-8111-111111111111","role":"authenticated"}', true);
+select lives_ok($$select public.remove_club_member((select v from _ids where k = 'rm_club'), '5eed0000-0000-4000-8000-000000000001')$$, 'owner removes an admin');
+reset role;
+select is((select count(*)::int from public.club_members where club_id = (select v from _ids where k = 'rm_club')), 3, 'two rows removed (owner, admin 3333, pending 2222 remain)');
 
 select * from finish();
 rollback;
