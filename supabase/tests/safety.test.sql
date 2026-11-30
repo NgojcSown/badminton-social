@@ -1,5 +1,5 @@
 begin;
-select plan(28);
+select plan(35);
 
 -- seed accounts: player1 = 1111..., player2 = 2222..., admin = 3333...
 select cmp_ok((select count(*)::int from public.reports where status = 'open'), '>=', 3, 'seed has at least 3 open reports');
@@ -56,6 +56,45 @@ select is((select target_user_id from public.reports where reporter_id = '222222
             and target_id = 'bbbbbbbb-0000-4000-8000-000000000001' and reason = 'spam' order by created_at desc limit 1),
           (select author_id from public.posts where id = 'bbbbbbbb-0000-4000-8000-000000000001'),
           'target_user_id is derived from the post author, not the reporter input');
+
+-- ===== target_user_id is derived for every report target type (ITA-397) =====
+insert into public.conversations (user_a, user_b)
+  select '11111111-1111-4111-8111-111111111111', '22222222-2222-4222-8222-222222222222'
+  where not exists (select 1 from public.conversations
+                    where user_a = '11111111-1111-4111-8111-111111111111' and user_b = '22222222-2222-4222-8222-222222222222');
+set local role authenticated;
+select set_config('request.jwt.claims', '{"sub":"11111111-1111-4111-8111-111111111111","role":"authenticated"}', true);
+create temp table _rid (k text, v uuid) on commit drop;
+grant all on _rid to authenticated;
+insert into _rid values ('conv', public.report_conversation(
+  (select id from public.conversations where user_a = '11111111-1111-4111-8111-111111111111' and user_b = '22222222-2222-4222-8222-222222222222'),
+  'spam'));
+insert into public.reports (reporter_id, target_type, target_id, target_user_id, reason) values
+  ('11111111-1111-4111-8111-111111111111', 'user', '22222222-2222-4222-8222-222222222222', '33333333-3333-4333-8333-333333333333', 'spam');
+insert into public.reports (reporter_id, target_type, target_id, target_user_id, reason)
+  select '11111111-1111-4111-8111-111111111111', 'comment', id, '33333333-3333-4333-8333-333333333333', 'spam'
+  from public.post_comments order by id limit 1;
+insert into public.reports (reporter_id, target_type, target_id, target_user_id, reason)
+  select '11111111-1111-4111-8111-111111111111', 'message', id, '33333333-3333-4333-8333-333333333333', 'spam'
+  from public.messages order by id limit 1;
+insert into public.reports (reporter_id, target_type, target_id, target_user_id, reason)
+  select '11111111-1111-4111-8111-111111111111', 'review', id, '33333333-3333-4333-8333-333333333333', 'spam'
+  from public.court_reviews order by id limit 1;
+select throws_ok($$insert into public.reports (reporter_id, target_type, target_id, target_user_id, reason)
+  values ('11111111-1111-4111-8111-111111111111', 'bogus', gen_random_uuid(), '33333333-3333-4333-8333-333333333333', 'spam')$$,
+  null, null, 'unknown target type is rejected, not silently NULLed');
+reset role;
+select is((select target_user_id from public.reports where id = (select v from _rid where k = 'conv')),
+          '22222222-2222-4222-8222-222222222222'::uuid, 'conversation report keeps the other participant as target_user_id');
+select is((select target_user_id from public.reports where reporter_id = '11111111-1111-4111-8111-111111111111' and target_type = 'user' and reason = 'spam' and target_id = '22222222-2222-4222-8222-222222222222' order by created_at desc limit 1),
+          '22222222-2222-4222-8222-222222222222'::uuid, 'user report: target is the reported user, spoofed value ignored');
+select is((select r.target_user_id from public.reports r where r.target_type = 'comment' and r.reporter_id = '11111111-1111-4111-8111-111111111111' order by r.created_at desc limit 1),
+          (select c.author_id from public.post_comments c order by c.id limit 1), 'comment report: derived from the comment author');
+select is((select r.target_user_id from public.reports r where r.target_type = 'message' and r.reporter_id = '11111111-1111-4111-8111-111111111111' order by r.created_at desc limit 1),
+          (select m.sender_id from public.messages m order by m.id limit 1), 'message report: derived from the sender');
+select is((select r.target_user_id from public.reports r where r.target_type = 'review' and r.reporter_id = '11111111-1111-4111-8111-111111111111' order by r.created_at desc limit 1),
+          (select v.user_id from public.court_reviews v order by v.id limit 1), 'review report: derived from the review author');
+select isnt((select target_user_id from public.reports where id = (select v from _rid where k = 'conv')), null, 'conversation report target_user_id is not NULL');
 
 -- ===== role hierarchy: player1 acts as a moderator =====
 update public.profiles set role = 'moderator' where id = '11111111-1111-4111-8111-111111111111';
