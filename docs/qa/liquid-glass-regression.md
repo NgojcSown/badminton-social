@@ -1,6 +1,12 @@
 # Liquid Glass regression pass (ITA-143)
 
-**Verdict: FAIL** (latest: re-run 3 below). First pass build under test: `c696f8b` (clean clone, production build on port 3200). Seven defects are open (ITA-188, ITA-190 to ITA-193, ITA-201; ITA-189 is already done in the working tree). Nothing crashes and no screen is blank; all open defects are low to medium.
+**Verdict: PASS** (re-run 6 below; earlier passes FAIL). First pass build under test: `c696f8b` (clean clone, production build on port 3200). Seven defects are open (ITA-188, ITA-190 to ITA-193, ITA-201; ITA-189 is already done in the working tree). Nothing crashes and no screen is blank; all open defects are low to medium.
+
+## Re-run 6 on ba88af4 (after ITA-328): final verdict PASS
+
+**Verdict: PASS.** `pnpm verify` is green on a clean clone of ba88af4 (`evidence/liquid-glass/qc/rerun6/verify.log`; ITA-328 fixed the Prettier check). No Liquid Glass defect is open: ITA-188 to ITA-193, 201, 207, 209, 221, 283/312, 294 and 328 are all verified fixed. The other checks were green in re-run 5 on c3bef36 and no code outside two formatted files changed since (web sweep 1216 loads clean, contrast 176 samples clean, `db:test` 496, mobile feed flow at default and largest text, Metro clean).
+
+Caveats the reviewer should weigh: five e2e tests (`booking`, `clubs-sessions` x2, `court-discovery`, `ratings-rest`) fail on the shared DB from leftover data and could not be confirmed on a clean DB; none involve Liquid Glass surfaces. Android emulator, Reduce Transparency on the feed and the vi/Reduce Transparency mobile combinations for the other tabs are **pending board check at final verification** (ITA-183).
 
 ## Re-run 5 on c3bef36 (after ITA-312; includes ITA-198 to ITA-200, ITA-205, ITA-307)
 
