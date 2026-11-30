@@ -4,23 +4,20 @@ import Link from "next/link";
 import { useState } from "react";
 import { Button, EmptyState } from "@bsn/ui/web";
 import { moderate, postImageUrl, type ModerationAction, type ReportCard } from "@bsn/core";
-import { useTranslation } from "@bsn/i18n";
+import { formatDateTime, formatRelative, normalizeLocale, useTranslation } from "@bsn/i18n";
 import { ConfirmDialog, dangerOutlineClass } from "../ui/ConfirmDialog";
 import { getBrowserClient } from "../../lib/supabase/browser";
+import { useHydrated } from "../../lib/use-hydrated";
 
 type Destructive = "remove_content" | "ban_user";
-
-function relativeTime(iso: string, locale: string): string {
-  const mins = Math.round((new Date(iso).getTime() - Date.now()) / 60_000);
-  const rtf = new Intl.RelativeTimeFormat(locale, { numeric: "auto" });
-  if (Math.abs(mins) < 60) return rtf.format(mins, "minute");
-  if (Math.abs(mins) < 60 * 24) return rtf.format(Math.round(mins / 60), "hour");
-  return rtf.format(Math.round(mins / (60 * 24)), "day");
-}
 
 export function ReportQueue({ initial, tab }: { initial: ReportCard[]; tab: "open" | "done" }) {
   const { t, i18n } = useTranslation("safety");
   const { t: tm } = useTranslation("manage");
+  const locale = normalizeLocale(i18n.language);
+  // Relative time depends on the clock, so the server HTML and hydration render the absolute
+  // date and the relative one replaces it after hydration (otherwise React #418, W-7).
+  const hydrated = useHydrated();
   const [cards, setCards] = useState(initial);
   const [busy, setBusy] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
@@ -103,7 +100,12 @@ export function ReportQueue({ initial, tab }: { initial: ReportCard[]; tab: "ope
                     {" · "}
                   </>
                 ) : null}
-                {t("reportedBy")}: {name(c.reporter)} · {relativeTime(r.created_at, i18n.language)}
+                {t("reportedBy")}: {name(c.reporter)} ·{" "}
+                <time dateTime={r.created_at} title={formatDateTime(r.created_at, locale)}>
+                  {hydrated
+                    ? formatRelative(r.created_at, locale)
+                    : formatDateTime(r.created_at, locale)}
+                </time>
                 {tab === "done"
                   ? ` · ${r.status === "dismissed" ? t("statusDismissed") : t("statusActioned")}`
                   : ""}

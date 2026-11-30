@@ -48,6 +48,15 @@ test("admin reaches the report queue from the nav, hides a reported post, and ga
   await expect(item).toBeVisible();
   await expect(item.getByTestId("report-meta")).toContainText(/Reported by|Người báo cáo/);
 
+  // A full load of the queue with a report row must hydrate cleanly (W-7: relative time was
+  // computed from Date.now() during render, so server and client text differed: React #418).
+  const errors: string[] = [];
+  admin.on("pageerror", (e) => errors.push(e.message));
+  await open(admin, "/admin/reports");
+  await expect(item).toBeVisible();
+  expect(errors).toEqual([]);
+  await expect(item.getByTestId("report-meta")).toContainText(/ago|trước|now|bây giờ/);
+
   // Destructive action needs a reason before it can be confirmed.
   await item.getByTestId(/^remove_content-/).click();
   await expect(admin.getByTestId("confirm-action")).toBeDisabled();
