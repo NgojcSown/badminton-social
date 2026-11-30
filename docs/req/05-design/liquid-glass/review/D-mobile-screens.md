@@ -164,3 +164,17 @@ Four captures arrived in `docs/qa/evidence/liquid-glass/mobile-gaps/ITA-205/` (e
 **Still missing for ITA-205 (board):** notifications and messages in vi (light and dark); messages in dark; a conversation with an unread message (m2 tint is not visible in any capture); player profile; profile with the Delete account row and wrapped District chips (m3, District).
 
 Verdict change: Notifications (en) and Messages (en light) **sign-off with R2-12 to R2-16 as tickets**; vi/dark and the other ITA-205 screens still not signed.
+
+### Round 2 addendum 2: ITA-307 captures (2026-12-01)
+
+Reviewed the full ITA-205 set in `docs/qa/evidence/liquid-glass/mobile-gaps/ITA-205/` (en and vi, light and dark; its `README.md` lists coverage).
+
+- **Closed:** n1 in vi (titles wrap to two lines, nothing cut; `notifications-vi-dark.png`), m2 (unread row has teal border, tint and a count badge, and the tab icon carries a badge; `messages-unread-en-light.png`, `messages-unread-vi-dark.png`), m3 (outlined red "Delete account", then a confirm alert; `profile-menu-en-dark.png`), p1 (44 pt bordered "..." button; `player-menu-button-en-light.png`), District row (chips wrap; `profile-districts-vi-dark.png`).
+- R2-17 (minor). The "..." glyph in the player and profile buttons is about 8 pt wide inside a 44 pt circle, so it looks lost (same as c2); use a 20 to 24 pt ellipsis icon. `player-menu-button-en-light.png`, `profile-menu-en-dark.png`.
+- R2-18 (minor). District picker lists about 50 chips in one flat run, with ragged right edges and uneven gaps (a lone "Nam Từ Liêm" row); group by province with a search field or a collapsed section. `profile-districts-vi-dark.png`.
+- R2-19 (minor). The privacy option "Chỉ thành viên: phải đăng nhập mới xem được" wraps to two lines inside its chip (board note, no capture): move the explanation to a helper line under the chip row.
+- R2-12 and R2-13 stand: the vi dark notification rows still have no unread tint and the blue "Mới" chip is off-palette.
+
+Updated verdicts: Notifications (en/vi, light/dark), Messages (en/vi), Player profile and Profile (menu, districts) are **sign-off with tickets** (R2-12 to R2-19). ITA-205 is closed on the design side.
+
+Still missing before the final sign-off: (1) tournament detail at largest text (en and vi), (2) tab bar in vi at largest text (R2-3), (3) court detail in vi dark and en light at default size, (4) an ITA-175 (G2) capture.
