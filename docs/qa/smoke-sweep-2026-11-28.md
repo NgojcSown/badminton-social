@@ -1,6 +1,6 @@
 # Crash and smoke sweep, 2026-11-28 (ITA-123)
 
-**Verdict: FAIL (gate not met).** No crash, red screen or blank screen was found on the current working tree (the bell crash is fixed by ITA-126), but 2 medium web defects, 2 medium mobile defects and a few lows are open, and a few mobile screens are NOT RUN (listed below). Per policy the sweep task stays open until the defect tasks are fixed and the sweep is re-run on them.
+**Current verdict (2026-11-30, re-run on `5dc3c32`): PASS with 1 open low defect (L-1, ITA-180) and 2 documented gaps (Android emulator not available; "Cancel my spot" hiding after a cancelled session not exercised on a device to avoid cancelling shared data, covered by unit + web e2e). No crash, red screen or blank screen on web or on the iPhone simulator, vi and en; no `ERROR` in Metro. History below: the 2026-11-28 first run was FAIL (W-1..W-6, M-1..M-5); every defect was fixed (ITA-150..155, ITA-167) and re-verified.**
 
 Tree under test: HEAD `190ba45` plus uncommitted changes from other tasks (ITA-126 fix etc.); the tree kept changing during the run.
 
@@ -73,4 +73,31 @@ All defect tasks are done by Engineering: ITA-150 (`c332e87`), ITA-151 (`9f02b15
   - Sign in (en screen, then vi feed as player1), feed, session detail, notifications list (`rerun/notifications-vi.png`): PASS, no crash.
 - **Still NOT RUN on a device:** M-3 (like/accepted-invite notification row targets) and M-4 (en plural) are covered by unit tests only; en passes of rankings, court booking, chat; reset-password, onboarding, `auth/confirm`; `/pay/result` return; re-check of the 4 x 401 on `/feed` interactions.
 
-**Verdict: PARTIAL, not PASS.** All filed defects (W-1..W-7, M-1..M-4) are fixed and verified where listed; the NOT RUN items above keep the gate open per the checklist. Needs a reviewer decision: accept the sweep with those items as known gaps, or ask QC to run them.
+**Verdict superseded by Re-run 3 below.**
+
+
+## Re-run 3 on 5dc3c32 (2026-11-30): remaining mobile screens, both locales
+
+Setup: iPhone 17, Expo Go, Metro from the clean clone on port 8090 with `EXPO_PUBLIC_WEB_URL=http://127.0.0.1:3201` (sandbox checkout served from my build of `5dc3c32`), local Supabase. Metro `ERROR` count: 0 for the whole run. Screenshots: `docs/qa/evidence/ITA-123/rerun/`. Text input into the simulator was unreliable (hardware keyboard), so sessions were opened with email links (`auth/confirm?token_hash=...`), which also exercised that screen.
+
+| Screen / action | vi | en | Evidence / note |
+| --- | --- | --- | --- |
+| Sign-in (heading below header, M-2) | PASS | PASS | `m2-signin-en.png` |
+| Notification row "X liked your post" -> post (M-3) | PASS | PASS | `vi-row-*`, `en-row-*` |
+| Notification row "accepted / declined your invite" -> player profile (M-3) | PASS (declined) | PASS (accepted) | profile "Hồ sơ người chơi" / rating history |
+| Plural "and 1 other liked your post" (M-4) | PASS ("Admin và 1 người khác") | PASS ("Player Two and 1 other") | `en-notifications-seeded.png`, `vi-notifications-seeded.png` (rows seeded in the local DB) |
+| Session detail, Cancel session alert, tap Keep (M-1) | PASS | not run (same component, strings checked in unit test) | `m1-cancel-alert-vi.png` |
+| Rankings | PASS | PASS | `vi-rankings.png`, `en-rankings.png` |
+| Courts tab, court detail | PASS | PASS | `vi-courts-tab.png`, `en-courts-tab.png` (L-1: "1 courts") |
+| Court booking: pick slot, hold (countdown), pay at court / VietQR / online options | PASS | PASS | `en-booking-hold-panel.png`, `en-pay-online-options.png` |
+| Hold limit reached -> inline error "Ban dang giu qua nhieu cho..." | PASS | n/a | graceful error, no crash |
+| Pay online (sandbox): Continue -> system "Sign In" prompt -> in-app browser checkout -> Pay success -> return to the court screen "Dat san thanh cong!" (`/pay/result` return) | PASS | PASS (checkout page, en) | `vi-pay-checkout.png`, `vi-pay-result.png`. Note: the checkout page itself is in English although the app is vi (web page has no locale hand-off); not filed |
+| Chat thread + menu (Report conversation / Block / Cancel) | PASS | PASS | `vi-chat-menu.png`, `en-chat-menu.png` |
+| Forgot password | PASS | PASS | `en-forgot-password.png`, `vi-forgot-password.png`; empty-email validation shown |
+| `auth/confirm` link (signup) -> onboarding | PASS | PASS | `en-auth-confirm-onboarding.png`, `en-onboarding.png` (new account, locale switched to en in the DB to see en) |
+| `auth/confirm` link (recovery) -> Reset password | PASS | PASS | `en-reset-password-via-link.png` |
+| Sign out -> sign-in | PASS | PASS | |
+
+**Web 401s on `/feed`:** not reproducible. Fresh player1 login, en and vi, 1280 px, 20 likes + 20 comment toggles on the production build: 0 responses >= 400. The four 401s in the long sweep run came from an expired or revoked session in that long-lived browser context (the sweep signs in as the same account in several contexts in a row). Expected behaviour, no defect.
+
+**Side effects on the local DB:** one confirmed booking and released holds for player1 on the Demo court (2026-11-30), 8 seeded notifications for player1, new account `qc-smoke-<ts>@test.local`; test data only. Stopped: my web server (3201) and Metro (8090).

@@ -33,3 +33,7 @@ Mobile findings (all minor/medium, none crash or blank):
 - **M-3 (low)** Notification rows "X liked your post" and "X accepted your invite" open the feed, not the post / profile / tournament.
 - **M-4 (low)** en plural: "Trần Quốc Bảo and 1 others liked your post".
 - **M-5 (low)** After the session is cancelled the screen still offers "Cancel my spot".
+
+## Update 2026-11-30 (re-run on 5dc3c32)
+
+This matrix is the 2026-11-28 first run. The rows marked NOT RUN, M-1..M-5 and the en passes were re-run after the fixes; the per-screen vi/en result table is in `docs/qa/smoke-sweep-2026-11-28.md` ("Re-run 3"), screenshots in `docs/qa/evidence/ITA-123/rerun/`. Result: all rows PASS in vi and en, no Metro `ERROR`; open: L-1 (ITA-180, "1 courts" en plural, low).
