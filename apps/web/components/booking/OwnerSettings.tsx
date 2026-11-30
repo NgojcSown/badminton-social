@@ -11,8 +11,9 @@ import {
 import { Button } from "@bsn/ui/web";
 import { useTranslation } from "@bsn/i18n";
 import { getBrowserClient } from "../../lib/supabase/browser";
-import { cardClass, selectClass, type T } from "./format";
+import { cardClass, type T } from "./format";
 import type { OwnerData } from "./OwnerVenue";
+import { SelectField, fieldClass } from "../ui/SelectField";
 
 export function OwnerSettings({ data, reload }: { data: OwnerData; reload: () => Promise<void> }) {
   const { t } = useTranslation("booking");
@@ -66,17 +67,13 @@ export function OwnerSettings({ data, reload }: { data: OwnerData; reload: () =>
       </label>
       <label className="flex flex-col gap-1 text-body">
         {t("owner.slotMinutes")}
-        <select
-          value={slot}
-          onChange={(e) => setSlot(Number(e.target.value))}
-          className={`${selectClass} self-start`}
-        >
+        <SelectField value={slot} onChange={(e) => setSlot(Number(e.target.value))}>
           {SLOT_MINUTES_OPTIONS.map((m) => (
             <option key={m} value={m}>
               {m}
             </option>
           ))}
-        </select>
+        </SelectField>
       </label>
       <label className="flex flex-col gap-1 text-body">
         {t("owner.cutoffHours")}
@@ -86,7 +83,7 @@ export function OwnerSettings({ data, reload }: { data: OwnerData; reload: () =>
           max={72}
           value={cutoff}
           onChange={(e) => setCutoff(Number(e.target.value))}
-          className={`${selectClass} self-start`}
+          className={`${fieldClass} self-start`}
           data-testid="cutoff-hours"
         />
       </label>
@@ -119,7 +116,7 @@ export function OwnerSettings({ data, reload }: { data: OwnerData; reload: () =>
                     onChange={(e) =>
                       setHours((cur) => ({ ...cur, [d]: { ...h, open: e.target.value } }))
                     }
-                    className={selectClass}
+                    className={fieldClass}
                   />
                   <input
                     type="time"
@@ -128,7 +125,7 @@ export function OwnerSettings({ data, reload }: { data: OwnerData; reload: () =>
                     onChange={(e) =>
                       setHours((cur) => ({ ...cur, [d]: { ...h, close: e.target.value } }))
                     }
-                    className={selectClass}
+                    className={fieldClass}
                   />
                 </>
               ) : null}
@@ -146,7 +143,7 @@ export function OwnerSettings({ data, reload }: { data: OwnerData; reload: () =>
             inputMode="numeric"
             maxLength={6}
             onChange={(e) => setBin(e.target.value)}
-            className={selectClass}
+            className={fieldClass}
           />
         </label>
         <label className="flex flex-col gap-1 text-body">
@@ -156,7 +153,7 @@ export function OwnerSettings({ data, reload }: { data: OwnerData; reload: () =>
             inputMode="numeric"
             maxLength={19}
             onChange={(e) => setAcc(e.target.value)}
-            className={selectClass}
+            className={fieldClass}
           />
         </label>
         <label className="flex flex-col gap-1 text-body">
@@ -165,7 +162,7 @@ export function OwnerSettings({ data, reload }: { data: OwnerData; reload: () =>
             value={accName}
             maxLength={50}
             onChange={(e) => setAccName(e.target.value)}
-            className={selectClass}
+            className={fieldClass}
           />
         </label>
       </fieldset>

@@ -10,6 +10,7 @@ import { FormMessage, linkClass } from "./AuthCard";
 import { useFocusFirstInvalid } from "../../lib/focus-invalid";
 import { useAuthI18n } from "./useAuthI18n";
 import { useHydrated } from "../../lib/use-hydrated";
+import { SelectField } from "../ui/SelectField";
 
 export function SignUpForm() {
   const { t, i18n, validation, error: errorText } = useAuthI18n();
@@ -112,18 +113,17 @@ export function SignUpForm() {
       />
       <label className="flex flex-col gap-1 text-body font-medium text-foreground">
         {t("language")}
-        <select
+        <SelectField
           data-testid="locale"
           value={locale}
           onChange={(e) => isLocale(e.target.value) && setLocale(e.target.value)}
-          className="min-h-touch rounded-input border border-control bg-background px-2 font-normal text-foreground"
         >
           {LOCALES.map((l) => (
             <option key={l} value={l}>
               {i18n.t(`common:language.${l}`)}
             </option>
           ))}
-        </select>
+        </SelectField>
       </label>
       <div data-testid="form-error-slot">
         {formError ? (

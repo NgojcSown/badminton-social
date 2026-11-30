@@ -26,7 +26,8 @@ import { useTranslation } from "@bsn/i18n";
 import { getBrowserClient } from "../../lib/supabase/browser";
 import { GlassSurface } from "../ui/GlassSurface";
 import { QrCard } from "./QrCard";
-import { cardClass, formatVnd, hhmm, mmss, rangeLabel, selectClass, type T } from "./format";
+import { cardClass, formatVnd, hhmm, mmss, rangeLabel, type T } from "./format";
+import { fieldClass } from "../ui/SelectField";
 
 const slotStyle: Record<string, string> = {
   free: "border-control bg-card text-foreground",
@@ -230,7 +231,7 @@ export function BookingPanel({ courtId, signedIn }: { courtId: string; signedIn:
               setDone(null);
             }
           }}
-          className={`${selectClass} self-start`}
+          className={`${fieldClass} self-start`}
           data-testid="booking-date"
         />
       </label>

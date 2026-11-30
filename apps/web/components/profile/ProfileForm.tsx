@@ -17,9 +17,7 @@ import { useTranslation } from "@bsn/i18n";
 import { getBrowserClient } from "../../lib/supabase/browser";
 import { useFocusFirstInvalid } from "../../lib/focus-invalid";
 import { AvatarUploader } from "./AvatarUploader";
-
-const selectClass =
-  "min-h-touch w-full min-w-0 max-w-full rounded-input border border-control bg-background px-3 text-body";
+import { SelectField } from "../ui/SelectField";
 
 /** Onboarding (level + district required) and edit share this form. */
 export function ProfileForm({
@@ -111,13 +109,12 @@ export function ProfileForm({
       />
       <label className="flex min-w-0 flex-col gap-1 text-body font-medium">
         {t("level")}
-        <select
+        <SelectField
           value={level}
           onChange={(e) => setLevel(e.target.value)}
           aria-invalid={invalid.includes("skill_level") ? true : undefined}
           aria-describedby={invalid.includes("skill_level") ? "profile-level-error" : undefined}
           data-testid="profile-level"
-          className={selectClass}
         >
           <option value="">{t("selectPlaceholder")}</option>
           {SKILL_LEVELS.map((l) => (
@@ -125,7 +122,7 @@ export function ProfileForm({
               {l} – {t(`levels.${l}` as never)}
             </option>
           ))}
-        </select>
+        </SelectField>
         <span className="text-caption font-normal text-muted">{t("levelHint")}</span>
         {required("skill_level") ? (
           <span id="profile-level-error" role="alert" className="text-[14px] leading-5 text-danger">
@@ -135,7 +132,7 @@ export function ProfileForm({
       </label>
       <label className="flex min-w-0 flex-col gap-1 text-body font-medium">
         {t("district")}
-        <select
+        <SelectField
           value={district}
           onChange={(e) => setDistrict(e.target.value)}
           aria-invalid={invalid.includes("district_code") ? true : undefined}
@@ -143,7 +140,6 @@ export function ProfileForm({
             invalid.includes("district_code") ? "profile-district-error" : undefined
           }
           data-testid="profile-district"
-          className={selectClass}
         >
           <option value="">{t("selectPlaceholder")}</option>
           {provinces.map((p) => (
@@ -157,7 +153,7 @@ export function ProfileForm({
                 ))}
             </optgroup>
           ))}
-        </select>
+        </SelectField>
         <span className="text-caption font-normal text-muted">{t("locationNote")}</span>
         {required("district_code") ? (
           <span
@@ -171,11 +167,10 @@ export function ProfileForm({
       </label>
       <label className="flex min-w-0 flex-col gap-1 text-body font-medium">
         {t("playStyle")}
-        <select
+        <SelectField
           value={style}
           onChange={(e) => setStyle(e.target.value as typeof style)}
           data-testid="profile-style"
-          className={selectClass}
         >
           <option value="">{t("notSet")}</option>
           {PLAY_STYLES.map((s) => (
@@ -183,15 +178,14 @@ export function ProfileForm({
               {t(`playStyles.${s}`)}
             </option>
           ))}
-        </select>
+        </SelectField>
       </label>
       <label className="flex min-w-0 flex-col gap-1 text-body font-medium">
         {t("handedness")}
-        <select
+        <SelectField
           value={hand}
           onChange={(e) => setHand(e.target.value as typeof hand)}
           data-testid="profile-hand"
-          className={selectClass}
         >
           <option value="">{t("notSet")}</option>
           {HANDEDNESS.map((h) => (
@@ -199,7 +193,7 @@ export function ProfileForm({
               {t(`handednesses.${h}`)}
             </option>
           ))}
-        </select>
+        </SelectField>
       </label>
       <label className="flex min-w-0 flex-col gap-1 text-body font-medium">
         {t("bio")}
@@ -221,18 +215,17 @@ export function ProfileForm({
         </legend>
         <label className="flex min-w-0 flex-col gap-1 text-body font-medium">
           {t("visibility")}
-          <select
+          <SelectField
             value={visibility}
             onChange={(e) => setVisibility(e.target.value as typeof visibility)}
             data-testid="profile-visibility"
-            className={selectClass}
           >
             {VISIBILITIES.map((v) => (
               <option key={v} value={v}>
                 {t(`visibilityOptions.${v}`)}
               </option>
             ))}
-          </select>
+          </SelectField>
         </label>
         <label className="-mx-2 flex min-h-touch cursor-pointer items-center gap-3 px-2 text-body">
           <input

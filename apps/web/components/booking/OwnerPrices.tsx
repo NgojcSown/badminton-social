@@ -5,8 +5,9 @@ import { bookingErrorKey, DOW_LABELS, ownerSetPriceRules, type PriceBandInput } 
 import { Button } from "@bsn/ui/web";
 import { useTranslation } from "@bsn/i18n";
 import { getBrowserClient } from "../../lib/supabase/browser";
-import { cardClass, selectClass, type T } from "./format";
+import { cardClass, type T } from "./format";
 import type { OwnerData } from "./OwnerVenue";
+import { fieldClass } from "../ui/SelectField";
 
 const toTime = (m: number) =>
   `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
@@ -83,7 +84,7 @@ export function OwnerPrices({ data, reload }: { data: OwnerData; reload: () => P
                   type="time"
                   value={b.start}
                   onChange={(e) => patch(i, { start: e.target.value })}
-                  className={selectClass}
+                  className={fieldClass}
                   data-testid="band-start"
                 />
               </label>
@@ -93,7 +94,7 @@ export function OwnerPrices({ data, reload }: { data: OwnerData; reload: () => P
                   type="time"
                   value={b.end}
                   onChange={(e) => patch(i, { end: e.target.value })}
-                  className={selectClass}
+                  className={fieldClass}
                   data-testid="band-end"
                 />
               </label>
@@ -105,7 +106,7 @@ export function OwnerPrices({ data, reload }: { data: OwnerData; reload: () => P
                   step={1000}
                   value={b.price}
                   onChange={(e) => patch(i, { price: Number(e.target.value) })}
-                  className={selectClass}
+                  className={fieldClass}
                   data-testid="band-price"
                 />
               </label>

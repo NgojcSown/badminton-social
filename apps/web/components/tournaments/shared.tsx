@@ -18,7 +18,7 @@ import { Button, Text, TextInput } from "@bsn/ui/web";
 import { getBrowserClient } from "../../lib/supabase/browser";
 import { cardClass, formatWhen, vnLocalToIso, type T } from "../clubs/shared";
 
-export { cardClass, selectClass, type T } from "../clubs/shared";
+export { cardClass, type T } from "../clubs/shared";
 
 export function slotLabel(
   entryId: string | null,

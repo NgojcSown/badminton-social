@@ -5,8 +5,6 @@ import { sessionAction, type SessionListItem } from "@bsn/core";
 import { Text } from "@bsn/ui/web";
 import { StatusChip, type StatusTone } from "../ui/Chip";
 
-export const selectClass =
-  "min-h-touch rounded-input border border-control bg-background px-3 text-body";
 export const cardClass =
   "flex flex-col gap-2 rounded-card border border-border bg-card shadow-e1 p-4";
 export type T = (key: string, opts?: Record<string, unknown>) => string;

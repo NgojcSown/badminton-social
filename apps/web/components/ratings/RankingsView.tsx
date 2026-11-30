@@ -16,7 +16,7 @@ import {
 import { Button, EmptyState, Heading, Screen, Text } from "@bsn/ui/web";
 import { useTranslation } from "@bsn/i18n";
 import { getBrowserClient } from "../../lib/supabase/browser";
-import { selectClass } from "../clubs/shared";
+import { SelectField } from "../ui/SelectField";
 
 const BAND_KEY = {
   all: "levelAll",
@@ -70,8 +70,7 @@ export function RankingsView({ defaultProvince }: { defaultProvince: string | nu
       <div className="flex flex-wrap items-end gap-3">
         <label className="flex flex-col gap-1 text-body">
           {t("city")}
-          <select
-            className={selectClass}
+          <SelectField
             value={province}
             data-testid="rankings-city"
             onChange={(e) => setProvince(e.target.value)}
@@ -81,12 +80,11 @@ export function RankingsView({ defaultProvince }: { defaultProvince: string | nu
                 {cityLabel(c.key)}
               </option>
             ))}
-          </select>
+          </SelectField>
         </label>
         <label className="flex flex-col gap-1 text-body">
           {t("discipline")}
-          <select
-            className={selectClass}
+          <SelectField
             value={discipline}
             data-testid="rankings-discipline"
             onChange={(e) => setDiscipline(e.target.value as RatingDiscipline)}
@@ -96,12 +94,11 @@ export function RankingsView({ defaultProvince }: { defaultProvince: string | nu
                 {t(d)}
               </option>
             ))}
-          </select>
+          </SelectField>
         </label>
         <label className="flex flex-col gap-1 text-body">
           {t("level")}
-          <select
-            className={selectClass}
+          <SelectField
             value={band}
             data-testid="rankings-level"
             onChange={(e) => setBand(e.target.value as RatingLevelBand)}
@@ -111,7 +108,7 @@ export function RankingsView({ defaultProvince }: { defaultProvince: string | nu
                 {t(BAND_KEY[b.key])}
               </option>
             ))}
-          </select>
+          </SelectField>
         </label>
       </div>
       <Text>{t("rule", { min: RATING_MIN_MATCHES })}</Text>

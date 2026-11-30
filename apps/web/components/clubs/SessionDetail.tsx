@@ -24,7 +24,8 @@ import { Button, EmptyState, Heading, Screen, Text } from "@bsn/ui/web";
 import { useTranslation } from "@bsn/i18n";
 import { getBrowserClient } from "../../lib/supabase/browser";
 import { ConfirmDialog, dangerOutlineClass } from "../ui/ConfirmDialog";
-import { cardClass, formatVnd, formatWhen, selectClass, type T } from "./shared";
+import { cardClass, formatVnd, formatWhen, type T } from "./shared";
+import { SelectField, fieldClass } from "../ui/SelectField";
 
 export function SessionDetail({ sessionId, userId }: { sessionId: string; userId: string }) {
   const { t, i18n } = useTranslation("clubs");
@@ -270,9 +271,8 @@ function RecordMatchForm({
     label: string,
     testID: string,
   ) => (
-    <select
+    <SelectField
       key={`${label}${i}`}
-      className={selectClass}
       aria-label={`${label} ${i + 1}`}
       data-testid={testID}
       value={side[i]}
@@ -284,7 +284,7 @@ function RecordMatchForm({
           {p.display_name ?? p.user_id.slice(0, 8)}
         </option>
       ))}
-    </select>
+    </SelectField>
   );
 
   async function submit(e: React.FormEvent) {
@@ -322,7 +322,7 @@ function RecordMatchForm({
               max={30}
               aria-label={`${t("game", { n: i + 1 })} ${k.toUpperCase()}`}
               data-testid={`game-${i}-${k}`}
-              className={`${selectClass} w-20`}
+              className={`${fieldClass} w-20`}
               value={g[k]}
               onChange={(e) =>
                 setGames(games.map((x, j) => (j === i ? { ...x, [k]: e.target.value } : x)))

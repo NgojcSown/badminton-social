@@ -37,8 +37,8 @@ import {
 import { Button, EmptyState, Heading, Screen, Text } from "@bsn/ui/web";
 import { useTranslation } from "@bsn/i18n";
 import { getBrowserClient } from "../../lib/supabase/browser";
+import { SelectField, fieldClass } from "../ui/SelectField";
 
-const selectClass = "min-h-touch rounded-input border border-control bg-background px-3 text-body";
 type Tab = "search" | "availability" | "invites";
 type T = (key: string, opts?: Record<string, unknown>) => string;
 
@@ -212,8 +212,7 @@ function SearchTab({ userId }: { userId: string }) {
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <label className="flex flex-col gap-1 text-body">
             {t("radius")}
-            <select
-              className={selectClass}
+            <SelectField
               value={radius}
               onChange={(e) => setRadius(Number(e.target.value))}
               data-testid="filter-radius"
@@ -223,34 +222,31 @@ function SearchTab({ userId }: { userId: string }) {
                   {tt("radiusKm", { count: k })}
                 </option>
               ))}
-            </select>
+            </SelectField>
           </label>
           <label className="flex flex-col gap-1 text-body">
             {t("levelMin")}
-            <select
-              className={selectClass}
+            <SelectField
               value={minLevel}
               onChange={(e) => setMinLevel(e.target.value)}
               data-testid="filter-min-level"
             >
               {levelOptions}
-            </select>
+            </SelectField>
           </label>
           <label className="flex flex-col gap-1 text-body">
             {t("levelMax")}
-            <select
-              className={selectClass}
+            <SelectField
               value={maxLevel}
               onChange={(e) => setMaxLevel(e.target.value)}
               data-testid="filter-max-level"
             >
               {levelOptions}
-            </select>
+            </SelectField>
           </label>
           <label className="flex flex-col gap-1 text-body">
             {t("playStyle")}
-            <select
-              className={selectClass}
+            <SelectField
               value={style}
               onChange={(e) => setStyle(e.target.value)}
               data-testid="filter-style"
@@ -261,14 +257,13 @@ function SearchTab({ userId }: { userId: string }) {
                   {tt(`style${s[0]!.toUpperCase()}${s.slice(1)}`)}
                 </option>
               ))}
-            </select>
+            </SelectField>
           </label>
         </div>
         <div className="flex flex-wrap items-end gap-3">
           <label className="flex flex-col gap-1 text-body">
             {t("availability")}
-            <select
-              className={selectClass}
+            <SelectField
               value={time}
               onChange={(e) => setTime(e.target.value as typeof time)}
               data-testid="filter-time"
@@ -276,14 +271,13 @@ function SearchTab({ userId }: { userId: string }) {
               <option value="any">{t("anyTime")}</option>
               <option value="mine">{t("matchMySlots")}</option>
               <option value="window">{t("specificTime")}</option>
-            </select>
+            </SelectField>
           </label>
           {time === "window" ? (
             <>
               <label className="flex flex-col gap-1 text-body">
                 {t("weekday")}
-                <select
-                  className={selectClass}
+                <SelectField
                   value={weekday}
                   onChange={(e) => setWeekday(Number(e.target.value) as Weekday)}
                 >
@@ -292,13 +286,13 @@ function SearchTab({ userId }: { userId: string }) {
                       {tt(`days.${d}`)}
                     </option>
                   ))}
-                </select>
+                </SelectField>
               </label>
               <label className="flex flex-col gap-1 text-body">
                 {t("from")}
                 <input
                   type="time"
-                  className={selectClass}
+                  className={fieldClass}
                   value={from}
                   onChange={(e) => setFrom(e.target.value)}
                 />
@@ -307,7 +301,7 @@ function SearchTab({ userId }: { userId: string }) {
                 {t("to")}
                 <input
                   type="time"
-                  className={selectClass}
+                  className={fieldClass}
                   value={to}
                   onChange={(e) => setTo(e.target.value)}
                 />
@@ -480,20 +474,20 @@ function InviteForm({
       <Heading level={3}>{t("inviteTo", { name: partner.display_name ?? "" })}</Heading>
       <label className="flex flex-col gap-1 text-body">
         {t("inviteCourt")}
-        <select className={selectClass} value={court} onChange={(e) => setCourt(e.target.value)}>
+        <SelectField value={court} onChange={(e) => setCourt(e.target.value)}>
           <option value="">{t("inviteNoCourt")}</option>
           {courts.map((c) => (
             <option key={c.id} value={c.id}>
               {c.name}
             </option>
           ))}
-        </select>
+        </SelectField>
       </label>
       <label className="flex flex-col gap-1 text-body">
         {t("inviteWhen")}
         <input
           type="datetime-local"
-          className={selectClass}
+          className={fieldClass}
           value={when}
           onChange={(e) => setWhen(e.target.value)}
         />
@@ -559,8 +553,7 @@ function AvailabilityTab({ userId }: { userId: string }) {
       >
         <label className="flex flex-col gap-1 text-body">
           {t("weekday")}
-          <select
-            className={selectClass}
+          <SelectField
             value={weekday}
             onChange={(e) => setWeekday(Number(e.target.value) as Weekday)}
             data-testid="slot-weekday"
@@ -570,13 +563,13 @@ function AvailabilityTab({ userId }: { userId: string }) {
                 {tt(`days.${d}`)}
               </option>
             ))}
-          </select>
+          </SelectField>
         </label>
         <label className="flex flex-col gap-1 text-body">
           {t("from")}
           <input
             type="time"
-            className={selectClass}
+            className={fieldClass}
             value={start}
             onChange={(e) => setStart(e.target.value)}
           />
@@ -585,7 +578,7 @@ function AvailabilityTab({ userId }: { userId: string }) {
           {t("to")}
           <input
             type="time"
-            className={selectClass}
+            className={fieldClass}
             value={end}
             onChange={(e) => setEnd(e.target.value)}
           />

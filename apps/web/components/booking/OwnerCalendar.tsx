@@ -15,8 +15,9 @@ import { Button } from "@bsn/ui/web";
 import { useTranslation } from "@bsn/i18n";
 import { getBrowserClient } from "../../lib/supabase/browser";
 import { vnLocalToIso } from "../clubs/shared";
-import { cardClass, formatVnd, hhmm, selectClass, type T } from "./format";
+import { cardClass, formatVnd, hhmm, type T } from "./format";
 import type { OwnerData } from "./OwnerVenue";
+import { SelectField, fieldClass } from "../ui/SelectField";
 
 export function OwnerCalendar({ data }: { data: OwnerData }) {
   const { t } = useTranslation("booking");
@@ -60,7 +61,7 @@ export function OwnerCalendar({ data }: { data: OwnerData }) {
           type="date"
           value={day}
           onChange={(e) => e.target.value && setDay(e.target.value)}
-          className={`${selectClass} self-start`}
+          className={`${fieldClass} self-start`}
           data-testid="owner-day"
         />
       </label>
@@ -142,10 +143,9 @@ export function OwnerCalendar({ data }: { data: OwnerData }) {
         <h2 className="text-heading font-semibold">{t("owner.blockTitle")}</h2>
         <label className="flex flex-col gap-1 text-body">
           {t("owner.blockUnit")}
-          <select
+          <SelectField
             value={unit}
             onChange={(e) => setUnit(e.target.value)}
-            className={selectClass}
             data-testid="block-unit"
           >
             {data.units.map((u) => (
@@ -153,7 +153,7 @@ export function OwnerCalendar({ data }: { data: OwnerData }) {
                 {u.name}
               </option>
             ))}
-          </select>
+          </SelectField>
         </label>
         <label className="flex flex-col gap-1 text-body">
           {t("owner.blockFrom")}
@@ -161,7 +161,7 @@ export function OwnerCalendar({ data }: { data: OwnerData }) {
             type="datetime-local"
             value={from}
             onChange={(e) => setFrom(e.target.value)}
-            className={selectClass}
+            className={fieldClass}
             data-testid="block-from"
           />
         </label>
@@ -171,7 +171,7 @@ export function OwnerCalendar({ data }: { data: OwnerData }) {
             type="datetime-local"
             value={to}
             onChange={(e) => setTo(e.target.value)}
-            className={selectClass}
+            className={fieldClass}
             data-testid="block-to"
           />
         </label>
@@ -181,7 +181,7 @@ export function OwnerCalendar({ data }: { data: OwnerData }) {
             value={note}
             maxLength={200}
             onChange={(e) => setNote(e.target.value)}
-            className={selectClass}
+            className={fieldClass}
           />
         </label>
         <Button

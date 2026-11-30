@@ -5,8 +5,9 @@ import { bookingErrorKey, ownerSaveUnit } from "@bsn/core";
 import { Button } from "@bsn/ui/web";
 import { useTranslation } from "@bsn/i18n";
 import { getBrowserClient } from "../../lib/supabase/browser";
-import { cardClass, selectClass, type T } from "./format";
+import { cardClass, type T } from "./format";
 import type { OwnerData } from "./OwnerVenue";
+import { fieldClass } from "../ui/SelectField";
 
 export function OwnerUnits({ data, reload }: { data: OwnerData; reload: () => Promise<void> }) {
   const { t } = useTranslation("booking");
@@ -42,7 +43,7 @@ export function OwnerUnits({ data, reload }: { data: OwnerData; reload: () => Pr
                   e.target.value !== u.name &&
                   void save(u.id, e.target.value, u.active)
                 }
-                className={selectClass}
+                className={fieldClass}
               />
             </label>
             <label className="flex min-h-touch items-center gap-2 text-body">
@@ -69,7 +70,7 @@ export function OwnerUnits({ data, reload }: { data: OwnerData; reload: () => Pr
             value={name}
             maxLength={60}
             onChange={(e) => setName(e.target.value)}
-            className={selectClass}
+            className={fieldClass}
             data-testid="new-unit-name"
           />
         </label>

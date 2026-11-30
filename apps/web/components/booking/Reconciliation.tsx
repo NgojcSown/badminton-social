@@ -14,7 +14,8 @@ import {
 import { Button } from "@bsn/ui/web";
 import { useTranslation } from "@bsn/i18n";
 import { getBrowserClient } from "../../lib/supabase/browser";
-import { cardClass, formatVnd, selectClass, type T } from "./format";
+import { cardClass, formatVnd, type T } from "./format";
+import { fieldClass } from "../ui/SelectField";
 
 const DAY_MS = 86_400_000;
 /** Local (UTC+7) start of a `YYYY-MM-DD` day as an ISO instant. */
@@ -87,7 +88,7 @@ export function Reconciliation({ courtId }: { courtId: string | null }) {
             value={from}
             max={to}
             onChange={(e) => setFrom(e.target.value)}
-            className={selectClass}
+            className={fieldClass}
             data-testid="recon-from"
           />
         </label>
@@ -98,7 +99,7 @@ export function Reconciliation({ courtId }: { courtId: string | null }) {
             value={to}
             min={from}
             onChange={(e) => setTo(e.target.value)}
-            className={selectClass}
+            className={fieldClass}
             data-testid="recon-to"
           />
         </label>

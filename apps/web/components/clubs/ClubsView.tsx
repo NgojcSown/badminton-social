@@ -24,7 +24,8 @@ import {
 import { Button, EmptyState, Heading, Screen, Text, TextInput } from "@bsn/ui/web";
 import { useTranslation } from "@bsn/i18n";
 import { getBrowserClient } from "../../lib/supabase/browser";
-import { SessionCard, cardClass, selectClass, vnLocalToIso, type T } from "./shared";
+import { SessionCard, cardClass, vnLocalToIso, type T } from "./shared";
+import { SelectField, fieldClass } from "../ui/SelectField";
 
 type Tab = "clubs" | "sessions" | "mine";
 
@@ -254,8 +255,7 @@ function CreateClubForm({ onClose, onCreated }: { onClose: () => void; onCreated
       />
       <label className="flex flex-col gap-1 text-body">
         {t("province")}
-        <select
-          className={selectClass}
+        <SelectField
           value={province}
           data-testid="club-province"
           onChange={(e) => {
@@ -269,12 +269,11 @@ function CreateClubForm({ onClose, onCreated }: { onClose: () => void; onCreated
               {vi ? p.province_name_vi : p.province_name_en}
             </option>
           ))}
-        </select>
+        </SelectField>
       </label>
       <label className="flex flex-col gap-1 text-body">
         {t("district")}
-        <select
-          className={selectClass}
+        <SelectField
           value={district}
           data-testid="club-district"
           onChange={(e) => setDistrict(e.target.value)}
@@ -287,12 +286,11 @@ function CreateClubForm({ onClose, onCreated }: { onClose: () => void; onCreated
                 {vi ? r.district_name_vi : r.district_name_en}
               </option>
             ))}
-        </select>
+        </SelectField>
       </label>
       <label className="flex flex-col gap-1 text-body">
         {t("policy")}
-        <select
-          className={selectClass}
+        <SelectField
           value={policy}
           data-testid="club-policy"
           onChange={(e) => setPolicy(e.target.value as ClubJoinPolicy)}
@@ -302,7 +300,7 @@ function CreateClubForm({ onClose, onCreated }: { onClose: () => void; onCreated
               {p === "public" ? t("policyPublic") : t("policyApproval")}
             </option>
           ))}
-        </select>
+        </SelectField>
       </label>
       {error ? (
         <p role="alert" className="text-caption text-danger">
@@ -391,8 +389,7 @@ export function CreateSessionForm({
       />
       <label className="flex flex-col gap-1 text-body">
         {t("court")}
-        <select
-          className={selectClass}
+        <SelectField
           value={courtId}
           data-testid="session-court"
           onChange={(e) => setCourtId(e.target.value)}
@@ -403,13 +400,12 @@ export function CreateSessionForm({
               {c.name}
             </option>
           ))}
-        </select>
+        </SelectField>
       </label>
       {clubId ? null : (
         <label className="flex flex-col gap-1 text-body">
           {t("clubField")}
-          <select
-            className={selectClass}
+          <SelectField
             value={club}
             data-testid="session-club"
             onChange={(e) => setClub(e.target.value)}
@@ -420,28 +416,27 @@ export function CreateSessionForm({
                 {c.name}
               </option>
             ))}
-          </select>
+          </SelectField>
         </label>
       )}
       {club ? (
         <label className="flex flex-col gap-1 text-body">
           {t("visibility")}
-          <select
-            className={selectClass}
+          <SelectField
             value={visibility}
             data-testid="session-visibility"
             onChange={(e) => setVisibility(e.target.value as "public" | "club")}
           >
             <option value="public">{t("visPublic")}</option>
             <option value="club">{t("visClub")}</option>
-          </select>
+          </SelectField>
         </label>
       ) : null}
       <label className="flex flex-col gap-1 text-body">
         {t("startsAt")}
         <input
           type="datetime-local"
-          className={selectClass}
+          className={fieldClass}
           value={startsAt}
           data-testid="session-start"
           onChange={(e) => setStartsAt(e.target.value)}
@@ -451,7 +446,7 @@ export function CreateSessionForm({
         {t("endsAt")}
         <input
           type="datetime-local"
-          className={selectClass}
+          className={fieldClass}
           value={endsAt}
           data-testid="session-end"
           onChange={(e) => setEndsAt(e.target.value)}
@@ -463,7 +458,7 @@ export function CreateSessionForm({
           type="number"
           min={2}
           max={SESSION_MAX_SLOTS}
-          className={selectClass}
+          className={fieldClass}
           value={slots}
           data-testid="session-slots"
           onChange={(e) => setSlots(e.target.value)}
@@ -478,14 +473,14 @@ export function CreateSessionForm({
         ).map(([label, value, set]) => (
           <label key={label} className="flex flex-1 flex-col gap-1 text-body">
             {t(label)}
-            <select className={selectClass} value={value} onChange={(e) => set(e.target.value)}>
+            <SelectField value={value} onChange={(e) => set(e.target.value)}>
               <option value="">{t("anyLevel")}</option>
               {SKILL_LEVELS.map((l) => (
                 <option key={l} value={l}>
                   {l}
                 </option>
               ))}
-            </select>
+            </SelectField>
           </label>
         ))}
       </div>
@@ -495,7 +490,7 @@ export function CreateSessionForm({
           type="number"
           min={0}
           step={1000}
-          className={selectClass}
+          className={fieldClass}
           value={cost}
           data-testid="session-cost"
           onChange={(e) => setCost(e.target.value)}

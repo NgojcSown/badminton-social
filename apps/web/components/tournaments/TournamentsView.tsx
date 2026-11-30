@@ -28,7 +28,8 @@ import { Button, EmptyState, Heading, Screen, Text, TextInput } from "@bsn/ui/we
 import { useTranslation } from "@bsn/i18n";
 import { getBrowserClient } from "../../lib/supabase/browser";
 import { formatWhen } from "../clubs/shared";
-import { cardClass, selectClass, type T } from "./shared";
+import { cardClass, type T } from "./shared";
+import { SelectField, fieldClass } from "../ui/SelectField";
 
 type Tab = "all" | "mine" | "matches";
 
@@ -163,9 +164,8 @@ function TournamentList({ mine }: { mine: boolean }) {
   return (
     <section className="flex flex-col gap-3" aria-label={t("title")}>
       <div className="flex flex-wrap gap-2" data-testid="tournament-filters">
-        <select
+        <SelectField
           aria-label={t("province")}
-          className={selectClass}
           value={province}
           data-testid="filter-province"
           onChange={(e) => setProvince(e.target.value)}
@@ -178,10 +178,9 @@ function TournamentList({ mine }: { mine: boolean }) {
               {vi ? p.province_name_vi : p.province_name_en}
             </option>
           ))}
-        </select>
-        <select
+        </SelectField>
+        <SelectField
           aria-label={t("format")}
-          className={selectClass}
           value={format}
           data-testid="filter-format"
           onChange={(e) => setFormat(e.target.value as "" | TournamentFormat)}
@@ -194,10 +193,9 @@ function TournamentList({ mine }: { mine: boolean }) {
               {tt(`formats.${f}`)}
             </option>
           ))}
-        </select>
-        <select
+        </SelectField>
+        <SelectField
           aria-label={t("title")}
-          className={selectClass}
           value={status}
           data-testid="filter-status"
           onChange={(e) => setStatus(e.target.value as "" | TournamentStatus)}
@@ -208,7 +206,7 @@ function TournamentList({ mine }: { mine: boolean }) {
               {tt(`statuses.${s}`)}
             </option>
           ))}
-        </select>
+        </SelectField>
       </div>
       {items && items.length === 0 ? <EmptyState title={t("empty")} /> : null}
       <ul className="grid gap-3 md:grid-cols-2" data-testid="tournament-list">
@@ -330,8 +328,7 @@ function CreateTournamentForm({
   ) => (
     <label className="flex flex-col gap-1 text-body">
       {label}
-      <select
-        className={selectClass}
+      <SelectField
         value={f[key]}
         data-testid={`tournament-${key}`}
         onChange={(e) => set(key, e.target.value)}
@@ -342,7 +339,7 @@ function CreateTournamentForm({
             {o.label}
           </option>
         ))}
-      </select>
+      </SelectField>
     </label>
   );
   const levels = SKILL_LEVELS.map((l) => ({ value: String(l), label: String(l) }));
@@ -401,7 +398,7 @@ function CreateTournamentForm({
         {t("startsOn")}
         <input
           type="date"
-          className={selectClass}
+          className={fieldClass}
           value={f.startsOn}
           data-testid="tournament-startsOn"
           onChange={(e) => set("startsOn", e.target.value)}
@@ -411,7 +408,7 @@ function CreateTournamentForm({
         {t("endsOn")}
         <input
           type="date"
-          className={selectClass}
+          className={fieldClass}
           value={f.endsOn}
           data-testid="tournament-endsOn"
           onChange={(e) => set("endsOn", e.target.value)}
