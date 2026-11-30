@@ -28,7 +28,10 @@ test("case-insensitive and trimmed", () => {
 
 test("null name or body does not throw or match", () => {
   assert.deepEqual(ids(filterConversations(rows, "null")), []);
-  assert.deepEqual(ids(filterConversations([{ id: 4, other_name: "Ann", last_body: null }], "ann")), [4]);
+  assert.deepEqual(
+    ids(filterConversations([{ id: 4, other_name: "Ann", last_body: null }], "ann")),
+    [4],
+  );
 });
 
 test("no match returns []", () => {
