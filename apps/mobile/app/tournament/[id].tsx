@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
 import { ScrollView, Text, TextInput, View } from "react-native";
-import { useFocusEffect, useLocalSearchParams } from "expo-router";
+import { Stack, useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import {
   MIN_ENTRIES,
   enterTournamentScore,
@@ -35,6 +35,14 @@ import { useSession } from "../../lib/auth";
 import { supabase } from "../../lib/supabase";
 
 type T = (key: string, opts?: Record<string, unknown>) => string;
+
+function Rank({ n }: { n: number }) {
+  return (
+    <View className="h-8 w-8 items-center justify-center rounded-full border border-primary bg-card">
+      <Text className="text-caption font-bold text-primary">{n}</Text>
+    </View>
+  );
+}
 
 function ScoreForm({ t, onSubmit }: { t: T; onSubmit: (g: MatchGameScore[]) => Promise<void> }) {
   const [vals, setVals] = useState<string[][]>([
@@ -100,6 +108,7 @@ export default function TournamentScreen() {
   const { t, i18n } = useTranslation("tournaments");
   const locale = i18n.language === "vi" ? "vi" : "en";
   const tt = t as unknown as T;
+  const router = useRouter();
   const userId = useSession()?.user.id ?? null;
   const [tour, setTour] = useState<Tournament | null | undefined>(undefined);
   const [entries, setEntries] = useState<TournamentEntry[]>([]);
@@ -247,22 +256,31 @@ export default function TournamentScreen() {
   };
 
   return (
-    <ScrollView className="flex-1 bg-canvas" contentContainerClassName="gap-3 p-4">
-      <Text className="text-heading font-bold text-foreground" accessibilityRole="header">
-        {tour.name}
-      </Text>
-      <StatusChip tone={tournamentTone(tour.status)} label={tt(`statuses.${tour.status}`)} />
-      <Text className="text-body text-muted">
-        {tt(`formats.${tour.format}`)} · {tt(`brackets.${tour.bracket_type}`)} ·{" "}
-        {tt("levelRange", { min: tour.level_min, max: tour.level_max })}
-      </Text>
-      <Text className="text-body text-muted">
-        {formatStartsOn(tour.starts_on, locale)} ·{" "}
-        {tt("entries", { count: approved.length + pending.length, max: tour.max_entries })}
-      </Text>
-      {tour.description ? (
-        <Text className="text-body text-foreground">{tour.description}</Text>
-      ) : null}
+    <ScrollView className="flex-1 bg-canvas" contentContainerClassName="gap-4 p-4">
+      <Stack.Screen options={{ title: tour.name }} />
+      <View
+        className="gap-2 rounded-card border border-border bg-card p-4"
+        testID="tournament-info"
+      >
+        <Text className="text-h2 font-bold text-foreground" accessibilityRole="header">
+          {tour.name}
+        </Text>
+        <StatusChip tone={tournamentTone(tour.status)} label={tt(`statuses.${tour.status}`)} />
+        <Text className="text-body text-muted">
+          {tt(`formats.${tour.format}`)} · {tt(`brackets.${tour.bracket_type}`)} ·{" "}
+          {tt("levelRange", { min: tour.level_min, max: tour.level_max })}
+        </Text>
+        <Text className="text-body text-muted">
+          {formatStartsOn(tour.starts_on, locale)} ·{" "}
+          {tt("entries", { count: approved.length + pending.length, max: tour.max_entries })}
+        </Text>
+        {tour.description ? (
+          <Text className="text-body text-foreground">{tour.description}</Text>
+        ) : null}
+        <Button variant="secondary" testID="view-rankings" onPress={() => router.push("/rankings")}>
+          {t("viewRankings")}
+        </Button>
+      </View>
       {champion ? (
         <View testID="champion" className="gap-1 rounded-card border border-primary bg-card p-4">
           <Text className="text-caption text-muted">🏆 {t("champion")}</Text>
@@ -397,31 +415,51 @@ export default function TournamentScreen() {
         </View>
       ) : null}
 
-      <Text className="text-h3 font-bold text-foreground">{t("entriesTitle")}</Text>
-      {approved.length === 0 ? (
-        <Text className="text-body text-muted">{t("noEntries")}</Text>
-      ) : null}
-      {approved.map((e) => (
-        <Text key={e.id} className="text-body text-foreground">
-          {e.seed ? `${e.seed}. ` : ""}
-          {entryLabel(e)}
+      <View className="gap-2" testID="entries">
+        <Text className="text-h3 font-bold text-foreground" accessibilityRole="header">
+          {t("entriesTitle")}
         </Text>
-      ))}
+        {approved.length === 0 ? (
+          <Text className="text-body text-muted">{t("noEntries")}</Text>
+        ) : (
+          <View className="rounded-card border border-border bg-card px-3">
+            {approved.map((e, i) => (
+              <View
+                key={e.id}
+                className={`min-h-touch flex-row items-center gap-3 py-2 ${i > 0 ? "border-t border-border" : ""}`}
+              >
+                {e.seed ? <Rank n={e.seed} /> : null}
+                <Text className="flex-1 text-body text-foreground">{entryLabel(e)}</Text>
+              </View>
+            ))}
+          </View>
+        )}
+      </View>
 
       {groupNos.map((g) => (
         <View key={g} className="gap-2" testID={`group-${g}`}>
           <Text className="text-h3 font-bold text-foreground">
             {t("groupStage")} · {tt("group", { n: g })}
           </Text>
-          {[...standings.filter((s) => s.group_no === g)]
-            .sort((a, b) => a.rank - b.rank)
-            .map((s) => (
-              <Text key={s.entry_id} className="text-body text-foreground">
-                {s.rank}. {byId.get(s.entry_id) ? entryLabel(byId.get(s.entry_id)!) : "?"} ·{" "}
-                {s.wins}/{s.played} · {s.game_diff >= 0 ? "+" : ""}
-                {s.game_diff}
-              </Text>
-            ))}
+          <View className="rounded-card border border-border bg-card px-3">
+            {[...standings.filter((s) => s.group_no === g)]
+              .sort((a, b) => a.rank - b.rank)
+              .map((s, i) => (
+                <View
+                  key={s.entry_id}
+                  className={`min-h-touch flex-row items-center gap-3 py-2 ${i > 0 ? "border-t border-border" : ""}`}
+                >
+                  <Rank n={s.rank} />
+                  <Text className="flex-1 text-body text-foreground">
+                    {byId.get(s.entry_id) ? entryLabel(byId.get(s.entry_id)!) : "?"}
+                  </Text>
+                  <Text className="text-caption text-muted">
+                    {s.wins}/{s.played} · {s.game_diff >= 0 ? "+" : ""}
+                    {s.game_diff}
+                  </Text>
+                </View>
+              ))}
+          </View>
           {matches.filter((m) => m.stage === "group" && m.group_no === g).map(renderMatch)}
         </View>
       ))}
