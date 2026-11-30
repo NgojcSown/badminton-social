@@ -41,11 +41,13 @@ const levelVars = Object.fromEntries(
   ]),
 );
 
+// Prefixed before unprefixed, as in .glass-*: the production minifier (lightningcss) merges the
+// pair into whichever comes last, so the reverse order dropped `backdrop-filter: none` (ITA-188).
 const reducedRule = {
   "background-color": "rgb(var(--color-card-rt))",
   "border-color": "var(--glass-fallback-edge)",
-  "backdrop-filter": "none",
   "-webkit-backdrop-filter": "none",
+  "backdrop-filter": "none",
   "box-shadow": "var(--glass-shadow)",
 };
 
