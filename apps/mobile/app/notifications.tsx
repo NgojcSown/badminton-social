@@ -6,6 +6,7 @@ import {
   RefreshControl,
   SectionList,
   Text,
+  useWindowDimensions,
   View,
 } from "react-native";
 import { useRouter, type Href } from "expo-router";
@@ -21,6 +22,7 @@ import {
 } from "@bsn/core";
 import { formatDate, formatRelative, normalizeLocale, useTranslation } from "@bsn/i18n";
 import { useSession } from "../lib/auth";
+import { isLargeText } from "../lib/large-text";
 import { applyMarkAllRead } from "../lib/mark-all-read";
 import { emitUnreadChanged } from "../lib/nav-badge";
 import { mobileNotificationRoute } from "../lib/notification-route";
@@ -182,9 +184,21 @@ function Row({
   const tx = t as unknown as (k: string, o?: Record<string, unknown>) => string;
   const text = tx(display.textKey, { ...display.params, defaultValue: tx(display.fallbackKey) });
   const time = formatRelative(latest.created_at, locale);
+  // At accessibility text sizes the title wraps in full and the New chip moves under the time,
+  // so it no longer takes width from the title.
+  const stacked = isLargeText(useWindowDimensions().fontScale);
   const label = [unread ? t("notifications:unreadDot") : null, text, display.title, time]
     .filter(Boolean)
     .join(", ");
+  const newChip = unread ? (
+    <View
+      testID="unread-dot"
+      accessibilityLabel={t("notifications:unreadDot")}
+      className={`rounded-full border border-info px-3 ${stacked ? "mt-1 self-start" : ""}`}
+    >
+      <Text className="text-caption font-semibold text-info">{t("notifications:unreadNew")}</Text>
+    </View>
+  ) : null;
   return (
     <Pressable
       accessibilityRole="button"
@@ -204,7 +218,7 @@ function Row({
       )}
       <View className="min-w-0 flex-1">
         <Text
-          numberOfLines={2}
+          numberOfLines={stacked ? undefined : 2}
           className={unread ? "text-body font-semibold text-foreground" : "text-body text-muted"}
         >
           {text}
@@ -213,18 +227,9 @@ function Row({
           ) : null}
         </Text>
         <Text className="text-caption text-muted">{time}</Text>
+        {stacked ? newChip : null}
       </View>
-      {unread ? (
-        <View
-          testID="unread-dot"
-          accessibilityLabel={t("notifications:unreadDot")}
-          className="rounded-full border border-info px-3"
-        >
-          <Text className="text-caption font-semibold text-info">
-            {t("notifications:unreadNew")}
-          </Text>
-        </View>
-      ) : null}
+      {stacked ? null : newChip}
     </Pressable>
   );
 }

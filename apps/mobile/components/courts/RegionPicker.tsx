@@ -1,7 +1,16 @@
 import { useState } from "react";
-import { FlatList, Modal, Pressable, Text, TextInput, View } from "react-native";
+import {
+  FlatList,
+  Modal,
+  Pressable,
+  Text,
+  TextInput,
+  useWindowDimensions,
+  View,
+} from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useTranslation } from "@bsn/i18n";
+import { isLargeText } from "../../lib/large-text";
 import { useThemeColors } from "../../lib/theme";
 
 export interface RegionOption {
@@ -29,6 +38,8 @@ export function RegionPicker({
   const theme = useThemeColors();
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
+  // At accessibility text sizes the choice wraps instead of showing "Tất..." (the pickers stack too).
+  const wrap = isLargeText(useWindowDimensions().fontScale);
   const current = options.find((o) => o.value === value)?.label ?? allLabel;
   const needle = q.trim().toLowerCase();
   const shown = [
@@ -46,9 +57,12 @@ export function RegionPicker({
         testID={testID}
         accessibilityRole="button"
         accessibilityLabel={`${title}: ${current}`}
-        className="min-h-touch flex-1 flex-row items-center justify-between rounded-md border border-border px-3"
+        className={`min-h-touch flex-row items-center justify-between rounded-md border border-border px-3 ${wrap ? "" : "flex-1"}`}
       >
-        <Text numberOfLines={1} className="flex-1 text-body text-foreground">
+        <Text
+          numberOfLines={wrap ? undefined : 1}
+          className="flex-1 py-2 text-body text-foreground"
+        >
           {current}
         </Text>
         <Ionicons

@@ -1,5 +1,13 @@
 import { useCallback, useEffect, useState } from "react";
-import { ActivityIndicator, FlatList, Image, Pressable, Text, View } from "react-native";
+import {
+  ActivityIndicator,
+  FlatList,
+  Image,
+  Pressable,
+  Text,
+  useWindowDimensions,
+  View,
+} from "react-native";
 import { useFocusEffect, useRouter } from "expo-router";
 import {
   avatarUrl,
@@ -13,11 +21,14 @@ import { Avatar, EmptyState } from "@bsn/ui/native";
 import { useTranslation } from "@bsn/i18n";
 import { useSession } from "../../lib/auth";
 import { supabase } from "../../lib/supabase";
+import { isLargeText } from "../../lib/large-text";
 import { listState } from "../../lib/list-state";
 import { useTabBarInset } from "../../lib/tab-bar-inset";
 
 export default function MessagesScreen() {
   const tabInset = useTabBarInset();
+  // At accessibility text sizes the time would take the row and cut the name to one letter: stack it.
+  const stacked = isLargeText(useWindowDimensions().fontScale);
   const { t, i18n } = useTranslation("chat");
   const locale = i18n.language === "en" ? "en" : "vi";
   const router = useRouter();
@@ -52,6 +63,19 @@ export default function MessagesScreen() {
       renderItem={({ item: c }) => {
         const src = avatarUrl(supabase, c.other_avatar);
         const preview = c.last_has_image && !c.last_body ? t("imageSent") : (c.last_body ?? "");
+        const meta = (
+          <View className={stacked ? "flex-row flex-wrap items-center gap-2" : "items-end gap-1"}>
+            <Text className="text-caption text-muted">{timeAgo(c.last_at, locale)}</Text>
+            {c.unread_count > 0 ? (
+              <Text
+                testID="conversation-unread"
+                className="rounded-full bg-primary px-2 text-caption font-bold text-primary-foreground"
+              >
+                {unreadLabel(c.unread_count)}
+              </Text>
+            ) : null}
+          </View>
+        );
         return (
           <Pressable
             testID="conversation-item"
@@ -64,28 +88,22 @@ export default function MessagesScreen() {
             ) : (
               <Avatar name={c.other_name ?? ""} />
             )}
-            <View className="flex-1">
-              <Text className="text-body font-semibold text-foreground" numberOfLines={1}>
+            <View className="min-w-0 flex-1">
+              <Text
+                className="text-body font-semibold text-foreground"
+                numberOfLines={stacked ? undefined : 1}
+              >
                 {c.other_name}
               </Text>
               <Text
                 className={`text-caption ${c.unread_count > 0 ? "font-bold text-foreground" : "text-muted"}`}
-                numberOfLines={1}
+                numberOfLines={stacked ? 2 : 1}
               >
                 {(c.last_sender === userId ? t("you") : "") + preview}
               </Text>
+              {stacked ? meta : null}
             </View>
-            <View className="items-end gap-1">
-              <Text className="text-caption text-muted">{timeAgo(c.last_at, locale)}</Text>
-              {c.unread_count > 0 ? (
-                <Text
-                  testID="conversation-unread"
-                  className="rounded-full bg-primary px-2 text-caption font-bold text-primary-foreground"
-                >
-                  {unreadLabel(c.unread_count)}
-                </Text>
-              ) : null}
-            </View>
+            {stacked ? null : meta}
           </Pressable>
         );
       }}

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { FlatList, Pressable, Text, TextInput, View } from "react-native";
+import { FlatList, Pressable, Text, TextInput, useWindowDimensions, View } from "react-native";
 import { useFocusEffect, useRouter } from "expo-router";
 import {
   fetchCourts,
@@ -16,6 +16,7 @@ import { Chip, ChipRow } from "../../components/Chip";
 import { RegionPicker } from "../../components/courts/RegionPicker";
 import { TokenSwitch } from "../../components/TokenSwitch";
 import { CourtMapView } from "../../components/courts/CourtMapView";
+import { isLargeText } from "../../lib/large-text";
 import { supabase } from "../../lib/supabase";
 import { useTabBarInset } from "../../lib/tab-bar-inset";
 
@@ -24,6 +25,8 @@ const PRICE_STEPS = [80000, 120000, 200000];
 
 export default function CourtsScreen() {
   const tabInset = useTabBarInset();
+  // Province and district pickers share a row; at accessibility text sizes each gets the full width.
+  const stackPickers = isLargeText(useWindowDimensions().fontScale);
   const { t, i18n } = useTranslation("courts");
   const router = useRouter();
   const vi = i18n.language === "vi";
@@ -71,7 +74,7 @@ export default function CourtsScreen() {
           testID="court-search"
           className="min-h-touch rounded-full border border-control bg-card px-4 text-body text-foreground"
         />
-        <View className="flex-row gap-2">
+        <View className={stackPickers ? "gap-2" : "flex-row gap-2"}>
           <RegionPicker
             title={t("pickProvince")}
             allLabel={t("allProvinces")}

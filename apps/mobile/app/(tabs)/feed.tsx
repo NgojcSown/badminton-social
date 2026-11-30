@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { FlatList, Pressable, Text, View } from "react-native";
 import { FEED_TABS, fetchFeed, type FeedCursor, type FeedPost, type FeedTab } from "@bsn/core";
-import { Button, EmptyState } from "@bsn/ui/native";
+import { Button, CHIP_MAX_FONT_SCALE, EmptyState } from "@bsn/ui/native";
 import { Ionicons } from "@expo/vector-icons";
 import { useTranslation } from "@bsn/i18n";
+import { feedFabVisible } from "../../lib/large-text";
 import { useThemeColors } from "../../lib/theme";
 import { Composer } from "../../components/feed/Composer";
 import { PostCard } from "../../components/feed/PostCard";
@@ -25,6 +26,9 @@ export default function FeedScreen() {
   // Guards against a slow response of a previous tab/refresh overwriting the current one.
   const generation = useRef(0);
   const list = useRef<FlatList<FeedPost>>(null);
+  // Content y of the composer's bottom edge (list pt-4 + its height); the FAB waits until it is gone.
+  const composerBottom = useRef(0);
+  const [fab, setFab] = useState(false);
 
   const load = useCallback(async (target: FeedTab, cursor: FeedCursor | null) => {
     const gen = cursor ? generation.current : ++generation.current;
@@ -71,9 +75,20 @@ export default function FeedScreen() {
           if (next && !loading) void load(tab, next);
         }}
         onEndReachedThreshold={0.5}
+        scrollEventThrottle={32}
+        onScroll={(e) => {
+          const show = feedFabVisible(e.nativeEvent.contentOffset.y, composerBottom.current);
+          setFab((prev) => (prev === show ? prev : show));
+        }}
         ListHeaderComponent={
           <View className="gap-3">
-            <Composer userId={userId} onPosted={() => void load(tab, null)} />
+            <View
+              onLayout={(e) => {
+                composerBottom.current = 16 + e.nativeEvent.layout.y + e.nativeEvent.layout.height;
+              }}
+            >
+              <Composer userId={userId} onPosted={() => void load(tab, null)} />
+            </View>
             <View className="flex-row gap-2" accessibilityRole="tablist">
               {FEED_TABS.map((k) => (
                 <Pressable
@@ -85,6 +100,8 @@ export default function FeedScreen() {
                   className={`min-h-touch justify-center rounded-full px-4 ${tab === k ? "bg-primary" : "border border-control bg-card"}`}
                 >
                   <Text
+                    numberOfLines={1}
+                    maxFontSizeMultiplier={CHIP_MAX_FONT_SCALE}
                     className={`text-body font-semibold ${tab === k ? "text-primary-foreground" : "text-foreground"}`}
                   >
                     {t(k === "following" ? "tabFollowing" : "tabNear")}
@@ -112,16 +129,18 @@ export default function FeedScreen() {
           )
         }
       />
-      <Pressable
-        testID="feed-fab"
-        accessibilityRole="button"
-        accessibilityLabel={t("composerLabel")}
-        onPress={() => list.current?.scrollToOffset({ offset: 0, animated: true })}
-        style={{ bottom: tabInset + 8 }}
-        className="absolute right-4 h-14 w-14 items-center justify-center rounded-full bg-primary"
-      >
-        <Ionicons name="add" size={28} color={theme.primaryForeground} />
-      </Pressable>
+      {fab ? (
+        <Pressable
+          testID="feed-fab"
+          accessibilityRole="button"
+          accessibilityLabel={t("composerLabel")}
+          onPress={() => list.current?.scrollToOffset({ offset: 0, animated: true })}
+          style={{ bottom: tabInset + 8 }}
+          className="absolute right-4 h-14 w-14 items-center justify-center rounded-full bg-primary"
+        >
+          <Ionicons name="add" size={28} color={theme.primaryForeground} />
+        </Pressable>
+      ) : null}
     </View>
   );
 }
