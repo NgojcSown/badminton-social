@@ -43,6 +43,12 @@ Accessibility states:
 
 Regenerate: `CHROME_PATH=<chrome> PW_MODULE=<playwright-core index.mjs> node mockups/src/build.mjs --png` (from the repo root: `docs/req/05-design/liquid-glass/mockups/src/build.mjs`). Without `--png` it only rewrites the HTML.
 
+## Decision: mobile tab set (ITA-186, board, 2026-11-30)
+
+The built tab set is the intended one: **Bảng tin / Feed, Bạn chơi / Find, Câu lạc bộ / Clubs, Sân cầu / Courts, Tin nhắn / Messages**. Profile, Tournaments, Rankings and bookings open from the header avatar. The earlier mockup set (Tìm bạn, Sân, Thêm) drifted from `01-reevaluation.md` (ITA-91: "The tab structure and bell are kept") and `07-rollout.md` phase 3b. The shell mockups now use the built set, labels and icons (newspaper, people, shield, pin, chat), with the badge on Messages. Profile and Tournaments render with no active tab.
+
+Label fit (input for ITA-185): the five tabs share the capsule equally (about 70 px each at 390 px). Longest labels "Câu lạc bộ" and "Messages" fit on one line at default size. At the largest-text capture (13.5 px) "Messages" fits with about 5 px to spare, so it has no room to grow further; labels clamp to two lines (as built, `numberOfLines={2}`). Check the real device at AX sizes.
+
 ## Limits
 
 - Mockups are static HTML renderings of the proposal, not the real app; blur is Chrome `backdrop-filter`. Native iOS/Android rendering is not shown (no simulator access).

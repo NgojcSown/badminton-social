@@ -15,6 +15,8 @@ const P = {
     "M9 11a3.2 3.2 0 1 0 0-6.4A3.2 3.2 0 0 0 9 11zM3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M16 5.2a3 3 0 0 1 0 5.6M18 14.8c1.8.7 3 2.4 3 5.2",
   pin: "M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",
   msg: "M5 4h14a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-5 4V5a1 1 0 0 1 1-1z",
+  news: "M5 4h11a1 1 0 0 1 1 1v14H6a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1zM17 9h3v8a2 2 0 0 1-2 2M7.5 8h6M7.5 12h6M7.5 16h4",
+  shield: "M12 3l7 3v6c0 4.4-3 7.7-7 9-4-1.3-7-4.6-7-9V6z",
   grid: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",
   bell: "M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7zM10 20a2 2 0 0 0 4 0",
   search: "M11 17a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM20 20l-4.2-4.2",
@@ -51,7 +53,7 @@ const court = (h, r = 16) =>
 const T = {
   vi: {
     lang: "vi",
-    tabs: ["Bảng tin", "Tìm bạn", "Sân", "Tin nhắn", "Thêm"],
+    tabs: ["Bảng tin", "Bạn chơi", "Câu lạc bộ", "Sân cầu", "Tin nhắn"],
     feed: "Bảng tin",
     all: "Tất cả",
     following: "Đang theo dõi",
@@ -195,7 +197,7 @@ const T = {
   },
   en: {
     lang: "en",
-    tabs: ["Feed", "Find", "Courts", "Messages", "More"],
+    tabs: ["Feed", "Find", "Clubs", "Courts", "Messages"],
     feed: "Feed",
     all: "All",
     following: "Following",
@@ -348,10 +350,10 @@ const mHead = (title, { back = false, bell = true, trailing = "" } = {}) => `
   <div class="h2 grow" style="font-size:1.375rem">${title}</div>${trailing}
   ${bell ? `<div class="btn round ghost" style="position:relative" aria-label="Notifications">${I("bell")}<span class="badge" style="position:absolute;top:2px;right:2px">3</span></div>` : ""}
 </header>`;
-const TABI = ["home", "users", "pin", "msg", "grid"];
+const TABI = ["news", "users", "shield", "pin", "msg"];
 const mTabs = (t, on, extra = {}) => `
 <nav class="m-tabs glass" aria-label="Primary">
-  ${t.tabs.map((l, i) => `<div class="m-tab ${i === on ? "on" : ""}">${I(TABI[i])}<span>${l}</span>${i === 3 ? `<span class="badge">2</span>` : ""}</div>`).join("")}
+  ${t.tabs.map((l, i) => `<div class="m-tab ${i === on ? "on" : ""}">${I(TABI[i])}<span>${l}</span>${i === 4 ? `<span class="badge">2</span>` : ""}</div>`).join("")}
 </nav><div class="home-ind"></div>`;
 const wBar = (t, on, { menu = false } = {}) => `
 <header class="w-bar glass">
@@ -414,7 +416,7 @@ const mCourts = (t) => `
 <div class="sheet glass strong" style="bottom:100px;border-radius:28px;left:14px;right:14px;padding:14px 14px 14px">
   <div class="row">${court(84, 16).replace(/height:84px/, "width:92px;height:84px;flex:none")}<div class="grow"><div class="b">${t.cname}</div><div class="muted sm">${t.caddr}</div><div class="sm">${I("star", "sm fill")} ${t.rating} · ${t.price}</div><div class="row" style="margin-top:6px"><span class="status ok">${I("check", "sm")}${t.open}</span><span class="muted xs">${t.sample}</span></div></div></div>
   <div class="row" style="margin-top:12px"><span class="btn glassb grow">${t.view}</span><span class="btn primary grow">${t.book}</span></div>
-</div>${mTabs(t, 2)}`;
+</div>${mTabs(t, 3)}`;
 
 const mCourt = (t) => `
 <div class="scroll"><div style="position:absolute;top:0;left:0;right:0;height:300px;${grad("#0e7490", "#115e59", "#164e63")}"><div style="position:absolute;inset:22% 10% 14%;border:2px solid rgba(255,255,255,.7)"></div><div style="position:absolute;left:50%;top:22%;bottom:14%;width:2px;background:rgba(255,255,255,.7)"></div></div>
@@ -485,7 +487,7 @@ const profileBody = (t, pad) => `
 <div class="card col" style="margin-top:16px;gap:6px"><div class="row"><div class="b grow">${t.ratingT}</div><div class="h2" style="color:rgb(var(--primary))">1.482</div></div>${chart(pad, 90)}<div class="sm muted">${t.ratingSum}</div></div>
 <div class="card col" style="margin-top:12px"><div class="b">${t.recent}</div>${matchRow(t, true, t.dbl, "21-17, 21-18", "Lan & Hùng", "")}<div class="hr"></div>${matchRow(t, false, t.sgl, "19-21, 18-21", "Đức Anh", "")}<div class="hr"></div>${matchRow(t, true, t.dbl, "21-15, 21-19", "Minh & Vy", "")}</div>`;
 const mProfile = (t) =>
-  `<div class="scroll"><div style="padding:116px 16px 120px">${profileBody(t, 340)}</div></div>${mHead(t.profile, { back: true, bell: false, trailing: "" })}${mTabs(t, 4)}`;
+  `<div class="scroll"><div style="padding:116px 16px 120px">${profileBody(t, 340)}</div></div>${mHead(t.profile, { back: true, bell: false, trailing: "" })}${mTabs(t, -1)}`;
 
 const tCard = (t, n, d, s, m, st, cta) =>
   `<article class="card col" style="gap:8px"><div class="row"><div class="grow h3">${n}</div><span class="status ${st}">${s}</span></div><div class="muted sm">${d}</div><div class="row">${I("users", "sm")}<span class="sm">${m}</span></div><div class="row" style="margin-top:4px">${cta}</div></article>`;
@@ -494,7 +496,7 @@ const tournBody = (t) =>
 const segT = (t) =>
   `<div class="seg glass">${t.tabsT.map((x, i) => `<div class="${i === 0 ? "on" : ""}">${x}</div>`).join("")}</div>`;
 const mTourn = (t) =>
-  `<div class="scroll"><div style="padding:116px 16px 120px" class="col"><div style="margin-bottom:12px">${segT(t)}</div>${tournBody(t)}</div></div>${mHead(t.tourneys)}${mTabs(t, 4)}`;
+  `<div class="scroll"><div style="padding:116px 16px 120px" class="col"><div style="margin-bottom:12px">${segT(t)}</div>${tournBody(t)}</div></div>${mHead(t.tourneys)}${mTabs(t, -1)}`;
 
 const convRow = (n, m, h, c, unread, on) =>
   `<div class="row" style="min-height:68px;padding:8px 12px;border-radius:18px;${on ? "background:rgb(var(--primary)/.12)" : ""}">${av(n[0] + (n.split(" ")[1]?.[0] ?? ""), c[0], c[1])}<div class="grow"><div class="${unread ? "b" : ""}">${n}</div><div class="sm ${unread ? "" : "muted"}" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${m}</div></div><div class="col" style="align-items:flex-end;gap:4px"><span class="muted xs">${h}</span>${unread ? `<span class="badge" style="background:rgb(var(--primary));color:rgb(var(--primary-fg))">${unread}</span>` : ""}</div></div>`;
@@ -503,7 +505,7 @@ const convList = (t) =>
 const bubble = (txt, me) =>
   `<div style="max-width:78%;align-self:${me ? "flex-end" : "flex-start"};padding:10px 14px;border-radius:20px ${me ? "20px 6px 20px" : "20px 20px 6px"};background:${me ? "rgb(var(--primary))" : "rgb(var(--surface))"};color:${me ? "rgb(var(--primary-fg))" : "rgb(var(--fg))"};border:1px solid ${me ? "transparent" : "rgb(var(--card-edge))"}">${txt}</div>`;
 const mMsgs = (t) =>
-  `<div class="scroll"><div style="padding:116px 12px 120px" class="col"><div class="input" style="margin:0 4px 8px;border-radius:22px">${I("search")}${t.search.split(",")[0]}</div>${convList(t)}</div></div>${mHead(t.messages)}${mTabs(t, 3)}`;
+  `<div class="scroll"><div style="padding:116px 12px 120px" class="col"><div class="input" style="margin:0 4px 8px;border-radius:22px">${I("search")}${t.search.split(",")[0]}</div>${convList(t)}</div></div>${mHead(t.messages)}${mTabs(t, 4)}`;
 const notifRow = (t, n, s, tm, unread, c, ic) =>
   `<div class="row card" style="padding:12px 14px;align-items:flex-start">${av(ic, c[0], c[1], 44)}<div class="grow"><div class="${unread ? "b" : ""}">${n}</div><div class="muted sm">${s}</div><div class="muted xs" style="margin-top:2px">${tm}</div></div>${unread ? `<div class="col" style="align-items:flex-end;gap:6px"><span class="status info" style="min-height:24px">${t.newL}</span></div>` : ""}</div>`;
 const notifBody = (t) =>

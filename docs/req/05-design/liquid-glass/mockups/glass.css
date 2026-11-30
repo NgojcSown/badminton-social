@@ -365,7 +365,7 @@ svg.i.fill {
   z-index: 20;
 }
 .m-tab {
-  flex: 1;
+  flex: 1 1 0;
   height: 56px;
   border-radius: 28px;
   display: flex;
@@ -377,7 +377,16 @@ svg.i.fill {
   font-weight: 600;
   color: rgb(var(--fg));
   position: relative;
-  min-width: 44px;
+  min-width: 0;
+  padding: 0 2px;
+  text-align: center;
+  line-height: 1.1;
+}
+.m-tab span:not(.badge) {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 .m-tab.on {
   background: rgb(var(--primary));
