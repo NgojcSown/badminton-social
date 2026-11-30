@@ -59,7 +59,9 @@ function MoreButton() {
         testID="header-more"
         className="min-h-touch min-w-touch items-center justify-center"
       >
-        <Avatar name={name} size="sm" />
+        <View className="rounded-full bg-primary p-0.5">
+          <Avatar name={name} size="sm" />
+        </View>
       </Pressable>
     </Link>
   );

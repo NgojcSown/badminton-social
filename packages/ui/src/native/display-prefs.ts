@@ -1,4 +1,4 @@
-import { glass, type GlassLevel } from "../tokens";
+import { elevation, glass, type GlassLevel } from "../tokens";
 
 /** Display preferences: reduce transparency / reduce motion (OS flag OR user setting). */
 export type DisplayPref = "transparency" | "motion";
@@ -58,3 +58,35 @@ export function rgba(triplet: string, alpha: number): string {
 }
 
 export const blurIntensity = (level: GlassLevel): number => glass.level[level].iosIntensity;
+
+export interface NativeShadow {
+  shadowColor: string;
+  shadowOffset: { width: number; height: number };
+  shadowOpacity: number;
+  shadowRadius: number;
+  elevation: number;
+}
+
+/**
+ * RN shadow props from an `elevation` token: the first (ambient, largest) layer of the CSS string,
+ * "0 8px 24px rgb(15 23 42/.12), ..." → offset 0/8, blur 24 (RN radius = blur / 2), colour rgb, alpha .12.
+ */
+export function elevationShadow(
+  level: keyof typeof elevation,
+  scheme: "light" | "dark",
+): NativeShadow {
+  const token = elevation[level];
+  const first = token[scheme].split("),")[0]!;
+  const m =
+    /^\s*(-?\d+)(?:px)?\s+(-?\d+)(?:px)?\s+(\d+)(?:px)?\s+rgb\((\d+)\s+(\d+)\s+(\d+)\/([\d.]+)/.exec(
+      first,
+    );
+  if (!m) throw new Error(`Unparseable elevation token: ${first}`);
+  return {
+    shadowColor: `rgb(${m[4]}, ${m[5]}, ${m[6]})`,
+    shadowOffset: { width: Number(m[1]), height: Number(m[2]) },
+    shadowOpacity: Number(m[7]),
+    shadowRadius: Number(m[3]) / 2,
+    elevation: token.android,
+  };
+}

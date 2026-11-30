@@ -4,6 +4,7 @@ import {
   CHROME_MAX_FONT_SCALE,
   TAB_LABEL_MAX_FONT_SCALE,
   blurIntensity,
+  elevationShadow,
   parseStoredPref,
   pickGlassMode,
   resolveReduced,
@@ -54,5 +55,22 @@ describe("helpers", () => {
   it("caps chrome text at 1.35 and tab labels below it", () => {
     expect(CHROME_MAX_FONT_SCALE).toBe(1.35);
     expect(TAB_LABEL_MAX_FONT_SCALE).toBeLessThan(CHROME_MAX_FONT_SCALE);
+  });
+});
+
+describe("elevationShadow", () => {
+  it("maps e2 light to the first layer: offset 0/8, blur 24 → radius 12, alpha .12", () => {
+    expect(elevationShadow("e2", "light")).toEqual({
+      shadowColor: "rgb(15, 23, 42)",
+      shadowOffset: { width: 0, height: 8 },
+      shadowOpacity: 0.12,
+      shadowRadius: 12,
+      elevation: 6,
+    });
+  });
+  it("maps e2 dark to the black ambient layer", () => {
+    const s = elevationShadow("e2", "dark");
+    expect(s.shadowColor).toBe("rgb(0, 0, 0)");
+    expect(s.shadowOpacity).toBe(0.45);
   });
 });
