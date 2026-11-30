@@ -26,7 +26,7 @@ import {
   type TournamentMatch,
 } from "@bsn/core";
 import { Button, EmptyState, Heading, Screen, Text, TextInput } from "@bsn/ui/web";
-import { useTranslation } from "@bsn/i18n";
+import { formatDate, normalizeLocale, useTranslation } from "@bsn/i18n";
 import { getBrowserClient } from "../../lib/supabase/browser";
 import { MatchCard, cardClass, type T } from "./shared";
 
@@ -108,9 +108,11 @@ export function TournamentDetail({
         {t("levelRange", { min: tour.level_min, max: tour.level_max })}
       </Text>
       <Text variant="muted">
-        {tour.starts_on}
-        {tour.ends_on !== tour.starts_on ? ` → ${tour.ends_on}` : ""} ·{" "}
-        {t("entries", { count: approved.length + pending.length, max: tour.max_entries })}
+        {formatDate(tour.starts_on, normalizeLocale(i18n.language))}
+        {tour.ends_on !== tour.starts_on
+          ? ` → ${formatDate(tour.ends_on, normalizeLocale(i18n.language))}`
+          : ""}{" "}
+        · {t("entries", { count: approved.length + pending.length, max: tour.max_entries })}
       </Text>
       {tour.description ? <Text>{tour.description}</Text> : null}
       {champion ? (

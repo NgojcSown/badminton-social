@@ -16,6 +16,8 @@ export interface MenuItem {
   hint?: string;
   /** Visible state text of a switch row, e.g. "On"/"Off" (translated by the caller). */
   stateLabel?: string;
+  /** Small label above the first item of a run of items with the same group; a divider separates runs. */
+  group?: string;
 }
 
 /** "⋯" actions menu: Enter/Space/ArrowDown opens, arrows and Home/End move, Esc closes and refocuses the trigger. */
@@ -27,6 +29,7 @@ export function Menu({
   triggerClassName,
   header,
   align = "right",
+  listClassName = "mt-2",
 }: {
   /** Accessible name of the trigger, e.g. "Actions for Lan". */
   label: string;
@@ -39,6 +42,8 @@ export function Menu({
   /** Non-interactive content at the top of the open list (e.g. the signed-in name). */
   header?: ReactNode;
   align?: "left" | "right";
+  /** Vertical offset of the open list below the trigger. */
+  listClassName?: string;
 }) {
   const [open, setOpen] = useState(false);
   const id = useId();
@@ -108,7 +113,7 @@ export function Menu({
           id={id}
           role="menu"
           aria-label={label}
-          className={`glass-strong absolute ${align === "right" ? "right-0" : "left-0"} z-40 mt-2 flex w-max min-w-48 max-w-[calc(100vw-2rem)] flex-col rounded-lg p-1`}
+          className={`glass-strong absolute ${align === "right" ? "right-0" : "left-0"} z-40 ${listClassName} flex w-max min-w-48 max-w-[calc(100vw-2rem)] flex-col rounded-lg p-1`}
         >
           {header ? (
             <li
@@ -120,6 +125,18 @@ export function Menu({
           ) : null}
           {items.map((item, i) => (
             <li key={item.key} role="none">
+              {i > 0 && item.group !== items[i - 1]?.group ? (
+                <div role="presentation" className="my-1 border-t border-border" />
+              ) : null}
+              {item.group && item.group !== items[i - 1]?.group ? (
+                <div
+                  role="presentation"
+                  data-testid="menu-group-label"
+                  className="px-3 pb-1 pt-1 text-caption font-semibold uppercase text-muted"
+                >
+                  {item.group}
+                </div>
+              ) : null}
               <button
                 ref={(el) => {
                   refs.current[i] = el;

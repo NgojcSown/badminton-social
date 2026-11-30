@@ -13,6 +13,7 @@ import {
   type NotificationItem,
 } from "@bsn/core";
 import { formatDate, formatRelative, normalizeLocale, useTranslation } from "@bsn/i18n";
+import { CheckIcon } from "../icons";
 import { getBrowserClient } from "../../lib/supabase/browser";
 import { NOTIFICATIONS_CHANGED } from "./NotificationBadge";
 
@@ -91,9 +92,15 @@ export function NotificationInbox({ userId }: { userId: string }) {
       ) : (
         <>
           {unread > 0 ? (
-            <Button variant="secondary" onPress={() => void markAll()} testID="mark-all-read">
+            <button
+              type="button"
+              onClick={() => void markAll()}
+              data-testid="mark-all-read"
+              className="inline-flex min-h-touch items-center gap-2 self-start rounded-full border border-border bg-card px-4 text-label font-semibold text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              <CheckIcon />
               {t("safety:markAllRead")}
-            </Button>
+            </button>
           ) : null}
           <div className="flex flex-col gap-4" data-testid="notification-list">
             {groups.map((day) => (

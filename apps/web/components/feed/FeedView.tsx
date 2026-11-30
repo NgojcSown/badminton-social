@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { FEED_TABS, fetchFeed, type FeedCursor, type FeedPost, type FeedTab } from "@bsn/core";
-import { Button, EmptyState, Heading, Screen } from "@bsn/ui/web";
+import { Button, EmptyState, Heading } from "@bsn/ui/web";
 import { useTranslation } from "@bsn/i18n";
 import { getBrowserClient } from "../../lib/supabase/browser";
 import { Composer } from "./Composer";
@@ -45,7 +45,7 @@ export function FeedView({ userId }: { userId: string }) {
   }, [tab, load]);
 
   return (
-    <Screen>
+    <div className="mx-auto flex w-full max-w-[720px] flex-col gap-4 px-4 py-6">
       <Heading level={1}>{t("title")}</Heading>
       <Composer userId={userId} onPosted={() => void load(tab, null)} />
       <div role="tablist" aria-label={t("title")} className="flex gap-2">
@@ -105,6 +105,6 @@ export function FeedView({ userId }: { userId: string }) {
           {t("loadMore")}
         </Button>
       ) : null}
-    </Screen>
+    </div>
   );
 }

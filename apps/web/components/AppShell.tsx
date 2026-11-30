@@ -97,7 +97,11 @@ export async function AppShell({ children }: { children: ReactNode }) {
           <div className="ml-auto flex shrink-0 items-center" data-slot="language-switcher">
             {user ? <MessageBadge userId={user.id} label={t("nav:messages")} /> : null}
             {user ? <NotificationBadge userId={user.id} label={t("safety:notifications")} /> : null}
-            {user ? <UserMenu name={name} links={accountLinks} /> : <LanguageSwitcher />}
+            {user ? (
+              <UserMenu name={name} email={user.email} links={accountLinks} />
+            ) : (
+              <LanguageSwitcher />
+            )}
           </div>
           {user ? (
             <MobileNav

@@ -128,10 +128,15 @@ for (const width of [1280, 375]) {
         // W13: tournaments filters, one label pattern and one width.
         await open(page, "/tournaments");
         const filters = page.getByTestId("tournament-filters");
-        const texts = await filters
-          .locator("select")
-          .evaluateAll((els) => els.map((e) => (e as HTMLSelectElement).selectedOptions[0]!.text));
-        for (const text of texts) expect(text).toContain(":");
+        // ITA-440 (C m7): label above the select, like the courts and partners filters.
+        const selects = filters.locator("select");
+        await expect(selects).toHaveCount(3);
+        const selectWidths = await selects.evaluateAll((els) =>
+          els.map((e) => Math.round(e.getBoundingClientRect().width)),
+        );
+        expect(new Set(selectWidths).size).toBe(1);
+        for (const el of await selects.all())
+          await expect(el.locator("xpath=..")).toContainText(/\S/);
         await shot(page, filters, `tournaments-filters-${tag}.png`);
 
         // W15: messages, time on the name line, preview always present.

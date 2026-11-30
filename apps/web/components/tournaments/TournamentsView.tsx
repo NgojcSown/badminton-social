@@ -25,7 +25,7 @@ import {
   type TournamentStatus,
 } from "@bsn/core";
 import { Button, EmptyState, Heading, Screen, Text, TextInput } from "@bsn/ui/web";
-import { useTranslation } from "@bsn/i18n";
+import { formatDate, normalizeLocale, useTranslation } from "@bsn/i18n";
 import { getBrowserClient } from "../../lib/supabase/browser";
 import { formatWhen } from "../clubs/shared";
 import { cardClass, type T } from "./shared";
@@ -94,14 +94,15 @@ export function TournamentsView({ userId }: { userId: string }) {
 }
 
 export function TournamentCard({ item, t }: { item: TournamentListItem; t: T }) {
+  const locale = normalizeLocale(useTranslation().i18n.language);
   return (
     <li className={cardClass} data-testid="tournament-card">
       <Link href={`/tournaments/${item.id}`} className="text-h3 font-bold text-primary">
         {item.name}
       </Link>
       <Text variant="muted">
-        {item.starts_on}
-        {item.ends_on !== item.starts_on ? ` → ${item.ends_on}` : ""}
+        {formatDate(item.starts_on, locale)}
+        {item.ends_on !== item.starts_on ? ` → ${formatDate(item.ends_on, locale)}` : ""}
         {item.court_name ? ` · ${item.court_name}` : ""}
       </Text>
       <Text>
@@ -163,53 +164,53 @@ function TournamentList({ mine }: { mine: boolean }) {
 
   return (
     <section className="flex flex-col gap-3" aria-label={t("title")}>
-      {/* Same "Label: Any" pattern and one width for all three (audit E W13). */}
+      {/* Label above the select, like the courts and partners filters (C m7). */}
       <div className="grid gap-2 sm:grid-cols-3" data-testid="tournament-filters">
-        <SelectField
-          aria-label={t("province")}
-          value={province}
-          data-testid="filter-province"
-          onChange={(e) => setProvince(e.target.value)}
-        >
-          <option value="">
-            {t("province")}: {t("filterAny")}
-          </option>
-          {provinces.map((p) => (
-            <option key={p.province_code} value={p.province_code}>
-              {vi ? p.province_name_vi : p.province_name_en}
-            </option>
-          ))}
-        </SelectField>
-        <SelectField
-          aria-label={t("format")}
-          value={format}
-          data-testid="filter-format"
-          onChange={(e) => setFormat(e.target.value as "" | TournamentFormat)}
-        >
-          <option value="">
-            {t("format")}: {t("filterAny")}
-          </option>
-          {TOURNAMENT_FORMATS.map((f) => (
-            <option key={f} value={f}>
-              {tt(`formats.${f}`)}
-            </option>
-          ))}
-        </SelectField>
-        <SelectField
-          aria-label={t("status")}
-          value={status}
-          data-testid="filter-status"
-          onChange={(e) => setStatus(e.target.value as "" | TournamentStatus)}
-        >
-          <option value="">
-            {t("status")}: {t("filterAny")}
-          </option>
-          {TOURNAMENT_STATUSES.map((s) => (
-            <option key={s} value={s}>
-              {tt(`statuses.${s}`)}
-            </option>
-          ))}
-        </SelectField>
+        <label className="flex flex-col gap-1 text-body">
+          {t("province")}
+          <SelectField
+            value={province}
+            data-testid="filter-province"
+            onChange={(e) => setProvince(e.target.value)}
+          >
+            <option value="">{t("filterAny")}</option>
+            {provinces.map((p) => (
+              <option key={p.province_code} value={p.province_code}>
+                {vi ? p.province_name_vi : p.province_name_en}
+              </option>
+            ))}
+          </SelectField>
+        </label>
+        <label className="flex flex-col gap-1 text-body">
+          {t("format")}
+          <SelectField
+            value={format}
+            data-testid="filter-format"
+            onChange={(e) => setFormat(e.target.value as "" | TournamentFormat)}
+          >
+            <option value="">{t("filterAny")}</option>
+            {TOURNAMENT_FORMATS.map((f) => (
+              <option key={f} value={f}>
+                {tt(`formats.${f}`)}
+              </option>
+            ))}
+          </SelectField>
+        </label>
+        <label className="flex flex-col gap-1 text-body">
+          {t("status")}
+          <SelectField
+            value={status}
+            data-testid="filter-status"
+            onChange={(e) => setStatus(e.target.value as "" | TournamentStatus)}
+          >
+            <option value="">{t("filterAny")}</option>
+            {TOURNAMENT_STATUSES.map((s) => (
+              <option key={s} value={s}>
+                {tt(`statuses.${s}`)}
+              </option>
+            ))}
+          </SelectField>
+        </label>
       </div>
       {items && items.length === 0 ? <EmptyState title={t("empty")} /> : null}
       <ul className="grid gap-3 md:grid-cols-2" data-testid="tournament-list">

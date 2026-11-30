@@ -12,7 +12,7 @@ export function MessagesShell({ userId, children }: { userId: string; children: 
   const activeId = useSelectedLayoutSegment();
   return (
     <div
-      className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-4 px-4 py-6 lg:grid-cols-[22rem_minmax(0,1fr)]"
+      className="mx-auto grid w-full max-w-5xl grid-cols-1 gap-4 px-4 py-6 lg:grid-cols-[22rem_minmax(0,1fr)]"
       data-testid="messages-shell"
     >
       <aside className={activeId ? "hidden lg:block" : "block"} data-testid="messages-list-pane">

@@ -137,7 +137,7 @@ export function ProfileForm({
         </SelectField>
         {/* The closed select shows "4 – Intermediate"; the long description reads here instead of
             being cut by the chevron at 375 (audit E W8). */}
-        <span className="text-caption font-normal text-muted" data-testid="profile-level-hint">
+        <span className="text-label font-normal text-muted" data-testid="profile-level-hint">
           {level ? levelText(level).description : t("levelHint")}
         </span>
         {required("skill_level") ? (
@@ -170,7 +170,7 @@ export function ProfileForm({
             </optgroup>
           ))}
         </SelectField>
-        <span className="text-caption font-normal text-muted">{t("locationNote")}</span>
+        <span className="text-label font-normal text-muted">{t("locationNote")}</span>
         {required("district_code") ? (
           <span
             id="profile-district-error"
@@ -221,9 +221,7 @@ export function ProfileForm({
           data-testid="profile-bio"
           className="w-full min-w-0 rounded-md border border-control bg-background px-3 py-2 text-body"
         />
-        <span className="text-caption font-normal text-muted">
-          {t("bioHint", { max: BIO_MAX })}
-        </span>
+        <span className="text-label font-normal text-muted">{t("bioHint", { max: BIO_MAX })}</span>
       </label>
       <fieldset className="flex min-w-0 flex-col gap-2">
         <legend className="text-body font-medium">

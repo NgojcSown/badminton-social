@@ -14,7 +14,15 @@ export interface UserMenuLink {
 }
 
 /** Avatar menu: account links, language and sign out. Keyboard behaviour comes from the shared Menu. */
-export function UserMenu({ name, links }: { name: string; links: UserMenuLink[] }) {
+export function UserMenu({
+  name,
+  email,
+  links,
+}: {
+  name: string;
+  email?: string;
+  links: UserMenuLink[];
+}) {
   const { t } = useTranslation("common");
   const { t: tNav } = useTranslation("nav");
   const { t: tAuth } = useTranslation("auth");
@@ -40,10 +48,12 @@ export function UserMenu({ name, links }: { name: string; links: UserMenuLink[] 
       key: `lang-${l}`,
       label: `${t(`language.${l}`)}${l === current ? " ✓" : ""}`,
       testID: `language-${l}`,
+      group: tDisplay("title"),
       onSelect: () => choose(l),
     })),
     {
       key: "reduce-transparency",
+      group: tDisplay("title"),
       label: tDisplay("reduceTransparency"),
       testID: "menu-reduce-transparency",
       checked: transparency.reduced,
@@ -65,7 +75,20 @@ export function UserMenu({ name, links }: { name: string; links: UserMenuLink[] 
       label={tNav("account")}
       testID="user-menu"
       items={items}
-      header={<span data-testid="user-name">{name}</span>}
+      header={
+        <>
+          <span data-testid="user-name" className="block">
+            {name}
+          </span>
+          {email && email !== name ? (
+            <span data-testid="user-email" className="block text-caption">
+              {email}
+            </span>
+          ) : null}
+        </>
+      }
+      // 10 px clear of the bar at every width (the bar is 64 px, the trigger 44 px).
+      listClassName="mt-5"
       trigger={
         <span
           aria-hidden="true"

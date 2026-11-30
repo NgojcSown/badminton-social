@@ -183,13 +183,7 @@ export function PostCard({
           data-testid="post-images"
         >
           {post.images.map((p) => (
-            <img
-              key={p}
-              src={postImageUrl(client, p)}
-              alt={t("imageAlt")}
-              loading="lazy"
-              className="max-h-96 w-full rounded-md object-cover"
-            />
+            <PostImage key={p} src={postImageUrl(client, p)} alt={t("imageAlt")} />
           ))}
         </div>
       ) : null}
@@ -262,5 +256,44 @@ export function PostCard({
         />
       ) : null}
     </article>
+  );
+}
+
+/** A photo that falls back to a quiet tile when the file cannot be loaded (no broken-image alt text). */
+function PostImage({ src, alt }: { src: string; alt: string }) {
+  const [failed, setFailed] = useState(false);
+  if (failed)
+    return (
+      <div
+        role="img"
+        aria-label={alt}
+        data-testid="post-image-fallback"
+        className="flex aspect-[3/2] w-full items-center justify-center rounded-md bg-secondary text-muted"
+      >
+        <svg
+          width={32}
+          height={32}
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={2}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <rect x="3" y="4" width="18" height="16" rx="2" />
+          <circle cx="9" cy="10" r="1.5" />
+          <path d="m21 16-5-5-9 9" />
+        </svg>
+      </div>
+    );
+  return (
+    <img
+      src={src}
+      alt={alt}
+      loading="lazy"
+      onError={() => setFailed(true)}
+      className="max-h-96 w-full rounded-md object-cover"
+    />
   );
 }

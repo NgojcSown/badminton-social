@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   avatarUrl,
   fetchConversations,
@@ -18,6 +18,7 @@ export function ChatInbox({ userId, activeId }: { userId: string; activeId?: str
   const { t, i18n } = useTranslation("chat");
   const locale = i18n.language === "en" ? "en" : "vi";
   const [rows, setRows] = useState<ConversationSummary[] | null>(null);
+  const [query, setQuery] = useState("");
   const client = getBrowserClient();
   const load = useCallback(() => void fetchConversations(client).then(setRows), [client]);
   useEffect(() => {
@@ -25,14 +26,38 @@ export function ChatInbox({ userId, activeId }: { userId: string; activeId?: str
     return subscribeToInbox(client, userId, load);
   }, [client, userId, load]);
 
+  // Case-insensitive match on the other person's name and the last message (same as mobile).
+  const shown = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return rows ?? [];
+    return (rows ?? []).filter((c) =>
+      `${c.other_name ?? ""} ${c.last_body ?? ""}`.toLowerCase().includes(q),
+    );
+  }, [rows, query]);
+
   return (
     <div className="flex flex-col gap-4">
       <Heading level={1}>{t("title")}</Heading>
+      {rows && rows.length === 0 ? null : (
+        <input
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder={t("searchPlaceholder")}
+          aria-label={t("searchPlaceholder")}
+          data-testid="conversation-search"
+          className="min-h-touch w-full rounded-full border border-control bg-background px-4 text-body text-foreground placeholder:text-muted"
+        />
+      )}
       {rows && rows.length === 0 ? (
         <EmptyState title={t("empty")} description={t("emptyHint")} />
+      ) : rows && shown.length === 0 ? (
+        <p className="text-body text-muted" data-testid="conversation-no-matches">
+          {t("noMatches")}
+        </p>
       ) : (
         <ul className="flex flex-col gap-2" data-testid="conversation-list">
-          {(rows ?? []).map((c) => {
+          {shown.map((c) => {
             const src = avatarUrl(client, c.other_avatar);
             const preview = c.last_has_image && !c.last_body ? t("imageSent") : (c.last_body ?? "");
             return (

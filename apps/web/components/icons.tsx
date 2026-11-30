@@ -71,3 +71,12 @@ export function CommentIcon() {
     </svg>
   );
 }
+
+/** 16 px check mark (mark all as read). */
+export function CheckIcon() {
+  return (
+    <svg {...base} width={16} height={16}>
+      <path d="m5 12 5 5 9-10" />
+    </svg>
+  );
+}
