@@ -1,0 +1,778 @@
+{
+ "feed-vi-1280": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(255, 255, 255, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "notifications-vi-1280": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(255, 255, 255, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "messages-vi-1280": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(255, 255, 255, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "profile-vi-1280": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(255, 255, 255, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "tournaments-vi-1280": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(255, 255, 255, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "courts-vi-1280": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(255, 255, 255, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "court-vi-1280": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(255, 255, 255, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "booking-vi-1280": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(255, 255, 255, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "feed-vi-1280-rt": {
+  "blur": [],
+  "overflowX": false
+ },
+ "feed-vi-375": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(255, 255, 255, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "notifications-vi-375": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(255, 255, 255, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "messages-vi-375": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(255, 255, 255, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "profile-vi-375": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(255, 255, 255, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "tournaments-vi-375": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(255, 255, 255, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "courts-vi-375": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(255, 255, 255, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "court-vi-375": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(255, 255, 255, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "booking-vi-375": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(255, 255, 255, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "feed-vi-1280-dark": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(22, 31, 49, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "notifications-vi-1280-dark": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(22, 31, 49, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "messages-vi-1280-dark": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(22, 31, 49, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "profile-vi-1280-dark": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(22, 31, 49, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "tournaments-vi-1280-dark": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(22, 31, 49, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "courts-vi-1280-dark": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(22, 31, 49, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "court-vi-1280-dark": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(22, 31, 49, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "booking-vi-1280-dark": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(22, 31, 49, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "feed-vi-375-dark": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(22, 31, 49, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "notifications-vi-375-dark": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(22, 31, 49, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "messages-vi-375-dark": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(22, 31, 49, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "profile-vi-375-dark": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(22, 31, 49, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "tournaments-vi-375-dark": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(22, 31, 49, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "courts-vi-375-dark": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(22, 31, 49, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "court-vi-375-dark": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(22, 31, 49, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "booking-vi-375-dark": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(22, 31, 49, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "feed-en-1280": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(255, 255, 255, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "notifications-en-1280": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(255, 255, 255, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "messages-en-1280": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(255, 255, 255, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "profile-en-1280": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(255, 255, 255, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "tournaments-en-1280": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(255, 255, 255, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "courts-en-1280": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(255, 255, 255, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "court-en-1280": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(255, 255, 255, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "booking-en-1280": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(255, 255, 255, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "feed-en-1280-rt": {
+  "blur": [],
+  "overflowX": false
+ },
+ "feed-en-375": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(255, 255, 255, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "notifications-en-375": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(255, 255, 255, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "messages-en-375": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(255, 255, 255, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "profile-en-375": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(255, 255, 255, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "tournaments-en-375": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(255, 255, 255, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "courts-en-375": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(255, 255, 255, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "court-en-375": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(255, 255, 255, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "booking-en-375": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(255, 255, 255, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "feed-en-1280-dark": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(22, 31, 49, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "notifications-en-1280-dark": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(22, 31, 49, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "messages-en-1280-dark": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(22, 31, 49, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "profile-en-1280-dark": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(22, 31, 49, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "tournaments-en-1280-dark": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(22, 31, 49, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "courts-en-1280-dark": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(22, 31, 49, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "court-en-1280-dark": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(22, 31, 49, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "booking-en-1280-dark": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(22, 31, 49, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "feed-en-375-dark": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(22, 31, 49, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "notifications-en-375-dark": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(22, 31, 49, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "messages-en-375-dark": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(22, 31, 49, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "profile-en-375-dark": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(22, 31, 49, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "tournaments-en-375-dark": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(22, 31, 49, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "courts-en-375-dark": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(22, 31, 49, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "court-en-375-dark": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(22, 31, 49, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ },
+ "booking-en-375-dark": {
+  "blur": [
+   {
+    "tag": "DIV",
+    "cls": "glass-regular absolute inset-0 -z-10 rounded-full",
+    "bf": "blur(20px) saturate(1.6)",
+    "bg": "rgba(22, 31, 49, 0.72)",
+    "visible": true
+   }
+  ],
+  "overflowX": false
+ }
+}

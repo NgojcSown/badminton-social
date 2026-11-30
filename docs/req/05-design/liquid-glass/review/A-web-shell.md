@@ -51,3 +51,40 @@ Other captures in `review/A-web-shell/`: `shell-{vi,en}-{1280,375}[-dark|-rt].pn
 ## Not covered
 
 Feed content itself (cards are solid by design, not part of this review); mobile tab bar (separate review); real-device Safari backdrop-filter rendering (Chromium only).
+
+---
+
+## Round 2 (ITA-431, 2026-12-01)
+
+Build: `main` at `69f429a`, production build on port 3300, player1, Playwright at 1280 and 375, vi/en, light/dark, plus Reduce transparency (light). Server stopped afterwards. Scripts: `A-web-shell/r2-capture.mjs`, `r2-capture-dialog.mjs` (same as round 1, output to `A-web-shell/round2/`); raw numbers: `A-web-shell/round2/measurements.json`.
+
+### Verdict: **SIGN-OFF (web shell)**, 0 blockers, 0 majors, 4 minors still open
+
+| Screen / part                         | Verdict                  | Evidence                                                                                                                     |
+| ------------------------------------- | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| Top bar 1280 (vi/en, light/dark)      | **Sign-off**             | glass regular 72 %, blur 20, 64 px, CLS about 0 on all 12 variants; brand full name shown (`shell-*-1280*.png`)              |
+| Top bar 375 (vi/en, light/dark)       | **Sign-off**             | logo mark only, no truncated text, bell/messages/avatar/Menu 44 px (`shell-en-375.png`)                                      |
+| Avatar menu, nav popover, mobile nav  | **Sign-off** with m2, m3 | strong glass, 44 px rows, Esc returns focus to `user-menu` (`menu-*`, `nav-*`)                                               |
+| Block dialog                          | **Sign-off**             | strong glass, focus lands on "Hủy bỏ", background inert (`dialog-*`, `measurements.json` in `round2/`)                       |
+| Reduce transparency (bar, menu, feed) | **Sign-off**             | bar and menu opaque and `backdrop-filter` is now `none` (blur probe returns no layers), so A m1 is closed (`shell-*-rt.png`) |
+
+### Round 1 gaps
+
+| #   | Status     | Check                                                                                                                                                                                     |
+| --- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| G1  | **Closed** | Every tab stop in all 10 non-rt variants reports `solid 3px`, offset `2px` (skip link, logo, nav, bell, messages, avatar, Menu, textarea, chips); ring colour teal. ITA-147.              |
+| G2  | **Closed** | 375 tab order is logo, Messages, Notifications, Account, Menu, then page content, same as visual order. ITA-148.                                                                          |
+| G3  | **Closed** | 375 shows the logo mark and no "Badminto…"; 1280 shows the full name. ITA-149.                                                                                                            |
+| m1  | **Closed** | Blur dropped under `data-transparency="reduced"`.                                                                                                                                         |
+| m2  | Open       | Menu has a name header ("Player One") but no email and no Settings row; Tiếng Việt / English / Reduce transparency still sit ungrouped between Bookings and Sign out. `menu-vi-1280.png`. |
+| m3  | Open       | Menu top 70 px, bar bottom 72 px (2 px overlap, mockup about 10 px gap). `menu-en-375-dark.png`.                                                                                          |
+| m4  | Open       | Bar is 1024 px wide aligned to the content column; recorded as acceptable.                                                                                                                |
+| m5  | Open       | IA differs from mockup (Compete group, Messages icon). Messages now carries an unread count badge (3 / 2). Product choice, BA to confirm.                                                 |
+| m6  | Open       | Skip link still covers the logo while focused (expected, now that the brand is only 32 px at 375 it hides the mark entirely: `focus-skip-en-375.png`).                                    |
+
+### New minors (round 2)
+
+- R2-1. Messages page container spans x 80 to 1200 at 1280 (`messages-en-1280.png`) while the bar and every other screen use x 128 to 1152: the title and list sit left of the bar's logo. Align to the shared column or document the wider two-pane.
+- R2-2. Feed seed posts show broken image icons with the alt text ("Post photo / Ảnh trong bài viết") because the seeded URLs 404 (`feed-en-1280-dark.png`). Data issue, not CSS, but the alt text shown at body size looks like a defect on a demo; seed real images or add an `onError` placeholder tile.
+
+All findings: screenshots under `A-web-shell/round2/`.

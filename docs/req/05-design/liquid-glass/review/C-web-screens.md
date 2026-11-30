@@ -73,3 +73,55 @@ The restyle holds up where it matters: every content surface is a solid card wit
 ## Not covered
 
 Public player profile (`/players/[id]`, the screen `profile-*-web.png` actually depicts); court marker card on the map (no court selected in the capture); booking after hold (payment method, QR); owner and admin screens (ITA-123 sweep); Safari rendering of `backdrop-filter`.
+
+---
+
+## Round 2 (ITA-431, 2026-12-01)
+
+Build: `main` at `69f429a`, production build on port 3300, player1, Playwright at 1280 and 375, vi and en, light and dark, plus Reduce transparency on the feed (1280). Server stopped afterwards. Scripts: `C-web-screens/r2-capture.mjs`, `r2-capture2.mjs` (round 1 scripts, output to `C-web-screens/round2/`, 108 captures); blur probes: `round2/measurements.json`, `round2/measurements2.json`.
+
+### Web sign-off: yes
+
+0 blockers, 0 majors. G1 to G4 are closed; the screens I had passed did not regress. Minors that were open stay open (list below); two new ones.
+
+### Verdict per screen
+
+| Screen        | Verdict                    | Notes                                                                                                                                                                                                                                              |
+| ------------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Feed          | **Sign-off** with m1, m2   | Post actions are two solid pill buttons (Thích / Bình luận, 44 px, icon + label), "Báo cáo" moved to the ⋯ menu. Reduce transparency: bar opaque and blur probe empty. Dark OK.                                                                    |
+| Notifications | **Sign-off** with m3       | Unchanged and still fine; 3-line vi at 375 wraps without clipping. Mark-all-read is still a full-width grey bar.                                                                                                                                   |
+| Messages      | **Sign-off** with m4, R2-1 | Two-pane at 1280 (list 352 px + "Choose a conversation" pane), unread count chip in the list. Search still missing; page is wider than the shell column (R2-1).                                                                                    |
+| Courts        | **Sign-off** with m5       | Blur count 1 on list and map; panel and controls solid. Still teal-link titles, no thumbnails, four stacked filters.                                                                                                                               |
+| Court         | **Sign-off**               | Court-line gradient hero, solid price card at lg ("Từ", price, "Đặt sân" when bookable, "Viết đánh giá"), hours "Hôm nay 06:00-22:30" + "Xem cả tuần". Back and Share are solid. Blur count 1.                                                     |
+| Booking       | **Sign-off**               | One sticky hold panel (the court bar is gone while a slot is selected), blur count 2 (shell + panel), under the cap of 3. Slot state text 14 px, 4 per row at 375, past slots plain text. Date strip fades at the right edge at 375 (cue present). |
+| Profile       | **Sign-off** with m6       | Edit form: teal checkbox now. Help text still looks 12 px. Public player page still not covered.                                                                                                                                                   |
+| Tournaments   | **Sign-off** with m7       | Selects keep clear padding right of the chevron. Dates still ISO (`2026-11-30 → 2026-12-02`), label style "Tỉnh/Thành phố: Tất cả" unchanged.                                                                                                      |
+
+### Round 1 gaps
+
+| #    | Status     | Check                                                                                                                                                                                            |
+| ---- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| G1   | **Closed** | ITA-170: one sticky layer, blur cap held (`booking-view-vi-375.png`, `measurements2.json` → 2 blurred layers).                                                                                   |
+| G2   | **Closed** | ITA-171: state labels 14 px, no stray "Đã qua" glyph, date strip faded (`booking-panel-vi-375-dark.png`).                                                                                        |
+| G3   | **Closed** | ITA-172: hero, price card, hours disclosure (`court-vi-1280.png`, `court-bookable-en-1280-dark.png`). Below the card the right column is empty (price card is not sticky on scroll; minor R2-3). |
+| G4   | **Closed** | ITA-173 (`feed-vi-1280-rt.png`, `feed-en-1280-dark.png`).                                                                                                                                        |
+| m1   | Open       | Composer unchanged (textarea + "Thêm ảnh" row). Fine functionally.                                                                                                                               |
+| m2   | Open       | Feed column still full width (about 990 px); cap near 720 px or add the right column.                                                                                                            |
+| m3   | Open       | Mark-all-read full-width grey bar (`notifications-vi-375.png`).                                                                                                                                  |
+| m4   | Partly     | Two-pane done (ITA-145), unread chip done; list search missing.                                                                                                                                  |
+| m5   | Open       | Courts list: no thumbnail, teal titles, four stacked filters in the map panel (`courts-map-en-1280-dark.png`).                                                                                   |
+| m6   | Partly     | Checkbox teal (fixed); help text 12 px (`profile-en-375-dark.png`).                                                                                                                              |
+| m7   | Open       | Tournament dates ISO, mixed select labels (`tournaments-vi-1280.png`).                                                                                                                           |
+| A m1 | **Closed** | `backdrop-filter` absent under Reduce transparency (round 2 shell probe).                                                                                                                        |
+
+### New minors
+
+- R2-1. Messages container is x 80 to 1200, other screens x 128 to 1152 (`messages-en-1280.png`). See A round 2.
+- R2-2. Seed post photos 404 and show broken-image alt text in the feed (`feed-en-1280-dark.png`). Seed data.
+- R2-3. Court detail right column: the price card does not stay in view while scrolling reviews, leaving a blank column (`court-vi-1280.png`). Make it `sticky top-24`.
+
+### Rules checked
+
+Cards solid on all screens; no blur over the map (count 1); blur cap 3 holds everywhere (max 2); status always icon + text; 14 px floor on stateful text; no horizontal overflow at 375 in any capture; dark mode coherent (teal `45 212 191`, cards `22 31 49`); Reduce transparency opaque with no blur. Not covered as in round 1: public player page, owner/admin screens, post-hold booking steps, Safari `backdrop-filter`.
+
+Web sign-off: yes
