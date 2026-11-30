@@ -95,7 +95,9 @@ export function Composer({ userId, onPosted }: { userId: string; onPosted: () =>
         <View className="gap-3 rounded-card border border-border bg-card p-3" testID="composer">
           <View className="flex-row">{prompt}</View>
           <View className="flex-row items-center justify-between gap-3">
-            <Avatar name={name} size="sm" />
+            <View className="self-center">
+              <Avatar name={name} size="sm" />
+            </View>
             {post}
           </View>
         </View>

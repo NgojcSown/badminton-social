@@ -1,3 +1,4 @@
+import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import { Alert, Image, Pressable, Text, TextInput, View } from "react-native";
@@ -18,6 +19,7 @@ import { Avatar, Button } from "@bsn/ui/native";
 import { useTranslation } from "@bsn/i18n";
 import { postCountsLine } from "../../lib/post-counts";
 import { supabase } from "../../lib/supabase";
+import { useThemeColors } from "../../lib/theme";
 import { Comments } from "./Comments";
 import { promptReport, useReportLabels } from "./ReportAction";
 
@@ -35,6 +37,7 @@ export function PostCard({
 }) {
   const { t, i18n } = useTranslation("feed");
   const reportLabels = useReportLabels();
+  const theme = useThemeColors();
   const router = useRouter();
   const locale = i18n.language === "en" ? "en" : "vi";
   const [post, setPost] = useState(initial);
@@ -110,19 +113,19 @@ export function PostCard({
   return (
     <View className="gap-2 rounded-card border border-border bg-card p-4" testID="post-card">
       <Pressable
-        className="flex-row items-center gap-2"
+        className="flex-row items-start gap-2"
         onPress={() => router.push({ pathname: "/player/[id]", params: { id: post.author_id } })}
       >
         {avatar ? (
           <Image
             source={{ uri: avatar }}
-            className="h-10 w-10 rounded-full"
+            className="h-10 w-10 shrink-0 rounded-full"
             accessibilityLabel={name}
           />
         ) : (
           <Avatar name={name} />
         )}
-        <View>
+        <View className="min-w-0 flex-1 shrink">
           <Text className="text-body font-semibold text-foreground">{name}</Text>
           <Text className="text-caption text-muted">
             {timeAgo(post.created_at, locale)}
@@ -169,13 +172,18 @@ export function PostCard({
       {post.images.length > 0 ? (
         <View className="flex-row flex-wrap gap-1" testID="post-images">
           {post.images.map((p) => (
-            <Image
+            <View
               key={p}
-              source={{ uri: postImageUrl(supabase, p) }}
-              accessibilityLabel={t("imageAlt")}
-              className={`h-48 rounded-md ${post.images.length === 1 ? "w-full" : "w-[49%]"}`}
-              resizeMode="cover"
-            />
+              style={{ aspectRatio: 4 / 3 }}
+              className={`overflow-hidden rounded-md bg-secondary ${post.images.length === 1 ? "w-full" : "w-[49%]"}`}
+            >
+              <Image
+                source={{ uri: postImageUrl(supabase, p) }}
+                accessibilityLabel={t("imageAlt")}
+                className="h-full w-full"
+                resizeMode="cover"
+              />
+            </View>
           ))}
         </View>
       ) : null}
@@ -191,10 +199,14 @@ export function PostCard({
           onPress={() => void toggleLike()}
           testID="like-button"
         >
+          <Ionicons
+            name={post.liked_by_me ? "heart" : "heart-outline"}
+            size={20}
+            color={post.liked_by_me ? theme.primary : theme.foreground}
+          />
           <Text
             className={`text-body font-semibold ${post.liked_by_me ? "text-primary" : "text-secondary-foreground"}`}
           >
-            {post.liked_by_me ? "♥ " : "♡ "}
             {post.liked_by_me ? t("unlike") : t("like")}
           </Text>
         </Pressable>
@@ -205,10 +217,8 @@ export function PostCard({
           onPress={() => setShowComments((s) => !s)}
           testID="comments-toggle"
         >
-          <Text className="text-body font-semibold text-secondary-foreground">
-            {"💬 "}
-            {t("comment")}
-          </Text>
+          <Ionicons name="chatbubble-outline" size={20} color={theme.foreground} />
+          <Text className="text-body font-semibold text-secondary-foreground">{t("comment")}</Text>
         </Pressable>
         <View className="flex-1" />
         {sent ? (
