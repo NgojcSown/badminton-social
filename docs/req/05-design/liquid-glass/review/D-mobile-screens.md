@@ -178,3 +178,38 @@ Reviewed the full ITA-205 set in `docs/qa/evidence/liquid-glass/mobile-gaps/ITA-
 Updated verdicts: Notifications (en/vi, light/dark), Messages (en/vi), Player profile and Profile (menu, districts) are **sign-off with tickets** (R2-12 to R2-19). ITA-205 is closed on the design side.
 
 Still missing before the final sign-off: (1) tournament detail at largest text (en and vi), (2) tab bar in vi at largest text (R2-3), (3) court detail in vi dark and en light at default size, (4) an ITA-175 (G2) capture.
+
+### Round 2 final: board captures (2026-12-01)
+
+Reviewed `docs/qa/evidence/liquid-glass/mobile-gaps/round2-board/` (tournament detail DTmax en/vi light/dark, vi tab bar DTmax, court vi dark and en light, ITA-175 feed composer).
+
+**Closed**
+
+- Review B G2 (tab labels at largest text): vi light and dark DTmax keep one line per label, the pill and capsule are intact (`tabbar-vi-dark-DTmax.png`). R2-3 closed.
+- G2 / ITA-175 feed composer: avatar, pill input and Post button in one row, segmented Following / Near me, post actions as 44 pt Like and Comment pills with a "..." menu (`feed-ita175-en-light.png`).
+- G7 at default size: court-line hero in light and dark, readable status bar, rating/open chips (`court-en-light.png`, `court-vi-dark.png`). Slot chips and sticky bar match en dark.
+- G6 at DTmax: the nav title is the tournament name and the cards wrap instead of clipping (`tournament-vi-light-DTmax.png`).
+
+**New findings**
+
+- R2-20 (major at largest text). Feed post meta line overflows the card: "54 phút trước · đã" runs past the card edge and is cut by the screen edge, "chỉnh sửa" wraps below (vi dark); en light "53m ago · edited" touches the card border. `feed-ita175-*-DTmax`, `tabbar-vi-dark-DTmax.png`. Let the meta line wrap inside the text column (`flex-1 min-w-0`, `flexShrink: 1`). Proposed task filed.
+- R2-21 (minor). At DTmax the composer avatar floats alone at the left of the Post row (not centred with the button), and the bell badge "9+" covers the bell icon. `feed-ita175-en-light-DTmax.png`.
+- R2-22 (minor). Feed post at default size has a 400 pt blank area under the text where media should be (no placeholder or skeleton while images load). `feed-ita175-en-light.png`.
+- R2-23 (minor). The Comment pill uses a coloured emoji-style bubble while Like uses the outline heart icon; use the same icon set. Same capture.
+- R2-24 (minor). Court sections: "Opening hours" is a larger heading than "Book a court" / "Đặt sân" (about 22 pt against 17 pt), and the gap above the booking heading is about 56 pt against 16 pt elsewhere. `court-en-light.png`.
+- R2-25 (minor). Tournament status chip: the "i" icon touches the label with no gap and the chip is blue (R2-9). `tournament-vi-light-DTmax.png`.
+- R2-26 (minor). Tab bar at DTmax: "Bạn chơi" and "Câu lạc bộ" labels are about 6 pt apart (R2-2 family).
+
+**Verdict per screen (final)**
+
+| Screen                                                  | Verdict                                                                           |
+| ------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| Shell: header sheet, tab bar (review B G1, G2; ITA-140) | **Sign-off** (R2-1, R2-2, R2-26 as tickets)                                       |
+| Feed (G1 / ITA-174, G2 / ITA-175)                       | **Sign-off at default size**; R2-20 major at DTmax (task), R2-21 to R2-23 tickets |
+| Courts list and map (G4)                                | **Sign-off** (R2-4, R2-5)                                                         |
+| Court detail (G7)                                       | **Sign-off at default size; at DTmax not yet** (R2-10, ITA-389)                   |
+| Booking (G5)                                            | **Sign-off** (R2-6, R2-7)                                                         |
+| Tournaments (G6)                                        | **Sign-off** (R2-8, R2-9, R2-25)                                                  |
+| Notifications, Messages, Player, Profile (ITA-205)      | **Sign-off** with tickets R2-12 to R2-19                                          |
+
+**Mobile sign-off:** conditional. Everything is closed except two largest-text items: **R2-10 (ITA-389)** and **R2-20**. Both are filed for CTO; the screens are signed off for default size now and for largest text when they are fixed and re-captured.
