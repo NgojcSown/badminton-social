@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Platform, Pressable, StyleSheet, Text, View } from "react-native";
-import MapView, { Marker, UrlTile } from "react-native-maps";
+import { Platform, Pressable, StyleSheet, Text, useColorScheme, View } from "react-native";
+import MapView, { Marker, Polygon, UrlTile } from "react-native-maps";
 import { ratingLabel, resolveMapConfig, type CourtRow } from "@bsn/core";
 import { useTranslation } from "@bsn/i18n";
 import { GlassView } from "@bsn/ui/native";
-import { radius } from "@bsn/ui";
+import { colors, radius } from "@bsn/ui";
+import { WORLD_RING, mapDimFill } from "../../lib/map-dim";
 import { useThemeColors } from "../../lib/theme";
 import {
   FIT_EDGE_PADDING,
@@ -41,6 +42,8 @@ export function CourtMapView({
   const { t, i18n } = useTranslation("courts");
   const vi = i18n.language === "vi";
   const theme = useThemeColors();
+  const scheme = useColorScheme() === "dark" ? "dark" : "light";
+  const dimFill = mapDimFill(scheme, colors[scheme].canvas);
   const mapRef = useRef<MapView>(null);
   const [ready, setReady] = useState(false);
   const [region, setRegion] = useState<Region>(() => regionForPoints(courts));
@@ -79,6 +82,7 @@ export function CourtMapView({
         onPress={() => onSelect(null)}
         mapType={Platform.OS === "android" ? "none" : "standard"}
         rotateEnabled={false}
+        userInterfaceStyle={dimFill ? "dark" : "light"}
       >
         <UrlTile
           urlTemplate={MAP_CONFIG.tileUrl}
@@ -86,6 +90,15 @@ export function CourtMapView({
           tileSize={MAP_CONFIG.tileSize}
           zIndex={-1}
         />
+        {dimFill ? (
+          <Polygon
+            coordinates={WORLD_RING}
+            fillColor={dimFill}
+            strokeWidth={0}
+            zIndex={1}
+            tappable={false}
+          />
+        ) : null}
         {clusters.map((cl) => {
           const coordinate = { latitude: cl.latitude, longitude: cl.longitude };
           if (cl.ids.length > 1) {
@@ -108,7 +121,10 @@ export function CourtMapView({
                     { backgroundColor: theme.primary, borderColor: theme.primaryForeground },
                   ]}
                 >
-                  <Text style={[styles.clusterText, { color: theme.primaryForeground }]}>
+                  <Text
+                    allowFontScaling={false}
+                    style={[styles.clusterText, { color: theme.primaryForeground }]}
+                  >
                     {cl.ids.length}
                   </Text>
                 </View>
@@ -166,6 +182,7 @@ export function CourtMapView({
       ) : null}
       {MAP_CONFIG.attribution ? (
         <Text
+          allowFontScaling={false}
           style={[
             styles.attribution,
             { backgroundColor: theme.background, color: theme.foreground },

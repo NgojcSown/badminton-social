@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { Pressable, ScrollView, Text } from "react-native";
+import { Pressable, ScrollView, Text, useColorScheme, View } from "react-native";
+import { colors } from "@bsn/ui";
 import { CHIP_MAX_FONT_SCALE } from "@bsn/ui/native";
 
 /**
@@ -37,17 +38,49 @@ export function Chip({
   );
 }
 
-/** One horizontally scrolling row per chip group, so a group never takes several lines. */
-export function ChipRow({ children, testID }: { children: ReactNode; testID?: string }) {
+const FADE_STEPS = [0.2, 0.4, 0.6, 0.8, 1];
+
+/** Trailing edge fade in the canvas colour (opacity steps; no gradient dependency) hinting that the row scrolls. */
+function TrailingFade() {
+  const scheme = useColorScheme() === "dark" ? "dark" : "light";
   return (
-    <ScrollView
-      horizontal
-      showsHorizontalScrollIndicator={false}
-      testID={testID}
-      contentContainerClassName="gap-2"
-      keyboardShouldPersistTaps="handled"
+    <View
+      pointerEvents="none"
+      className="absolute bottom-0 right-0 top-0 flex-row"
+      testID="chip-row-fade"
     >
-      {children}
-    </ScrollView>
+      {FADE_STEPS.map((opacity) => (
+        <View
+          key={opacity}
+          style={{ width: 6, opacity, backgroundColor: `rgb(${colors[scheme].canvas})` }}
+        />
+      ))}
+    </View>
+  );
+}
+
+/** One horizontally scrolling row per chip group, so a group never takes several lines. */
+export function ChipRow({
+  children,
+  testID,
+  fade = false,
+}: {
+  children: ReactNode;
+  testID?: string;
+  fade?: boolean;
+}) {
+  return (
+    <View>
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        testID={testID}
+        contentContainerClassName="gap-2 pr-8"
+        keyboardShouldPersistTaps="handled"
+      >
+        {children}
+      </ScrollView>
+      {fade ? <TrailingFade /> : null}
+    </View>
   );
 }
