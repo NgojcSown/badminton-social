@@ -95,3 +95,57 @@ Mobile sign-off needs G1, G2, G4, G5, G6, G7 closed and the screens re-captured 
 | ![profile](D-mobile-screens/profile-en-light.png)             | ![profile mockup](D-mobile-screens/mockup-profile-en-mobile.png)             |
 
 Also: `D-mobile-screens/feed-en-dark.png`, `D-mobile-screens/courts-vi-dark-DTmax.png` (G4, largest text).
+
+## Round 2 (ITA-206, 2026-12-01)
+
+Reviewed the captures in `docs/qa/evidence/liquid-glass/mobile-gaps/` (ITA-174, 177, 184, 185, 198, 199, 200) at 1206x2622 against rules `02`/`04` and the owner's detail checklist. Code of ITA-205 was merged without any capture, so its items are **not signed off**.
+
+### Gap status
+
+| Gap                                      | Result                                                                                                                                                                                                                     | Evidence                                        |
+| ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| Review B G1 / D G1 (glass header sheet)  | **Fixed** (blur sheet, avatar ring now visible in dark, so m5 is closed). One detail left: R2-1.                                                                                                                           | `ITA-184/feed-en-light.png`, `feed-en-dark.png` |
+| Review B G2 (tab labels at largest text) | **Fixed in courts DTmax** (labels stay on one line, pill intact). One detail left: R2-2. The vi capture `ITA-185/tabbar-vi-DTmax.png` is **not a valid DTmax capture** (only the composer placeholder is large; see R2-3). | `ITA-177/courts-list-en-dark-DTmax.png`         |
+| G2 (ITA-175)                             | Not re-checked, no capture in this set (see "Missing captures").                                                                                                                                                           | none                                            |
+| G4 (courts DTmax)                        | **Fixed**: filters collapse to scroll chips, list card scales, last row clears the bar (k3 closed, `ITA-177/courts-list-bottom-vi-light.png`). Dark map is now dimmed (k1 closed). Details: R2-4, R2-5.                    | `ITA-177/*`                                     |
+| G5 (court/booking DTmax)                 | **Mostly fixed**: icon chevrons, sticky bar stacks price over button, one primary action. Open: R2-6, R2-7.                                                                                                                | `ITA-198/*`                                     |
+| G6 (tournaments)                         | **Fixed**: cards, ranked circles, name as title, View rankings (t1 closed in vi dark). Open: R2-8, R2-9. DTmax detail missing.                                                                                             | `ITA-199/*`                                     |
+| G7 (court hero/status bar)               | **Fixed in en dark** (court-line hero, chips, glass header on scroll, readable status bar). Open: R2-10, R2-11.                                                                                                            | `ITA-200/court-en-dark*.png`                    |
+
+### Remaining findings (all minor unless stated; none is a blocker)
+
+- R2-1 (minor). Dark header sheet: light grey slivers show at the bottom-left and bottom-right corners and past the right edge under the sheet (the sheet radius reveals a light layer, not the dark canvas). `ITA-184/feed-en-dark.png`, `ITA-177/courts-map-en-dark.png`. Give the screen root the canvas colour (or clip the sheet) so no light layer sits behind it.
+- R2-2 (minor). Tab bar right padding: "Messages" / "Tin nhắn" end about 8 pt from the capsule edge (en default, en/vi DTmax) and the Courts pill is about 10 pt from "Messages" at DTmax. m6 still open. `ITA-185/tabbar-en-default.png`, `ITA-177/courts-list-en-dark-DTmax.png`. Add 8 to 12 pt inner padding on the capsule or share the width evenly.
+- R2-3 (minor, evidence). `ITA-185/tabbar-vi-DTmax.png` is at default size; recapture with the content-size accessibility override on.
+- R2-4 (minor). "Any price" chip is cut by the trailing fade even at default size and its text ends in the fade ("Any price" to "Any p"). `ITA-177/courts-map-en-dark.png`. Fade only when the row can still scroll, or start the fade after the label.
+- R2-5 (minor). DTmax card title leading is about 1.5x (4 lines for one court name); tighten line height for title and address at accessibility sizes. `ITA-177/courts-list-en-dark-DTmax.png`.
+- R2-6 (minor). Disabled "Đặt sân" in the sticky bar is a flat grey slab with no label of why it is disabled; add "select a slot" helper text. `ITA-198/booking-selected-vi-dark-DTmax.png`.
+- R2-7 (minor). Slot chips at DTmax are clipped mid-text on the right by the fade ("07:0", "100.0", "Đã c"); acceptable as scroll cue, but snap the first partially visible chip or show one full chip plus a peek smaller than 24 pt. Same capture.
+- R2-8 (minor). Tournaments DTmax: the Filters disclosure uses a text triangle, much heavier than the chevron icons on every other control; use the icon chevron with 16 pt right padding. `ITA-199/tournaments-en-dark-DTmax.png`.
+- R2-9 (minor). "In progress" status chip: the blue outline and "i" glyph differ from the teal chips elsewhere (t2 half open). `ITA-199/tournament-vi-dark.png`.
+- R2-10 (major for the DTmax screen, minor otherwise). Court hero at DTmax (vi, light): the hero is a flat teal block with no court lines and **no rating/open chips**, so the hero looks empty and differs from en dark. `ITA-198/court-vi-light-DTmax.png`. Show the chips below the title at large sizes and draw the court lines in light mode.
+- R2-11 (minor). Court en dark: empty reviews row stars start at x=95 (44 pt hit area) while all text starts at x=38 (misaligned by about 18 pt); big gap (about 40 pt) under "Today 05:00-23:00" before the "does not take online bookings" line; hero banding at the top (two flat stripes at y=243 and y=297). `ITA-200/court-en-dark.png`.
+
+### Verdict per screen
+
+| Screen                                                                          | Verdict                                                                                                        |
+| ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Feed, shell, header sheet (B G1, D G1)                                          | **Sign-off** once R2-1 is fixed (minor, ticket)                                                                |
+| Tab bar (B G2)                                                                  | **Sign-off for en/vi default; DTmax pending recapture (R2-3)**, R2-2 as ticket                                 |
+| Courts list/map (G4)                                                            | **Sign-off** (R2-4, R2-5 as tickets). vi light/dark and en light captures were only spot-checked (see missing) |
+| Court detail (G7)                                                               | **Not yet**: R2-10 (DTmax hero)                                                                                |
+| Booking (G5)                                                                    | **Sign-off** with R2-6, R2-7 as tickets; hold-panel online flow still pending board check (ITA-198 README)     |
+| Tournaments list/detail (G6)                                                    | **Sign-off** for default; DTmax detail missing                                                                 |
+| Notifications, Messages, Player, Profile (ITA-205: n1, n2, m1-m3, p1, District) | **Not signed**: no captures                                                                                    |
+
+### Missing captures (board, simulator)
+
+1. Notifications: en and vi, light and dark, with at least one system notification and the "Mark all as read" button visible (n1, n2).
+2. Messages: en and vi, light and dark, with one unread conversation (search field, tinted row; m1, m2).
+3. Player profile (any other player): en light and dark (menu button container, p1).
+4. Profile: top and bottom of the screen, en light and dark, showing the "Delete account" row (m3) and the District chips wrapping.
+5. Tournament detail at largest text, en and vi, dark and light.
+6. Tab bar vi at largest text (R2-3).
+7. Court detail vi dark and en light, scrolled and default (ITA-200 only has en).
+
+Review B shell items (ITA-140): header sheet and tab labels are confirmed above; ITA-140 can close after R2-3 and the missing captures.
