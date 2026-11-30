@@ -1,6 +1,7 @@
-import { useCallback, useRef, useState, type ComponentRef } from "react";
+import { useCallback, useEffect, useRef, useState, type ComponentRef } from "react";
 import {
   Alert,
+  Animated,
   Image,
   Linking,
   Pressable,
@@ -9,6 +10,7 @@ import {
   Text,
   TextInput,
   View,
+  useColorScheme,
   useWindowDimensions,
 } from "react-native";
 import { Stack, useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
@@ -37,7 +39,15 @@ import {
   type OpeningHours,
   type ReviewWithAuthor,
 } from "@bsn/core";
-import { Button, CHROME_MAX_FONT_SCALE, GlassView } from "@bsn/ui/native";
+import { colors } from "@bsn/ui";
+import {
+  Button,
+  CHROME_MAX_FONT_SCALE,
+  EmptyState,
+  GlassView,
+  rgba,
+  useReducedMotion,
+} from "@bsn/ui/native";
 import { useTranslation } from "@bsn/i18n";
 import { ReportAction } from "../../components/feed/ReportAction";
 import { BookingSection } from "../../components/booking/BookingSection";
@@ -92,13 +102,77 @@ function HeroButton({
   );
 }
 
+/** Status-bar scrim height below the inset: tall enough that the clock and battery sit on canvas. */
+const SCRIM_EXTRA = 44;
+
+/**
+ * Hero backdrop built from tokens only: a canvas base with a wash tint, a scrim under the status bar
+ * so its text reads (foreground on canvas), and court lines when the court has no photo.
+ */
+function HeroBackdrop({ insetTop, hasPhoto }: { insetTop: number; hasPhoto: boolean }) {
+  const scheme = useColorScheme() === "dark" ? "dark" : "light";
+  const c = colors[scheme];
+  const line = rgba(c.foreground, 0.28);
+  const scrimH = insetTop + SCRIM_EXTRA;
+  return (
+    <View pointerEvents="none" className="absolute inset-0 overflow-hidden" testID="court-hero-bg">
+      {hasPhoto ? null : (
+        <>
+          <View className="absolute inset-0 bg-card" />
+          <View className="absolute inset-0" style={{ backgroundColor: rgba(c["wash-a"], 0.22) }} />
+          <View
+            className="absolute inset-x-6 bottom-4 top-20 border-2"
+            style={{ borderColor: line }}
+            testID="court-hero-lines"
+          >
+            <View className="absolute inset-x-0 top-1/2 h-0.5" style={{ backgroundColor: line }} />
+            <View className="absolute inset-y-0 left-1/2 w-0.5" style={{ backgroundColor: line }} />
+          </View>
+        </>
+      )}
+      <View
+        className="absolute inset-x-0 top-0"
+        style={{ height: scrimH, backgroundColor: rgba(c.canvas, 0.72) }}
+        testID="court-status-scrim"
+      />
+      <View
+        className="absolute inset-x-0"
+        style={{ top: scrimH, height: 24, backgroundColor: rgba(c.canvas, 0.3) }}
+      />
+    </View>
+  );
+}
+
+/** Rating and open-now chip shown on the hero. */
+function HeroChip({ children, testID }: { children: string; testID?: string }) {
+  return (
+    <View className="min-h-8 justify-center rounded-full border border-border bg-card px-3">
+      <Text className="text-label font-semibold text-foreground" testID={testID}>
+        {children}
+      </Text>
+    </View>
+  );
+}
+
 export default function CourtScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { t, i18n } = useTranslation("courts");
   const { t: tBooking } = useTranslation("booking");
   const router = useRouter();
   const insets = useSafeAreaInsets();
+  const theme = useThemeColors();
   const [pinned, setPinned] = useState(false);
+  const reduceMotion = useReducedMotion();
+  const pinFade = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    if (reduceMotion) pinFade.setValue(pinned ? 1 : 0);
+    else
+      Animated.timing(pinFade, {
+        toValue: pinned ? 1 : 0,
+        duration: 160,
+        useNativeDriver: true,
+      }).start();
+  }, [pinned, reduceMotion, pinFade]);
   const session = useSession();
   const userId = session?.user.id ?? null;
   const [court, setCourt] = useState<CourtRow | null | undefined>(undefined);
@@ -205,7 +279,7 @@ export default function CourtScreen() {
         }}
       >
         <View
-          className="justify-start bg-primary px-4 pb-8"
+          className="justify-start bg-canvas px-4 pb-8"
           style={{ minHeight: COURT_HERO_HEIGHT, paddingTop: insets.top + 4 }}
         >
           {court.photos[0] ? (
@@ -215,6 +289,7 @@ export default function CourtScreen() {
               accessibilityIgnoresInvertColors
             />
           ) : null}
+          <HeroBackdrop insetTop={insets.top} hasPhoto={Boolean(court.photos[0])} />
           <View className="flex-row justify-between">
             <HeroButton
               icon="chevron-back"
@@ -229,19 +304,23 @@ export default function CourtScreen() {
               testID="court-share"
             />
           </View>
+          <View className="mt-auto flex-row flex-wrap gap-2 pt-4">
+            <HeroChip testID="rating-summary">
+              {avg ? `★ ${t("ratingSummary", { avg, count: court.rating_count })}` : t("unrated")}
+            </HeroChip>
+            <HeroChip>{isOpenNow(hours) ? t("openStatus") : t("closedStatus")}</HeroChip>
+          </View>
         </View>
-        <View className="-mt-6 gap-3 rounded-t-sheet bg-canvas px-4 pt-6">
-          <Text className="text-heading font-bold text-foreground" accessibilityRole="header">
-            {court.name}
-          </Text>
-          <Text className="text-body text-muted">{court.address}</Text>
-          <Text className="text-body text-foreground" testID="rating-summary">
-            {avg ? `★ ${t("ratingSummary", { avg, count: court.rating_count })}` : t("unrated")}
-          </Text>
-          <Text className="text-caption text-muted">
-            {t("courtCount", { count: court.court_count })} ·{" "}
-            {isOpenNow(hours) ? t("openStatus") : t("closedStatus")}
-          </Text>
+        <View className="-mt-6 gap-4 rounded-t-sheet bg-canvas px-4 pt-6">
+          <View className="gap-1">
+            <Text className="text-h2 font-bold text-foreground" accessibilityRole="header">
+              {court.name}
+            </Text>
+            <Text className="text-body text-muted">{court.address}</Text>
+            <Text className="text-caption text-muted">
+              {t("courtCount", { count: court.court_count })}
+            </Text>
+          </View>
 
           {tel || zalo ? (
             <View className="flex-row flex-wrap gap-2">
@@ -264,7 +343,7 @@ export default function CourtScreen() {
             <Text className="text-body text-muted">{t("contactNone")}</Text>
           )}
 
-          <Text className="text-heading font-semibold text-foreground">{t("hoursTitle")}</Text>
+          <Text className="text-h3 font-bold text-foreground">{t("hoursTitle")}</Text>
           {(() => {
             const today = hours[vietnamClock(new Date()).day];
             return (
@@ -301,7 +380,7 @@ export default function CourtScreen() {
             </View>
           ) : null}
 
-          <Text className="text-heading font-semibold text-foreground">{t("photos")}</Text>
+          <Text className="text-h3 font-bold text-foreground">{t("photos")}</Text>
           {court.photos.length === 0 ? (
             <Text className="text-body text-muted">{t("noPhotos")}</Text>
           ) : (
@@ -312,7 +391,7 @@ export default function CourtScreen() {
             </ScrollView>
           )}
 
-          <Text className="text-heading font-semibold text-foreground">{t("reviews")}</Text>
+          <Text className="text-h3 font-bold text-foreground">{t("reviews")}</Text>
           {message ? (
             <Text className="text-body text-muted" testID="review-message">
               {message}
@@ -354,7 +433,11 @@ export default function CourtScreen() {
                     accessibilityLabel={t("starOf", { count: n })}
                     className="min-h-touch min-w-touch items-center justify-center"
                   >
-                    <Text className="text-heading text-primary">{n <= rating ? "★" : "☆"}</Text>
+                    <Ionicons
+                      name={n <= rating ? "star" : "star-outline"}
+                      size={28}
+                      color={theme.primary}
+                    />
                   </Pressable>
                 ))}
               </View>
@@ -403,7 +486,7 @@ export default function CourtScreen() {
           ) : null}
 
           {reviews.length === 0 ? (
-            <Text className="text-body text-muted">{t("noReviews")}</Text>
+            <EmptyState title={t("noReviews")} />
           ) : (
             reviews.map((r) => (
               <View
@@ -459,11 +542,14 @@ export default function CourtScreen() {
           )}
         </View>
       </ScrollView>
-      {pinned ? (
+      <Animated.View
+        pointerEvents={pinned ? "auto" : "none"}
+        style={{ position: "absolute", top: 0, left: 0, right: 0, opacity: pinFade }}
+      >
         <GlassView
           level="strong"
           radius="none"
-          style={{ position: "absolute", top: 0, left: 0, right: 0, borderBottomWidth: 1 }}
+          style={{ borderBottomWidth: 1 }}
           testID="court-pinned-header"
         >
           <View className="flex-row items-center gap-2 px-2" style={{ paddingTop: insets.top }}>
@@ -491,7 +577,7 @@ export default function CourtScreen() {
             />
           </View>
         </GlassView>
-      ) : null}
+      </Animated.View>
       {userId ? (
         <GlassView
           level="strong"
