@@ -69,7 +69,10 @@ export function Composer({ userId, onPosted }: { userId: string; onPosted: () =>
         accessibilityLabel={t("composerLabel")}
         onPress={() => setOpen(true)}
         testID="composer-collapsed"
-        className="min-h-touch flex-1 justify-center rounded-full border border-control bg-background px-4"
+        // Wrapped, the prompt is tall: a full pill turns into an ellipse the text runs out of.
+        className={`min-h-touch flex-1 justify-center border border-control bg-background px-4 ${
+          collapsed.stacked ? "rounded-md py-2" : "rounded-full"
+        }`}
       >
         <Text numberOfLines={collapsed.promptLines} className="text-body text-muted">
           {t("composerPlaceholder")}
