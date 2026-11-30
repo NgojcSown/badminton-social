@@ -70,3 +70,17 @@ export const COURT_TITLE_MAX_FONT_SCALE = 1.6;
 export function slotRowFade(fontScale: number): boolean {
   return !isLargeText(fontScale);
 }
+
+/**
+ * Booking slot rows at accessibility sizes (R4-5, ITA-432). A scrolling row always peeks a half-cut chip,
+ * which cuts the price mid-text. There the slots wrap onto further lines instead, so no chip text is cut.
+ */
+export function slotRowWraps(fontScale: number): boolean {
+  return isLargeText(fontScale);
+}
+
+/**
+ * Court detail address and court count (R4-1, ITA-432). Uncapped they scaled ~3x, above the capped title.
+ * They share the title's cap, so the hierarchy holds at every size.
+ */
+export const COURT_DETAIL_TEXT_MAX_FONT_SCALE = COURT_TITLE_MAX_FONT_SCALE;

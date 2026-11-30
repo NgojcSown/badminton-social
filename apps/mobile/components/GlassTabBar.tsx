@@ -79,6 +79,9 @@ export function GlassTabBar({
                 <Text
                   maxFontSizeMultiplier={labelScale}
                   numberOfLines={1}
+                  // R4-2: only the longest label (vi "Câu lạc bộ") shrinks, and only when it does not fit.
+                  adjustsFontSizeToFit={route.name === "clubs"}
+                  minimumFontScale={route.name === "clubs" ? 0.75 : undefined}
                   style={{ color }}
                   className="text-center text-caption font-semibold"
                 >

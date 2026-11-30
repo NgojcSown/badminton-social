@@ -2,7 +2,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { MoreIcon } from "../MoreIcon";
 import { useRouter } from "expo-router";
 import { useState } from "react";
-import { Alert, Image, Pressable, Text, TextInput, View } from "react-native";
+import { Alert, Image, Pressable, Text, TextInput, useWindowDimensions, View } from "react-native";
 import {
   MAX_POST_BODY,
   avatarUrl,
@@ -18,6 +18,7 @@ import {
 } from "@bsn/core";
 import { Avatar, Button } from "@bsn/ui/native";
 import { useTranslation } from "@bsn/i18n";
+import { isLargeText } from "../../lib/large-text";
 import { postCountsLine } from "../../lib/post-counts";
 import { supabase } from "../../lib/supabase";
 import { useThemeColors } from "../../lib/theme";
@@ -37,6 +38,7 @@ export function PostCard({
   commentsOpen?: boolean;
 }) {
   const { t, i18n } = useTranslation("feed");
+  const large = isLargeText(useWindowDimensions().fontScale);
   const reportLabels = useReportLabels();
   const theme = useThemeColors();
   const router = useRouter();
@@ -111,27 +113,41 @@ export function PostCard({
     );
   }
 
+  const avatarEl = avatar ? (
+    <Image
+      source={{ uri: avatar }}
+      className="h-10 w-10 shrink-0 rounded-full"
+      accessibilityLabel={name}
+    />
+  ) : (
+    <Avatar name={name} />
+  );
+  const nameEl = (
+    <Text className={`text-body font-semibold text-foreground${large ? " min-w-0 flex-1" : ""}`}>
+      {name}
+    </Text>
+  );
+  const metaEl = (
+    <Text className="text-caption text-muted">
+      {timeAgo(post.created_at, locale)}
+      {post.updated_at > post.created_at ? ` · ${t("edited")}` : ""}
+    </Text>
+  );
+
   return (
     <View className="gap-2 rounded-card border border-border bg-card p-4" testID="post-card">
       <Pressable
-        className="flex-row items-start gap-2"
+        className={large ? "gap-1" : "flex-row items-center gap-2"}
         onPress={() => router.push({ pathname: "/player/[id]", params: { id: post.author_id } })}
       >
-        {avatar ? (
-          <Image
-            source={{ uri: avatar }}
-            className="h-10 w-10 shrink-0 rounded-full"
-            accessibilityLabel={name}
-          />
-        ) : (
-          <Avatar name={name} />
-        )}
+        {/* R4-4: at accessibility sizes avatar and name share row one and the meta line takes the card's full width. */}
+        <View className={large ? "flex-row items-center gap-2" : undefined}>
+          {avatarEl}
+          {large ? nameEl : null}
+        </View>
         <View className="min-w-0 flex-1 shrink">
-          <Text className="text-body font-semibold text-foreground">{name}</Text>
-          <Text className="text-caption text-muted">
-            {timeAgo(post.created_at, locale)}
-            {post.updated_at > post.created_at ? ` · ${t("edited")}` : ""}
-          </Text>
+          {large ? null : nameEl}
+          {metaEl}
         </View>
       </Pressable>
 

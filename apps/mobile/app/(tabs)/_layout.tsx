@@ -31,7 +31,7 @@ function BellButton() {
         {text ? (
           <View
             testID="header-bell-count"
-            className="absolute -right-2 -top-2 min-h-[18px] min-w-[18px] items-center justify-center rounded-full bg-danger px-1"
+            className="absolute -right-3 -top-3 min-h-[18px] min-w-[18px] items-center justify-center rounded-full bg-danger px-1"
           >
             <Text
               maxFontSizeMultiplier={CHROME_MAX_FONT_SCALE}
@@ -69,7 +69,7 @@ function MoreButton() {
 
 function HeaderRight() {
   return (
-    <View className="flex-row items-center pr-1">
+    <View className="flex-row items-center gap-1 pr-1">
       <BellButton />
       <MoreButton />
     </View>

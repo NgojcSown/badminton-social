@@ -58,7 +58,11 @@ import {
   courtHeaderPinned,
   stickyBarStacked,
 } from "../../lib/court-header";
-import { COURT_TITLE_MAX_FONT_SCALE, courtHeroLayout } from "../../lib/large-text";
+import {
+  COURT_DETAIL_TEXT_MAX_FONT_SCALE,
+  COURT_TITLE_MAX_FONT_SCALE,
+  courtHeroLayout,
+} from "../../lib/large-text";
 import { formatVnd, stickyPrice } from "../../lib/booking-format";
 import { useThemeColors } from "../../lib/theme";
 import { photoToJpeg } from "../../lib/photo-to-jpeg";
@@ -330,8 +334,16 @@ export default function CourtScreen() {
             >
               {court.name}
             </Text>
-            <Text className="text-body text-muted">{court.address}</Text>
-            <Text className="text-caption text-muted">
+            <Text
+              className="text-body text-muted"
+              maxFontSizeMultiplier={COURT_DETAIL_TEXT_MAX_FONT_SCALE}
+            >
+              {court.address}
+            </Text>
+            <Text
+              className="text-caption text-muted"
+              maxFontSizeMultiplier={COURT_DETAIL_TEXT_MAX_FONT_SCALE}
+            >
               {t("courtCount", { count: court.court_count })}
             </Text>
           </View>

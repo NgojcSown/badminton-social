@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ActivityIndicator, Pressable, Text, useWindowDimensions, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import Constants from "expo-constants";
@@ -49,7 +49,7 @@ import {
 import { supabase } from "../../lib/supabase";
 import { useThemeColors } from "../../lib/theme";
 import { ChipRow } from "../Chip";
-import { slotRowFade } from "../../lib/large-text";
+import { slotRowFade, slotRowWraps } from "../../lib/large-text";
 import { QrCard } from "./QrCard";
 
 const slotStyle: Record<string, string> = {
@@ -86,6 +86,26 @@ type Method = PaymentMethod | "online";
 type T = (k: string, o?: Record<string, unknown>) => string;
 
 /** Player booking flow on the court screen: date, availability grid, price, hold, pay option, QR. */
+/** Slot chips: a scrolling row normally, a wrapping block at accessibility sizes (R4-5). */
+function SlotRow({
+  wrap,
+  fade,
+  snapToOffsets,
+  children,
+}: {
+  wrap: boolean;
+  fade: boolean;
+  snapToOffsets: number[];
+  children: ReactNode;
+}) {
+  if (wrap) return <View className="flex-row flex-wrap gap-2">{children}</View>;
+  return (
+    <ChipRow fade={fade} snapToOffsets={snapToOffsets}>
+      <View className="flex-row gap-2">{children}</View>
+    </ChipRow>
+  );
+}
+
 export function BookingSection({
   courtId,
   onSelectionChange,
@@ -365,66 +385,65 @@ export function BookingSection({
           {units.map((u) => (
             <View key={u.unitId} className="gap-1">
               <Text className="text-body font-semibold text-foreground">{u.name}</Text>
-              <ChipRow
+              <SlotRow
+                wrap={slotRowWraps(fontScale)}
                 fade={slotRowFade(fontScale)}
                 snapToOffsets={chipOffsets(
                   u.unitId,
                   u.slots.map((s) => s.slot_start),
                 )}
               >
-                <View className="flex-row gap-2">
-                  {u.slots.map((s) => {
-                    const picked = sel.some(
-                      (r) => r.unit_id === u.unitId && r.start === s.slot_start,
-                    );
-                    const state = picked ? "selected" : s.state;
-                    const free = s.state === "free" && hold === null;
-                    return (
-                      <Pressable
-                        key={s.slot_start}
-                        onLayout={(e) => {
-                          const x = e.nativeEvent.layout.x;
-                          if (chipX.current.get(`${u.unitId}:${s.slot_start}`) === x) return;
-                          chipX.current.set(`${u.unitId}:${s.slot_start}`, x);
-                          setChipLayoutTick((n) => n + 1);
-                        }}
-                        disabled={!free}
-                        testID={`slot-${u.name}-${hhmm(s.slot_start)}`}
-                        accessibilityRole="button"
-                        accessibilityState={{ selected: picked, disabled: !free }}
-                        accessibilityLabel={`${u.name} ${hhmm(s.slot_start)} ${tt(`legend.${s.state}`)}`}
-                        onPress={() => {
-                          setError(null);
-                          setSel((cur) =>
-                            extendSelection(cur, {
-                              unit_id: u.unitId,
-                              start: s.slot_start,
-                              end: s.slot_end,
-                            }),
-                          );
-                        }}
-                        className={`min-h-touch min-w-touch items-center justify-center rounded-input border px-3 py-1 ${slotStyle[state]}`}
+                {u.slots.map((s) => {
+                  const picked = sel.some(
+                    (r) => r.unit_id === u.unitId && r.start === s.slot_start,
+                  );
+                  const state = picked ? "selected" : s.state;
+                  const free = s.state === "free" && hold === null;
+                  return (
+                    <Pressable
+                      key={s.slot_start}
+                      onLayout={(e) => {
+                        const x = e.nativeEvent.layout.x;
+                        if (chipX.current.get(`${u.unitId}:${s.slot_start}`) === x) return;
+                        chipX.current.set(`${u.unitId}:${s.slot_start}`, x);
+                        setChipLayoutTick((n) => n + 1);
+                      }}
+                      disabled={!free}
+                      testID={`slot-${u.name}-${hhmm(s.slot_start)}`}
+                      accessibilityRole="button"
+                      accessibilityState={{ selected: picked, disabled: !free }}
+                      accessibilityLabel={`${u.name} ${hhmm(s.slot_start)} ${tt(`legend.${s.state}`)}`}
+                      onPress={() => {
+                        setError(null);
+                        setSel((cur) =>
+                          extendSelection(cur, {
+                            unit_id: u.unitId,
+                            start: s.slot_start,
+                            end: s.slot_end,
+                          }),
+                        );
+                      }}
+                      className={`min-h-touch min-w-touch items-center justify-center rounded-input border px-3 py-1 ${slotStyle[state]}`}
+                    >
+                      <Text
+                        className={`text-caption font-semibold ${picked ? "text-primary-foreground" : s.state === "free" ? "text-foreground" : "text-muted"} ${s.state === "blocked" ? "line-through" : ""}`}
                       >
-                        <Text
-                          className={`text-caption font-semibold ${picked ? "text-primary-foreground" : s.state === "free" ? "text-foreground" : "text-muted"} ${s.state === "blocked" ? "line-through" : ""}`}
-                        >
-                          {hhmm(s.slot_start)}
-                        </Text>
-                        <Text
-                          className={`text-caption ${picked ? "text-primary-foreground" : "text-muted"}`}
-                        >
-                          {s.price_vnd !== null ? formatVnd(s.price_vnd) : "–"}
-                        </Text>
-                        <Text
-                          className={`text-caption ${picked ? "text-primary-foreground" : "text-muted"}`}
-                        >
-                          {slotIcon[state]} {tt(`legend.${state}`)}
-                        </Text>
-                      </Pressable>
-                    );
-                  })}
-                </View>
-              </ChipRow>
+                        {hhmm(s.slot_start)}
+                      </Text>
+                      <Text
+                        className={`text-caption ${picked ? "text-primary-foreground" : "text-muted"}`}
+                      >
+                        {s.price_vnd !== null ? formatVnd(s.price_vnd) : "–"}
+                      </Text>
+                      <Text
+                        className={`text-caption ${picked ? "text-primary-foreground" : "text-muted"}`}
+                      >
+                        {slotIcon[state]} {tt(`legend.${state}`)}
+                      </Text>
+                    </Pressable>
+                  );
+                })}
+              </SlotRow>
             </View>
           ))}
           <View className="flex-row flex-wrap gap-3">

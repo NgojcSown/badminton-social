@@ -8,6 +8,8 @@ import {
   feedFabVisible,
   isLargeText,
   slotRowFade,
+  slotRowWraps,
+  COURT_DETAIL_TEXT_MAX_FONT_SCALE,
   LARGE_TEXT_SCALE,
 } from "./large-text.ts";
 
@@ -86,4 +88,13 @@ test("slot row fade is hidden at large text (R3-4)", () => {
   assert.equal(slotRowFade(1), true);
   assert.equal(slotRowFade(1.353), true);
   assert.equal(slotRowFade(LARGE_TEXT_SCALE), false);
+});
+
+test("slot rows wrap at large text so no chip is cut (R4-5)", () => {
+  assert.equal(slotRowWraps(1.353), false);
+  assert.equal(slotRowWraps(LARGE_TEXT_SCALE), true);
+});
+
+test("court address and count are capped no higher than the title (R4-1)", () => {
+  assert.ok(COURT_DETAIL_TEXT_MAX_FONT_SCALE <= COURT_TITLE_MAX_FONT_SCALE);
 });
