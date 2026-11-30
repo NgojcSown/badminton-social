@@ -145,3 +145,43 @@ test("one sticky booking bar at a time and at most 3 blurred layers on a court p
   await expect(page.getByTestId("booking-bar")).toBeVisible();
   await ctx.close();
 });
+
+test("court page at 1280: court-art hero, sticky price card, today's hours with a week disclosure", async ({
+  browser,
+}) => {
+  const ctx = await browser.newContext({ locale: "vi-VN", viewport: { width: 1280, height: 800 } });
+  const page = await ctx.newPage();
+  await signInAndWait(page, "player2@test.local", SEED_PASSWORD);
+  await open(page, `/courts/${COURT}`);
+  // Copy follows the profile language (seed accounts may have been switched to en), so match both.
+  // No photo: the court-line gradient stands in for the image.
+  await expect(page.getByTestId("court-hero-art")).toBeVisible();
+  await expect(page.getByTestId("court-status")).toContainText(/Đang mở|Đã đóng|Open|Closed/);
+
+  const card = page.getByTestId("price-card");
+  await expect(card).toBeVisible();
+  await expect(card.getByRole("link", { name: /Đặt sân|Book a court/ })).toHaveAttribute(
+    "href",
+    "#booking-heading",
+  );
+  await expect(card.getByRole("link", { name: /Viết đánh giá|Write a review/ })).toHaveAttribute(
+    "href",
+    "#reviews-heading",
+  );
+  // The side card carries "Đặt sân" at lg, so the bottom bar is not shown as well.
+  await expect(page.getByTestId("booking-bar")).toBeHidden();
+  // Two columns: the card sits right of the hero and stays in view while scrolling.
+  const hero = await page.getByTestId("court-hero").boundingBox();
+  const box = await card.boundingBox();
+  expect(box!.x).toBeGreaterThan(hero!.x + hero!.width);
+  await page.mouse.wheel(0, 1500);
+  await expect(card).toBeInViewport();
+
+  await expect(page.getByTestId("hours-today")).toContainText(/Hôm nay|today/i);
+  const week = page.getByTestId("hours-week");
+  await expect(week).toBeHidden();
+  await page.getByText(/Xem cả tuần|Show full week/).click();
+  await expect(week).toBeVisible();
+  await expect(week.getByRole("listitem")).toHaveCount(7);
+  await ctx.close();
+});

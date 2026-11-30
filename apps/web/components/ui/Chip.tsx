@@ -37,12 +37,23 @@ const TONE: Record<StatusTone, { cls: string; icon: string }> = {
   danger: { cls: "text-danger", icon: "✕" },
 };
 
-/** Status chip: solid card, icon plus text (never colour alone). */
-export function StatusChip({ tone, children }: { tone: StatusTone; children: ReactNode }) {
+/** Status chip: solid card, icon plus text (never colour alone). `md` is 14 px, for a page's main status. */
+export function StatusChip({
+  tone,
+  size = "sm",
+  testID,
+  children,
+}: {
+  tone: StatusTone;
+  size?: "sm" | "md";
+  testID?: string;
+  children: ReactNode;
+}) {
   const t = TONE[tone];
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full border border-current bg-card px-3 text-caption font-semibold ${t.cls}`}
+      data-testid={testID}
+      className={`inline-flex items-center gap-1 rounded-full border border-current bg-card font-semibold ${size === "md" ? "min-h-8 px-3 text-label" : "px-3 text-caption"} ${t.cls}`}
     >
       <span aria-hidden="true" className="font-bold">
         {t.icon}
