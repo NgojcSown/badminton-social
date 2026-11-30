@@ -43,3 +43,16 @@ export function collapsedComposerLayout(fontScale: number): {
 export function feedFabVisible(scrollY: number, composerBottom: number): boolean {
   return composerBottom > 0 && scrollY >= composerBottom;
 }
+
+/**
+ * Court detail hero (R2-10, ITA-389). The court-line artwork shows at every text size and in both
+ * schemes. At accessibility sizes the rating and open chips would cover the lines, so they move
+ * below the name in the sheet; they are never dropped.
+ */
+export function courtHeroLayout(fontScale: number): {
+  chipsInHero: boolean;
+  chipsInSheet: boolean;
+} {
+  const large = isLargeText(fontScale);
+  return { chipsInHero: !large, chipsInSheet: large };
+}

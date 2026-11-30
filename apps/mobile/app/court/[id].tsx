@@ -53,6 +53,7 @@ import { ReportAction } from "../../components/feed/ReportAction";
 import { BookingSection } from "../../components/booking/BookingSection";
 import { useSession } from "../../lib/auth";
 import { COURT_HERO_HEIGHT, courtHeaderPinned, stickyBarStacked } from "../../lib/court-header";
+import { courtHeroLayout } from "../../lib/large-text";
 import { formatVnd, stickyPrice } from "../../lib/booking-format";
 import { useThemeColors } from "../../lib/theme";
 import { photoToJpeg } from "../../lib/photo-to-jpeg";
@@ -130,15 +131,13 @@ function HeroBackdrop({ insetTop, hasPhoto }: { insetTop: number; hasPhoto: bool
           </View>
         </>
       )}
-      <View
-        className="absolute inset-x-0 top-0"
-        style={{ height: scrimH, backgroundColor: rgba(c.canvas, 0.72) }}
-        testID="court-status-scrim"
-      />
-      <View
-        className="absolute inset-x-0"
-        style={{ top: scrimH, height: 24, backgroundColor: rgba(c.canvas, 0.3) }}
-      />
+      {hasPhoto ? (
+        <View
+          className="absolute inset-x-0 top-0"
+          style={{ height: scrimH, backgroundColor: rgba(c.canvas, 0.72) }}
+          testID="court-status-scrim"
+        />
+      ) : null}
     </View>
   );
 }
@@ -261,6 +260,15 @@ export default function CourtScreen() {
 
   const lowest = court.price_min_vnd ?? court.price_max_vnd;
   const price = stickyPrice(lowest, selected.total);
+  const heroLayout = courtHeroLayout(fontScale);
+  const chips = (
+    <View className="flex-row flex-wrap gap-2">
+      <HeroChip testID="rating-summary">
+        {avg ? `★ ${t("ratingSummary", { avg, count: court.rating_count })}` : t("unrated")}
+      </HeroChip>
+      <HeroChip>{isOpenNow(hours) ? t("openStatus") : t("closedStatus")}</HeroChip>
+    </View>
+  );
   const share = () =>
     void Share.share({ message: `${court.name} · ${court.address}` }).catch(() => {});
 
@@ -304,12 +312,7 @@ export default function CourtScreen() {
               testID="court-share"
             />
           </View>
-          <View className="mt-auto flex-row flex-wrap gap-2 pt-4">
-            <HeroChip testID="rating-summary">
-              {avg ? `★ ${t("ratingSummary", { avg, count: court.rating_count })}` : t("unrated")}
-            </HeroChip>
-            <HeroChip>{isOpenNow(hours) ? t("openStatus") : t("closedStatus")}</HeroChip>
-          </View>
+          {heroLayout.chipsInHero ? <View className="mt-auto pt-4">{chips}</View> : null}
         </View>
         <View className="-mt-6 gap-4 rounded-t-sheet bg-canvas px-4 pt-6">
           <View className="gap-1">
@@ -321,6 +324,7 @@ export default function CourtScreen() {
               {t("courtCount", { count: court.court_count })}
             </Text>
           </View>
+          {heroLayout.chipsInSheet ? chips : null}
 
           {tel || zalo ? (
             <View className="flex-row flex-wrap gap-2">
@@ -343,7 +347,9 @@ export default function CourtScreen() {
             <Text className="text-body text-muted">{t("contactNone")}</Text>
           )}
 
-          <Text className="text-h3 font-bold text-foreground">{t("hoursTitle")}</Text>
+          <Text className="text-heading font-semibold text-foreground" accessibilityRole="header">
+            {t("hoursTitle")}
+          </Text>
           {(() => {
             const today = hours[vietnamClock(new Date()).day];
             return (
@@ -352,7 +358,8 @@ export default function CourtScreen() {
                 testID="hours-toggle"
                 accessibilityRole="button"
                 accessibilityState={{ expanded: hoursOpen }}
-                className="min-h-touch flex-row flex-wrap items-center justify-between gap-x-3"
+                hitSlop={{ top: 12, bottom: 12 }}
+                className="flex-row flex-wrap items-center justify-between gap-x-3"
               >
                 <Text className="text-body text-foreground">
                   {today
@@ -380,7 +387,9 @@ export default function CourtScreen() {
             </View>
           ) : null}
 
-          <Text className="text-h3 font-bold text-foreground">{t("photos")}</Text>
+          <Text className="text-heading font-semibold text-foreground" accessibilityRole="header">
+            {t("photos")}
+          </Text>
           {court.photos.length === 0 ? (
             <Text className="text-body text-muted">{t("noPhotos")}</Text>
           ) : (
@@ -391,7 +400,9 @@ export default function CourtScreen() {
             </ScrollView>
           )}
 
-          <Text className="text-h3 font-bold text-foreground">{t("reviews")}</Text>
+          <Text className="text-heading font-semibold text-foreground" accessibilityRole="header">
+            {t("reviews")}
+          </Text>
           {message ? (
             <Text className="text-body text-muted" testID="review-message">
               {message}
@@ -422,7 +433,7 @@ export default function CourtScreen() {
               <Text className="text-body font-medium text-foreground">
                 {mine ? t("editReview") : t("writeReview")}
               </Text>
-              <View className="flex-row gap-1" accessibilityRole="radiogroup">
+              <View className="-ml-2 flex-row gap-1" accessibilityRole="radiogroup">
                 {[1, 2, 3, 4, 5].map((n) => (
                   <Pressable
                     key={n}

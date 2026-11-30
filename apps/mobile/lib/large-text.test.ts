@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   collapsedComposerLayout,
+  courtHeroLayout,
   COMPOSER_PROMPT_MAX_FONT_SCALE,
   feedFabVisible,
   isLargeText,
@@ -63,4 +64,11 @@ test("the capped prompt fits the longest placeholder word on one line of a 375 p
   assert.ok(9 * 0.6 * fontSize <= 287);
   // Two lines (line height 24 pt) + pill padding stay a small part of an 844 pt screen.
   assert.ok(2 * 24 * COMPOSER_PROMPT_MAX_FONT_SCALE + 16 <= 844 / 6);
+});
+
+test("court hero keeps both chips visible at every size: in the hero by default, in the sheet at large text", () => {
+  assert.deepEqual(courtHeroLayout(1), { chipsInHero: true, chipsInSheet: false });
+  assert.deepEqual(courtHeroLayout(1.353), { chipsInHero: true, chipsInSheet: false });
+  assert.deepEqual(courtHeroLayout(LARGE_TEXT_SCALE), { chipsInHero: false, chipsInSheet: true });
+  assert.deepEqual(courtHeroLayout(3.12), { chipsInHero: false, chipsInSheet: true });
 });
