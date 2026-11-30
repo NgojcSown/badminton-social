@@ -1,0 +1,154 @@
+{
+  "booking-vi-375": {
+    "stateLabelPx": [
+      "14px"
+    ],
+    "minCell": {
+      "w": 79.75,
+      "h": 70
+    },
+    "perRow": 4,
+    "past": {
+      "text": "Đã qua",
+      "decoration": "line-through",
+      "icon": false
+    },
+    "dateChipPx": [
+      "14px"
+    ],
+    "stripMask": "linear-gradient(90deg, rgb(0, 0, 0) 80%, rgba(0, 0, 0, 0))",
+    "gridDisplay": "grid",
+    "overflowingLabels": [],
+    "dateChipsOneLine": true,
+    "legendFit": {
+      "Trống": true,
+      "Đã đặt": true,
+      "Bảo trì": true,
+      "Của bạn": true,
+      "Đã qua": true,
+      "Chưa có giá": true,
+      "Đã chọn": true,
+      "Free": true,
+      "Booked": true,
+      "Blocked": true,
+      "Yours": true,
+      "Past": true,
+      "No price": true,
+      "Selected": true
+    }
+  },
+  "booking-en-1280-dark": {
+    "stateLabelPx": [
+      "14px"
+    ],
+    "minCell": {
+      "w": 64,
+      "h": 70
+    },
+    "perRow": 13,
+    "past": {
+      "text": "Past",
+      "decoration": "line-through",
+      "icon": false
+    },
+    "dateChipPx": [
+      "14px"
+    ],
+    "stripMask": "none",
+    "gridDisplay": "flex",
+    "overflowingLabels": [],
+    "dateChipsOneLine": true,
+    "legendFit": {
+      "Trống": true,
+      "Đã đặt": true,
+      "Bảo trì": true,
+      "Của bạn": true,
+      "Đã qua": true,
+      "Chưa có giá": true,
+      "Đã chọn": true,
+      "Free": true,
+      "Booked": true,
+      "Blocked": true,
+      "Yours": true,
+      "Past": true,
+      "No price": true,
+      "Selected": true
+    }
+  },
+  "booking-vi-1280": {
+    "stateLabelPx": [
+      "14px"
+    ],
+    "minCell": {
+      "w": 64,
+      "h": 70
+    },
+    "perRow": 13,
+    "past": {
+      "text": "Đã qua",
+      "decoration": "line-through",
+      "icon": false
+    },
+    "dateChipPx": [
+      "14px"
+    ],
+    "stripMask": "none",
+    "gridDisplay": "flex",
+    "overflowingLabels": [],
+    "dateChipsOneLine": true,
+    "legendFit": {
+      "Trống": true,
+      "Đã đặt": true,
+      "Bảo trì": true,
+      "Của bạn": true,
+      "Đã qua": true,
+      "Chưa có giá": true,
+      "Đã chọn": true,
+      "Free": true,
+      "Booked": true,
+      "Blocked": true,
+      "Yours": true,
+      "Past": true,
+      "No price": true,
+      "Selected": true
+    }
+  },
+  "booking-en-375-dark": {
+    "stateLabelPx": [
+      "14px"
+    ],
+    "minCell": {
+      "w": 79.75,
+      "h": 70
+    },
+    "perRow": 4,
+    "past": {
+      "text": "Past",
+      "decoration": "line-through",
+      "icon": false
+    },
+    "dateChipPx": [
+      "14px"
+    ],
+    "stripMask": "linear-gradient(90deg, rgb(0, 0, 0) 80%, rgba(0, 0, 0, 0))",
+    "gridDisplay": "grid",
+    "overflowingLabels": [],
+    "dateChipsOneLine": true,
+    "legendFit": {
+      "Trống": true,
+      "Đã đặt": true,
+      "Bảo trì": true,
+      "Của bạn": true,
+      "Đã qua": true,
+      "Chưa có giá": true,
+      "Đã chọn": true,
+      "Free": true,
+      "Booked": true,
+      "Blocked": true,
+      "Yours": true,
+      "Past": true,
+      "No price": true,
+      "Selected": true
+    }
+  }
+}

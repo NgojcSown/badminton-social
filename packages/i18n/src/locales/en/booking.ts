@@ -11,7 +11,8 @@ export const booking: Widen<typeof vi> = {
   legend: {
     free: "Free",
     taken: "Booked",
-    blocked: "Maintenance",
+    // Short enough for a 4-per-row slot cell at 375 px (vi "Bảo trì").
+    blocked: "Blocked",
     mine: "Yours",
     past: "Past",
     unavailable: "No price",
