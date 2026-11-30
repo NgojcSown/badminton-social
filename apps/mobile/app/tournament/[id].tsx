@@ -29,6 +29,7 @@ import {
 } from "@bsn/core";
 import { Button, EmptyState } from "@bsn/ui/native";
 import { useTranslation } from "@bsn/i18n";
+import { formatStartsOn } from "../../lib/tournament-format";
 import { useSession } from "../../lib/auth";
 import { supabase } from "../../lib/supabase";
 
@@ -96,6 +97,7 @@ function ScoreForm({ t, onSubmit }: { t: T; onSubmit: (g: MatchGameScore[]) => P
 export default function TournamentScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { t, i18n } = useTranslation("tournaments");
+  const locale = i18n.language === "vi" ? "vi" : "en";
   const tt = t as unknown as T;
   const userId = useSession()?.user.id ?? null;
   const [tour, setTour] = useState<Tournament | null | undefined>(undefined);
@@ -251,7 +253,7 @@ export default function TournamentScreen() {
         {tt("levelRange", { min: tour.level_min, max: tour.level_max })}
       </Text>
       <Text className="text-body text-muted">
-        {tour.starts_on} ·{" "}
+        {formatStartsOn(tour.starts_on, locale)} ·{" "}
         {tt("entries", { count: approved.length + pending.length, max: tour.max_entries })}
       </Text>
       {tour.description ? (

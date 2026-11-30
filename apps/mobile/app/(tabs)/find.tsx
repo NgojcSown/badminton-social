@@ -28,6 +28,7 @@ import {
 } from "@bsn/core";
 import { Button, EmptyState } from "@bsn/ui/native";
 import { useTranslation } from "@bsn/i18n";
+import { InviteModal } from "../../components/partners/InviteModal";
 import { useSession } from "../../lib/auth";
 import { supabase } from "../../lib/supabase";
 import { useTabBarInset } from "../../lib/tab-bar-inset";
@@ -116,6 +117,7 @@ function SearchTab({ userId }: { userId: string }) {
   const [failed, setFailed] = useState(false);
   const [searched, setSearched] = useState(false);
   const [status, setStatus] = useState<Record<string, string>>({});
+  const [inviting, setInviting] = useState<PartnerResult | null>(null);
 
   useEffect(() => {
     void hasHomeLocation(supabase).then(setLocated);
@@ -144,8 +146,8 @@ function SearchTab({ userId }: { userId: string }) {
     if (located) void run(0);
   }, [located, run]);
 
-  async function invite(p: PartnerResult) {
-    const r = await sendInvite(supabase, userId, { recipientId: p.id });
+  async function invite(p: PartnerResult, message: string) {
+    const r = await sendInvite(supabase, userId, { recipientId: p.id, message });
     const key = r.ok
       ? "inviteSent"
       : (
@@ -186,99 +188,111 @@ function SearchTab({ userId }: { userId: string }) {
   };
 
   return (
-    <FlatList
-      className="flex-1"
-      contentContainerStyle={{ paddingBottom: tabInset }}
-      contentContainerClassName="gap-3 p-4"
-      data={results}
-      keyExtractor={(p) => p.id}
-      refreshing={loading && results.length === 0}
-      onRefresh={() => void run(0)}
-      onEndReached={() => {
-        if (hasMore && !loading) void run(results.length);
-      }}
-      ListHeaderComponent={
-        <View className="gap-3">
-          <Text className="text-caption text-muted">{t("radius")}</Text>
-          <View className="flex-row flex-wrap gap-2">
-            {SEARCH_RADIUS_KM.map((k) => (
+    <>
+      <FlatList
+        className="flex-1"
+        contentContainerStyle={{ paddingBottom: tabInset }}
+        contentContainerClassName="gap-3 p-4"
+        data={results}
+        keyExtractor={(p) => p.id}
+        refreshing={loading && results.length === 0}
+        onRefresh={() => void run(0)}
+        onEndReached={() => {
+          if (hasMore && !loading) void run(results.length);
+        }}
+        ListHeaderComponent={
+          <View className="gap-3">
+            <Text className="text-caption text-muted">{t("radius")}</Text>
+            <View className="flex-row flex-wrap gap-2">
+              {SEARCH_RADIUS_KM.map((k) => (
+                <Chip
+                  key={k}
+                  label={tt("radiusKm", { count: k })}
+                  selected={radius === k}
+                  onPress={() => setRadius(k)}
+                />
+              ))}
+            </View>
+            <Text className="text-caption text-muted">{t("levelMin")}</Text>
+            <View className="flex-row flex-wrap gap-2">
               <Chip
-                key={k}
-                label={tt("radiusKm", { count: k })}
-                selected={radius === k}
-                onPress={() => setRadius(k)}
+                label={t("anyLevel")}
+                selected={minLevel == null}
+                onPress={() => setMinLevel(undefined)}
               />
-            ))}
+              {SKILL_LEVELS.map((l) => (
+                <Chip
+                  key={l}
+                  label={String(l)}
+                  selected={minLevel === l}
+                  onPress={() => setMinLevel(l)}
+                />
+              ))}
+            </View>
+            <Text className="text-caption text-muted">{t("playStyle")}</Text>
+            <View className="flex-row flex-wrap gap-2">
+              <Chip label={t("anyStyle")} selected={!style} onPress={() => setStyle(undefined)} />
+              {PLAY_STYLES.map((s) => (
+                <Chip
+                  key={s}
+                  label={tt(styleKey(s))}
+                  selected={style === s}
+                  onPress={() => setStyle(s)}
+                />
+              ))}
+            </View>
+            <Chip label={t("matchMySlots")} selected={mine} onPress={() => setMine((m) => !m)} />
           </View>
-          <Text className="text-caption text-muted">{t("levelMin")}</Text>
-          <View className="flex-row flex-wrap gap-2">
-            <Chip
-              label={t("anyLevel")}
-              selected={minLevel == null}
-              onPress={() => setMinLevel(undefined)}
-            />
-            {SKILL_LEVELS.map((l) => (
-              <Chip
-                key={l}
-                label={String(l)}
-                selected={minLevel === l}
-                onPress={() => setMinLevel(l)}
-              />
-            ))}
+        }
+        renderItem={({ item: p }) => (
+          <View className="gap-2 rounded-lg border border-border bg-surface p-4">
+            <Text className="text-body font-semibold text-foreground">{p.display_name ?? "—"}</Text>
+            <Text className="text-caption text-muted">
+              {[
+                p.skill_level != null ? tt("level", { level: p.skill_level }) : null,
+                p.play_style ? tt(styleKey(p.play_style)) : null,
+                districtName(p.district_code),
+                tt("distance", { km: p.distance_km }),
+                p.overlap_slots > 0 ? tt("overlap", { count: p.overlap_slots }) : null,
+              ]
+                .filter(Boolean)
+                .join(" · ")}
+            </Text>
+            {status[p.id] ? (
+              <Text className="text-caption text-foreground">{status[p.id]}</Text>
+            ) : (
+              <Button variant="secondary" onPress={() => setInviting(p)} testID={`invite-${p.id}`}>
+                {t("invite")}
+              </Button>
+            )}
           </View>
-          <Text className="text-caption text-muted">{t("playStyle")}</Text>
-          <View className="flex-row flex-wrap gap-2">
-            <Chip label={t("anyStyle")} selected={!style} onPress={() => setStyle(undefined)} />
-            {PLAY_STYLES.map((s) => (
-              <Chip
-                key={s}
-                label={tt(styleKey(s))}
-                selected={style === s}
-                onPress={() => setStyle(s)}
-              />
-            ))}
-          </View>
-          <Chip label={t("matchMySlots")} selected={mine} onPress={() => setMine((m) => !m)} />
-        </View>
-      }
-      renderItem={({ item: p }) => (
-        <View className="gap-2 rounded-lg border border-border bg-surface p-4">
-          <Text className="text-body font-semibold text-foreground">{p.display_name ?? "—"}</Text>
-          <Text className="text-caption text-muted">
-            {[
-              p.skill_level != null ? tt("level", { level: p.skill_level }) : null,
-              p.play_style ? tt(styleKey(p.play_style)) : null,
-              districtName(p.district_code),
-              tt("distance", { km: p.distance_km }),
-              p.overlap_slots > 0 ? tt("overlap", { count: p.overlap_slots }) : null,
-            ]
-              .filter(Boolean)
-              .join(" · ")}
-          </Text>
-          {status[p.id] ? (
-            <Text className="text-caption text-foreground">{status[p.id]}</Text>
+        )}
+        ListEmptyComponent={
+          failed ? (
+            <View className="gap-2">
+              <Text className="text-body text-danger">{t("loadFailed")}</Text>
+              <Button variant="secondary" onPress={() => void run(0)}>
+                {t("retry")}
+              </Button>
+            </View>
+          ) : searched && !loading ? (
+            <EmptyState title={t("empty")} description={t("emptyHint")} />
           ) : (
-            <Button variant="secondary" onPress={() => void invite(p)} testID={`invite-${p.id}`}>
-              {t("invite")}
-            </Button>
-          )}
-        </View>
-      )}
-      ListEmptyComponent={
-        failed ? (
-          <View className="gap-2">
-            <Text className="text-body text-danger">{t("loadFailed")}</Text>
-            <Button variant="secondary" onPress={() => void run(0)}>
-              {t("retry")}
-            </Button>
-          </View>
-        ) : searched && !loading ? (
-          <EmptyState title={t("empty")} description={t("emptyHint")} />
-        ) : (
-          <View />
-        )
-      }
-    />
+            <View />
+          )
+        }
+      />
+      <InviteModal
+        name={inviting?.display_name ?? "—"}
+        visible={inviting !== null}
+        onClose={() => setInviting(null)}
+        onSend={(message) => {
+          const p = inviting;
+          setInviting(null);
+          if (p) void invite(p, message);
+        }}
+      />
+    </>
   );
 }
 

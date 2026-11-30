@@ -30,7 +30,7 @@ export default function ProfileScreen() {
 
   function confirmDelete() {
     Alert.alert(tSafety("deleteAccount"), tSafety("deleteAccountWarning"), [
-      { text: t("cancel", { defaultValue: "Cancel" }), style: "cancel" },
+      { text: tSafety("cancel"), style: "cancel" },
       {
         text: tSafety("deleteAccountConfirm"),
         style: "destructive",

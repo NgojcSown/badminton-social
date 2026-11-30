@@ -121,6 +121,12 @@ export const courts = {
   reportReview: "Báo cáo",
   reportSent: "Đã gửi báo cáo. Cảm ơn bạn.",
   reportFailed: "Không gửi được báo cáo.",
+  pickLocation: "Vị trí sân",
+  pickLocationHint: "Chạm vào bản đồ để đặt ghim, kéo để chỉnh, hoặc dùng vị trí hiện tại.",
+  useMyLocation: "Dùng vị trí hiện tại",
+  locationDenied: "Không lấy được vị trí của bạn. Hãy chạm vào bản đồ để đặt ghim.",
+  locationSet: "Đã đặt ghim: {{lat}}, {{lng}}",
+  advancedLocation: "Nhập tọa độ (nâng cao)",
   suggestTitle: "Gợi ý sân mới",
   suggestIntro:
     "Biết một sân chưa có trên ứng dụng? Gửi thông tin, quản trị viên sẽ duyệt trước khi đăng.",

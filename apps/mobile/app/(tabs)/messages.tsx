@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { FlatList, Image, Pressable, Text, View } from "react-native";
+import { ActivityIndicator, FlatList, Image, Pressable, Text, View } from "react-native";
 import { useFocusEffect, useRouter } from "expo-router";
 import {
   avatarUrl,
@@ -13,6 +13,7 @@ import { Avatar, EmptyState } from "@bsn/ui/native";
 import { useTranslation } from "@bsn/i18n";
 import { useSession } from "../../lib/auth";
 import { supabase } from "../../lib/supabase";
+import { listState } from "../../lib/list-state";
 import { useTabBarInset } from "../../lib/tab-bar-inset";
 
 export default function MessagesScreen() {
@@ -26,7 +27,15 @@ export default function MessagesScreen() {
   useFocusEffect(load);
   useEffect(() => (userId ? subscribeToInbox(supabase, userId, load) : undefined), [userId, load]);
 
-  if (rows && rows.length === 0) {
+  const state = listState(rows);
+  if (state === "loading") {
+    return (
+      <View className="flex-1 items-center justify-center bg-background">
+        <ActivityIndicator />
+      </View>
+    );
+  }
+  if (state === "empty") {
     return (
       <View className="flex-1 bg-background p-4">
         <EmptyState title={t("empty")} description={t("emptyHint")} />

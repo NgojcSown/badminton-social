@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Alert, Pressable, Text, TextInput, View } from "react-native";
+import { ActivityIndicator, Alert, Pressable, Text, TextInput, View } from "react-native";
 import {
   MAX_COMMENT_BODY,
   addComment,
@@ -13,6 +13,7 @@ import {
 } from "@bsn/core";
 import { Button } from "@bsn/ui/native";
 import { useTranslation } from "@bsn/i18n";
+import { listState } from "../../lib/list-state";
 import { supabase } from "../../lib/supabase";
 import { ReportAction } from "./ReportAction";
 
@@ -98,9 +99,11 @@ export function Comments({
   );
 
   const threads = threadComments(comments ?? []);
+  const state = listState(comments);
   return (
     <View className="gap-2 border-t border-border pt-2" testID="comments">
-      {comments && threads.length === 0 ? (
+      {state === "loading" ? <ActivityIndicator accessibilityLabel={t("loading")} /> : null}
+      {state === "empty" ? (
         <Text className="text-caption text-muted">{t("noComments")}</Text>
       ) : null}
       {threads.map(({ comment, replies }) => (

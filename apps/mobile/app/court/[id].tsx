@@ -26,6 +26,7 @@ import {
 } from "@bsn/core";
 import { Button } from "@bsn/ui/native";
 import { useTranslation } from "@bsn/i18n";
+import { ReportAction } from "../../components/feed/ReportAction";
 import { BookingSection } from "../../components/booking/BookingSection";
 import { useSession } from "../../lib/auth";
 import { photoToJpeg } from "../../lib/photo-to-jpeg";
@@ -50,7 +51,6 @@ export default function CourtScreen() {
   const [message, setMessage] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [hoursOpen, setHoursOpen] = useState(false);
-  const [reported, setReported] = useState<Set<string>>(new Set());
   const mine = reviews.find((r) => r.user_id === userId);
 
   const load = useCallback(async () => {
@@ -101,19 +101,6 @@ export default function CourtScreen() {
     const path = await uploadReviewPhoto(supabase, userId, jpeg.body, "jpg", "image/jpeg");
     if (path) setPhotos((p) => [...p, path]);
     else setMessage(t("reviewFailed"));
-  }
-
-  async function report(r: ReviewWithAuthor) {
-    if (!userId) return;
-    const ok = await reportContent(supabase, {
-      reporterId: userId,
-      targetType: "review",
-      targetId: r.id,
-      targetUserId: r.user_id,
-      reason: "inappropriate",
-    });
-    setMessage(ok ? t("reportSent") : t("reportFailed"));
-    if (ok) setReported((s) => new Set(s).add(r.id));
   }
 
   if (court === undefined) return null;
@@ -331,17 +318,18 @@ export default function CourtScreen() {
               )}
             </Text>
             {userId && r.user_id !== userId ? (
-              <Pressable
-                disabled={reported.has(r.id)}
-                onPress={() => void report(r)}
+              <ReportAction
                 testID="report-review"
-                accessibilityRole="button"
-                className="min-h-touch justify-center"
-              >
-                <Text className="text-caption font-semibold text-primary">
-                  {reported.has(r.id) ? t("reportSent") : t("reportReview")}
-                </Text>
-              </Pressable>
+                onReport={(reason) =>
+                  reportContent(supabase, {
+                    reporterId: userId,
+                    targetType: "review",
+                    targetId: r.id,
+                    targetUserId: r.user_id,
+                    reason,
+                  })
+                }
+              />
             ) : null}
           </View>
         ))

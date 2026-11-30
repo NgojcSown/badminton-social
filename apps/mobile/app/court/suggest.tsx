@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
-import { ScrollView, Text, View } from "react-native";
+import { Pressable, ScrollView, Text, View } from "react-native";
 import { Button, TextInput } from "@bsn/ui/native";
 import { fetchRegions, submitCourt, validateSubmission } from "@bsn/core";
 import { useTranslation } from "@bsn/i18n";
+import { LocationPicker } from "../../components/courts/LocationPicker";
+import { pinFromFields, pinToFields } from "../../lib/pin-location";
 import { useSession } from "../../lib/auth";
 import { supabase } from "../../lib/supabase";
 
@@ -20,6 +22,7 @@ export default function SuggestCourtScreen() {
   const [district, setDistrict] = useState<Region | null>(null);
   const [lat, setLat] = useState("");
   const [lng, setLng] = useState("");
+  const [advanced, setAdvanced] = useState(false);
   const [phone, setPhone] = useState("");
   const [notes, setNotes] = useState("");
   const [state, setState] = useState<"idle" | "busy" | "done" | "failed">("idle");
@@ -87,8 +90,41 @@ export default function SuggestCourtScreen() {
           ))}
         </View>
       </ScrollView>
-      <TextInput label={t("field.lat")} value={lat} onChangeText={setLat} testID="suggest-lat" />
-      <TextInput label={t("field.lng")} value={lng} onChangeText={setLng} testID="suggest-lng" />
+      <LocationPicker
+        value={pinFromFields(lat, lng)}
+        onChange={(pin) => {
+          const f = pinToFields(pin);
+          setLat(f.lat);
+          setLng(f.lng);
+        }}
+      />
+      <Pressable
+        accessibilityRole="button"
+        accessibilityState={{ expanded: advanced }}
+        onPress={() => setAdvanced((a) => !a)}
+        className="min-h-touch justify-center"
+        testID="suggest-advanced"
+      >
+        <Text className="text-caption font-semibold text-primary">
+          {t("advancedLocation")} {advanced ? "▲" : "▼"}
+        </Text>
+      </Pressable>
+      {advanced ? (
+        <>
+          <TextInput
+            label={t("field.lat")}
+            value={lat}
+            onChangeText={setLat}
+            testID="suggest-lat"
+          />
+          <TextInput
+            label={t("field.lng")}
+            value={lng}
+            onChangeText={setLng}
+            testID="suggest-lng"
+          />
+        </>
+      ) : null}
       <TextInput
         label={t("field.phone")}
         value={phone}

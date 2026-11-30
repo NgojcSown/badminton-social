@@ -11,6 +11,7 @@ import {
 } from "@bsn/core";
 import { EmptyState } from "@bsn/ui/native";
 import { useTranslation } from "@bsn/i18n";
+import { formatStartsOn } from "../lib/tournament-format";
 import { useSession } from "../lib/auth";
 import { supabase } from "../lib/supabase";
 
@@ -48,6 +49,7 @@ function Chip({
 export default function TournamentsScreen() {
   const { t, i18n } = useTranslation("tournaments");
   const tt = t as unknown as T;
+  const locale = i18n.language === "vi" ? "vi" : "en";
   const router = useRouter();
   const userId = useSession()?.user.id ?? null;
   const [tab, setTab] = useState<Tab>("all");
@@ -169,7 +171,7 @@ export default function TournamentsScreen() {
         >
           <Text className="text-h3 font-bold text-primary">{item.name}</Text>
           <Text className="text-body text-muted">
-            {item.starts_on}
+            {formatStartsOn(item.starts_on, locale)}
             {item.court_name ? ` · ${item.court_name}` : ""}
           </Text>
           <Text className="text-body text-foreground">

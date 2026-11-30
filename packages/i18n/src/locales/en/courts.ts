@@ -124,6 +124,12 @@ export const courts: Widen<typeof vi> = {
   reportReview: "Report",
   reportSent: "Report sent. Thank you.",
   reportFailed: "Could not send the report.",
+  pickLocation: "Court location",
+  pickLocationHint: "Tap the map to drop a pin, drag it to adjust, or use your current location.",
+  useMyLocation: "Use my current location",
+  locationDenied: "Could not get your location. Tap the map to place the pin instead.",
+  locationSet: "Pin set: {{lat}}, {{lng}}",
+  advancedLocation: "Enter coordinates (advanced)",
   suggestTitle: "Suggest a court",
   suggestIntro:
     "Know a court that is not listed? Send the details; an admin reviews it before it goes live.",

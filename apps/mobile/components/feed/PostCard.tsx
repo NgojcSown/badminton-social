@@ -16,6 +16,7 @@ import {
 } from "@bsn/core";
 import { Avatar, Button } from "@bsn/ui/native";
 import { useTranslation } from "@bsn/i18n";
+import { countKey } from "../../lib/plural-key";
 import { supabase } from "../../lib/supabase";
 import { Comments } from "./Comments";
 import { ReportAction } from "./ReportAction";
@@ -170,7 +171,7 @@ export function PostCard({
           </Text>
         </Pressable>
         <Text className="text-caption text-muted" testID="like-count">
-          {t("likes", { count: post.like_count })}
+          {t(countKey(post.like_count, "likes", "likesOne"), { count: post.like_count })}
         </Text>
         <Pressable
           className="min-h-touch justify-center"
@@ -178,7 +179,9 @@ export function PostCard({
           testID="comments-toggle"
         >
           <Text className="text-caption font-semibold text-muted">
-            {t("comments", { count: post.comment_count })}
+            {t(countKey(post.comment_count, "comments", "commentsOne"), {
+              count: post.comment_count,
+            })}
           </Text>
         </Pressable>
         {mine && !editing ? (

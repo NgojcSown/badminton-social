@@ -1,5 +1,10 @@
 {
   "expo": {
+    "ios": {
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Badminton Social uses your location to place a court you suggest on the map."
+      }
+    },
     "name": "Badminton Social",
     "slug": "badminton-social",
     "version": "0.0.0",
