@@ -1,0 +1,25 @@
+Warning: --db-url is deprecated and will be removed in v4. Use --remote=<db-url> instead
+Target: custom Postgres (127.0.0.1:54322)
+/private/tmp/qc3/supabase/tests/booking.test.sql ......... ok
+/private/tmp/qc3/supabase/tests/chat.test.sql ............ ok
+/private/tmp/qc3/supabase/tests/clubs_sessions.test.sql .. ok
+/private/tmp/qc3/supabase/tests/court_reviews.test.sql ... ok
+/private/tmp/qc3/supabase/tests/courts.test.sql .......... ok
+/private/tmp/qc3/supabase/tests/feed.test.sql ............ ok
+/private/tmp/qc3/supabase/tests/partners.test.sql ........ ok
+/private/tmp/qc3/supabase/tests/payments.test.sql ........ ok
+/private/tmp/qc3/supabase/tests/player_profile.test.sql .. ok
+/private/tmp/qc3/supabase/tests/profiles.test.sql ........ ok
+/private/tmp/qc3/supabase/tests/ratings.test.sql ......... ok
+/private/tmp/qc3/supabase/tests/regions.test.sql ......... ok
+/private/tmp/qc3/supabase/tests/safety.test.sql .......... ok
+/private/tmp/qc3/supabase/tests/seed_accounts.test.sql ... ok
+/private/tmp/qc3/supabase/tests/tournaments.test.sql ..... ok
+All tests successful.
+Files=15, Tests=496,  4 wallclock secs ( 0.15 usr  0.05 sys +  0.27 cusr  0.17 csys =  0.64 CPU)
+Result: PASS
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

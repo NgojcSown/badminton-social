@@ -1,6 +1,26 @@
 # Liquid Glass regression pass (ITA-143)
 
-**Verdict: FAIL.** Build under test: `c696f8b` (clean clone, production build on port 3200). Seven defects are open (ITA-188, ITA-190 to ITA-193, ITA-201; ITA-189 is already done in the working tree). Nothing crashes and no screen is blank; all open defects are low to medium.
+**Verdict: FAIL** (latest: re-run 3 below). First pass build under test: `c696f8b` (clean clone, production build on port 3200). Seven defects are open (ITA-188, ITA-190 to ITA-193, ITA-201; ITA-189 is already done in the working tree). Nothing crashes and no screen is blank; all open defects are low to medium.
+
+## Re-run 3 on 382a997 (includes ITA-174, ITA-175, ITA-207, ITA-209, ITA-221)
+
+**Verdict: FAIL.** ITA-207, ITA-209 and ITA-221 are verified fixed. Two new defects are open, both medium: ITA-283 (collapsed feed composer unreadable at largest text) and ITA-294 (`detail-fixes` e2e red at 375 px after ITA-221). Clean clone of 382a997, production build on :3200; evidence in `evidence/liquid-glass/qc/rerun3/`.
+
+| Check                                                                  | Result                                                                                                                                                                                                                                                   |
+| ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm verify` (format, lint, typecheck, unit, build)                   | PASS (`verify.log`)                                                                                                                                                                                                                                      |
+| `pnpm db:test` on the throwaway DB (no supabase changes since c696f8b) | PASS, 496 tests (`dbtest.log`). Not run on the shared DB (leftover data, as before)                                                                                                                                                                      |
+| Web sweep, 4 accounts, 1216 loads                                      | PASS: no console error, no 4xx/5xx, no horizontal overflow at 320 px or 200% text (`web/*.json`); `/rankings` en fits (ITA-221)                                                                                                                          |
+| Contrast, header row over black and white backdrops                    | PASS, 176 text samples, none below threshold. Avatar menu at 1280 only (it lives in the Menu panel at 375)                                                                                                                                               |
+| e2e (`pnpm e2e`)                                                       | 107 pass, 8 fail (`e2e-rerun3.log`): `touch-targets` now green (ITA-209 verified); `detail-fixes` x4 at 375 px is a real regression (ITA-294); `booking`, `clubs-sessions`, `court-discovery`, `ratings-rest` are the same shared-DB leftovers as before |
+| Mobile feed flow, iPhone 16e, Expo Go, default text                    | PASS: collapsed composer opens the editor, post appears, Like/Unlike, comment, edit (shows "edited"), delete shows "Delete this post? This cannot be undone." and removes the post; Following/Near me pills fine (`mobile/`)                             |
+| Mobile feed at largest Dynamic Type (AX5), dark                        | FAIL: composer prompt shrinks to "S…" beside a huge Post button (ITA-283). Action menu and delete confirm fit; Like and Comment wrap (Comment pill is tall with emoji and label on separate lines, not filed)                                            |
+| Metro log                                                              | 0 WARN, 0 ERROR over the session                                                                                                                                                                                                                         |
+| Tabs and More (en, light, default text)                                | Render, no crash (`mobile/en-light-default-*`). vi, Reduce Transparency and AX5 for the other tabs were covered in earlier passes and not repeated                                                                                                       |
+
+Not covered: Android emulator and the Reduce Transparency toggle on the feed (pending board check at final verification, ITA-183). The shared iPhone 17 simulator was in use by another run during this pass (the app navigated away mid-test), so the flow was run on a second simulator, iPhone 16e.
+
+New defects: ITA-283 (LG-10), ITA-294 (LG-11).
 
 ## Re-run 2 on 23e8a1a (after the fixes ITA-185, 189 to 193, 201, 207)
 
