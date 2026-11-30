@@ -74,7 +74,11 @@ export function Composer({ userId, onPosted }: { userId: string; onPosted: () =>
           collapsed.stacked ? "rounded-md py-2" : "rounded-full"
         }`}
       >
-        <Text numberOfLines={collapsed.promptLines} className="text-body text-muted">
+        <Text
+          numberOfLines={collapsed.promptLines}
+          maxFontSizeMultiplier={collapsed.promptMaxFontScale}
+          className="text-body text-muted"
+        >
           {t("composerPlaceholder")}
         </Text>
       </Pressable>
@@ -84,15 +88,16 @@ export function Composer({ userId, onPosted }: { userId: string; onPosted: () =>
         {t("post")}
       </Button>
     );
-    // At accessibility text sizes Post goes under the avatar + prompt row so the prompt can wrap.
+    // At accessibility text sizes the prompt gets the full card width (two lines at most) and the
+    // avatar and Post go on the row below, so the card stays compact (LG-10, LG-12).
     if (collapsed.stacked) {
       return (
         <View className="gap-3 rounded-card border border-border bg-card p-3" testID="composer">
-          <View className="flex-row items-center gap-3">
+          <View className="flex-row">{prompt}</View>
+          <View className="flex-row items-center justify-between gap-3">
             <Avatar name={name} size="sm" />
-            {prompt}
+            {post}
           </View>
-          {post}
         </View>
       );
     }

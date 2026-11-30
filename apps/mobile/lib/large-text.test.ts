@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   collapsedComposerLayout,
+  COMPOSER_PROMPT_MAX_FONT_SCALE,
   feedFabVisible,
   isLargeText,
   LARGE_TEXT_SCALE,
@@ -31,15 +32,35 @@ test("feedFabVisible stays hidden until the composer has been measured", () => {
 });
 
 test("collapsed composer keeps one row with a one-line prompt up to xxxL", () => {
-  assert.deepEqual(collapsedComposerLayout(1), { stacked: false, promptLines: 1 });
-  assert.deepEqual(collapsedComposerLayout(1.353), { stacked: false, promptLines: 1 });
+  assert.deepEqual(collapsedComposerLayout(1), {
+    stacked: false,
+    promptLines: 1,
+    promptMaxFontScale: undefined,
+  });
+  assert.deepEqual(collapsedComposerLayout(1.353), {
+    stacked: false,
+    promptLines: 1,
+    promptMaxFontScale: undefined,
+  });
 });
 
-test("collapsed composer stacks Post under a wrapping prompt at accessibility sizes (LG-10)", () => {
-  // AX5 (~3.12x): side by side the prompt shrank to ~130 pt and showed only "S…".
-  assert.deepEqual(collapsedComposerLayout(LARGE_TEXT_SCALE), {
-    stacked: true,
-    promptLines: undefined,
-  });
-  assert.deepEqual(collapsedComposerLayout(3.12), { stacked: true, promptLines: undefined });
+test("collapsed composer stacks a full-width, at most two-line prompt at accessibility sizes (LG-10, LG-12)", () => {
+  // AX5 (~3.12x): side by side the prompt showed only "S…" (LG-10); left to wrap at full size it
+  // grew to 602 pt and broke words mid-word (LG-12). Two lines at a capped scale stay compact.
+  for (const scale of [LARGE_TEXT_SCALE, 3.12]) {
+    assert.deepEqual(collapsedComposerLayout(scale), {
+      stacked: true,
+      promptLines: 2,
+      promptMaxFontScale: COMPOSER_PROMPT_MAX_FONT_SCALE,
+    });
+  }
+});
+
+test("the capped prompt fits the longest placeholder word on one line of a 375 pt screen (LG-12)", () => {
+  // body is 16 pt; prompt text width = 375 - 2 x 16 page - 2 x 12 card - 2 x 16 pill padding = 287 pt.
+  // "badminton" (9 letters) at ~0.6 em per letter must fit, or iOS breaks it mid-word.
+  const fontSize = 16 * COMPOSER_PROMPT_MAX_FONT_SCALE;
+  assert.ok(9 * 0.6 * fontSize <= 287);
+  // Two lines (line height 24 pt) + pill padding stay a small part of an 844 pt screen.
+  assert.ok(2 * 24 * COMPOSER_PROMPT_MAX_FONT_SCALE + 16 <= 844 / 6);
 });

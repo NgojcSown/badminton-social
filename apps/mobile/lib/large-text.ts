@@ -10,16 +10,29 @@ export function isLargeText(fontScale: number): boolean {
 }
 
 /**
- * Collapsed feed composer (avatar, prompt, Post). At accessibility sizes Post moves under the
- * avatar + prompt row and the prompt wraps; side by side it shrank to ~130 pt and showed only
- * "S…" (LG-10, ITA-283).
+ * The collapsed composer prompt is a tap target, not content: at accessibility sizes it scales up to
+ * 2x (32 pt), enough to read, but small enough that "badminton" fits one line and two lines stay
+ * compact. At full AX5 scale (~53 pt) it wrapped mid-word into a 602 pt pill (LG-12, ITA-312).
+ * The full editor it opens still scales with Dynamic Type.
+ */
+export const COMPOSER_PROMPT_MAX_FONT_SCALE = 2;
+
+/**
+ * Collapsed feed composer (avatar, prompt, Post). At accessibility sizes the prompt takes the full
+ * card width on its own row, capped at two lines, with avatar and Post on the row below; side by
+ * side it shrank to ~130 pt and showed only "S…" (LG-10, ITA-283).
  */
 export function collapsedComposerLayout(fontScale: number): {
   stacked: boolean;
-  promptLines: number | undefined;
+  promptLines: number;
+  promptMaxFontScale: number | undefined;
 } {
   const stacked = isLargeText(fontScale);
-  return { stacked, promptLines: stacked ? undefined : 1 };
+  return {
+    stacked,
+    promptLines: stacked ? 2 : 1,
+    promptMaxFontScale: stacked ? COMPOSER_PROMPT_MAX_FONT_SCALE : undefined,
+  };
 }
 
 /**
