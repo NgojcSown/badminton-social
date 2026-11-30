@@ -1,0 +1,13 @@
+env: load .env.local
+env: export EXPO_PUBLIC_SUPABASE_ANON_KEY EXPO_PUBLIC_SUPABASE_URL
+Starting project at /Users/ominext/Documents/AI_Repo/IT_Apartment/badminton-social/apps/mobile
+Expo Autolinking module resolution enabled
+Metro is running in CI mode, reloads are disabled. Remove CI=true to enable watch mode.
+Starting Metro Bundler
+
+warning: Bundler cache is empty, rebuilding (this may take a minute)
+Waiting on http://localhost:8090
+
+Logs for your project will appear below.
+iOS Bundled 5911ms node_modules/.pnpm/expo-router@58.0.33_99b764d967b81ddaafab61666d65509f/node_modules/expo-router/entry.js (2146 modules)
+iOS Bundled 73ms node_modules/.pnpm/expo-router@58.0.33_99b764d967b81ddaafab61666d65509f/node_modules/expo-router/entry.js (1 module)

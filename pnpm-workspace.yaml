@@ -3,3 +3,5 @@ packages:
   - packages/*
 allowBuilds:
   simple-git-hooks: true
+patchedDependencies:
+  react-native-css-interop@0.2.7: patches/react-native-css-interop@0.2.7.patch
