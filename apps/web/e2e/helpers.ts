@@ -1,4 +1,4 @@
-import { expect, type Page } from "@playwright/test";
+import { expect, type Locator, type Page } from "@playwright/test";
 
 export const MAILPIT = process.env.MAILPIT_URL ?? "http://127.0.0.1:54324";
 export const SEED_PASSWORD = "Password123!";
@@ -112,4 +112,10 @@ export async function openUserMenu(page: Page) {
   const trigger = page.getByTestId("user-menu");
   if ((await trigger.getAttribute("aria-expanded")) !== "true") await trigger.click();
   await page.getByTestId("user-name").waitFor();
+}
+
+/** Picks an item ("edit-post", "delete-post", "report-post") from a post card's "⋯" menu. */
+export async function postAction(card: Locator, item: string) {
+  await card.getByTestId("post-menu").click({ force: true });
+  await card.getByTestId(item).click({ force: true });
 }

@@ -44,3 +44,21 @@ export function MenuIcon({ open }: { open: boolean }) {
     </svg>
   );
 }
+
+/** Like action; filled once the post is liked. */
+export function HeartIcon({ filled = false }: { filled?: boolean }) {
+  return (
+    <svg {...base} width={20} height={20} fill={filled ? "currentColor" : "none"}>
+      <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" />
+    </svg>
+  );
+}
+
+/** Comment action (speech bubble at 20 px). */
+export function CommentIcon() {
+  return (
+    <svg {...base} width={20} height={20}>
+      <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 21 12Z" />
+    </svg>
+  );
+}

@@ -15,17 +15,8 @@ export function ReportButton({
   testId: string;
 }) {
   const { t } = useTranslation("feed");
-  const { t: tSafety } = useTranslation("safety");
   const [open, setOpen] = useState(false);
-  const [state, setState] = useState<"idle" | "sent" | "failed">("idle");
 
-  if (state === "sent") {
-    return (
-      <span role="status" className="text-caption text-muted" data-testid={`${testId}-sent`}>
-        {t("reportSent")}
-      </span>
-    );
-  }
   if (!open) {
     return (
       <button
@@ -39,12 +30,49 @@ export function ReportButton({
     );
   }
   return (
+    <ReportPicker
+      reasons={reasons}
+      onReport={onReport}
+      testId={testId}
+      onCancel={() => setOpen(false)}
+    />
+  );
+}
+
+/** Reason list for a report (opened from a "Report" link or a "⋯" menu item); shows the outcome once sent. */
+export function ReportPicker({
+  reasons,
+  onReport,
+  testId,
+  onCancel,
+  autoFocus = false,
+}: {
+  reasons: readonly ReportReason[];
+  onReport: (reason: ReportReason) => Promise<boolean>;
+  testId: string;
+  onCancel: () => void;
+  /** Focus the reason list on open (when the opener, e.g. a menu item, goes away). */
+  autoFocus?: boolean;
+}) {
+  const { t } = useTranslation("feed");
+  const { t: tSafety } = useTranslation("safety");
+  const [state, setState] = useState<"idle" | "sent" | "failed">("idle");
+
+  if (state === "sent") {
+    return (
+      <span role="status" className="text-label text-muted" data-testid={`${testId}-sent`}>
+        {t("reportSent")}
+      </span>
+    );
+  }
+  return (
     <span className="flex flex-wrap items-center gap-2">
       <select
         aria-label={t("reportReason")}
         defaultValue=""
+        autoFocus={autoFocus}
         data-testid={`${testId}-reason`}
-        className="min-h-touch rounded-md border border-control bg-background px-1 text-caption"
+        className="min-h-touch rounded-md border border-control bg-background px-2 text-label"
         onChange={async (e) => {
           const reason = e.target.value as ReportReason;
           if (!reason) return;
@@ -60,11 +88,15 @@ export function ReportButton({
           </option>
         ))}
       </select>
-      <button type="button" className="text-caption text-primary" onClick={() => setOpen(false)}>
+      <button
+        type="button"
+        className="min-h-touch min-w-touch px-2 text-label font-semibold text-primary"
+        onClick={onCancel}
+      >
         {t("cancel")}
       </button>
       {state === "failed" ? (
-        <span role="alert" className="text-caption text-danger">
+        <span role="alert" className="text-label text-danger">
           {t("reportFailed")}
         </span>
       ) : null}

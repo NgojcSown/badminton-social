@@ -19,9 +19,14 @@ import {
 import { Avatar, Button } from "@bsn/ui/web";
 import { useTranslation } from "@bsn/i18n";
 import { getBrowserClient } from "../../lib/supabase/browser";
+import { CommentIcon, HeartIcon } from "../icons";
 import { ConfirmDialog } from "../ui/ConfirmDialog";
+import { Menu, type MenuItem } from "../ui/Menu";
 import { Comments } from "./Comments";
-import { ReportButton } from "./ReportButton";
+import { ReportPicker } from "./ReportButton";
+
+const actionPill =
+  "inline-flex min-h-touch flex-1 items-center justify-center gap-2 rounded-full bg-secondary px-4 text-body font-semibold text-secondary-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
 export function PostCard({
   post: initial,
@@ -46,9 +51,34 @@ export function PostCard({
   const [message, setMessage] = useState<string | null>(null);
   const [likeBusy, setLikeBusy] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [reporting, setReporting] = useState(false);
   const mine = post.author_id === userId;
   const name = post.author_name ?? t("anonymous");
   const avatar = avatarUrl(client, post.author_avatar);
+
+  const menuItems: MenuItem[] = mine
+    ? editing
+      ? []
+      : [
+          { key: "edit", label: t("edit"), onSelect: () => setEditing(true), testID: "edit-post" },
+          {
+            key: "delete",
+            label: t("delete"),
+            onSelect: () => setConfirmDelete(true),
+            danger: true,
+            testID: "delete-post",
+          },
+        ]
+    : reporting
+      ? []
+      : [
+          {
+            key: "report",
+            label: t("report"),
+            onSelect: () => setReporting(true),
+            testID: "report-post",
+          },
+        ];
 
   async function toggleLike() {
     if (likeBusy) return;
@@ -102,6 +132,16 @@ export function PostCard({
               : ""}
           </span>
         </div>
+        {menuItems.length > 0 ? (
+          <div className="ml-auto">
+            <Menu
+              label={t("postActions", { name })}
+              items={menuItems}
+              testID="post-menu"
+              triggerClassName="inline-flex min-h-touch min-w-touch items-center justify-center rounded-full bg-secondary text-body font-bold text-secondary-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            />
+          </div>
+        ) : null}
       </header>
 
       {editing ? (
@@ -160,56 +200,47 @@ export function PostCard({
         </p>
       ) : null}
 
-      <div className="flex flex-wrap items-center gap-3 text-caption">
+      <div className="flex flex-wrap items-center gap-x-2 border-b border-border pb-2 text-label text-muted">
+        <span data-testid="like-count">{t("likes", { count: post.like_count })}</span>
+        <span aria-hidden="true">·</span>
+        <span data-testid="comment-count">{t("comments", { count: post.comment_count })}</span>
+      </div>
+
+      <div className="flex gap-2">
         <button
           type="button"
           aria-pressed={post.liked_by_me}
           onClick={() => void toggleLike()}
           data-testid="like-button"
-          className={`min-h-touch min-w-touch px-2 font-semibold ${post.liked_by_me ? "text-primary" : "text-muted"}`}
+          className={actionPill}
         >
-          {post.liked_by_me ? "♥" : "♡"} {post.liked_by_me ? t("unlike") : t("like")}
+          {/* Teal on the grey pill is 4.4:1, so only the icon (3:1 needed) carries the colour. */}
+          <span className={post.liked_by_me ? "text-primary" : undefined}>
+            <HeartIcon filled={post.liked_by_me} />
+          </span>
+          {post.liked_by_me ? t("unlike") : t("like")}
         </button>
-        <span className="text-muted" data-testid="like-count">
-          {t("likes", { count: post.like_count })}
-        </span>
         <button
           type="button"
           onClick={() => setShowComments((s) => !s)}
           aria-expanded={showComments}
           data-testid="comments-toggle"
-          className="min-h-touch min-w-touch px-2 font-semibold text-muted"
+          className={actionPill}
         >
-          {t("comments", { count: post.comment_count })}
+          <CommentIcon />
+          {t("comment")}
         </button>
-        {mine && !editing ? (
-          <>
-            <button
-              type="button"
-              className="min-h-touch min-w-touch px-3 font-semibold text-primary"
-              onClick={() => setEditing(true)}
-              data-testid="edit-post"
-            >
-              {t("edit")}
-            </button>
-            <button
-              type="button"
-              className="min-h-touch min-w-touch px-3 font-semibold text-primary"
-              onClick={() => setConfirmDelete(true)}
-              data-testid="delete-post"
-            >
-              {t("delete")}
-            </button>
-          </>
-        ) : null}
-        {!mine ? (
-          <ReportButton
-            reasons={REPORT_REASONS}
-            testId="report-post"
-            onReport={(reason) => reportPost(client, userId, post, reason)}
-          />
-        ) : null}
       </div>
+
+      {reporting ? (
+        <ReportPicker
+          reasons={REPORT_REASONS}
+          testId="report-post"
+          autoFocus
+          onReport={(reason) => reportPost(client, userId, post, reason)}
+          onCancel={() => setReporting(false)}
+        />
+      ) : null}
 
       <ConfirmDialog
         open={confirmDelete}

@@ -1,6 +1,6 @@
 import { deflateSync } from "node:zlib";
 import { expect, test, type Browser, type Page } from "@playwright/test";
-import { SEED_PASSWORD, open, signInAndWait } from "./helpers";
+import { SEED_PASSWORD, open, postAction, signInAndWait } from "./helpers";
 
 const SEED1 = "seed1@test.local"; // Hà Nội, followed by player1
 const PLAYER1 = "player1@test.local"; // Hà Nội, follows seed1
@@ -84,20 +84,23 @@ test("post with image reaches followers and same-province Near me, not other pro
   await expect(other.getByTestId("post-card").first()).toBeVisible();
   await expect(other.getByTestId("post-card").filter({ hasText: text })).toHaveCount(0);
 
-  // Author can edit and delete; others get neither button.
+  // Author can edit and delete; others get neither menu item.
+  await card.getByTestId("post-menu").click({ force: true });
+  await expect(card.getByTestId("report-post")).toBeVisible();
   await expect(card.getByTestId("edit-post")).toHaveCount(0);
-  await mine.getByTestId("edit-post").click({ force: true });
+  await expect(card.getByTestId("delete-post")).toHaveCount(0);
+  await postAction(mine, "edit-post");
   await mine.getByTestId("edit-body").fill(`${text} (edited)`);
   await mine.getByTestId("edit-save").click({ force: true });
   await expect(
     author.getByTestId("post-card").filter({ hasText: `${text} (edited)` }),
   ).toBeVisible();
   const doomed = author.getByTestId("post-card").filter({ hasText: text });
-  await doomed.getByTestId("delete-post").click({ force: true });
+  await postAction(doomed, "delete-post");
   // Cancel keeps the post; confirming deletes it.
   await author.getByTestId("confirm-cancel").click();
   await expect(doomed).toBeVisible();
-  await doomed.getByTestId("delete-post").click({ force: true });
+  await postAction(doomed, "delete-post");
   await author.getByTestId("confirm-action").click();
   await expect(author.getByTestId("post-card").filter({ hasText: text })).toHaveCount(0);
   await follower.reload();
@@ -136,9 +139,9 @@ test("like is idempotent per user, comments take one level of replies, reports r
   await again.getByTestId("comment-send").click({ force: true });
   await expect(again.getByTestId("reply-item")).toHaveCount(1);
   await expect(again.getByTestId("reply-button")).toHaveCount(1); // replies cannot be replied to
-  await expect(again.getByTestId("comments-toggle")).toHaveText(/2 (comments|bình luận)/);
+  await expect(again.getByTestId("comment-count")).toHaveText(/^2 (comments|bình luận)$/);
 
-  await again.getByTestId("report-post").click({ force: true });
+  await postAction(again, "report-post");
   await again.getByTestId("report-post-reason").selectOption("spam");
   await expect(again.getByTestId("report-post-sent")).toBeVisible();
 
@@ -151,11 +154,7 @@ test("like is idempotent per user, comments take one level of replies, reports r
       .first(),
   ).toBeVisible();
 
-  await author
-    .getByTestId("post-card")
-    .filter({ hasText: text })
-    .getByTestId("delete-post")
-    .click({ force: true });
+  await postAction(author.getByTestId("post-card").filter({ hasText: text }), "delete-post");
   for (const p of [author, fan, admin]) await p.context().close();
 });
 
@@ -173,10 +172,6 @@ test("keyword filter: hint while typing (accent-less too), the post still publis
   await open(admin, "/admin/reports");
   await expect(admin.getByText("auto-flag: cá độ").first()).toBeVisible();
 
-  await author
-    .getByTestId("post-card")
-    .filter({ hasText: text })
-    .getByTestId("delete-post")
-    .click({ force: true });
+  await postAction(author.getByTestId("post-card").filter({ hasText: text }), "delete-post");
   for (const p of [author, admin]) await p.context().close();
 });

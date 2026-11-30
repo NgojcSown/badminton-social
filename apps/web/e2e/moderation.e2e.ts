@@ -1,5 +1,5 @@
 import { expect, test, type Browser, type Page } from "@playwright/test";
-import { SEED_PASSWORD, open, openUserMenu, signInAndWait } from "./helpers";
+import { SEED_PASSWORD, open, openUserMenu, postAction, signInAndWait } from "./helpers";
 
 test.describe.configure({ timeout: 150_000 });
 
@@ -40,7 +40,7 @@ test("admin reaches the report queue from the nav, hides a reported post, and ga
 
   const reporter = await loginAs(browser, "player1@test.local");
   const rcard = reporter.getByTestId("post-card").filter({ hasText: text });
-  await rcard.getByTestId("report-post").click({ force: true });
+  await postAction(rcard, "report-post");
   await reporter.getByTestId("report-post-reason").selectOption("spam");
   await expect(reporter.getByTestId("report-post-sent")).toBeVisible();
 
@@ -79,10 +79,6 @@ test("admin reaches the report queue from the nav, hides a reported post, and ga
   await admin.waitForURL(/tab=done/);
   await expect(admin.getByTestId("report-item").filter({ hasText: text })).toBeVisible();
 
-  await author
-    .getByTestId("post-card")
-    .filter({ hasText: text })
-    .getByTestId("delete-post")
-    .click({ force: true });
+  await postAction(author.getByTestId("post-card").filter({ hasText: text }), "delete-post");
   for (const p of [author, reporter, admin]) await p.context().close();
 });
