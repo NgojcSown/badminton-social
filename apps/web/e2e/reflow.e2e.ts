@@ -4,11 +4,12 @@ import { SEED_PASSWORD, open, signInAndWait } from "./helpers";
 // LG-3 (ITA-190): WCAG 1.4.10 reflow. At 320 px these player pages must not scroll sideways, in vi
 // and en, at normal text size and with the root font size at 200 % (the largest text size / zoom).
 // Each route renders the element that used to overflow: the court search field, the VietQR box
-// and the rating chart.
+// and the rating chart. LG-9 (ITA-221): the rankings filters and leaderboard, wider in English.
 const ROUTES = [
   { path: "/courts", ready: "court-search" },
   { path: "/bookings", ready: "vietqr-card" },
   { path: "/players/22222222-2222-4222-8222-222222222222", ready: "rating-chart" },
+  { path: "/rankings", ready: "rankings-level" },
 ];
 
 for (const locale of ["vi", "en"] as const) {
