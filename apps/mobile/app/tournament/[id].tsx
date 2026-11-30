@@ -27,7 +27,8 @@ import {
   type TournamentEntry,
   type TournamentMatch,
 } from "@bsn/core";
-import { Button, EmptyState } from "@bsn/ui/native";
+import { Button, EmptyState, StatusChip } from "@bsn/ui/native";
+import { entryTone, matchTone, tournamentTone } from "../../lib/status-tone";
 import { useTranslation } from "@bsn/i18n";
 import { formatStartsOn } from "../../lib/tournament-format";
 import { useSession } from "../../lib/auth";
@@ -191,11 +192,14 @@ export default function TournamentScreen() {
             {m.games.map((g) => `${g.a}–${g.b}`).join(" · ")}
           </Text>
         ) : null}
-        <Text className="text-caption text-muted">
-          {tt(`matchStatuses.${m.status}`)}
-          {m.scheduled_at ? ` · ${when(m.scheduled_at)}` : ""}
-          {m.court_label ? ` · ${m.court_label}` : ""}
-        </Text>
+        <StatusChip tone={matchTone(m.status)} label={tt(`matchStatuses.${m.status}`)} />
+        {m.scheduled_at || m.court_label ? (
+          <Text className="text-caption text-muted">
+            {[m.scheduled_at ? when(m.scheduled_at) : "", m.court_label ?? ""]
+              .filter(Boolean)
+              .join(" · ")}
+          </Text>
+        ) : null}
         {action === "wait" ? (
           <Text className="text-caption text-muted">{t("waitingOpponent")}</Text>
         ) : null}
@@ -247,9 +251,9 @@ export default function TournamentScreen() {
       <Text className="text-heading font-bold text-foreground" accessibilityRole="header">
         {tour.name}
       </Text>
+      <StatusChip tone={tournamentTone(tour.status)} label={tt(`statuses.${tour.status}`)} />
       <Text className="text-body text-muted">
-        {tt(`statuses.${tour.status}`)} · {tt(`formats.${tour.format}`)} ·{" "}
-        {tt(`brackets.${tour.bracket_type}`)} ·{" "}
+        {tt(`formats.${tour.format}`)} · {tt(`brackets.${tour.bracket_type}`)} ·{" "}
         {tt("levelRange", { min: tour.level_min, max: tour.level_max })}
       </Text>
       <Text className="text-body text-muted">
@@ -289,9 +293,10 @@ export default function TournamentScreen() {
       {tour.status === "registration_open" ? (
         myEntry ? (
           <View className="gap-2 rounded-card border border-border bg-card p-3" testID="my-entry">
-            <Text className="text-body text-foreground">
-              {tt(`entryStatuses.${myEntry.status}`)}
-            </Text>
+            <StatusChip
+              tone={entryTone(myEntry.status)}
+              label={tt(`entryStatuses.${myEntry.status}`)}
+            />
             {myEntry.status === "invited" && myEntry.player2_id === userId ? (
               <View className="flex-row gap-2">
                 <Button
@@ -361,7 +366,10 @@ export default function TournamentScreen() {
           </View>
         )
       ) : myEntry ? (
-        <Text className="text-caption text-muted">{tt(`entryStatuses.${myEntry.status}`)}</Text>
+        <StatusChip
+          tone={entryTone(myEntry.status)}
+          label={tt(`entryStatuses.${myEntry.status}`)}
+        />
       ) : null}
 
       {isOrganiser && pending.length > 0 ? (

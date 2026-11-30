@@ -5,6 +5,7 @@ export const auth: Widen<typeof vi> = {
   signIn: "Sign in",
   signUp: "Sign up",
   signOut: "Sign out",
+  moreActions: "More actions",
   email: "Email",
   password: "Password",
   confirmPassword: "Confirm password",

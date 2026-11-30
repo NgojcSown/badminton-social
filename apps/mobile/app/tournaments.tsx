@@ -9,7 +9,8 @@ import {
   type TournamentListItem,
   type TournamentStatus,
 } from "@bsn/core";
-import { EmptyState } from "@bsn/ui/native";
+import { EmptyState, StatusChip } from "@bsn/ui/native";
+import { entryTone, matchTone, tournamentTone } from "../lib/status-tone";
 import { useTranslation } from "@bsn/i18n";
 import { formatStartsOn } from "../lib/tournament-format";
 import { useSession } from "../lib/auth";
@@ -138,10 +139,10 @@ export default function TournamentsScreen() {
           >
             <Text className="text-body font-bold text-primary">{m.tournament_name}</Text>
             <Text className="text-body text-foreground">vs {m.opponent_label || t("tbd")}</Text>
+            <StatusChip tone={matchTone(m.status)} label={tt(`matchStatuses.${m.status}`)} />
             <Text className="text-caption text-muted">
-              {tt(`matchStatuses.${m.status}`)}
-              {m.scheduled_at ? ` · ${when(m.scheduled_at)}` : ""}
-              {m.court_label ? ` · ${m.court_label}` : ""}
+              {m.scheduled_at ? when(m.scheduled_at) : ""}
+              {m.court_label ? `${m.scheduled_at ? " · " : ""}${m.court_label}` : ""}
             </Text>
             {m.games.length > 0 ? (
               <Text className="text-caption text-muted">
@@ -178,11 +179,18 @@ export default function TournamentsScreen() {
             {tt(`formats.${item.format}`)} · {tt(`brackets.${item.bracket_type}`)} ·{" "}
             {tt("levelRange", { min: item.level_min, max: item.level_max })}
           </Text>
-          <Text className="text-caption text-muted">
-            {tt(`statuses.${item.status}`)} ·{" "}
-            {tt("entries", { count: item.entry_count, max: item.max_entries })}
-            {item.my_entry_status ? ` · ${tt(`entryStatuses.${item.my_entry_status}`)}` : ""}
-          </Text>
+          <View className="flex-row flex-wrap items-center gap-2">
+            <StatusChip tone={tournamentTone(item.status)} label={tt(`statuses.${item.status}`)} />
+            {item.my_entry_status ? (
+              <StatusChip
+                tone={entryTone(item.my_entry_status)}
+                label={tt(`entryStatuses.${item.my_entry_status}`)}
+              />
+            ) : null}
+            <Text className="text-caption text-muted">
+              {tt("entries", { count: item.entry_count, max: item.max_entries })}
+            </Text>
+          </View>
         </Pressable>
       )}
     />

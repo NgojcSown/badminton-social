@@ -2,6 +2,7 @@ export const auth = {
   signIn: "Đăng nhập",
   signUp: "Đăng ký",
   signOut: "Đăng xuất",
+  moreActions: "Thao tác khác",
   email: "Email",
   password: "Mật khẩu",
   confirmPassword: "Nhập lại mật khẩu",

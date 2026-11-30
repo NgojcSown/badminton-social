@@ -172,3 +172,34 @@ export function EmptyState({ title, description, action }: EmptyStateProps) {
     </View>
   );
 }
+
+export type StatusTone = "success" | "warning" | "info" | "danger";
+
+const TONE: Record<StatusTone, { cls: string; icon: string }> = {
+  success: { cls: "border-success", icon: "✓" },
+  warning: { cls: "border-warning", icon: "!" },
+  info: { cls: "border-info", icon: "i" },
+  danger: { cls: "border-danger", icon: "✕" },
+};
+
+const TONE_ICON: Record<StatusTone, string> = {
+  success: "text-success",
+  warning: "text-warning",
+  info: "text-info",
+  danger: "text-danger",
+};
+
+/** Status chip: solid card, icon plus text (never colour alone). Mirrors the web StatusChip. */
+export function StatusChip({ tone, label }: { tone: StatusTone; label: string }) {
+  const t = TONE[tone];
+  return (
+    <View
+      className={`flex-row items-center gap-1 self-start rounded-full border bg-card px-3 py-0.5 ${t.cls}`}
+    >
+      <RNText accessibilityElementsHidden className={`text-caption font-bold ${TONE_ICON[tone]}`}>
+        {t.icon}
+      </RNText>
+      <RNText className="text-caption font-semibold text-foreground">{label}</RNText>
+    </View>
+  );
+}
