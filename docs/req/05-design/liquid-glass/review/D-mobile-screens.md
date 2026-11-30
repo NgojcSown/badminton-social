@@ -213,3 +213,40 @@ Reviewed `docs/qa/evidence/liquid-glass/mobile-gaps/round2-board/` (tournament d
 | Notifications, Messages, Player, Profile (ITA-205)      | **Sign-off** with tickets R2-12 to R2-19                                          |
 
 **Mobile sign-off:** conditional. Everything is closed except two largest-text items: **R2-10 (ITA-389)** and **R2-20**. Both are filed for CTO; the screens are signed off for default size now and for largest text when they are fixed and re-captured.
+
+## Round 3 (ITA-406, 2026-12-01)
+
+Reviewed `mobile-gaps/ITA-389/` (en light/dark, default and DTmax) and `mobile-gaps/R2-details/` (30 captures, mostly en; vi dark for tab bar, notifications, messages, tournaments, courts). **`mobile-gaps/ITA-402/` does not exist**: commit b4d95fc (feed meta line, composer avatar, Comment icon, media placeholder) has no capture, so R2-20 and R2-21 to R2-23 cannot be signed off. No vi light captures were provided for any item (README says pending board check).
+
+### Closed (seen in a capture)
+
+- R2-10 (hero part): court lines draw at DTmax in light and dark, no flat bands (R2-11 banding closed), status bar readable (`ITA-389/court-en-*-DTmax.png`). The chips-in-sheet part is **not visible** in any capture (see R3-1).
+- R2-11 stars/hours alignment and R2-24 heading sizes: headings "Opening hours", "Photos", "Reviews" now match, stars start at the text edge (`ITA-389/court-en-light.png`).
+- R2-1 (dark canvas behind header sheet, no slivers), R2-2/R2-26 (tab capsule padding, labels one line; `R2-details/tabbar-vi-dark-DTmax.png`), R2-4 (price chip fade), R2-6 (helper text under disabled button), R2-8, R2-9/R2-25 (success-tone chip with gap), R2-12/R2-13 (title, body, time on separate lines; unread tint and green chip in vi dark), R2-14, R2-16, R2-17, R2-18 (search plus province groups), R2-19.
+- R2-5 and R2-7 are partly closed: see R3-4.
+
+### Remaining findings
+
+- R3-1 (**major at largest text**, proposed task for CTO). Court detail DTmax (`ITA-389/court-en-light-DTmax.png`, `-dark-DTmax.png`): the court title is scaled uncapped (about 3x) with about 1.4x leading, so "Nhà Thi Đấu Cầu Lông Tân Tiến Hoàn Kiếm 1" takes 5+ lines and fills the whole first screen; the address, the chips moved into the sheet, Call/Zalo and the hours are all below the fold, and the capture shows none of them. Cap the title at about 1.6x (like the cards) or use a smaller title step at fontScale >= 1.6, and recapture with the page scrolled one screen so the chips are visible.
+- R3-2 (minor). Court DTmax dark: the back and share circles sit on top of the court lines (line passes under the buttons), light mode has a header bar instead; make both modes the same (`ITA-389/court-en-dark-DTmax.png`).
+- R3-3 (minor). DTmax feed header: bell badge "9+" still covers the bell icon, title "Tìm bạn chơi" is not centred between the leading edge and the bell (`R2-details/tabbar-vi-dark-DTmax.png`). Same as R2-21 second half.
+- R3-4 (minor). Booking slots DTmax: the first chip is flush and whole, but the peeking chip still shows "08:00 / 70.000 / Free" cut at the right edge (about 40 pt of chip visible), so the clip is still read as an error; README admits it. Peek less than 24 pt or hide the fade (`booking-slots-snapped-en-light-DTmax.png`).
+- R3-5 (minor). DTmax pill with two lines ("Lịch rảnh của tôi") has its first letter touching the curved left edge: inner padding does not grow with the radius. Use `rounded-2xl` (or px >= radius/2) once text wraps (`tabbar-vi-dark-DTmax.png`).
+- R3-6 (minor). DTmax tab bar: "Câu lạc bộ" label is a smaller font and sits lower than the other four (autoshrink); use the same size for all labels, or abbreviate (`tabbar-vi-dark-DTmax.png`).
+- R3-7 (minor). Dark stack back button shows a double ring (outer ring offset from the circle at the top), see notifications and profile (`notifications-vi-dark.png`, `profile-districts-en-dark.png`). Draw one ring.
+- R3-8 (minor). Profile district search field has no placeholder or search icon (label above only) (`profile-districts-en-dark.png`).
+- R3-9 (minor, evidence). Not captured: R2-15 (messages row without preview), player screen ellipsis (R2-17), vi light for every item, R2-7 in vi dark, and the whole ITA-402 set (R2-20 to R2-23: feed post meta line en/vi light/dark at default and DTmax; composer row at DTmax; media placeholder; Comment icon). Board steps: set Larger text to the maximum, open Feed, scroll to a post that is edited ("· edited"), capture en light, vi dark; then default size.
+
+### Verdict per screen
+
+| Screen                                   | Verdict                                                                                      |
+| ---------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Shell: header sheet, tab bar             | **Sign-off** (R3-3, R3-5, R3-6, R3-7 as minors)                                              |
+| Feed                                     | **Sign-off at default** (as round 2). **DTmax: not signed**, ITA-402 has no capture (R2-20)  |
+| Courts list and map                      | **Sign-off** (R2-4, R2-5 closed)                                                             |
+| Court detail                             | **Default: sign-off. DTmax: not yet**: hero fixed, but R3-1 (title) and chips never captured |
+| Booking                                  | **Sign-off** (R3-4)                                                                          |
+| Tournaments                              | **Sign-off**                                                                                 |
+| Notifications, Messages, Player, Profile | **Sign-off** (R3-7, R3-8; R2-15 and player ellipsis pending capture)                         |
+
+Mobile sign-off: no
