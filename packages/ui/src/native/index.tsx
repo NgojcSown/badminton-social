@@ -141,13 +141,14 @@ const avatarSizes = {
   lg: { box: "h-16 w-16", text: "text-h3" },
 } as const;
 
+/** Initials avatar. The 1 px control ring keeps the circle visible where bg-secondary meets a slate header (dark). */
 export function Avatar({ name, size = "md" }: AvatarProps) {
   const s = avatarSizes[size];
   return (
     <View
       accessibilityRole="image"
       accessibilityLabel={name}
-      className={`items-center justify-center rounded-full bg-secondary ${s.box}`}
+      className={`items-center justify-center rounded-full border border-control bg-secondary ${s.box}`}
     >
       <RNText
         maxFontSizeMultiplier={CHROME_MAX_FONT_SCALE}

@@ -11,6 +11,8 @@ import {
   View,
 } from "react-native";
 import { Stack, useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Ionicons } from "@expo/vector-icons";
 import * as ImagePicker from "expo-image-picker";
 import {
   DAYS,
@@ -34,11 +36,13 @@ import {
   type OpeningHours,
   type ReviewWithAuthor,
 } from "@bsn/core";
-import { Button, GlassView } from "@bsn/ui/native";
+import { Button, CHROME_MAX_FONT_SCALE, GlassView } from "@bsn/ui/native";
 import { useTranslation } from "@bsn/i18n";
 import { ReportAction } from "../../components/feed/ReportAction";
 import { BookingSection } from "../../components/booking/BookingSection";
 import { useSession } from "../../lib/auth";
+import { COURT_HERO_HEIGHT, courtHeaderPinned } from "../../lib/court-header";
+import { useThemeColors } from "../../lib/theme";
 import { photoToJpeg } from "../../lib/photo-to-jpeg";
 import { supabase } from "../../lib/supabase";
 
@@ -47,11 +51,52 @@ function openLink(url: string, failed: string) {
   void Linking.openURL(url).catch(() => Alert.alert(failed));
 }
 
+/** Back/share circle: a fixed 44 pt glass disc with a vector icon, so Dynamic Type never clips it. */
+function HeroButton({
+  icon,
+  label,
+  onPress,
+  testID,
+  glass = true,
+}: {
+  icon: keyof typeof Ionicons.glyphMap;
+  label: string;
+  onPress: () => void;
+  testID: string;
+  glass?: boolean;
+}) {
+  const theme = useThemeColors();
+  const glyph = (
+    <View className="h-11 w-11 items-center justify-center">
+      <Ionicons name={icon} size={22} color={theme.foreground} />
+    </View>
+  );
+  return (
+    <Pressable
+      onPress={onPress}
+      testID={testID}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      className="h-11 w-11"
+    >
+      {glass ? (
+        <GlassView level="strong" radius="full" style={{ flex: 1 }}>
+          {glyph}
+        </GlassView>
+      ) : (
+        glyph
+      )}
+    </Pressable>
+  );
+}
+
 export default function CourtScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { t, i18n } = useTranslation("courts");
   const { t: tBooking } = useTranslation("booking");
   const router = useRouter();
+  const insets = useSafeAreaInsets();
+  const [pinned, setPinned] = useState(false);
   const session = useSession();
   const userId = session?.user.id ?? null;
   const [court, setCourt] = useState<CourtRow | null | undefined>(undefined);
@@ -129,48 +174,47 @@ export default function CourtScreen() {
 
   const lowest = court.price_min_vnd ?? court.price_max_vnd;
   const vi = i18n.language === "vi";
+  const share = () =>
+    void Share.share({ message: `${court.name} · ${court.address}` }).catch(() => {});
 
   return (
     <View className="flex-1 bg-canvas">
       <Stack.Screen options={{ headerShown: false }} />
-      <ScrollView ref={scrollRef} className="flex-1" contentContainerClassName="gap-3 pb-6">
-        <View className="h-56 justify-start bg-primary px-4 pt-12">
+      <ScrollView
+        ref={scrollRef}
+        className="flex-1"
+        contentContainerClassName="gap-3 pb-6"
+        scrollEventThrottle={16}
+        onScroll={(e) => {
+          const next = courtHeaderPinned(e.nativeEvent.contentOffset.y, insets.top);
+          if (next !== pinned) setPinned(next);
+        }}
+      >
+        <View
+          className="justify-start bg-primary px-4"
+          style={{ height: COURT_HERO_HEIGHT, paddingTop: insets.top + 4 }}
+        >
           {court.photos[0] ? (
             <Image
               source={{ uri: court.photos[0] }}
-              className="absolute inset-0 h-56 w-full"
+              className="absolute inset-0 w-full"
+              style={{ height: COURT_HERO_HEIGHT }}
               accessibilityIgnoresInvertColors
             />
           ) : null}
           <View className="flex-row justify-between">
-            <Pressable
+            <HeroButton
+              icon="chevron-back"
+              label={t("back")}
               onPress={() => router.back()}
               testID="court-back"
-              accessibilityRole="button"
-              accessibilityLabel={t("back")}
-              className="min-h-touch min-w-touch"
-            >
-              <GlassView level="strong" radius="full" style={{ flex: 1 }}>
-                <View className="min-h-touch min-w-touch items-center justify-center">
-                  <Text className="text-heading text-foreground">‹</Text>
-                </View>
-              </GlassView>
-            </Pressable>
-            <Pressable
-              onPress={() =>
-                void Share.share({ message: `${court.name} · ${court.address}` }).catch(() => {})
-              }
+            />
+            <HeroButton
+              icon="share-outline"
+              label={t("share")}
+              onPress={share}
               testID="court-share"
-              accessibilityRole="button"
-              accessibilityLabel={t("share")}
-              className="min-h-touch min-w-touch"
-            >
-              <GlassView level="strong" radius="full" style={{ flex: 1 }}>
-                <View className="min-h-touch min-w-touch items-center justify-center">
-                  <Text className="text-body font-semibold text-foreground">↗</Text>
-                </View>
-              </GlassView>
-            </Pressable>
+            />
           </View>
         </View>
         <View className="-mt-6 gap-3 rounded-t-sheet bg-canvas px-4 pt-6">
@@ -402,6 +446,39 @@ export default function CourtScreen() {
           )}
         </View>
       </ScrollView>
+      {pinned ? (
+        <GlassView
+          level="strong"
+          radius="none"
+          style={{ position: "absolute", top: 0, left: 0, right: 0, borderBottomWidth: 1 }}
+          testID="court-pinned-header"
+        >
+          <View className="flex-row items-center gap-2 px-2" style={{ paddingTop: insets.top }}>
+            <HeroButton
+              icon="chevron-back"
+              label={t("back")}
+              onPress={() => router.back()}
+              testID="court-pinned-back"
+              glass={false}
+            />
+            <Text
+              accessibilityRole="header"
+              numberOfLines={1}
+              maxFontSizeMultiplier={CHROME_MAX_FONT_SCALE}
+              className="flex-1 text-center text-body font-semibold text-foreground"
+            >
+              {court.name}
+            </Text>
+            <HeroButton
+              icon="share-outline"
+              label={t("share")}
+              onPress={share}
+              testID="court-pinned-share"
+              glass={false}
+            />
+          </View>
+        </GlassView>
+      ) : null}
       {userId ? (
         <GlassView
           level="strong"
@@ -409,8 +486,15 @@ export default function CourtScreen() {
           style={{ borderTopWidth: 1 }}
           testID="court-book-bar"
         >
-          <View className="flex-row items-center justify-between gap-3 px-4 pb-6 pt-3">
-            <Text className="flex-1 text-body font-semibold text-foreground" numberOfLines={1}>
+          <View
+            className="flex-row items-center justify-between gap-3 px-4 pt-3"
+            style={{ paddingBottom: Math.max(insets.bottom, 12) }}
+          >
+            <Text
+              className="flex-1 text-body font-semibold text-foreground"
+              numberOfLines={1}
+              maxFontSizeMultiplier={CHROME_MAX_FONT_SCALE}
+            >
               {lowest != null
                 ? `${lowest.toLocaleString(vi ? "vi-VN" : "en-US")} VND`
                 : t("mapNoPrice")}
@@ -418,8 +502,15 @@ export default function CourtScreen() {
             <Button
               onPress={() => scrollRef.current?.scrollTo({ y: bookingY, animated: true })}
               testID="court-book-cta"
+              accessibilityLabel={tBooking("panelTitle")}
             >
-              {tBooking("panelTitle")}
+              <Text
+                numberOfLines={1}
+                maxFontSizeMultiplier={CHROME_MAX_FONT_SCALE}
+                className="text-body font-semibold text-primary-foreground"
+              >
+                {tBooking("panelTitle")}
+              </Text>
             </Button>
           </View>
         </GlassView>

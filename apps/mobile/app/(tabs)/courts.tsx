@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { FlatList, Pressable, Switch, Text, TextInput, View } from "react-native";
+import { FlatList, Pressable, Text, TextInput, View } from "react-native";
 import { useFocusEffect, useRouter } from "expo-router";
 import {
   fetchCourts,
@@ -12,41 +12,15 @@ import {
 } from "@bsn/core";
 import { useTranslation } from "@bsn/i18n";
 import { GlassView } from "@bsn/ui/native";
+import { Chip, ChipRow } from "../../components/Chip";
 import { RegionPicker } from "../../components/courts/RegionPicker";
+import { TokenSwitch } from "../../components/TokenSwitch";
 import { CourtMapView } from "../../components/courts/CourtMapView";
 import { supabase } from "../../lib/supabase";
 import { useTabBarInset } from "../../lib/tab-bar-inset";
 
 type Region = Awaited<ReturnType<typeof fetchRegions>>[number];
 const PRICE_STEPS = [80000, 120000, 200000];
-
-function Chip({
-  label,
-  active,
-  onPress,
-  testID,
-}: {
-  label: string;
-  active: boolean;
-  onPress: () => void;
-  testID?: string;
-}) {
-  return (
-    <Pressable
-      onPress={onPress}
-      testID={testID}
-      accessibilityRole="button"
-      accessibilityState={{ selected: active }}
-      className={`min-h-touch justify-center rounded-full border px-4 ${active ? "border-primary bg-primary" : "border-control bg-card"}`}
-    >
-      <Text
-        className={`text-body font-semibold ${active ? "text-primary-foreground" : "text-foreground"}`}
-      >
-        {label}
-      </Text>
-    </Pressable>
-  );
-}
 
 export default function CourtsScreen() {
   const tabInset = useTabBarInset();
@@ -124,25 +98,30 @@ export default function CourtsScreen() {
             onChange={setDistrict}
           />
         </View>
-        <View className="flex-row flex-wrap gap-2">
+        <ChipRow testID="price-chips">
           <Chip
             label={t("anyPrice")}
-            active={maxPrice === undefined}
+            selected={maxPrice === undefined}
             onPress={() => setMaxPrice(undefined)}
           />
           {PRICE_STEPS.map((p) => (
             <Chip
               key={p}
               label={t("priceUpTo", { price: p.toLocaleString(vi ? "vi-VN" : "en-US") })}
-              active={maxPrice === p}
+              selected={maxPrice === p}
               testID={`price-${p}`}
               onPress={() => setMaxPrice(p)}
             />
           ))}
-        </View>
+        </ChipRow>
         <View className="min-h-touch flex-row items-center justify-between">
           <Text className="text-body text-foreground">{t("openNow")}</Text>
-          <Switch value={openNow} onValueChange={setOpenNow} testID="filter-open-now" />
+          <TokenSwitch
+            value={openNow}
+            onValueChange={setOpenNow}
+            accessibilityLabel={t("openNow")}
+            testID="filter-open-now"
+          />
         </View>
         <View className="flex-row items-center justify-between">
           <Text className="text-caption text-muted" testID="court-count">
@@ -151,13 +130,13 @@ export default function CourtsScreen() {
           <View className="flex-row gap-1">
             <Chip
               label={t("viewList")}
-              active={view === "list"}
+              selected={view === "list"}
               onPress={() => setView("list")}
               testID="view-list"
             />
             <Chip
               label={t("viewMap")}
-              active={view === "map"}
+              selected={view === "map"}
               onPress={() => setView("map")}
               testID="view-map"
             />
@@ -187,7 +166,7 @@ export default function CourtsScreen() {
     <FlatList
       className="flex-1 bg-canvas"
       contentContainerStyle={{ paddingBottom: tabInset }}
-      contentContainerClassName="p-4 gap-3"
+      contentContainerClassName="px-4 pt-4 gap-3"
       data={visible}
       keyExtractor={(c) => c.id}
       ListHeaderComponent={header}

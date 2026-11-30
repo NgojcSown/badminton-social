@@ -13,39 +13,12 @@ import { EmptyState, StatusChip } from "@bsn/ui/native";
 import { entryTone, matchTone, tournamentTone } from "../lib/status-tone";
 import { useTranslation } from "@bsn/i18n";
 import { formatStartsOn } from "../lib/tournament-format";
+import { Chip, ChipRow } from "../components/Chip";
 import { useSession } from "../lib/auth";
 import { supabase } from "../lib/supabase";
 
 type Tab = "all" | "mine" | "matches";
 type T = (key: string, opts?: Record<string, unknown>) => string;
-
-function Chip({
-  label,
-  selected,
-  onPress,
-  testID,
-}: {
-  label: string;
-  selected: boolean;
-  onPress: () => void;
-  testID?: string;
-}) {
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityState={{ selected }}
-      testID={testID}
-      onPress={onPress}
-      className={`min-h-touch justify-center rounded-full border px-4 ${selected ? "border-primary bg-primary" : "border-control bg-card"}`}
-    >
-      <Text
-        className={`text-body font-semibold ${selected ? "text-primary-foreground" : "text-foreground"}`}
-      >
-        {label}
-      </Text>
-    </Pressable>
-  );
-}
 
 export default function TournamentsScreen() {
   const { t, i18n } = useTranslation("tournaments");
@@ -82,7 +55,7 @@ export default function TournamentsScreen() {
 
   const header = (
     <View className="gap-2 pb-2">
-      <View className="flex-row flex-wrap gap-2">
+      <ChipRow testID="tournaments-tabs">
         {(
           [
             ["all", "tabAll"],
@@ -98,9 +71,9 @@ export default function TournamentsScreen() {
             testID={`tournaments-tab-${k}`}
           />
         ))}
-      </View>
+      </ChipRow>
       {tab !== "matches" ? (
-        <View className="flex-row flex-wrap gap-2">
+        <ChipRow testID="tournaments-status-filters">
           <Chip
             label={tt("filterAny")}
             selected={status === ""}
@@ -116,7 +89,7 @@ export default function TournamentsScreen() {
               testID={`filter-status-${s}`}
             />
           ))}
-        </View>
+        </ChipRow>
       ) : null}
     </View>
   );

@@ -124,7 +124,7 @@ export default function ClubsScreen() {
         ]}
         keyExtractor={(item) => (item.kind === "club" ? `c${item.c.id}` : `s${item.s.id}`)}
         contentContainerStyle={{ paddingBottom: tabInset }}
-        contentContainerClassName="gap-3 px-4 pb-8"
+        contentContainerClassName="gap-3 px-4"
         ListEmptyComponent={
           <EmptyState title={tab === "sessions" ? t("emptySessions") : t("empty")} />
         }

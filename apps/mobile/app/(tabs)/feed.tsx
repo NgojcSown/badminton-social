@@ -55,7 +55,7 @@ export default function FeedScreen() {
         ref={list}
         className="flex-1"
         contentContainerStyle={{ paddingBottom: tabInset }}
-        contentContainerClassName="gap-3 p-4"
+        contentContainerClassName="gap-3 px-4 pt-4"
         data={posts}
         keyExtractor={(p) => p.id}
         renderItem={({ item }) => (

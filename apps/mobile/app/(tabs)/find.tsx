@@ -192,7 +192,7 @@ function SearchTab({ userId }: { userId: string }) {
       <FlatList
         className="flex-1"
         contentContainerStyle={{ paddingBottom: tabInset }}
-        contentContainerClassName="gap-3 p-4"
+        contentContainerClassName="gap-3 px-4 pt-4"
         data={results}
         keyExtractor={(p) => p.id}
         refreshing={loading && results.length === 0}
@@ -317,7 +317,7 @@ function AvailabilityTab({ userId }: { userId: string }) {
     <FlatList
       className="flex-1"
       contentContainerStyle={{ paddingBottom: tabInset }}
-      contentContainerClassName="gap-3 p-4"
+      contentContainerClassName="gap-3 px-4 pt-4"
       data={slots}
       keyExtractor={(s) => s.id}
       ListHeaderComponent={
@@ -395,7 +395,7 @@ function InvitesTab({ userId }: { userId: string }) {
     <FlatList
       className="flex-1"
       contentContainerStyle={{ paddingBottom: tabInset }}
-      contentContainerClassName="gap-3 p-4"
+      contentContainerClassName="gap-3 px-4 pt-4"
       data={invites}
       keyExtractor={(i) => i.id}
       refreshing={false}

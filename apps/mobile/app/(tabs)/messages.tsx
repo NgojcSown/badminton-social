@@ -46,7 +46,7 @@ export default function MessagesScreen() {
     <FlatList
       className="flex-1 bg-canvas"
       contentContainerStyle={{ paddingBottom: tabInset }}
-      contentContainerClassName="gap-2 p-4"
+      contentContainerClassName="gap-2 px-4 pt-4"
       data={rows ?? []}
       keyExtractor={(c) => c.id}
       renderItem={({ item: c }) => {

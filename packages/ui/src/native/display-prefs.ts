@@ -17,6 +17,9 @@ export const CHROME_MAX_FONT_SCALE = 1.35;
  */
 export const TAB_LABEL_MAX_FONT_SCALE = 1.15;
 
+/** Filter chips: one line in a pill, so they scale like tab labels (ITA-197, audit E M6). */
+export const CHIP_MAX_FONT_SCALE = 1.15;
+
 export function parseStoredPref(value: string | null | undefined): boolean {
   return value === "1";
 }

@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { FlatList, Modal, Pressable, Text, TextInput, View } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 import { useTranslation } from "@bsn/i18n";
+import { useThemeColors } from "../../lib/theme";
 
 export interface RegionOption {
   value: string;
@@ -24,6 +26,7 @@ export function RegionPicker({
   testID?: string;
 }) {
   const { t } = useTranslation("courts");
+  const theme = useThemeColors();
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
   const current = options.find((o) => o.value === value)?.label ?? allLabel;
@@ -48,7 +51,14 @@ export function RegionPicker({
         <Text numberOfLines={1} className="flex-1 text-body text-foreground">
           {current}
         </Text>
-        <Text className="text-caption text-muted">▾</Text>
+        <Ionicons
+          name="chevron-down"
+          size={16}
+          color={theme.muted}
+          style={{ marginLeft: 12 }}
+          accessibilityElementsHidden
+          importantForAccessibility="no"
+        />
       </Pressable>
       <Modal visible={open} animationType="slide" onRequestClose={close}>
         <View className="flex-1 gap-2 bg-background p-4 pt-12">
