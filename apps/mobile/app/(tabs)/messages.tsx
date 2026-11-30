@@ -23,6 +23,7 @@ import { Avatar, EmptyState } from "@bsn/ui/native";
 import { useTranslation } from "@bsn/i18n";
 import { useSession } from "../../lib/auth";
 import { supabase } from "../../lib/supabase";
+import { filterConversations } from "../../lib/filter-conversations";
 import { isLargeText } from "../../lib/large-text";
 import { listState } from "../../lib/list-state";
 import { useTabBarInset } from "../../lib/tab-bar-inset";
@@ -43,13 +44,7 @@ export default function MessagesScreen() {
 
   const theme = useThemeColors();
   const [query, setQuery] = useState("");
-  const shown = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return rows ?? [];
-    return (rows ?? []).filter((c) =>
-      `${c.other_name ?? ""} ${c.last_body ?? ""}`.toLowerCase().includes(q),
-    );
-  }, [rows, query]);
+  const shown = useMemo(() => filterConversations(rows ?? [], query), [rows, query]);
 
   const state = listState(rows);
   if (state === "loading") {
