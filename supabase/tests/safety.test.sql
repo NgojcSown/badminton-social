@@ -1,5 +1,5 @@
 begin;
-select plan(23);
+select plan(28);
 
 -- seed accounts: player1 = 1111..., player2 = 2222..., admin = 3333...
 select cmp_ok((select count(*)::int from public.reports where status = 'open'), '>=', 3, 'seed has at least 3 open reports');
@@ -44,6 +44,29 @@ select cmp_ok((select count(*)::int from public.reports where status = 'actioned
 
 reset role;
 select is((select banned_until from auth.users where id = '22222222-2222-4222-8222-222222222222'), 'infinity'::timestamptz, 'ban blocks sign-in via auth.users.banned_until');
+
+-- ===== reporter cannot choose target_user_id (derived from the target) =====
+set local role authenticated;
+select set_config('request.jwt.claims', '{"sub":"22222222-2222-4222-8222-222222222222","role":"authenticated"}', true);
+insert into public.reports (reporter_id, target_type, target_id, target_user_id, reason)
+  values ('22222222-2222-4222-8222-222222222222', 'post',
+          'bbbbbbbb-0000-4000-8000-000000000001', '33333333-3333-4333-8333-333333333333', 'spam');
+reset role;
+select is((select target_user_id from public.reports where reporter_id = '22222222-2222-4222-8222-222222222222' and target_type = 'post'
+            and target_id = 'bbbbbbbb-0000-4000-8000-000000000001' and reason = 'spam' order by created_at desc limit 1),
+          (select author_id from public.posts where id = 'bbbbbbbb-0000-4000-8000-000000000001'),
+          'target_user_id is derived from the post author, not the reporter input');
+
+-- ===== role hierarchy: player1 acts as a moderator =====
+update public.profiles set role = 'moderator' where id = '11111111-1111-4111-8111-111111111111';
+set local role authenticated;
+select set_config('request.jwt.claims', '{"sub":"11111111-1111-4111-8111-111111111111","role":"authenticated"}', true);
+select throws_ok($$select public.moderate('ban_user', null, null, null, '33333333-3333-4333-8333-333333333333')$$, '42501', null, 'moderator cannot ban an admin');
+select throws_ok($$select public.moderate('unban_user', null, null, null, '33333333-3333-4333-8333-333333333333')$$, '42501', null, 'moderator cannot unban an admin');
+select lives_ok($$select public.moderate('ban_user', null, null, null, '22222222-2222-4222-8222-222222222222')$$, 'moderator can ban a plain user');
+select set_config('request.jwt.claims', '{"sub":"33333333-3333-4333-8333-333333333333","role":"authenticated"}', true);
+select lives_ok($$select public.moderate('ban_user', null, null, null, '11111111-1111-4111-8111-111111111111')$$, 'admin can ban a moderator');
+reset role;
 
 select * from finish();
 rollback;

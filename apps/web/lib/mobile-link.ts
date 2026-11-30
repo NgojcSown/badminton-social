@@ -10,6 +10,11 @@ export function isLocalHost(host: string): boolean {
   return a === 10 || (a === 192 && b === 168) || (a === 172 && b >= 16 && b <= 31);
 }
 
+/** Expo Go links are a dev convenience: off in production unless ALLOW_EXPO_LINKS=1 is set explicitly. */
+export function expoLinksAllowed(env: { NODE_ENV?: string; ALLOW_EXPO_LINKS?: string } = process.env): boolean {
+  return env.ALLOW_EXPO_LINKS === "1" || env.NODE_ENV !== "production";
+}
+
 /**
  * Builds the deep link the mobile bridge page forwards to, or null when the target is not allowed.
  * Allow-list: `badminton-social://auth/confirm` and `exp://<local host>:<port>/--/auth/confirm` (Expo Go),
@@ -19,6 +24,7 @@ export function mobileDeepLink(
   redirect: string | null,
   tokenHash: string | null,
   type: string | null,
+  allowExpo: boolean = expoLinksAllowed(),
 ): string | null {
   if (!redirect || !tokenHash || !type || !TYPES.includes(type)) return null;
   let url: URL;
@@ -31,7 +37,7 @@ export function mobileDeepLink(
   const okApp =
     url.protocol === "badminton-social:" && url.host === "auth" && url.pathname === "/confirm";
   const okExpo =
-    url.protocol === "exp:" && isLocalHost(url.hostname) && url.pathname === "/--/auth/confirm";
+    allowExpo && url.protocol === "exp:" && isLocalHost(url.hostname) && url.pathname === "/--/auth/confirm";
   if (!okApp && !okExpo) return null;
   const q = new URLSearchParams({ token_hash: tokenHash, type });
   return `${url.protocol}//${url.host}${url.pathname}?${q.toString()}`;
