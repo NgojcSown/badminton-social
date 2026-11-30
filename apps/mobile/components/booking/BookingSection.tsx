@@ -24,7 +24,7 @@ import {
   type PaymentType,
   type SlotRef,
 } from "@bsn/core";
-import { Button } from "@bsn/ui/native";
+import { Button, GlassView } from "@bsn/ui/native";
 import { useTranslation } from "@bsn/i18n";
 import {
   addDays,
@@ -49,13 +49,24 @@ import { supabase } from "../../lib/supabase";
 import { QrCard } from "./QrCard";
 
 const slotStyle: Record<string, string> = {
-  free: "border-primary bg-background",
+  free: "border-control bg-card",
   selected: "border-primary bg-primary",
   taken: "border-border bg-secondary",
   blocked: "border-border bg-secondary",
-  mine: "border-primary bg-secondary",
-  past: "border-border bg-background opacity-60",
-  unavailable: "border-border bg-background opacity-60",
+  mine: "border-primary bg-card",
+  past: "border-border bg-card opacity-60",
+  unavailable: "border-border bg-card opacity-60",
+};
+
+/** Every slot state carries an icon and its text, never colour alone. */
+const slotIcon: Record<string, string> = {
+  free: "✓",
+  selected: "✓",
+  taken: "✕",
+  blocked: "✕",
+  mine: "★",
+  past: "–",
+  unavailable: "–",
 };
 
 interface Hold {
@@ -332,7 +343,7 @@ export function BookingSection({ courtId }: { courtId: string }) {
                             }),
                           );
                         }}
-                        className={`min-h-touch min-w-touch items-center justify-center rounded-md border px-2 ${slotStyle[state]}`}
+                        className={`min-h-touch min-w-touch items-center justify-center rounded-input border px-3 py-1 ${slotStyle[state]}`}
                       >
                         <Text
                           className={`text-caption font-semibold ${picked ? "text-primary-foreground" : s.state === "free" ? "text-foreground" : "text-muted"} ${s.state === "blocked" ? "line-through" : ""}`}
@@ -343,6 +354,11 @@ export function BookingSection({ courtId }: { courtId: string }) {
                           className={`text-caption ${picked ? "text-primary-foreground" : "text-muted"}`}
                         >
                           {s.price_vnd !== null ? `${Math.round(s.price_vnd / 1000)}k` : "–"}
+                        </Text>
+                        <Text
+                          className={`text-caption ${picked ? "text-primary-foreground" : "text-muted"}`}
+                        >
+                          {slotIcon[state]} {tt(`legend.${state}`)}
                         </Text>
                       </Pressable>
                     );
@@ -369,22 +385,24 @@ export function BookingSection({ courtId }: { courtId: string }) {
       ) : null}
 
       {!hold && range ? (
-        <View className="gap-2 rounded-md border border-border p-3" testID="booking-summary">
-          <Text className="text-body text-foreground">
-            {tt("summary", { unit: unitName, from: hhmm(range.start), to: hhmm(range.end) })}
-          </Text>
-          <Text className="text-heading font-semibold text-foreground" testID="booking-total">
-            {tt("total", { amount: formatVnd(total) })}
-          </Text>
-          <Button
-            loading={busy}
-            loadingLabel={tt("holdButton", { minutes: HOLD_MINUTES })}
-            onPress={() => void startHold()}
-            testID="hold-slot"
-          >
-            {tt("holdButton", { minutes: HOLD_MINUTES })}
-          </Button>
-        </View>
+        <GlassView level="strong" radius="panel" testID="booking-summary">
+          <View className="gap-2 p-4">
+            <Text className="text-body text-foreground">
+              {tt("summary", { unit: unitName, from: hhmm(range.start), to: hhmm(range.end) })}
+            </Text>
+            <Text className="text-heading font-semibold text-foreground" testID="booking-total">
+              {tt("total", { amount: formatVnd(total) })}
+            </Text>
+            <Button
+              loading={busy}
+              loadingLabel={tt("holdButton", { minutes: HOLD_MINUTES })}
+              onPress={() => void startHold()}
+              testID="hold-slot"
+            >
+              {tt("holdButton", { minutes: HOLD_MINUTES })}
+            </Button>
+          </View>
+        </GlassView>
       ) : null}
       {!hold && !range && !done && slots !== null && units.length > 0 ? (
         <Text className="text-caption text-muted">
@@ -393,87 +411,89 @@ export function BookingSection({ courtId }: { courtId: string }) {
       ) : null}
 
       {hold ? (
-        <View className="gap-2 rounded-md border border-border p-3" testID="booking-hold">
-          <Text accessibilityRole="timer" className="text-body font-semibold text-foreground">
-            {tt("holding", { time: mmss(holdLeft) })}
-          </Text>
-          <Text className="text-body text-foreground">
-            {dayLabel(hold.range.start, i18n.language)} {hhmm(hold.range.start)}–
-            {hhmm(hold.range.end)} · {formatVnd(hold.total)}
-          </Text>
-          <Text className="text-body font-medium text-foreground">{tt("chooseMethod")}</Text>
-          <View accessibilityRole="radiogroup" className="gap-1">
-            {(["cash", "vietqr", "online"] as const).map((m) => (
-              <Pressable
-                key={m}
-                onPress={() => setMethod(m)}
-                testID={`pay-${m}`}
-                accessibilityRole="radio"
-                accessibilityState={{ checked: method === m }}
-                className="min-h-touch flex-row items-center gap-2"
-              >
-                <Text className="text-heading text-primary">{method === m ? "◉" : "○"}</Text>
-                <Text className="text-body text-foreground">
-                  {m === "cash"
-                    ? tt("payAtCourt")
-                    : m === "vietqr"
-                      ? tt("vietqr")
-                      : tt("payOnline")}
-                </Text>
-              </Pressable>
-            ))}
-          </View>
-          {method === "online" ? (
-            <View className="gap-1" testID="pay-online-options">
-              <Text className="text-caption text-muted">{tt("payOnlineHint")}</Text>
-              <View accessibilityRole="radiogroup" className="gap-1">
-                {(["deposit", "full"] as const).map((k) => (
-                  <Pressable
-                    key={k}
-                    onPress={() => setPayType(k)}
-                    testID={`pay-type-${k}`}
-                    accessibilityRole="radio"
-                    accessibilityState={{ checked: payType === k }}
-                    className="min-h-touch flex-row items-center gap-2 pl-6"
-                  >
-                    <Text className="text-heading text-primary">{payType === k ? "◉" : "○"}</Text>
-                    <Text className="text-body text-foreground">
-                      {tt(k === "deposit" ? "payDeposit" : "payFull", {
-                        amount: formatVnd(paymentAmount(hold.total, k)),
-                      })}
-                    </Text>
-                  </Pressable>
-                ))}
-              </View>
-            </View>
-          ) : null}
-          {payOutcome === "pending" && checkout ? (
-            <Text
-              accessibilityRole="alert"
-              className="text-body text-foreground"
-              testID="pay-status"
-            >
-              {tt(outcomeMessageKey(payOutcome))}
+        <GlassView level="strong" radius="panel" testID="booking-hold">
+          <View className="gap-2 p-4">
+            <Text accessibilityRole="timer" className="text-body font-semibold text-foreground">
+              {tt("holding", { time: mmss(holdLeft) })}
             </Text>
-          ) : null}
-          <View className="flex-row flex-wrap gap-2">
-            <Button
-              loading={busy}
-              loadingLabel={method === "online" ? tt("payRedirect") : tt("confirm")}
-              onPress={() => void (checkout ? openCheckout(checkout) : confirm())}
-              testID="confirm-booking"
-            >
-              {method === "online" ? tt("payStart") : tt("confirm")}
-            </Button>
-            <Button variant="secondary" onPress={() => void release()} testID="release-hold">
-              {tt("release")}
-            </Button>
+            <Text className="text-body text-foreground">
+              {dayLabel(hold.range.start, i18n.language)} {hhmm(hold.range.start)}–
+              {hhmm(hold.range.end)} · {formatVnd(hold.total)}
+            </Text>
+            <Text className="text-body font-medium text-foreground">{tt("chooseMethod")}</Text>
+            <View accessibilityRole="radiogroup" className="gap-1">
+              {(["cash", "vietqr", "online"] as const).map((m) => (
+                <Pressable
+                  key={m}
+                  onPress={() => setMethod(m)}
+                  testID={`pay-${m}`}
+                  accessibilityRole="radio"
+                  accessibilityState={{ checked: method === m }}
+                  className={`min-h-touch flex-row items-center gap-2 rounded-card border px-3 ${method === m ? "border-primary bg-card" : "border-border bg-card"}`}
+                >
+                  <Text className="text-heading text-primary">{method === m ? "◉" : "○"}</Text>
+                  <Text className="text-body text-foreground">
+                    {m === "cash"
+                      ? tt("payAtCourt")
+                      : m === "vietqr"
+                        ? tt("vietqr")
+                        : tt("payOnline")}
+                  </Text>
+                </Pressable>
+              ))}
+            </View>
+            {method === "online" ? (
+              <View className="gap-1" testID="pay-online-options">
+                <Text className="text-caption text-muted">{tt("payOnlineHint")}</Text>
+                <View accessibilityRole="radiogroup" className="gap-1">
+                  {(["deposit", "full"] as const).map((k) => (
+                    <Pressable
+                      key={k}
+                      onPress={() => setPayType(k)}
+                      testID={`pay-type-${k}`}
+                      accessibilityRole="radio"
+                      accessibilityState={{ checked: payType === k }}
+                      className="min-h-touch flex-row items-center gap-2 pl-6"
+                    >
+                      <Text className="text-heading text-primary">{payType === k ? "◉" : "○"}</Text>
+                      <Text className="text-body text-foreground">
+                        {tt(k === "deposit" ? "payDeposit" : "payFull", {
+                          amount: formatVnd(paymentAmount(hold.total, k)),
+                        })}
+                      </Text>
+                    </Pressable>
+                  ))}
+                </View>
+              </View>
+            ) : null}
+            {payOutcome === "pending" && checkout ? (
+              <Text
+                accessibilityRole="alert"
+                className="text-body text-foreground"
+                testID="pay-status"
+              >
+                {tt(outcomeMessageKey(payOutcome))}
+              </Text>
+            ) : null}
+            <View className="flex-row flex-wrap gap-2">
+              <Button
+                loading={busy}
+                loadingLabel={method === "online" ? tt("payRedirect") : tt("confirm")}
+                onPress={() => void (checkout ? openCheckout(checkout) : confirm())}
+                testID="confirm-booking"
+              >
+                {method === "online" ? tt("payStart") : tt("confirm")}
+              </Button>
+              <Button variant="secondary" onPress={() => void release()} testID="release-hold">
+                {tt("release")}
+              </Button>
+            </View>
           </View>
-        </View>
+        </GlassView>
       ) : null}
 
       {done ? (
-        <View className="gap-2 rounded-md border border-border p-3" testID="booking-done">
+        <View className="gap-2 rounded-card border border-border bg-card p-4" testID="booking-done">
           <Text accessibilityRole="alert" className="text-heading font-semibold text-foreground">
             {tt("confirmed")}
           </Text>

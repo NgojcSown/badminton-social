@@ -36,7 +36,7 @@ export default function PayResultScreen() {
   }, [payment, status]);
 
   return (
-    <View className="flex-1 gap-3 bg-background p-4">
+    <View className="flex-1 gap-3 bg-canvas p-4">
       {outcome === null ? (
         <ActivityIndicator accessibilityLabel={tCommon("loading")} />
       ) : (

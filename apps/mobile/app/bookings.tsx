@@ -55,7 +55,11 @@ export default function BookingsScreen() {
   function card(b: MyBooking) {
     const cancellable = canCancelBooking(b);
     return (
-      <View key={b.id} className="gap-1 rounded-md border border-border p-3" testID="booking-item">
+      <View
+        key={b.id}
+        className="gap-1 rounded-card border border-border bg-card p-4"
+        testID="booking-item"
+      >
         <Text className="text-body font-semibold text-foreground">{b.court_name}</Text>
         <Text className="text-body text-foreground">
           {b.unit_name} · {dayLabel(b.starts_at, i18n.language)} {hhmm(b.starts_at)}–
@@ -110,7 +114,7 @@ export default function BookingsScreen() {
   }
 
   return (
-    <ScrollView className="flex-1 bg-background" contentContainerClassName="gap-3 p-4">
+    <ScrollView className="flex-1 bg-canvas" contentContainerClassName="gap-3 p-4">
       <Text className="text-heading font-bold text-foreground" accessibilityRole="header">
         {tt("myBookings")}
       </Text>

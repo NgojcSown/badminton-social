@@ -11,6 +11,7 @@ import {
   type OpeningHours,
 } from "@bsn/core";
 import { useTranslation } from "@bsn/i18n";
+import { GlassView } from "@bsn/ui/native";
 import { RegionPicker } from "../../components/courts/RegionPicker";
 import { CourtMapView } from "../../components/courts/CourtMapView";
 import { supabase } from "../../lib/supabase";
@@ -36,10 +37,10 @@ function Chip({
       testID={testID}
       accessibilityRole="button"
       accessibilityState={{ selected: active }}
-      className={`min-h-touch justify-center rounded-md px-3 ${active ? "bg-primary" : "bg-secondary"}`}
+      className={`min-h-touch justify-center rounded-full border px-4 ${active ? "border-primary bg-primary" : "border-control bg-card"}`}
     >
       <Text
-        className={`text-body font-semibold ${active ? "text-primary-foreground" : "text-secondary-foreground"}`}
+        className={`text-body font-semibold ${active ? "text-primary-foreground" : "text-foreground"}`}
       >
         {label}
       </Text>
@@ -86,103 +87,105 @@ export default function CourtsScreen() {
   );
 
   const header = (
-    <View className="gap-2 pb-2">
-      <TextInput
-        value={query}
-        onChangeText={setQuery}
-        placeholder={t("searchPlaceholder")}
-        accessibilityLabel={t("search")}
-        testID="court-search"
-        className="min-h-touch rounded-md border border-border px-3 text-body text-foreground"
-      />
-      <View className="flex-row gap-2">
-        <RegionPicker
-          title={t("pickProvince")}
-          allLabel={t("allProvinces")}
-          value={province}
-          testID="province-picker"
-          options={provinces.map((p) => ({
-            value: p.province_code,
-            label: vi ? p.province_name_vi : p.province_name_en,
-          }))}
-          onChange={(v) => {
-            setProvince(v);
-            setDistrict("");
-          }}
+    <GlassView level="strong" radius="card" style={{ marginBottom: 8 }}>
+      <View className="gap-2 p-3">
+        <TextInput
+          value={query}
+          onChangeText={setQuery}
+          placeholder={t("searchPlaceholder")}
+          accessibilityLabel={t("search")}
+          testID="court-search"
+          className="min-h-touch rounded-full border border-control bg-card px-4 text-body text-foreground"
         />
-        <RegionPicker
-          title={t("pickDistrict")}
-          allLabel={t("allDistricts")}
-          value={district}
-          testID="district-picker"
-          options={districts.map((d) => ({
-            value: d.district_code,
-            label: vi ? d.district_name_vi : d.district_name_en,
-          }))}
-          onChange={setDistrict}
-        />
-      </View>
-      <View className="flex-row flex-wrap gap-2">
-        <Chip
-          label={t("anyPrice")}
-          active={maxPrice === undefined}
-          onPress={() => setMaxPrice(undefined)}
-        />
-        {PRICE_STEPS.map((p) => (
-          <Chip
-            key={p}
-            label={t("priceUpTo", { price: p.toLocaleString(vi ? "vi-VN" : "en-US") })}
-            active={maxPrice === p}
-            testID={`price-${p}`}
-            onPress={() => setMaxPrice(p)}
+        <View className="flex-row gap-2">
+          <RegionPicker
+            title={t("pickProvince")}
+            allLabel={t("allProvinces")}
+            value={province}
+            testID="province-picker"
+            options={provinces.map((p) => ({
+              value: p.province_code,
+              label: vi ? p.province_name_vi : p.province_name_en,
+            }))}
+            onChange={(v) => {
+              setProvince(v);
+              setDistrict("");
+            }}
           />
-        ))}
-      </View>
-      <View className="min-h-touch flex-row items-center justify-between">
-        <Text className="text-body text-foreground">{t("openNow")}</Text>
-        <Switch value={openNow} onValueChange={setOpenNow} testID="filter-open-now" />
-      </View>
-      <View className="flex-row items-center justify-between">
-        <Text className="text-caption text-muted" testID="court-count">
-          {t("resultCount", { count: visible.length })}
-        </Text>
-        <View className="flex-row gap-1">
-          <Chip
-            label={t("viewList")}
-            active={view === "list"}
-            onPress={() => setView("list")}
-            testID="view-list"
-          />
-          <Chip
-            label={t("viewMap")}
-            active={view === "map"}
-            onPress={() => setView("map")}
-            testID="view-map"
+          <RegionPicker
+            title={t("pickDistrict")}
+            allLabel={t("allDistricts")}
+            value={district}
+            testID="district-picker"
+            options={districts.map((d) => ({
+              value: d.district_code,
+              label: vi ? d.district_name_vi : d.district_name_en,
+            }))}
+            onChange={setDistrict}
           />
         </View>
+        <View className="flex-row flex-wrap gap-2">
+          <Chip
+            label={t("anyPrice")}
+            active={maxPrice === undefined}
+            onPress={() => setMaxPrice(undefined)}
+          />
+          {PRICE_STEPS.map((p) => (
+            <Chip
+              key={p}
+              label={t("priceUpTo", { price: p.toLocaleString(vi ? "vi-VN" : "en-US") })}
+              active={maxPrice === p}
+              testID={`price-${p}`}
+              onPress={() => setMaxPrice(p)}
+            />
+          ))}
+        </View>
+        <View className="min-h-touch flex-row items-center justify-between">
+          <Text className="text-body text-foreground">{t("openNow")}</Text>
+          <Switch value={openNow} onValueChange={setOpenNow} testID="filter-open-now" />
+        </View>
+        <View className="flex-row items-center justify-between">
+          <Text className="text-caption text-muted" testID="court-count">
+            {t("resultCount", { count: visible.length })}
+          </Text>
+          <View className="flex-row gap-1">
+            <Chip
+              label={t("viewList")}
+              active={view === "list"}
+              onPress={() => setView("list")}
+              testID="view-list"
+            />
+            <Chip
+              label={t("viewMap")}
+              active={view === "map"}
+              onPress={() => setView("map")}
+              testID="view-map"
+            />
+          </View>
+        </View>
+        {view === "map" ? (
+          <CourtMapView
+            courts={visible}
+            selectedId={selected}
+            onSelect={setSelected}
+            onOpen={(id) => router.push({ pathname: "/court/[id]", params: { id } })}
+          />
+        ) : null}
+        <Pressable
+          onPress={() => router.push("/court/suggest")}
+          testID="suggest-court"
+          accessibilityRole="link"
+          className="min-h-touch justify-center"
+        >
+          <Text className="text-body font-semibold text-primary">{t("suggestCta")}</Text>
+        </Pressable>
       </View>
-      {view === "map" ? (
-        <CourtMapView
-          courts={visible}
-          selectedId={selected}
-          onSelect={setSelected}
-          onOpen={(id) => router.push({ pathname: "/court/[id]", params: { id } })}
-        />
-      ) : null}
-      <Pressable
-        onPress={() => router.push("/court/suggest")}
-        testID="suggest-court"
-        accessibilityRole="link"
-        className="min-h-touch justify-center"
-      >
-        <Text className="text-body font-semibold text-primary">{t("suggestCta")}</Text>
-      </Pressable>
-    </View>
+    </GlassView>
   );
 
   return (
     <FlatList
-      className="flex-1 bg-background"
+      className="flex-1 bg-canvas"
       contentContainerStyle={{ paddingBottom: tabInset }}
       contentContainerClassName="p-4 gap-3"
       data={visible}
@@ -196,7 +199,7 @@ export default function CourtsScreen() {
             onPress={() => router.push({ pathname: "/court/[id]", params: { id: c.id } })}
             testID="court-item"
             accessibilityRole="link"
-            className={`rounded-md border p-3 ${selected === c.id ? "border-primary" : "border-border"}`}
+            className={`rounded-card border bg-card p-4 ${selected === c.id ? "border-primary" : "border-border"}`}
           >
             <Text className="text-body font-semibold text-foreground">{c.name}</Text>
             <Text className="text-body text-muted">{c.address}</Text>

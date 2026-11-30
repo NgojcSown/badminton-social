@@ -4,6 +4,7 @@ import MapView, { Marker, UrlTile } from "react-native-maps";
 import { ratingLabel, resolveMapConfig, type CourtRow } from "@bsn/core";
 import { useTranslation } from "@bsn/i18n";
 import { GlassView } from "@bsn/ui/native";
+import { radius } from "@bsn/ui";
 import { useThemeColors } from "../../lib/theme";
 import {
   FIT_EDGE_PADDING,
@@ -121,7 +122,7 @@ export function CourtMapView({
               identifier={c.id}
               coordinate={coordinate}
               accessibilityLabel={c.name}
-              pinColor={c.id === selectedId ? "red" : "teal"}
+              pinColor={c.id === selectedId ? theme.danger : theme.primary}
               onPress={(e) => {
                 e.stopPropagation?.();
                 onSelect(c.id);
@@ -178,7 +179,7 @@ export function CourtMapView({
 }
 
 const styles = StyleSheet.create({
-  wrap: { height: 320, borderRadius: 8, overflow: "hidden" },
+  wrap: { height: 320, borderRadius: radius.card, overflow: "hidden" },
   cluster: {
     minWidth: 40,
     height: 40,

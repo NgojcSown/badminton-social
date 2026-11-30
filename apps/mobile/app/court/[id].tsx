@@ -1,6 +1,16 @@
-import { useCallback, useState } from "react";
-import { Alert, Image, Linking, Pressable, ScrollView, Text, TextInput, View } from "react-native";
-import { useFocusEffect, useLocalSearchParams } from "expo-router";
+import { useCallback, useRef, useState, type ComponentRef } from "react";
+import {
+  Alert,
+  Image,
+  Linking,
+  Pressable,
+  ScrollView,
+  Share,
+  Text,
+  TextInput,
+  View,
+} from "react-native";
+import { Stack, useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import * as ImagePicker from "expo-image-picker";
 import {
   DAYS,
@@ -24,7 +34,7 @@ import {
   type OpeningHours,
   type ReviewWithAuthor,
 } from "@bsn/core";
-import { Button } from "@bsn/ui/native";
+import { Button, GlassView } from "@bsn/ui/native";
 import { useTranslation } from "@bsn/i18n";
 import { ReportAction } from "../../components/feed/ReportAction";
 import { BookingSection } from "../../components/booking/BookingSection";
@@ -40,6 +50,8 @@ function openLink(url: string, failed: string) {
 export default function CourtScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { t, i18n } = useTranslation("courts");
+  const { t: tBooking } = useTranslation("booking");
+  const router = useRouter();
   const session = useSession();
   const userId = session?.user.id ?? null;
   const [court, setCourt] = useState<CourtRow | null | undefined>(undefined);
@@ -51,6 +63,8 @@ export default function CourtScreen() {
   const [message, setMessage] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [hoursOpen, setHoursOpen] = useState(false);
+  const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
+  const [bookingY, setBookingY] = useState(0);
   const mine = reviews.find((r) => r.user_id === userId);
 
   const load = useCallback(async () => {
@@ -113,227 +127,303 @@ export default function CourtScreen() {
   const avg = ratingLabel(court);
   const showForm = userId && (!mine || editing);
 
+  const lowest = court.price_min_vnd ?? court.price_max_vnd;
+  const vi = i18n.language === "vi";
+
   return (
-    <ScrollView className="flex-1 bg-background" contentContainerClassName="gap-3 p-4">
-      <Text className="text-heading font-bold text-foreground" accessibilityRole="header">
-        {court.name}
-      </Text>
-      <Text className="text-body text-muted">{court.address}</Text>
-      <Text className="text-body text-foreground" testID="rating-summary">
-        {avg ? `★ ${t("ratingSummary", { avg, count: court.rating_count })}` : t("unrated")}
-      </Text>
-      <Text className="text-caption text-muted">
-        {t("courtCount", { count: court.court_count })} ·{" "}
-        {isOpenNow(hours) ? t("openStatus") : t("closedStatus")}
-      </Text>
-
-      {tel || zalo ? (
-        <View className="flex-row flex-wrap gap-2">
-          {tel ? (
-            <Button onPress={() => openLink(tel, t("reviewFailed"))} testID="call-button">
-              {t("call")}
-            </Button>
+    <View className="flex-1 bg-canvas">
+      <Stack.Screen options={{ headerShown: false }} />
+      <ScrollView ref={scrollRef} className="flex-1" contentContainerClassName="gap-3 pb-6">
+        <View className="h-56 justify-start bg-primary px-4 pt-12">
+          {court.photos[0] ? (
+            <Image
+              source={{ uri: court.photos[0] }}
+              className="absolute inset-0 h-56 w-full"
+              accessibilityIgnoresInvertColors
+            />
           ) : null}
-          {zalo ? (
-            <Button
-              variant="secondary"
-              onPress={() => openLink(zalo, t("reviewFailed"))}
-              testID="zalo-button"
+          <View className="flex-row justify-between">
+            <Pressable
+              onPress={() => router.back()}
+              testID="court-back"
+              accessibilityRole="button"
+              accessibilityLabel={t("back")}
+              className="min-h-touch min-w-touch"
             >
-              {t("zalo")}
-            </Button>
-          ) : null}
+              <GlassView level="strong" radius="full" style={{ flex: 1 }}>
+                <View className="min-h-touch min-w-touch items-center justify-center">
+                  <Text className="text-heading text-foreground">‹</Text>
+                </View>
+              </GlassView>
+            </Pressable>
+            <Pressable
+              onPress={() =>
+                void Share.share({ message: `${court.name} · ${court.address}` }).catch(() => {})
+              }
+              testID="court-share"
+              accessibilityRole="button"
+              accessibilityLabel={t("share")}
+              className="min-h-touch min-w-touch"
+            >
+              <GlassView level="strong" radius="full" style={{ flex: 1 }}>
+                <View className="min-h-touch min-w-touch items-center justify-center">
+                  <Text className="text-body font-semibold text-foreground">↗</Text>
+                </View>
+              </GlassView>
+            </Pressable>
+          </View>
         </View>
-      ) : (
-        <Text className="text-body text-muted">{t("contactNone")}</Text>
-      )}
-
-      <Text className="text-heading font-semibold text-foreground">{t("hoursTitle")}</Text>
-      {(() => {
-        const today = hours[vietnamClock(new Date()).day];
-        return (
-          <Pressable
-            onPress={() => setHoursOpen((o) => !o)}
-            testID="hours-toggle"
-            accessibilityRole="button"
-            accessibilityState={{ expanded: hoursOpen }}
-            className="min-h-touch flex-row items-center justify-between"
-          >
-            <Text className="text-body text-foreground">
-              {today
-                ? t("hoursToday", { open: today.open, close: today.close })
-                : t("hoursTodayClosed")}
-            </Text>
-            <Text className="text-caption font-semibold text-primary">
-              {hoursOpen ? t("hoursHideAll") : t("hoursShowAll")}
-            </Text>
-          </Pressable>
-        );
-      })()}
-      {hoursOpen
-        ? DAYS.map((d) => (
-            <Text key={d} className="text-body text-foreground">
-              {t(`day.${d}`)}:{" "}
-              {hours[d] ? `${hours[d]!.open} – ${hours[d]!.close}` : t("field.closed")}
-            </Text>
-          ))
-        : null}
-
-      {userId ? <BookingSection courtId={id} /> : null}
-
-      <Text className="text-heading font-semibold text-foreground">{t("photos")}</Text>
-      {court.photos.length === 0 ? (
-        <Text className="text-body text-muted">{t("noPhotos")}</Text>
-      ) : (
-        <ScrollView horizontal>
-          {court.photos.map((src) => (
-            <Image key={src} source={{ uri: src }} className="mr-2 h-32 w-48 rounded-md" />
-          ))}
-        </ScrollView>
-      )}
-
-      <Text className="text-heading font-semibold text-foreground">{t("reviews")}</Text>
-      {message ? (
-        <Text className="text-body text-muted" testID="review-message">
-          {message}
-        </Text>
-      ) : null}
-      {!userId ? <Text className="text-body text-muted">{t("signInToReview")}</Text> : null}
-
-      {userId && mine && !editing ? (
-        <View className="flex-row gap-2">
-          <Button variant="secondary" onPress={() => setEditing(true)} testID="edit-review">
-            {t("editReview")}
-          </Button>
-          <Button
-            variant="ghost"
-            testID="delete-review"
-            onPress={() => void deleteReview(supabase, mine.id).then(load)}
-          >
-            {t("deleteReview")}
-          </Button>
-        </View>
-      ) : null}
-
-      {showForm ? (
-        <View className="gap-2 rounded-md border border-border p-3" testID="review-form">
-          <Text className="text-body font-medium text-foreground">
-            {mine ? t("editReview") : t("writeReview")}
+        <View className="-mt-6 gap-3 rounded-t-sheet bg-canvas px-4 pt-6">
+          <Text className="text-heading font-bold text-foreground" accessibilityRole="header">
+            {court.name}
           </Text>
-          <View className="flex-row gap-1" accessibilityRole="radiogroup">
-            {[1, 2, 3, 4, 5].map((n) => (
-              <Pressable
-                key={n}
-                onPress={() => setRating(n)}
-                testID={`rating-${n}`}
-                accessibilityRole="radio"
-                accessibilityState={{ checked: rating === n }}
-                accessibilityLabel={t("starOf", { count: n })}
-                className="min-h-touch min-w-touch items-center justify-center"
-              >
-                <Text className="text-heading text-primary">{n <= rating ? "★" : "☆"}</Text>
-              </Pressable>
-            ))}
-          </View>
-          <TextInput
-            value={body}
-            onChangeText={setBody}
-            multiline
-            maxLength={2000}
-            placeholder={t("reviewBody")}
-            accessibilityLabel={t("reviewBody")}
-            testID="review-body"
-            className="min-h-[80px] rounded-md border border-border p-2 text-body text-foreground"
-          />
-          <View className="flex-row flex-wrap items-center gap-2">
-            {photos.map((p) => (
-              <Pressable
-                key={p}
-                accessibilityLabel={t("removePhoto")}
-                onPress={() => setPhotos((all) => all.filter((x) => x !== p))}
-              >
-                <Image
-                  source={{ uri: reviewPhotoUrl(supabase, p) }}
-                  className="h-16 w-16 rounded-md"
-                />
-              </Pressable>
-            ))}
-            {photos.length < MAX_REVIEW_PHOTOS ? (
-              <Button
-                variant="secondary"
-                onPress={() => void pickPhoto()}
-                testID="review-add-photo"
-              >
-                {t("addPhoto")}
-              </Button>
-            ) : null}
-          </View>
-          <Button
-            loading={busy}
-            loadingLabel={t("submitReview")}
-            onPress={() => void submit()}
-            testID="review-submit"
-          >
-            {t("submitReview")}
-          </Button>
-        </View>
-      ) : null}
+          <Text className="text-body text-muted">{court.address}</Text>
+          <Text className="text-body text-foreground" testID="rating-summary">
+            {avg ? `★ ${t("ratingSummary", { avg, count: court.rating_count })}` : t("unrated")}
+          </Text>
+          <Text className="text-caption text-muted">
+            {t("courtCount", { count: court.court_count })} ·{" "}
+            {isOpenNow(hours) ? t("openStatus") : t("closedStatus")}
+          </Text>
 
-      {reviews.length === 0 ? (
-        <Text className="text-body text-muted">{t("noReviews")}</Text>
-      ) : (
-        reviews.map((r) => (
-          <View
-            key={r.id}
-            className="gap-1 rounded-md border border-border p-3"
-            testID="review-item"
-          >
-            <View className="flex-row items-center justify-between">
-              <Text className="text-body font-semibold text-foreground">
-                {r.user_id === userId ? t("yourReview") : (r.author_name ?? t("anonymous"))}
-              </Text>
-              <Text
-                className="text-body text-primary"
-                accessibilityLabel={t("starOf", { count: r.rating })}
-              >
-                {"★".repeat(r.rating)}
-                {"☆".repeat(5 - r.rating)}
-              </Text>
+          {tel || zalo ? (
+            <View className="flex-row flex-wrap gap-2">
+              {tel ? (
+                <Button onPress={() => openLink(tel, t("reviewFailed"))} testID="call-button">
+                  {t("call")}
+                </Button>
+              ) : null}
+              {zalo ? (
+                <Button
+                  variant="secondary"
+                  onPress={() => openLink(zalo, t("reviewFailed"))}
+                  testID="zalo-button"
+                >
+                  {t("zalo")}
+                </Button>
+              ) : null}
             </View>
-            {r.body ? <Text className="text-body text-foreground">{r.body}</Text> : null}
-            {r.photos.length > 0 ? (
-              <ScrollView horizontal>
-                {r.photos.map((p) => (
-                  <Image
-                    key={p}
-                    source={{ uri: reviewPhotoUrl(supabase, p) }}
-                    className="mr-2 h-20 w-20 rounded-md"
-                  />
-                ))}
-              </ScrollView>
-            ) : null}
-            <Text className="text-caption text-muted">
-              {new Date(r.created_at).toLocaleDateString(
-                i18n.language === "vi" ? "vi-VN" : "en-US",
-              )}
+          ) : (
+            <Text className="text-body text-muted">{t("contactNone")}</Text>
+          )}
+
+          <Text className="text-heading font-semibold text-foreground">{t("hoursTitle")}</Text>
+          {(() => {
+            const today = hours[vietnamClock(new Date()).day];
+            return (
+              <Pressable
+                onPress={() => setHoursOpen((o) => !o)}
+                testID="hours-toggle"
+                accessibilityRole="button"
+                accessibilityState={{ expanded: hoursOpen }}
+                className="min-h-touch flex-row items-center justify-between"
+              >
+                <Text className="text-body text-foreground">
+                  {today
+                    ? t("hoursToday", { open: today.open, close: today.close })
+                    : t("hoursTodayClosed")}
+                </Text>
+                <Text className="text-caption font-semibold text-primary">
+                  {hoursOpen ? t("hoursHideAll") : t("hoursShowAll")}
+                </Text>
+              </Pressable>
+            );
+          })()}
+          {hoursOpen
+            ? DAYS.map((d) => (
+                <Text key={d} className="text-body text-foreground">
+                  {t(`day.${d}`)}:{" "}
+                  {hours[d] ? `${hours[d]!.open} – ${hours[d]!.close}` : t("field.closed")}
+                </Text>
+              ))
+            : null}
+
+          {userId ? (
+            <View onLayout={(e) => setBookingY(e.nativeEvent.layout.y)}>
+              <BookingSection courtId={id} />
+            </View>
+          ) : null}
+
+          <Text className="text-heading font-semibold text-foreground">{t("photos")}</Text>
+          {court.photos.length === 0 ? (
+            <Text className="text-body text-muted">{t("noPhotos")}</Text>
+          ) : (
+            <ScrollView horizontal>
+              {court.photos.map((src) => (
+                <Image key={src} source={{ uri: src }} className="mr-2 h-32 w-48 rounded-card" />
+              ))}
+            </ScrollView>
+          )}
+
+          <Text className="text-heading font-semibold text-foreground">{t("reviews")}</Text>
+          {message ? (
+            <Text className="text-body text-muted" testID="review-message">
+              {message}
             </Text>
-            {userId && r.user_id !== userId ? (
-              <ReportAction
-                testID="report-review"
-                onReport={(reason) =>
-                  reportContent(supabase, {
-                    reporterId: userId,
-                    targetType: "review",
-                    targetId: r.id,
-                    targetUserId: r.user_id,
-                    reason,
-                  })
-                }
+          ) : null}
+          {!userId ? <Text className="text-body text-muted">{t("signInToReview")}</Text> : null}
+
+          {userId && mine && !editing ? (
+            <View className="flex-row gap-2">
+              <Button variant="secondary" onPress={() => setEditing(true)} testID="edit-review">
+                {t("editReview")}
+              </Button>
+              <Button
+                variant="ghost"
+                testID="delete-review"
+                onPress={() => void deleteReview(supabase, mine.id).then(load)}
+              >
+                {t("deleteReview")}
+              </Button>
+            </View>
+          ) : null}
+
+          {showForm ? (
+            <View
+              className="gap-2 rounded-card border border-border bg-card p-4"
+              testID="review-form"
+            >
+              <Text className="text-body font-medium text-foreground">
+                {mine ? t("editReview") : t("writeReview")}
+              </Text>
+              <View className="flex-row gap-1" accessibilityRole="radiogroup">
+                {[1, 2, 3, 4, 5].map((n) => (
+                  <Pressable
+                    key={n}
+                    onPress={() => setRating(n)}
+                    testID={`rating-${n}`}
+                    accessibilityRole="radio"
+                    accessibilityState={{ checked: rating === n }}
+                    accessibilityLabel={t("starOf", { count: n })}
+                    className="min-h-touch min-w-touch items-center justify-center"
+                  >
+                    <Text className="text-heading text-primary">{n <= rating ? "★" : "☆"}</Text>
+                  </Pressable>
+                ))}
+              </View>
+              <TextInput
+                value={body}
+                onChangeText={setBody}
+                multiline
+                maxLength={2000}
+                placeholder={t("reviewBody")}
+                accessibilityLabel={t("reviewBody")}
+                testID="review-body"
+                className="min-h-[80px] rounded-input border border-control bg-card p-2 text-body text-foreground"
               />
-            ) : null}
+              <View className="flex-row flex-wrap items-center gap-2">
+                {photos.map((p) => (
+                  <Pressable
+                    key={p}
+                    accessibilityLabel={t("removePhoto")}
+                    onPress={() => setPhotos((all) => all.filter((x) => x !== p))}
+                  >
+                    <Image
+                      source={{ uri: reviewPhotoUrl(supabase, p) }}
+                      className="h-16 w-16 rounded-md"
+                    />
+                  </Pressable>
+                ))}
+                {photos.length < MAX_REVIEW_PHOTOS ? (
+                  <Button
+                    variant="secondary"
+                    onPress={() => void pickPhoto()}
+                    testID="review-add-photo"
+                  >
+                    {t("addPhoto")}
+                  </Button>
+                ) : null}
+              </View>
+              <Button
+                loading={busy}
+                loadingLabel={t("submitReview")}
+                onPress={() => void submit()}
+                testID="review-submit"
+              >
+                {t("submitReview")}
+              </Button>
+            </View>
+          ) : null}
+
+          {reviews.length === 0 ? (
+            <Text className="text-body text-muted">{t("noReviews")}</Text>
+          ) : (
+            reviews.map((r) => (
+              <View
+                key={r.id}
+                className="gap-1 rounded-card border border-border bg-card p-4"
+                testID="review-item"
+              >
+                <View className="flex-row items-center justify-between">
+                  <Text className="text-body font-semibold text-foreground">
+                    {r.user_id === userId ? t("yourReview") : (r.author_name ?? t("anonymous"))}
+                  </Text>
+                  <Text
+                    className="text-body text-primary"
+                    accessibilityLabel={t("starOf", { count: r.rating })}
+                  >
+                    {"★".repeat(r.rating)}
+                    {"☆".repeat(5 - r.rating)}
+                  </Text>
+                </View>
+                {r.body ? <Text className="text-body text-foreground">{r.body}</Text> : null}
+                {r.photos.length > 0 ? (
+                  <ScrollView horizontal>
+                    {r.photos.map((p) => (
+                      <Image
+                        key={p}
+                        source={{ uri: reviewPhotoUrl(supabase, p) }}
+                        className="mr-2 h-20 w-20 rounded-md"
+                      />
+                    ))}
+                  </ScrollView>
+                ) : null}
+                <Text className="text-caption text-muted">
+                  {new Date(r.created_at).toLocaleDateString(
+                    i18n.language === "vi" ? "vi-VN" : "en-US",
+                  )}
+                </Text>
+                {userId && r.user_id !== userId ? (
+                  <ReportAction
+                    testID="report-review"
+                    onReport={(reason) =>
+                      reportContent(supabase, {
+                        reporterId: userId,
+                        targetType: "review",
+                        targetId: r.id,
+                        targetUserId: r.user_id,
+                        reason,
+                      })
+                    }
+                  />
+                ) : null}
+              </View>
+            ))
+          )}
+        </View>
+      </ScrollView>
+      {userId ? (
+        <GlassView
+          level="strong"
+          radius="none"
+          style={{ borderTopWidth: 1 }}
+          testID="court-book-bar"
+        >
+          <View className="flex-row items-center justify-between gap-3 px-4 pb-6 pt-3">
+            <Text className="flex-1 text-body font-semibold text-foreground" numberOfLines={1}>
+              {lowest != null
+                ? `${lowest.toLocaleString(vi ? "vi-VN" : "en-US")} VND`
+                : t("mapNoPrice")}
+            </Text>
+            <Button
+              onPress={() => scrollRef.current?.scrollTo({ y: bookingY, animated: true })}
+              testID="court-book-cta"
+            >
+              {tBooking("panelTitle")}
+            </Button>
           </View>
-        ))
-      )}
-    </ScrollView>
+        </GlassView>
+      ) : null}
+    </View>
   );
 }
