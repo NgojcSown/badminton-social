@@ -71,16 +71,19 @@ export function ProfileActions({
             >
               {t("signOut")}
             </Button>
-            <Button
-              variant="secondary"
+            <Pressable
+              accessibilityRole="button"
               onPress={() => {
                 setOpen(false);
                 onDelete();
               }}
               testID="delete-account"
+              className="min-h-touch min-w-touch items-center justify-center rounded-md border border-danger px-4"
             >
-              {tSafety("deleteAccount")}
-            </Button>
+              <Text className="text-body font-semibold text-danger">
+                {tSafety("deleteAccount")}
+              </Text>
+            </Pressable>
             <Button variant="ghost" onPress={() => setOpen(false)} testID="profile-more-close">
               {tSafety("cancel")}
             </Button>

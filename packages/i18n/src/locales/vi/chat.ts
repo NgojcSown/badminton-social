@@ -1,6 +1,8 @@
 export const chat = {
   title: "Tin nhắn",
   empty: "Chưa có cuộc trò chuyện nào.",
+  searchPlaceholder: "Tìm cuộc trò chuyện",
+  noMatches: "Không có cuộc trò chuyện nào khớp.",
   emptyHint: "Mở hồ sơ một người chơi và chọn “Nhắn tin” để bắt đầu.",
   message: "Nhắn tin",
   back: "Quay lại",

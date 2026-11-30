@@ -160,7 +160,7 @@ export default function PlayerScreen() {
             accessibilityRole="button"
             accessibilityLabel={t("moreActions")}
             onPress={() => openMenu(viewerId, profile.id!)}
-            className="min-h-touch min-w-touch items-center justify-center"
+            className="ml-2 min-h-touch min-w-touch items-center justify-center rounded-full border border-control bg-card"
           >
             <Text className="text-heading font-bold text-foreground">⋯</Text>
           </Pressable>

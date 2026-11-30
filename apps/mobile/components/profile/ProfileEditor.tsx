@@ -189,8 +189,8 @@ export function ProfileEditor({
         </Text>
       ) : null}
       <Text className="text-body font-medium text-foreground">{t("district")}</Text>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-        <View className="flex-row gap-2" testID="profile-district">
+      <View>
+        <View className="flex-row flex-wrap gap-2" testID="profile-district">
           {regions.map((r) => (
             <Button
               key={r.district_code}
@@ -202,7 +202,7 @@ export function ProfileEditor({
             </Button>
           ))}
         </View>
-      </ScrollView>
+      </View>
       <Text className="text-caption text-muted">{t("locationNote")}</Text>
       {req("district_code") ? (
         <Text className="text-caption text-danger" accessibilityRole="alert">

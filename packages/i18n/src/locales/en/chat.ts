@@ -4,6 +4,8 @@ import type { chat as vi } from "../vi/chat";
 export const chat: Widen<typeof vi> = {
   title: "Messages",
   empty: "No conversations yet.",
+  searchPlaceholder: "Search conversations",
+  noMatches: "No conversations match your search.",
   emptyHint: "Open a player's profile and choose “Message” to start one.",
   message: "Message",
   back: "Back",

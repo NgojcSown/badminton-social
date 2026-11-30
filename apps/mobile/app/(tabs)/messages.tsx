@@ -1,14 +1,16 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   ActivityIndicator,
   FlatList,
   Image,
   Pressable,
   Text,
+  TextInput,
   useWindowDimensions,
   View,
 } from "react-native";
 import { useFocusEffect, useRouter } from "expo-router";
+import { Ionicons } from "@expo/vector-icons";
 import {
   avatarUrl,
   fetchConversations,
@@ -24,6 +26,7 @@ import { supabase } from "../../lib/supabase";
 import { isLargeText } from "../../lib/large-text";
 import { listState } from "../../lib/list-state";
 import { useTabBarInset } from "../../lib/tab-bar-inset";
+import { useThemeColors } from "../../lib/theme";
 
 export default function MessagesScreen() {
   const tabInset = useTabBarInset();
@@ -37,6 +40,16 @@ export default function MessagesScreen() {
   const load = useCallback(() => void fetchConversations(supabase).then(setRows), []);
   useFocusEffect(load);
   useEffect(() => (userId ? subscribeToInbox(supabase, userId, load) : undefined), [userId, load]);
+
+  const theme = useThemeColors();
+  const [query, setQuery] = useState("");
+  const shown = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return rows ?? [];
+    return (rows ?? []).filter((c) =>
+      `${c.other_name ?? ""} ${c.last_body ?? ""}`.toLowerCase().includes(q),
+    );
+  }, [rows, query]);
 
   const state = listState(rows);
   if (state === "loading") {
@@ -58,7 +71,25 @@ export default function MessagesScreen() {
       className="flex-1 bg-canvas"
       contentContainerStyle={{ paddingBottom: tabInset }}
       contentContainerClassName="gap-2 px-4 pt-4"
-      data={rows ?? []}
+      data={shown}
+      keyboardShouldPersistTaps="handled"
+      ListHeaderComponent={
+        <View className="min-h-touch flex-row items-center gap-2 rounded-md border border-control bg-background px-3">
+          <Ionicons name="search" size={18} color={theme.muted} />
+          <TextInput
+            testID="conversation-search"
+            value={query}
+            onChangeText={setQuery}
+            placeholder={t("searchPlaceholder")}
+            placeholderTextColor={theme.muted}
+            accessibilityLabel={t("searchPlaceholder")}
+            returnKeyType="search"
+            autoCorrect={false}
+            className="min-h-touch flex-1 text-body text-foreground"
+          />
+        </View>
+      }
+      ListEmptyComponent={<EmptyState title={t("noMatches")} />}
       keyExtractor={(c) => c.id}
       renderItem={({ item: c }) => {
         const src = avatarUrl(supabase, c.other_avatar);
@@ -81,7 +112,7 @@ export default function MessagesScreen() {
             testID="conversation-item"
             accessibilityRole="button"
             onPress={() => router.push(`/chat/${c.id}`)}
-            className="min-h-touch flex-row items-center gap-3 rounded-card border border-border bg-card p-3"
+            className={`min-h-touch flex-row items-center gap-3 rounded-card border p-3 ${c.unread_count > 0 ? "border-primary bg-primary/10" : "border-border bg-card"}`}
           >
             {src ? (
               <Image source={{ uri: src }} className="h-11 w-11 rounded-full" />

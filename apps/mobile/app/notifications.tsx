@@ -10,6 +10,7 @@ import {
   View,
 } from "react-native";
 import { useRouter, type Href } from "expo-router";
+import { Ionicons } from "@expo/vector-icons";
 import { Avatar, Button, EmptyState } from "@bsn/ui/native";
 import {
   fetchNotificationPage,
@@ -27,6 +28,7 @@ import { applyMarkAllRead } from "../lib/mark-all-read";
 import { emitUnreadChanged } from "../lib/nav-badge";
 import { mobileNotificationRoute } from "../lib/notification-route";
 import { supabase } from "../lib/supabase";
+import { useThemeColors } from "../lib/theme";
 
 export default function NotificationsScreen() {
   const { t, i18n } = useTranslation(["notifications", "safety"]);
@@ -65,6 +67,7 @@ export default function NotificationsScreen() {
     () => groupNotifications(items ?? [], new Date(), t("safety:unknownUser")),
     [items, t],
   );
+  const theme = useThemeColors();
   const unread = (items ?? []).filter((n) => !n.read_at).length;
 
   const markRead = useCallback((ids: string[]) => {
@@ -127,9 +130,17 @@ export default function NotificationsScreen() {
       onEndReachedThreshold={0.4}
       ListHeaderComponent={
         unread > 0 ? (
-          <Button variant="secondary" onPress={() => void markAll()} testID="mark-all-read">
-            {t("safety:markAllRead")}
-          </Button>
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => void markAll()}
+            testID="mark-all-read"
+            className="min-h-touch flex-row items-center gap-2 self-end rounded-md border border-control px-4"
+          >
+            <Ionicons name="checkmark" size={18} color={theme.foreground} />
+            <Text className="text-body font-semibold text-foreground">
+              {t("safety:markAllRead")}
+            </Text>
+          </Pressable>
         ) : undefined
       }
       ListEmptyComponent={<EmptyState title={t("safety:notificationsEmpty")} />}
@@ -186,6 +197,7 @@ function Row({
   const time = formatRelative(latest.created_at, locale);
   // At accessibility text sizes the title wraps in full and the New chip moves under the time,
   // so it no longer takes width from the title.
+  const theme = useThemeColors();
   const stacked = isLargeText(useWindowDimensions().fontScale);
   const label = [unread ? t("notifications:unreadDot") : null, text, display.title, time]
     .filter(Boolean)
@@ -213,8 +225,16 @@ function Row({
           accessibilityLabel={name}
           className="h-11 w-11 rounded-full"
         />
-      ) : (
+      ) : actor ? (
         <Avatar name={name} />
+      ) : (
+        <View
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
+          className="h-11 w-11 items-center justify-center rounded-full bg-secondary"
+        >
+          <Ionicons name="notifications-outline" size={22} color={theme.foreground} />
+        </View>
       )}
       <View className="min-w-0 flex-1">
         <Text
