@@ -14,6 +14,7 @@ import {
   extendSelection,
   fetchAvailability,
   fetchPayment,
+  newId,
   holdBooking,
   MockPaymentProvider,
   paymentAmount,
@@ -122,6 +123,8 @@ export function BookingSection({
   const [checkout, setCheckout] = useState<{ paymentId: string; url: string } | null>(null);
   const [payOutcome, setPayOutcome] = useState<PaymentOutcome | null>(null);
   const [now, setNow] = useState(() => Date.now());
+  // One idempotency key per hold and payment type, so a retry after a flaky network returns the same payment.
+  const payKeys = useRef(new Map<string, string>());
 
   // Only the latest request may set the grid, so a slow answer for a previous day cannot overwrite it.
   const loadSeq = useRef(0);
@@ -154,13 +157,14 @@ export function BookingSection({
 
   // An expired hold is gone on the server; drop it locally and refresh the grid.
   useEffect(() => {
-    if (hold && holdLeft <= 0) {
+    // While a checkout is pending the server has extended the hold, so its outcome decides, not this clock.
+    if (hold && !checkout && holdLeft <= 0) {
       setHold(null);
       setSel([]);
       setError(tt("holdExpired"));
       void load();
     }
-  }, [hold, holdLeft, load, tt]);
+  }, [hold, checkout, holdLeft, load, tt]);
 
   if (bookingEnabled === null) {
     return <ActivityIndicator accessibilityLabel={tCommon("loading")} />;
@@ -221,9 +225,13 @@ export function BookingSection({
     if (!hold) return;
     setError(null);
     setBusy(true);
+    const keyId = `${hold.id}:${payType}`;
+    const idempotencyKey = payKeys.current.get(keyId) ?? newId();
+    payKeys.current.set(keyId, idempotencyKey);
     const started = await startOnlinePayment(supabase, new MockPaymentProvider(), {
       bookingId: hold.id,
       type: payType,
+      idempotencyKey,
       checkoutBaseUrl: webBaseUrl(process.env.EXPO_PUBLIC_WEB_URL, Constants.expoConfig?.hostUri),
       returnTo: Linking.createURL(PAY_RESULT_PATH),
     });

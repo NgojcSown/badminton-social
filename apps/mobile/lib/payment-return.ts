@@ -62,13 +62,16 @@ export function parsePaymentReturn(url: string | null | undefined): PaymentRetur
 
 export type PaymentOutcome = PaymentStatus | "unknown";
 
-/** The database row is the truth; the link's status is only used when the row could not be read. */
+/**
+ * The database row is the truth. Without a row (read failed, or RLS hides someone else's or a nonexistent payment) the
+ * outcome is "unknown" whatever the link says: the link's status is never proof of payment.
+ */
 export function resolvePaymentOutcome(
   row: { status: string } | null | undefined,
-  hint: PaymentStatus | null,
+  _hint?: PaymentStatus | null,
 ): PaymentOutcome {
   if (row) return isStatus(row.status) ? row.status : "unknown";
-  return hint ?? "unknown";
+  return "unknown";
 }
 
 /** `booking` namespace key of the message shown for an outcome (strings from ITA-37). */
