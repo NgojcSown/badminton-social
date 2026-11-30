@@ -2,6 +2,18 @@
 
 **Verdict: FAIL** (latest: re-run 3 below). First pass build under test: `c696f8b` (clean clone, production build on port 3200). Seven defects are open (ITA-188, ITA-190 to ITA-193, ITA-201; ITA-189 is already done in the working tree). Nothing crashes and no screen is blank; all open defects are low to medium.
 
+## Re-run 4 on 508606f (after ITA-283 and ITA-294)
+
+**Verdict: FAIL.** ITA-294 is verified fixed (`detail-fixes` green at 375 px). ITA-283 is not: the collapsed feed composer no longer truncates to "S…" at the largest text, but now fills the screen and breaks words mid-line; filed as ITA-312 (LG-12, medium). Clean clone of 508606f, evidence in `evidence/liquid-glass/qc/rerun4/`.
+
+| Check                                          | Result                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm verify`                                  | PASS (`verify.log`)                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| e2e                                            | 109 pass, 6 fail (`e2e-rerun4.log`): `detail-fixes` all green (ITA-294 verified). Same four shared-DB leftover failures as before (`booking`, `clubs-sessions` create, `court-discovery`, `ratings-rest`). `auth` forgot-password timed out under load and passes alone. `clubs-sessions` host-cancel (passed in re-run 3) times out on a click while the "Của tôi" list is full of leftover clubs; same leftover-data class, not confirmed on a clean DB |
+| Mobile feed at largest text (iPhone 16e, dark) | FAIL (ITA-312): composer card 726 pt of 844 pt, prompt pill 288 x 602 pt with mid-word breaks, Post behind the tab bar (`rerun4/ax-feed-composer.png`)                                                                                                                                                                                                                                                                                                    |
+
+Not re-run (no code change in their area since re-run 3): web sweep, contrast, `db:test` (no supabase changes), mobile default-text flow.
+
 ## Re-run 3 on 382a997 (includes ITA-174, ITA-175, ITA-207, ITA-209, ITA-221)
 
 **Verdict: FAIL.** ITA-207, ITA-209 and ITA-221 are verified fixed. Two new defects are open, both medium: ITA-283 (collapsed feed composer unreadable at largest text) and ITA-294 (`detail-fixes` e2e red at 375 px after ITA-221). Clean clone of 382a997, production build on :3200; evidence in `evidence/liquid-glass/qc/rerun3/`.

@@ -1,0 +1,372 @@
+$ pnpm --filter web e2e
+$ playwright test
+[WebServer] $ next build
+[WebServer] $ next start --hostname 127.0.0.1 --port 3000
+
+Running 115 tests using 1 worker
+
+  ✓    1 e2e/auth.e2e.ts:13:1 › sign-up with email confirmation lands on the feed with the chosen locale (5.8s)
+  ✓    2 e2e/auth.e2e.ts:31:1 › sign-up validates input in the UI language (2.8s)
+  ✓    3 e2e/auth.e2e.ts:41:1 › wrong password shows a translated error (vi and en) (2.1s)
+  ✓    4 e2e/auth.e2e.ts:49:1 › protected route redirects to sign-in and returns after sign-in; sign-out works (2.2s)
+  ✓    5 e2e/auth.e2e.ts:67:1 › each seeded test account can sign in (5.3s)
+  ✓    6 e2e/auth.e2e.ts:79:1 › signing in applies profiles.locale, switching language updates it (3.1s)
+  ✘    7 e2e/auth.e2e.ts:99:1 › forgot password sends a reset link and the new password works (1.0m)
+  ✓    8 e2e/auth.e2e.ts:132:1 › forgot password does not reveal whether the email exists (1.2s)
+  ✓    9 e2e/auth.e2e.ts:141:1 › auth forms keep Submit disabled until hydrated, so an early click cannot native-submit (279ms)
+  ✓   10 e2e/auth.e2e.ts:154:1 › the favicon is served (no 404 on a fresh profile) (274ms)
+  ✘   11 e2e/booking.e2e.ts:8:1 › player holds, pays by mock VietQR and cancels; owner confirms the transfer and blocks a slot (22.5s)
+  ✓   12 e2e/booking.e2e.ts:102:1 › a non-owner cannot open the owner console of a venue (2.9s)
+  ✓   13 e2e/booking.e2e.ts:113:1 › one sticky booking bar at a time and at most 3 blurred layers on a court page (2.2s)
+  ✓   14 e2e/booking.e2e.ts:149:1 › court page at 1280: court-art hero, sticky price card, today's hours with a week disclosure (2.6s)
+  ✓   15 e2e/chat-access.e2e.ts:23:3 › ITA-151: player2@test.local on /messages/c0c0c0c0-0000-4000-8000-000000000002 gets not-found and no 403 (2.0s)
+  ✓   16 e2e/chat-access.e2e.ts:23:3 › ITA-151: admin@test.local on /messages/c0c0c0c0-0000-4000-8000-000000000002 gets not-found and no 403 (2.1s)
+  ✓   17 e2e/chat-access.e2e.ts:23:3 › ITA-151: player1@test.local on /messages/99999999-9999-4999-8999-999999999999 gets not-found and no 403 (2.8s)
+  ✓   18 e2e/chat-access.e2e.ts:23:3 › ITA-151: player1@test.local on /messages/not-a-uuid gets not-found and no 403 (3.0s)
+  ✓   19 e2e/chat-access.e2e.ts:36:1 › ITA-151: a participant still opens the conversation without 403s (2.9s)
+  ✓   20 e2e/chat-access.e2e.ts:45:1 › ITA-145: two-pane messages at 1280, one pane at 375 (2.9s)
+  ✓   21 e2e/clubs-sessions.e2e.ts:22:1 › M4 demo: find people, create a session, someone joins it (6.1s)
+  ✘   22 e2e/clubs-sessions.e2e.ts:56:1 › club: create, request to join, admin approves (12.1s)
+  ✘   23 e2e/clubs-sessions.e2e.ts:86:1 › host cancels a session only after confirming; Cancel keeps it open (2.5m)
+  ✓   24 e2e/court-discovery.e2e.ts:27:1 › map shows seeded courts as markers with no API key, and filters narrow the list (2.7s)
+  ✓   25 e2e/court-discovery.e2e.ts:69:1 › map: filter re-fits, marker opens a card linking to the court page; screenshots vi/en 1280 and 375 (2.2s)
+  ✘   26 e2e/court-discovery.e2e.ts:101:1 › court page has Call/Zalo links and a rating summary; one review per user, editable, reportable (12.2s)
+  ✓   27 e2e/court-discovery.e2e.ts:139:1 › a seeded review can be reported by another user (4.7s)
+  ✓   28 e2e/court-discovery.e2e.ts:159:1 › suggest a court: admin-only queue, approval creates a draft court (6.3s)
+  ✓   29 e2e/courts.e2e.ts:4:1 › public list shows only published sample courts; a plain user cannot use the admin editor (2.5s)
+  ✓   30 e2e/courts.e2e.ts:14:1 › admin creates a draft court, is warned about a duplicate, then publishes it (3.7s)
+  ✓   31 e2e/courts.e2e.ts:57:1 › admin court list shows at most 25 rows per page and filters by status (2.0s)
+  ✓   32 e2e/courts.e2e.ts:73:3 › admin court list reflows at 320 px without horizontal scroll (vi) (1.7s)
+  ✓   33 e2e/courts.e2e.ts:73:3 › admin court list reflows at 320 px without horizontal scroll (en) (1.8s)
+  ✓   34 e2e/detail-fixes.e2e.ts:45:7 › signed-in detail fixes (vi-light-1280) (8.4s)
+  ✓   35 e2e/detail-fixes.e2e.ts:45:7 › signed-in detail fixes (en-light-1280) (8.1s)
+  ✓   36 e2e/detail-fixes.e2e.ts:45:7 › signed-in detail fixes (vi-dark-1280) (7.9s)
+  ✓   37 e2e/detail-fixes.e2e.ts:45:7 › signed-in detail fixes (en-dark-1280) (7.9s)
+  ✓   38 e2e/detail-fixes.e2e.ts:45:7 › signed-in detail fixes (vi-light-375) (7.7s)
+  ✓   39 e2e/detail-fixes.e2e.ts:45:7 › signed-in detail fixes (en-light-375) (7.5s)
+  ✓   40 e2e/detail-fixes.e2e.ts:45:7 › signed-in detail fixes (vi-dark-375) (7.4s)
+  ✓   41 e2e/detail-fixes.e2e.ts:45:7 › signed-in detail fixes (en-dark-375) (7.5s)
+  ✓   42 e2e/detail-fixes.e2e.ts:177:3 › admin courts at 375: text links line up with the text above (W14, vi) (1.9s)
+  ✓   43 e2e/detail-fixes.e2e.ts:177:3 › admin courts at 375: text links line up with the text above (W14, en) (1.8s)
+  ✓   44 e2e/feed.e2e.ts:55:1 › post with image reaches followers and same-province Near me, not other provinces (7.0s)
+  ✓   45 e2e/feed.e2e.ts:112:1 › like is idempotent per user, comments take one level of replies, reports reach the admin (7.7s)
+  ✓   46 e2e/feed.e2e.ts:161:1 › keyword filter: hint while typing (accent-less too), the post still publishes and is auto-reported (4.6s)
+  ✓   47 e2e/field-errors.e2e.ts:7:3 › sign-up weak password is announced and focused (vi) (876ms)
+  ✓   48 e2e/field-errors.e2e.ts:21:3 › sign-in wrong password does not move the fields (vi) (980ms)
+  ✓   49 e2e/field-errors.e2e.ts:7:3 › sign-up weak password is announced and focused (en) (840ms)
+  ✓   50 e2e/field-errors.e2e.ts:21:3 › sign-in wrong password does not move the fields (en) (873ms)
+  ✓   51 e2e/focus-ring.e2e.ts:50:5 › shell controls show a 3 px teal focus ring with 2 px offset (desktop, light) (1.9s)
+  ✓   52 e2e/focus-ring.e2e.ts:50:5 › shell controls show a 3 px teal focus ring with 2 px offset (desktop, dark) (1.9s)
+  ✓   53 e2e/focus-ring.e2e.ts:50:5 › shell controls show a 3 px teal focus ring with 2 px offset (mobile, light) (1.7s)
+  ✓   54 e2e/focus-ring.e2e.ts:50:5 › shell controls show a 3 px teal focus ring with 2 px offset (mobile, dark) (1.6s)
+  ✓   55 e2e/focus-ring.e2e.ts:74:1 › text inputs and textareas get the same ring, not the browser default (1.7s)
+  ✓   56 e2e/glass.e2e.ts:23:1 › reduce transparency removes the blur from every glass layer (production CSS) (1.7s)
+  ✓   57 e2e/header.e2e.ts:17:3 › header is one fixed-height row and never scrolls sideways (desktop) (4.0s)
+  ✓   58 e2e/header.e2e.ts:17:3 › header is one fixed-height row and never scrolls sideways (mobile) (3.9s)
+  ✓   59 e2e/header.e2e.ts:17:3 › header is one fixed-height row and never scrolls sideways (narrow) (3.7s)
+  ✓   60 e2e/header.e2e.ts:37:1 › active link is marked with aria-current and keeps its weight (1.9s)
+  ✓   61 e2e/header.e2e.ts:48:1 › skip link is the first tab stop and moves focus to main (1.9s)
+  ✓   62 e2e/header.e2e.ts:57:1 › at 375 px tab order matches visual order: menu button is last, panel follows it (1.8s)
+  ✓   63 e2e/header.e2e.ts:90:1 › avatar menu works from the keyboard and contains Sign out (1.2s)
+  ✓   64 e2e/header.e2e.ts:111:3 › brand never truncated, menu button fully on screen (375 px) (1.9s)
+  ✓   65 e2e/header.e2e.ts:111:3 › brand never truncated, menu button fully on screen (320 px) (1.7s)
+  ✓   66 e2e/header.e2e.ts:111:3 › brand never truncated, menu button fully on screen (640 px) (1.8s)
+  ✓   67 e2e/header.e2e.ts:134:3 › two- and three-digit unread badges keep the menu button on screen (320 px) (1.6s)
+  ✓   68 e2e/header.e2e.ts:134:3 › two- and three-digit unread badges keep the menu button on screen (375 px) (1.6s)
+  ✓   69 e2e/header.e2e.ts:134:3 › two- and three-digit unread badges keep the menu button on screen (640 px) (1.7s)
+  ✓   70 e2e/header.e2e.ts:170:1 › signed out at 375 px the brand shows the short name (685ms)
+  ✓   71 e2e/header.e2e.ts:177:1 › desktop nav links and the Compete group are 44 px targets with an SVG chevron (1.7s)
+  ✓   72 e2e/header.e2e.ts:192:1 › at 375 px tapping the link of the current page closes the menu panel (1.8s)
+  ✓   73 e2e/moderation.e2e.ts:14:1 › a player does not see the Admin entry (2.0s)
+  ✓   74 e2e/moderation.e2e.ts:22:1 › admin opens payment reconciliation from the admin menu (2.8s)
+  ✓   75 e2e/moderation.e2e.ts:31:1 › admin reaches the report queue from the nav, hides a reported post, and gates destructive actions (7.1s)
+  ✓   76 e2e/notifications.e2e.ts:25:1 › notification rows show actor, sentence, time, unread state; likes group; click marks read; load more (4.4s)
+  ✓   77 e2e/notifications.e2e.ts:124:1 › a like from two people reads '1 other' and opens the post with its comments (2.6s)
+  ✓   78 e2e/partners.e2e.ts:5:1 › partners page loads without 4xx and the discoverable switch shows the stored value (3.2s)
+  ✓   79 e2e/payments.e2e.ts:25:1 › sandbox checkout: success confirms, fail releases the slot, cancel refunds; owner reconciliation shows it (10.7s)
+  ✓   80 e2e/payments.e2e.ts:109:1 › the checkout page of an unknown payment says so, and a player cannot open the admin reconciliation (2.2s)
+  ✓   81 e2e/profile.e2e.ts:24:1 › new user is sent to onboarding, must give level + district, and the data persists (3.4s)
+  ✓   82 e2e/profile.e2e.ts:57:1 › avatar: wrong type and >5 MB are rejected, a large image is resized to <= 512px (2.9s)
+  ✓   83 e2e/profile.e2e.ts:100:1 › hidden district and members-only visibility are enforced; follow/unfollow works (4.3s)
+  ✓   84 e2e/profile.e2e.ts:135:1 › blocked users cannot view each other's profiles (6.9s)
+  ✓   85 e2e/profile.e2e.ts:177:1 › seeded users can open their own profile (vi labels) (1.7s)
+  ✓   86 e2e/profile.e2e.ts:185:5 › /profile fits a 375 px viewport without horizontal scroll (vi) (1.6s)
+  ✓   87 e2e/profile.e2e.ts:185:5 › /profile fits a 375 px viewport without horizontal scroll (en) (1.6s)
+  ✓   88 e2e/profile.e2e.ts:185:5 › /profile fits a 320 px viewport without horizontal scroll (vi) (1.6s)
+  ✓   89 e2e/profile.e2e.ts:185:5 › /profile fits a 320 px viewport without horizontal scroll (en) (1.6s)
+  ✓   90 e2e/profile.e2e.ts:219:1 › avatar file control is a keyboard-reachable styled button (1.7s)
+  ✓   91 e2e/profile.e2e.ts:228:1 › other-player profile: Follow and Message sit under the name at 375 px; Report/Block via keyboard menu (1.7s)
+  ✓   92 e2e/rankings.e2e.ts:4:1 › leaderboards are non-empty for HN and HCM, filter by discipline and level, profile shows rating (2.3s)
+  ✘   93 e2e/ratings-rest.e2e.ts:19:1 › confirming a match over REST succeeds and updates ratings (213ms)
+  ✓   94 e2e/realtime-inbox.e2e.ts:4:1 › /messages and /notifications render with header badges mounted (D2) and survive navigation (5.0s)
+  ✓   95 e2e/reflow.e2e.ts:16:3 › player pages reflow at 320 px without horizontal scroll (vi) (3.7s)
+  ✓   96 e2e/reflow.e2e.ts:16:3 › player pages reflow at 320 px without horizontal scroll (en) (3.6s)
+  ✓   97 e2e/select-field.e2e.ts:63:7 › language picker and sign-up select: chevron 12 px clear, token colour (1280, light, vi) (1.6s)
+  ✓   98 e2e/select-field.e2e.ts:63:7 › language picker and sign-up select: chevron 12 px clear, token colour (1280, light, en) (1.6s)
+  ✓   99 e2e/select-field.e2e.ts:63:7 › language picker and sign-up select: chevron 12 px clear, token colour (1280, dark, vi) (1.7s)
+  ✓  100 e2e/select-field.e2e.ts:63:7 › language picker and sign-up select: chevron 12 px clear, token colour (1280, dark, en) (1.8s)
+  ✓  101 e2e/select-field.e2e.ts:63:7 › language picker and sign-up select: chevron 12 px clear, token colour (375, light, vi) (1.5s)
+  ✓  102 e2e/select-field.e2e.ts:63:7 › language picker and sign-up select: chevron 12 px clear, token colour (375, light, en) (1.5s)
+  ✓  103 e2e/select-field.e2e.ts:63:7 › language picker and sign-up select: chevron 12 px clear, token colour (375, dark, vi) (1.5s)
+  ✓  104 e2e/select-field.e2e.ts:63:7 › language picker and sign-up select: chevron 12 px clear, token colour (375, dark, en) (1.5s)
+  ✓  105 e2e/select-field.e2e.ts:118:1 › signed-in selects (clubs filters, profile) use the shared SelectField (5.4s)
+  ✓  106 e2e/states.e2e.ts:8:3 › unknown route shows the localized not-found page (vi) (1.7s)
+  ✓  107 e2e/states.e2e.ts:8:3 › unknown route shows the localized not-found page (en) (1.7s)
+  ✓  108 e2e/states.e2e.ts:29:3 › slow navigation shows the feed skeleton (vi) (1.9s)
+  ✓  109 e2e/states.e2e.ts:29:3 › slow navigation shows the partners skeleton (en) (1.9s)
+  ✓  110 e2e/states.e2e.ts:29:3 › slow navigation shows the courts skeleton (vi) (2.0s)
+  ✓  111 e2e/states.e2e.ts:29:3 › slow navigation shows the messages skeleton (en) (1.9s)
+[vi] under 44 px but >= 24 px: 4
+/feed a[Badminton Social Network] 32x44
+/partners a[Badminton Social Network] 32x44
+/clubs a[Badminton Social Network] 32x44
+/courts a[Badminton Social Network] 32x44
+  ✓  112 e2e/touch-targets.e2e.ts:89:3 › touch targets at 375 px (vi) (3.9s)
+[en] under 44 px but >= 24 px: 4
+/feed a[Badminton Social Network] 32x44
+/partners a[Badminton Social Network] 32x44
+/clubs a[Badminton Social Network] 32x44
+/courts a[Badminton Social Network] 32x44
+  ✓  113 e2e/touch-targets.e2e.ts:89:3 › touch targets at 375 px (en) (8.5s)
+  ✓  114 e2e/tournaments.e2e.ts:27:1 › seeded tournaments are listed with their states (2.2s)
+  ✓  115 e2e/tournaments.e2e.ts:40:1 › organiser creates a tournament, 8 players register, bracket is generated, a score is confirmed (15.2s)
+
+
+  1) e2e/auth.e2e.ts:99:1 › forgot password sends a reset link and the new password works ──────────
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.fill: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for getByTestId('email')
+
+
+       at helpers.ts:46
+
+      44 | export async function signIn(page: Page, email: string, password: string) {
+      45 |   await open(page, "/sign-in");
+    > 46 |   await page.getByTestId("email").fill(email);
+         |                                   ^
+      47 |   await page.getByTestId("password").fill(password);
+      48 |   await page.getByTestId("submit").click({ force: true });
+      49 | }
+        at signIn (/private/tmp/qc4/apps/web/e2e/helpers.ts:46:35)
+        at /private/tmp/qc4/apps/web/e2e/auth.e2e.ts:126:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/auth.e2e.ts-forgot-passwor-c832a--and-the-new-password-works/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/auth.e2e.ts-forgot-passwor-c832a--and-the-new-password-works/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/auth.e2e.ts-forgot-passwor-c832a--and-the-new-password-works/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/auth.e2e.ts-forgot-passwor-c832a--and-the-new-password-works/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) e2e/booking.e2e.ts:8:1 › player holds, pays by mock VietQR and cancels; owner confirms the transfer and blocks a slot 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('owner-booking').filter({ hasText: 'Sân 3' }).filter({ hasText: 'Player One' }).first()
+    Expected substring: "Đã báo chuyển khoản"
+    Received string:    "06:00–07:00 · Sân 3Người đặt: Player OneĐã xác nhận · 100.000 ₫ · VietQR (Đã thanh toán)Hủy"
+    Timeout: 10000ms
+
+    Call log:
+      - Expect "toContainText" getByTestId('owner-booking').filter({ hasText: 'Sân 3' }).filter({ hasText: 'Player One' }).first() with timeout 10000ms
+      - waiting for getByTestId('owner-booking').filter({ hasText: 'Sân 3' }).filter({ hasText: 'Player One' }).first()
+        23 × locator resolved to <li data-status="confirmed" data-testid="owner-booking" class="flex flex-col gap-2 rounded-card border border-border bg-card p-4 shadow-e1">…</li>
+           - unexpected value "06:00–07:00 · Sân 3Người đặt: Player OneĐã xác nhận · 100.000 ₫ · VietQR (Đã thanh toán)Hủy"
+
+
+      62 |     .filter({ hasText: "Player One" })
+      63 |     .first();
+    > 64 |   await expect(row).toContainText("Đã báo chuyển khoản");
+         |                     ^
+      65 |   await row.getByTestId("confirm-payment").click();
+      66 |   await expect(row).toContainText("Đã thanh toán");
+      67 |
+        at /private/tmp/qc4/apps/web/e2e/booking.e2e.ts:64:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/booking.e2e.ts-player-hold-62858--transfer-and-blocks-a-slot/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/booking.e2e.ts-player-hold-62858--transfer-and-blocks-a-slot/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/booking.e2e.ts-player-hold-62858--transfer-and-blocks-a-slot/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/booking.e2e.ts-player-hold-62858--transfer-and-blocks-a-slot/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/booking.e2e.ts-player-hold-62858--transfer-and-blocks-a-slot/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) e2e/clubs-sessions.e2e.ts:56:1 › club: create, request to join, admin approves ────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('club-list').getByText('E2E club 1796045858895')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByTestId('club-list').getByText('E2E club 1796045858895') with timeout 10000ms
+      - waiting for getByTestId('club-list').getByText('E2E club 1796045858895')
+
+
+      64 |   await owner.getByTestId("club-policy").selectOption("approval");
+      65 |   await owner.getByTestId("club-submit").click({ force: true });
+    > 66 |   await expect(owner.getByTestId("club-list").getByText(name)).toBeVisible();
+         |                                                                ^
+      67 |
+      68 |   const guest = await loginAs(browser, PLAYER2);
+      69 |   await open(guest, "/clubs");
+        at /private/tmp/qc4/apps/web/e2e/clubs-sessions.e2e.ts:66:64
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/clubs-sessions.e2e.ts-club-85b74-uest-to-join-admin-approves/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/clubs-sessions.e2e.ts-club-85b74-uest-to-join-admin-approves/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/clubs-sessions.e2e.ts-club-85b74-uest-to-join-admin-approves/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/clubs-sessions.e2e.ts-club-85b74-uest-to-join-admin-approves/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) e2e/clubs-sessions.e2e.ts:86:1 › host cancels a session only after confirming; Cancel keeps it open 
+
+    Test timeout of 150000ms exceeded.
+
+    Error: locator.click: Test ended.
+    Call log:
+      - waiting for getByText('E2E cancel 1796045873261')
+
+
+       96 |   await host.getByTestId("session-submit").click({ force: true });
+       97 |   await host.getByTestId("clubs-tab-mine").click();
+    >  98 |   await host.getByText(title).click();
+          |                               ^
+       99 |   // The host is auto-joined, so they see the leave button until the session is cancelled.
+      100 |   await expect(host.getByTestId("leave-session")).toBeVisible();
+      101 |
+        at /private/tmp/qc4/apps/web/e2e/clubs-sessions.e2e.ts:98:31
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/clubs-sessions.e2e.ts-host-aa4e8-irming-Cancel-keeps-it-open/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/clubs-sessions.e2e.ts-host-aa4e8-irming-Cancel-keeps-it-open/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/clubs-sessions.e2e.ts-host-aa4e8-irming-Cancel-keeps-it-open/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/clubs-sessions.e2e.ts-host-aa4e8-irming-Cancel-keeps-it-open/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) e2e/court-discovery.e2e.ts:101:1 › court page has Call/Zalo links and a rating summary; one review per user, editable, reportable 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: getByTestId('call-button')
+    Expected pattern: /^tel:\+?\d+$/
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" getByTestId('call-button') with timeout 10000ms
+      - waiting for getByTestId('call-button')
+
+
+      107 |   await page.getByTestId("court-item").nth(7).getByRole("link").click();
+      108 |   await page.waitForLoadState("networkidle");
+    > 109 |   await expect(page.getByTestId("call-button")).toHaveAttribute("href", /^tel:\+?\d+$/);
+          |                                                 ^
+      110 |   await expect(page.getByTestId("zalo-button")).toHaveAttribute(
+      111 |     "href",
+      112 |     /^https:\/\/zalo\.me\/\d+$/,
+        at /private/tmp/qc4/apps/web/e2e/court-discovery.e2e.ts:109:49
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/court-discovery.e2e.ts-cou-6aaaa-er-user-editable-reportable/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/court-discovery.e2e.ts-cou-6aaaa-er-user-editable-reportable/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/court-discovery.e2e.ts-cou-6aaaa-er-user-editable-reportable/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/court-discovery.e2e.ts-cou-6aaaa-er-user-editable-reportable/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) e2e/ratings-rest.e2e.ts:19:1 › confirming a match over REST succeeds and updates ratings ──────
+
+    Error: {"code":"23514","details":null,"hint":null,"message":"result already confirmed"}
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 300
+    Received:   400
+
+      52 |     data: { p_match: MATCH, p_confirm: true },
+      53 |   });
+    > 54 |   expect(res.status(), await res.text()).toBeLessThan(300);
+         |                                          ^
+      55 |
+      56 |   const post = await snapshot();
+      57 |   expect(post).not.toEqual(pre);
+        at /private/tmp/qc4/apps/web/e2e/ratings-rest.e2e.ts:54:42
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/ratings-rest.e2e.ts-confir-fe16e-ucceeds-and-updates-ratings/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/ratings-rest.e2e.ts-confir-fe16e-ucceeds-and-updates-ratings/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/ratings-rest.e2e.ts-confir-fe16e-ucceeds-and-updates-ratings/test-failed-3.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/ratings-rest.e2e.ts-confir-fe16e-ucceeds-and-updates-ratings/error-context.md
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/ratings-rest.e2e.ts-confir-fe16e-ucceeds-and-updates-ratings/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/ratings-rest.e2e.ts-confir-fe16e-ucceeds-and-updates-ratings/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6 failed
+    e2e/auth.e2e.ts:99:1 › forgot password sends a reset link and the new password works ───────────
+    e2e/booking.e2e.ts:8:1 › player holds, pays by mock VietQR and cancels; owner confirms the transfer and blocks a slot 
+    e2e/clubs-sessions.e2e.ts:56:1 › club: create, request to join, admin approves ─────────────────
+    e2e/clubs-sessions.e2e.ts:86:1 › host cancels a session only after confirming; Cancel keeps it open 
+    e2e/court-discovery.e2e.ts:101:1 › court page has Call/Zalo links and a rating summary; one review per user, editable, reportable 
+    e2e/ratings-rest.e2e.ts:19:1 › confirming a match over REST succeeds and updates ratings ───────
+  109 passed (11.1m)
+[ELIFECYCLE] Command failed with exit code 1.
+Error: ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL
+
+  × "pnpm recursive run" failed in /private/tmp/qc4/apps/web
+
+[ELIFECYCLE] Command failed with exit code 1.
