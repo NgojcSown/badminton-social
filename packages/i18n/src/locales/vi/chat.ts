@@ -12,6 +12,7 @@ export const chat = {
   attach: "Gửi ảnh",
   image: "Ảnh",
   imageSent: "[Ảnh]",
+  noPreview: "Chưa có tin nhắn",
   you: "Bạn: ",
   loadOlder: "Tải tin cũ hơn",
   unread: "{{count}} tin chưa đọc",

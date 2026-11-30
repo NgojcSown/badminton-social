@@ -14,6 +14,7 @@ import { getBrowserClient } from "../../lib/supabase/browser";
 import { cardClass, type T } from "./format";
 import type { OwnerData } from "./OwnerVenue";
 import { SelectField, fieldClass } from "../ui/SelectField";
+import { Checkbox } from "../ui/Checkbox";
 
 export function OwnerSettings({ data, reload }: { data: OwnerData; reload: () => Promise<void> }) {
   const { t } = useTranslation("booking");
@@ -57,8 +58,7 @@ export function OwnerSettings({ data, reload }: { data: OwnerData; reload: () =>
     <div className="flex flex-col gap-3" data-testid="owner-settings">
       <h2 className="text-heading font-semibold">{t("owner.settings")}</h2>
       <label className="flex min-h-touch items-center gap-2 text-body">
-        <input
-          type="checkbox"
+        <Checkbox
           checked={enabled}
           onChange={(e) => setEnabled(e.target.checked)}
           data-testid="booking-enabled"
@@ -94,9 +94,8 @@ export function OwnerSettings({ data, reload }: { data: OwnerData; reload: () =>
           return (
             <div key={d} className="flex flex-wrap items-center gap-2">
               <span className="w-20 text-body">{(tc as unknown as T)(`day.${d}`)}</span>
-              <label className="flex items-center gap-1 text-body">
-                <input
-                  type="checkbox"
+              <label className="flex min-h-touch items-center gap-2 text-body">
+                <Checkbox
                   checked={h === null}
                   onChange={(e) =>
                     setHours((cur) => ({

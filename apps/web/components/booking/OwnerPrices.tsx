@@ -8,6 +8,7 @@ import { getBrowserClient } from "../../lib/supabase/browser";
 import { cardClass, type T } from "./format";
 import type { OwnerData } from "./OwnerVenue";
 import { fieldClass } from "../ui/SelectField";
+import { Checkbox } from "../ui/Checkbox";
 
 const toTime = (m: number) =>
   `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
@@ -61,9 +62,8 @@ export function OwnerPrices({ data, reload }: { data: OwnerData; reload: () => P
           <li key={i} className={cardClass} data-testid="price-band">
             <div className="flex flex-wrap gap-2" role="group" aria-label={t("owner.prices")}>
               {[1, 2, 3, 4, 5, 6, 7].map((d) => (
-                <label key={d} className="flex min-h-touch items-center gap-1 text-body">
-                  <input
-                    type="checkbox"
+                <label key={d} className="flex min-h-touch items-center gap-2 text-body">
+                  <Checkbox
                     checked={b.days.includes(d)}
                     onChange={(e) =>
                       patch(i, {

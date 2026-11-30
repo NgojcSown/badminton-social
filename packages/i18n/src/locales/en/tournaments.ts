@@ -19,6 +19,7 @@ export const tournaments: Widen<typeof vi> = {
   startsOn: "Start date",
   endsOn: "End date",
   format: "Format",
+  status: "Status",
   bracket: "Bracket",
   levelMin: "Lowest level",
   levelMax: "Highest level",

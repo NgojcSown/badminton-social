@@ -119,28 +119,28 @@ export function RankingsView({ defaultProvince }: { defaultProvince: string | nu
       ) : rows.length === 0 && !loading ? (
         <EmptyState title={t("empty", { min: RATING_MIN_MATCHES })} />
       ) : (
-        <table className="w-full text-body" data-testid="leaderboard">
+        <table className="w-full text-body tabular-nums" data-testid="leaderboard">
           <thead>
             <tr className="border-b border-border text-left">
-              <th className="py-2 pr-2">{t("rank")}</th>
-              <th className="py-2 pr-2">{t("player")}</th>
-              <th className="py-2 pr-2 text-right">{t("rating")}</th>
-              <th className="py-2 pr-2 text-right">{t("matches")}</th>
-              <th className="py-2 text-right">{t("wins")}</th>
+              <th className="p-2">{t("rank")}</th>
+              <th className="p-2">{t("player")}</th>
+              <th className="p-2 text-right">{t("rating")}</th>
+              <th className="p-2 text-right">{t("matches")}</th>
+              <th className="p-2 text-right">{t("wins")}</th>
             </tr>
           </thead>
           <tbody>
             {rows.map((r) => (
               <tr key={r.user_id} className="border-b border-border" data-testid="leaderboard-row">
-                <td className="py-2 pr-2 font-bold">{r.rank}</td>
-                <td className="py-2 pr-2">
+                <td className="p-2 font-bold">{r.rank}</td>
+                <td className="p-2">
                   <Link href={`/players/${r.user_id}`} className="font-semibold text-primary">
                     {r.display_name ?? "?"}
                   </Link>
                 </td>
-                <td className="py-2 pr-2 text-right font-semibold">{r.rating}</td>
-                <td className="py-2 pr-2 text-right">{r.matches_played}</td>
-                <td className="py-2 text-right">{r.wins}</td>
+                <td className="p-2 text-right font-semibold">{r.rating}</td>
+                <td className="p-2 text-right">{r.matches_played}</td>
+                <td className="p-2 text-right">{r.wins}</td>
               </tr>
             ))}
           </tbody>

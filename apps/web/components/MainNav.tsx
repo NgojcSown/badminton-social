@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { MenuIcon } from "./icons";
+import { ChevronDownIcon, MenuIcon } from "./icons";
 import { Menu } from "./ui/Menu";
 
 export interface NavLink {
@@ -15,7 +15,7 @@ export type NavEntry = NavLink | { label: string; children: NavLink[] };
 
 const isGroup = (e: NavEntry): e is { label: string; children: NavLink[] } => "children" in e;
 
-const LINK = "inline-flex h-10 items-center self-center rounded-full px-3 text-body";
+const LINK = "inline-flex min-h-touch items-center self-center rounded-full px-3 text-body";
 const focus =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
@@ -41,7 +41,12 @@ export function MainNav({ items, navLabel }: { items: NavEntry[]; navLabel: stri
               align="left"
               testID="nav-group"
               triggerClassName={`${cls(item.children.some((c) => on(c.href)))}`}
-              trigger={<span>{item.label} ▾</span>}
+              trigger={
+                <span className="inline-flex items-center gap-1">
+                  {item.label}
+                  <ChevronDownIcon />
+                </span>
+              }
               items={item.children.map((c) => ({
                 key: c.href,
                 label: c.label,

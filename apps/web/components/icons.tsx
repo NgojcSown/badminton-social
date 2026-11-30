@@ -45,6 +45,15 @@ export function MenuIcon({ open }: { open: boolean }) {
   );
 }
 
+/** 16 px disclosure chevron (nav group, W17). */
+export function ChevronDownIcon() {
+  return (
+    <svg {...base} width={16} height={16}>
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  );
+}
+
 /** Like action; filled once the post is liked. */
 export function HeartIcon({ filled = false }: { filled?: boolean }) {
   return (

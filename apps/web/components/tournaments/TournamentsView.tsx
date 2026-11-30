@@ -163,7 +163,8 @@ function TournamentList({ mine }: { mine: boolean }) {
 
   return (
     <section className="flex flex-col gap-3" aria-label={t("title")}>
-      <div className="flex flex-wrap gap-2" data-testid="tournament-filters">
+      {/* Same "Label: Any" pattern and one width for all three (audit E W13). */}
+      <div className="grid gap-2 sm:grid-cols-3" data-testid="tournament-filters">
         <SelectField
           aria-label={t("province")}
           value={province}
@@ -195,12 +196,14 @@ function TournamentList({ mine }: { mine: boolean }) {
           ))}
         </SelectField>
         <SelectField
-          aria-label={t("title")}
+          aria-label={t("status")}
           value={status}
           data-testid="filter-status"
           onChange={(e) => setStatus(e.target.value as "" | TournamentStatus)}
         >
-          <option value="">{t("filterAny")}</option>
+          <option value="">
+            {t("status")}: {t("filterAny")}
+          </option>
           {TOURNAMENT_STATUSES.map((s) => (
             <option key={s} value={s}>
               {tt(`statuses.${s}`)}

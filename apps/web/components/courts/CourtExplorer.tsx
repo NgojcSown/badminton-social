@@ -6,6 +6,8 @@ import { filterCourts, isOpenNow, ratingLabel, type CourtRow, type OpeningHours 
 import { useTranslation } from "@bsn/i18n";
 import { CourtMap } from "./CourtMap";
 import { priceLine } from "./format";
+import { Checkbox } from "../ui/Checkbox";
+import { SelectField, fieldClass } from "../ui/SelectField";
 
 interface RegionRow {
   province_code: string;
@@ -17,7 +19,11 @@ interface RegionRow {
 }
 
 const PRICE_STEPS = [80000, 120000, 200000];
-const field = "min-h-touch rounded-input border border-control bg-card px-3 text-body";
+// One column at phone width, then a grid, so the selects share one width and right edge (W10).
+const filterGrid = {
+  list: "grid gap-2 sm:grid-cols-2 lg:grid-cols-[minmax(12rem,1fr)_repeat(3,minmax(0,13rem))]",
+  map: "grid gap-2",
+};
 
 export function CourtExplorer({ courts, regions }: { courts: CourtRow[]; regions: RegionRow[] }) {
   const { t, i18n } = useTranslation("courts");
@@ -59,7 +65,7 @@ export function CourtExplorer({ courts, regions }: { courts: CourtRow[]; regions
         </div>
       ) : null}
       <div className={panel}>
-        <div className="flex flex-wrap items-end gap-2" role="search">
+        <div className={filterGrid[mapView ? "map" : "list"]} role="search">
           <input
             type="search"
             aria-label={t("search")}
@@ -67,9 +73,9 @@ export function CourtExplorer({ courts, regions }: { courts: CourtRow[]; regions
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             data-testid="court-search"
-            className={`${field} min-w-[min(12rem,100%)] flex-1`}
+            className={`${fieldClass} w-full min-w-0 ${mapView ? "" : "sm:col-span-2 lg:col-span-1"}`}
           />
-          <select
+          <SelectField
             aria-label={t("field.province")}
             value={province}
             onChange={(e) => {
@@ -77,7 +83,6 @@ export function CourtExplorer({ courts, regions }: { courts: CourtRow[]; regions
               setDistrict("");
             }}
             data-testid="filter-province"
-            className={field}
           >
             <option value="">{t("allProvinces")}</option>
             {provinces.map((p) => (
@@ -85,13 +90,12 @@ export function CourtExplorer({ courts, regions }: { courts: CourtRow[]; regions
                 {vi ? p.province_name_vi : p.province_name_en}
               </option>
             ))}
-          </select>
-          <select
+          </SelectField>
+          <SelectField
             aria-label={t("field.district")}
             value={district}
             onChange={(e) => setDistrict(e.target.value)}
             data-testid="filter-district"
-            className={field}
           >
             <option value="">{t("allDistricts")}</option>
             {districts.map((d) => (
@@ -99,13 +103,12 @@ export function CourtExplorer({ courts, regions }: { courts: CourtRow[]; regions
                 {vi ? d.district_name_vi : d.district_name_en}
               </option>
             ))}
-          </select>
-          <select
+          </SelectField>
+          <SelectField
             aria-label={t("field.priceMin")}
             value={maxPrice}
             onChange={(e) => setMaxPrice(e.target.value)}
             data-testid="filter-price"
-            className={field}
           >
             <option value="">{t("anyPrice")}</option>
             {PRICE_STEPS.map((p) => (
@@ -113,11 +116,9 @@ export function CourtExplorer({ courts, regions }: { courts: CourtRow[]; regions
                 {t("priceUpTo", { price: fmt(p) })}
               </option>
             ))}
-          </select>
-          <label className="flex min-h-touch items-center gap-2 text-body">
-            <input
-              type="checkbox"
-              className="h-6 w-6 shrink-0"
+          </SelectField>
+          <label className="col-span-full flex min-h-touch items-center gap-2 justify-self-start text-body">
+            <Checkbox
               checked={openNow}
               onChange={(e) => setOpenNow(e.target.checked)}
               data-testid="filter-open-now"
@@ -161,14 +162,18 @@ export function CourtExplorer({ courts, regions }: { courts: CourtRow[]; regions
                   key={c.id}
                   data-testid="court-item"
                   aria-current={selected === c.id || undefined}
-                  className={`rounded-card border bg-card p-4 shadow-e1 ${selected === c.id ? "border-primary" : "border-border"}`}
+                  className={`relative flex flex-col gap-1 rounded-card border bg-card p-4 shadow-e1 ${selected === c.id ? "border-primary" : "border-border"}`}
                 >
-                  <Link
-                    href={`/courts/${c.id}`}
-                    className="inline-flex min-h-touch items-center text-body font-semibold text-primary"
-                  >
-                    {c.name}
-                  </Link>
+                  {/* The whole card is the target, so the title keeps its own line height and
+                      every card has the same title-to-address gap (W11). */}
+                  <h2 className="text-body font-semibold">
+                    <Link
+                      href={`/courts/${c.id}`}
+                      className="text-primary after:absolute after:inset-0 after:rounded-card"
+                    >
+                      {c.name}
+                    </Link>
+                  </h2>
                   <p className="text-body text-muted">{c.address}</p>
                   <p className="text-caption text-muted">
                     {t("courtCount", { count: c.court_count })}

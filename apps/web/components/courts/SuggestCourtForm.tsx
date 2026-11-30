@@ -6,6 +6,7 @@ import { Button, TextInput } from "@bsn/ui/web";
 import { submitCourt, validateSubmission } from "@bsn/core";
 import { useTranslation } from "@bsn/i18n";
 import { getBrowserClient } from "../../lib/supabase/browser";
+import { SelectField } from "../ui/SelectField";
 
 interface RegionRow {
   province_code: string;
@@ -97,11 +98,10 @@ export function SuggestCourtForm({ regions }: { regions: RegionRow[] }) {
       />
       <label className="flex flex-col gap-1 text-body font-medium">
         {t("field.district")}
-        <select
+        <SelectField
           value={district}
           onChange={(e) => setDistrict(e.target.value)}
           data-testid="suggest-district"
-          className="min-h-touch rounded-md border border-control bg-background px-2 text-body"
         >
           <option value="" />
           {regions.map((r) => (
@@ -110,7 +110,7 @@ export function SuggestCourtForm({ regions }: { regions: RegionRow[] }) {
               {vi ? r.province_name_vi : r.province_name_en})
             </option>
           ))}
-        </select>
+        </SelectField>
       </label>
       <div className="grid grid-cols-2 gap-2">
         <TextInput label={t("field.lat")} value={lat} onChangeText={setLat} testID="suggest-lat" />

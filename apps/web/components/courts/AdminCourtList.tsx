@@ -7,6 +7,7 @@ import { setCourtStatus, type CourtRow } from "@bsn/core";
 import { useTranslation } from "@bsn/i18n";
 import { getBrowserClient } from "../../lib/supabase/browser";
 import { ConfirmDialog } from "../ui/ConfirmDialog";
+import { SelectField, fieldClass } from "../ui/SelectField";
 
 export const ADMIN_COURTS_PER_PAGE = 25;
 
@@ -16,8 +17,6 @@ interface Province {
   province_name_en: string;
 }
 
-const field =
-  "min-h-touch max-w-full rounded-md border border-control bg-background px-2 text-body";
 // max-w-full on the label too: a flex item is as wide as its content, so the field alone cannot
 // shrink below w-64 (16rem = 512 px at 200 % text) and the page scrolls sideways at 320 px.
 const filterLabel = "flex max-w-full flex-col gap-1 text-caption text-muted";
@@ -88,16 +87,15 @@ export function AdminCourtList({
             type="search"
             value={query}
             onChange={(e) => filterChange(setQuery)(e.target.value)}
-            className={`${field} w-64`}
+            className={`${fieldClass} w-64 max-w-full`}
             data-testid="admin-court-search"
           />
         </label>
         <label className={filterLabel}>
           {tm("courts.province")}
-          <select
+          <SelectField
             value={province}
             onChange={(e) => filterChange(setProvince)(e.target.value)}
-            className={field}
             data-testid="admin-court-province"
           >
             <option value="">{tm("courts.allProvinces")}</option>
@@ -106,20 +104,19 @@ export function AdminCourtList({
                 {vi ? p.province_name_vi : p.province_name_en}
               </option>
             ))}
-          </select>
+          </SelectField>
         </label>
         <label className={filterLabel}>
           {tm("courts.status")}
-          <select
+          <SelectField
             value={status}
             onChange={(e) => filterChange(setStatus)(e.target.value as "" | "published" | "draft")}
-            className={field}
             data-testid="admin-court-status"
           >
             <option value="">{tm("courts.allStatuses")}</option>
             <option value="published">{t("status.published")}</option>
             <option value="draft">{t("status.draft")}</option>
-          </select>
+          </SelectField>
         </label>
         <p role="status" className="pb-3 text-caption text-muted" data-testid="admin-court-count">
           {tm("courts.results", { count: filtered.length })}
@@ -144,7 +141,8 @@ export function AdminCourtList({
             <div className="flex gap-2">
               <Link
                 href={`/admin/courts/${c.id}`}
-                className="inline-flex min-h-touch items-center rounded-md px-3 text-body font-semibold text-primary"
+                // -ml-3 keeps the text edge on the court name above when the actions wrap (W14).
+                className="-ml-3 inline-flex min-h-touch items-center rounded-md px-3 text-body font-semibold text-primary"
               >
                 {t("edit")}
               </Link>

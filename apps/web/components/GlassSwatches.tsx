@@ -3,6 +3,7 @@
 import { useTranslation } from "@bsn/i18n";
 import { colors, elevation, glass, rgb } from "@bsn/ui/tokens";
 import { useReducedMotion, useReducedTransparency } from "./DisplayPrefs";
+import { Checkbox } from "./ui/Checkbox";
 
 type Mode = "light" | "dark" | "reduced";
 const MODES: Mode[] = ["light", "dark", "reduced"];
@@ -33,8 +34,7 @@ export function GlassSwatches() {
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap gap-4">
         <label className="flex min-h-touch items-center gap-2 text-label">
-          <input
-            type="checkbox"
+          <Checkbox
             checked={transparency.user}
             onChange={(e) => transparency.setUser(e.target.checked)}
             data-testid="reduce-transparency-toggle"
@@ -42,8 +42,7 @@ export function GlassSwatches() {
           {t("reduceTransparency")}
         </label>
         <label className="flex min-h-touch items-center gap-2 text-label">
-          <input
-            type="checkbox"
+          <Checkbox
             checked={motion.user}
             onChange={(e) => motion.setUser(e.target.checked)}
             data-testid="reduce-motion-toggle"

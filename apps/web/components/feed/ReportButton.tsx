@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { ReportReason } from "@bsn/core";
 import { useTranslation } from "@bsn/i18n";
+import { SelectField } from "../ui/SelectField";
 
 /** "Report" link that opens a reason list; resolves through `onReport` and then shows the outcome. */
 export function ReportButton({
@@ -67,12 +68,11 @@ export function ReportPicker({
   }
   return (
     <span className="flex flex-wrap items-center gap-2">
-      <select
+      <SelectField
         aria-label={t("reportReason")}
         defaultValue=""
         autoFocus={autoFocus}
         data-testid={`${testId}-reason`}
-        className="min-h-touch rounded-md border border-control bg-background px-2 text-label"
         onChange={async (e) => {
           const reason = e.target.value as ReportReason;
           if (!reason) return;
@@ -87,7 +87,7 @@ export function ReportPicker({
             {tSafety(`reason.${r}` as "reason.spam")}
           </option>
         ))}
-      </select>
+      </SelectField>
       <button
         type="button"
         className="min-h-touch min-w-touch px-2 text-label font-semibold text-primary"

@@ -48,3 +48,40 @@
     filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9);
   }
 }
+
+/*
+ * MapLibre controls in tokens (audit E W20): its stylesheet paints the zoom group and the
+ * attribution white with 29 px buttons. Card fill and border, 44 px buttons, and the black
+ * glyphs (background images) inverted in dark. `html` outranks maplibre-gl.css, which loads later.
+ */
+html .maplibregl-ctrl-group {
+  background-color: rgb(var(--color-card));
+  border: 1px solid rgb(var(--color-border));
+}
+html .maplibregl-ctrl-group:not(:empty) {
+  box-shadow: var(--elevation-e1);
+}
+html .maplibregl-ctrl-group button {
+  width: 44px;
+  height: 44px;
+}
+html .maplibregl-ctrl-group button + button {
+  border-top-color: rgb(var(--color-border));
+}
+html .maplibregl-ctrl.maplibregl-ctrl-attrib {
+  background-color: rgb(var(--color-card) / 0.85);
+  color: rgb(var(--color-muted));
+}
+html .maplibregl-ctrl-attrib a {
+  color: rgb(var(--color-foreground));
+}
+@media (prefers-color-scheme: dark) {
+  html .maplibregl-ctrl-group button .maplibregl-ctrl-icon,
+  html .maplibregl-ctrl-attrib-button {
+    filter: invert(1);
+  }
+  html .maplibregl-ctrl-attrib.maplibregl-compact-show .maplibregl-ctrl-attrib-button,
+  html .maplibregl-ctrl-attrib.maplibregl-compact .maplibregl-ctrl-attrib-button {
+    background-color: transparent;
+  }
+}

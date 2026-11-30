@@ -16,6 +16,7 @@ export const tournaments = {
   startsOn: "Ngày bắt đầu",
   endsOn: "Ngày kết thúc",
   format: "Thể thức",
+  status: "Trạng thái",
   bracket: "Cách chia nhánh",
   levelMin: "Trình thấp nhất",
   levelMax: "Trình cao nhất",

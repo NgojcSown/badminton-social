@@ -23,7 +23,8 @@ export default async function Page() {
         <Link
           href="/admin/court-submissions"
           data-testid="submissions-link"
-          className="inline-flex min-h-touch items-center rounded-md px-3 text-body font-semibold text-primary"
+          // -mx-3: the text, not the padded box, lines up with the heading when the row wraps (W14).
+          className="-mx-3 inline-flex min-h-touch items-center rounded-md px-3 text-body font-semibold text-primary"
         >
           {t("courts:submissionsTitle")}
         </Link>

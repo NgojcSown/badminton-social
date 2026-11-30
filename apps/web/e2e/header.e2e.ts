@@ -104,25 +104,50 @@ test("avatar menu works from the keyboard and contains Sign out", async ({ page 
   await expect(page.getByTestId("sign-out")).toBeFocused();
 });
 
-// Design direction §10: never truncate the brand to fit the pill. Below lg: logo mark + "Badminton"
-// (the mark alone under 360 px); the link's accessible name stays the full name.
-for (const width of [375, 320]) {
-  test(`brand shows the logo and a short name, never truncated (${width} px)`, async ({ page }) => {
+// Design direction §10: never truncate the brand to fit the pill. Signed in below sm the mark alone
+// (audit E W5: with message, bell, avatar and menu the short name pushed the menu button off screen
+// at 375), from sm the mark + "Badminton"; the link's accessible name stays the full name.
+for (const width of [375, 320, 640]) {
+  test(`brand never truncated, menu button fully on screen (${width} px)`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     await signInAndWait(page, "player1@test.local", SEED_PASSWORD);
     await open(page, "/feed");
     const brand = page.getByRole("banner").getByRole("link", { name: "Badminton Social Network" });
-    await expect(brand).toHaveText(width >= 360 ? "Badminton" : "", { useInnerText: true });
+    await expect(brand).toHaveText(width >= 640 ? "Badminton" : "", { useInnerText: true });
     await expect(brand.getByTestId("brand-logo")).toBeVisible();
-    if (width >= 360) {
+    if (width >= 640) {
       const name = brand.getByTestId("brand-name");
       expect(await name.evaluate((e) => e.scrollWidth <= e.clientWidth)).toBe(true);
     }
     expect((await brand.boundingBox())!.height).toBeGreaterThanOrEqual(44);
     const menu = (await page.getByTestId("menu-button").boundingBox())!;
-    expect(menu.x + menu.width).toBeLessThanOrEqual(width);
+    expect(menu.width).toBeGreaterThanOrEqual(44);
+    // The pill's own 16 px inset (+ 8 px page gutter) stays clear of the button.
+    expect(menu.x + menu.width).toBeLessThanOrEqual(width - 16);
   });
 }
+
+test("signed out at 375 px the brand shows the short name", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await open(page, "/sign-in");
+  const brand = page.getByRole("banner").getByRole("link", { name: "Badminton Social Network" });
+  await expect(brand).toHaveText("Badminton", { useInnerText: true });
+});
+
+test("desktop nav links and the Compete group are 44 px targets with an SVG chevron", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await signInAndWait(page, "player1@test.local", SEED_PASSWORD);
+  await open(page, "/feed");
+  const nav = page.getByTestId("main-nav");
+  for (const el of await nav.locator("a, button").all())
+    expect((await el.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  const group = nav.getByTestId("nav-group");
+  await expect(group).not.toContainText("▾");
+  const chevron = (await group.locator("svg").boundingBox())!;
+  expect(Math.round(chevron.width)).toBe(16);
+});
 
 test("at 375 px tapping the link of the current page closes the menu panel", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });

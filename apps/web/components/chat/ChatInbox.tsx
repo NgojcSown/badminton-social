@@ -47,26 +47,41 @@ export function ChatInbox({ userId }: { userId: string }) {
                   ) : (
                     <Avatar name={c.other_name ?? ""} />
                   )}
+                  {/* Time on the name line, so the preview gets the full width; a row with no
+                      message yet still has its second line (audit E W15). */}
                   <span className="flex min-w-0 flex-1 flex-col">
-                    <span className="truncate text-body font-semibold">{c.other_name}</span>
-                    <span
-                      className={`truncate text-caption ${c.unread_count > 0 ? "font-bold text-foreground" : "text-muted"}`}
-                    >
-                      {c.last_sender === userId ? t("you") : ""}
-                      {preview}
-                    </span>
-                  </span>
-                  <span className="flex flex-col items-end gap-1">
-                    <span className="text-caption text-muted">{timeAgo(c.last_at, locale)}</span>
-                    {c.unread_count > 0 ? (
-                      <span
-                        aria-label={t("unread", { count: c.unread_count })}
-                        data-testid="conversation-unread"
-                        className="rounded-full bg-primary px-2 text-caption font-bold text-primary-foreground"
-                      >
-                        {unreadLabel(c.unread_count)}
+                    <span className="flex items-baseline gap-2">
+                      <span className="min-w-0 flex-1 truncate text-body font-semibold">
+                        {c.other_name}
                       </span>
-                    ) : null}
+                      <span className="shrink-0 text-caption text-muted">
+                        {timeAgo(c.last_at, locale)}
+                      </span>
+                    </span>
+                    <span className="flex items-center gap-2">
+                      <span
+                        data-testid="conversation-preview"
+                        className={`min-w-0 flex-1 truncate text-caption ${c.unread_count > 0 ? "font-bold text-foreground" : "text-muted"}`}
+                      >
+                        {preview ? (
+                          <>
+                            {c.last_sender === userId ? t("you") : ""}
+                            {preview}
+                          </>
+                        ) : (
+                          t("noPreview")
+                        )}
+                      </span>
+                      {c.unread_count > 0 ? (
+                        <span
+                          aria-label={t("unread", { count: c.unread_count })}
+                          data-testid="conversation-unread"
+                          className="shrink-0 rounded-full bg-primary px-2 text-caption font-bold text-primary-foreground"
+                        >
+                          {unreadLabel(c.unread_count)}
+                        </span>
+                      ) : null}
+                    </span>
                   </span>
                 </Link>
               </li>

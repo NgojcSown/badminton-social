@@ -38,6 +38,7 @@ import { Button, EmptyState, Heading, Screen, Text } from "@bsn/ui/web";
 import { useTranslation } from "@bsn/i18n";
 import { getBrowserClient } from "../../lib/supabase/browser";
 import { SelectField, fieldClass } from "../ui/SelectField";
+import { Checkbox } from "../ui/Checkbox";
 
 type Tab = "search" | "availability" | "invites";
 type T = (key: string, opts?: Record<string, unknown>) => string;
@@ -393,9 +394,7 @@ function DiscoverableToggle({ userId, t }: { userId: string; t: T }) {
   }, [client, userId]);
   return (
     <label className="flex min-h-touch items-center gap-2 text-body">
-      <input
-        type="checkbox"
-        className="h-6 w-6 shrink-0"
+      <Checkbox
         checked={on}
         data-testid="discoverable"
         onChange={async (e) => {

@@ -128,7 +128,8 @@ export function Avatar({ name, size = "md" }: AvatarProps) {
     <span
       role="img"
       aria-label={name}
-      className={`inline-flex shrink-0 items-center justify-center rounded-full bg-secondary font-semibold text-secondary-foreground ${avatarSizes[size]}`}
+      // The 1 px control ring keeps the circle visible where bg-secondary meets a pale panel (audit E W18).
+      className={`inline-flex shrink-0 items-center justify-center rounded-full bg-secondary font-semibold text-secondary-foreground ring-1 ring-inset ring-control ${avatarSizes[size]}`}
     >
       {initials(name)}
     </span>

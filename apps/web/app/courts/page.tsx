@@ -11,12 +11,13 @@ export default async function Page() {
   const [courts, regions] = await Promise.all([fetchCourts(client), fetchRegions(client)]);
   return (
     <Screen>
-      <div className="flex items-center justify-between gap-2">
+      {/* Below sm the link sits under the title, its text edge on the title's (W9). */}
+      <div className="flex flex-col items-start sm:flex-row sm:items-center sm:justify-between sm:gap-2">
         <Heading level={1}>{t("courts:title")}</Heading>
         <Link
           href="/courts/suggest"
           data-testid="suggest-court-link"
-          className="inline-flex min-h-touch items-center rounded-md px-3 text-body font-semibold text-primary"
+          className="-ml-3 inline-flex min-h-touch items-center whitespace-nowrap rounded-md px-3 text-body font-semibold text-primary sm:ml-0"
         >
           {t("courts:suggestCta")}
         </Link>

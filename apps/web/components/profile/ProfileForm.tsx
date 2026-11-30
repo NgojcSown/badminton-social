@@ -18,6 +18,17 @@ import { getBrowserClient } from "../../lib/supabase/browser";
 import { useFocusFirstInvalid } from "../../lib/focus-invalid";
 import { AvatarUploader } from "./AvatarUploader";
 import { SelectField } from "../ui/SelectField";
+import { Checkbox } from "../ui/Checkbox";
+
+const capitalise = (s: string) => s.charAt(0).toLocaleUpperCase() + s.slice(1);
+
+/** "Intermediate: good stroke control, …" → name and description. */
+function splitLevel(text: string) {
+  const at = text.indexOf(":");
+  return at < 0
+    ? { name: text, description: "" }
+    : { name: text.slice(0, at), description: capitalise(text.slice(at + 1).trim()) };
+}
 
 /** Onboarding (level + district required) and edit share this form. */
 export function ProfileForm({
@@ -32,6 +43,7 @@ export function ProfileForm({
   mode: "onboarding" | "edit";
 }) {
   const { t, i18n } = useTranslation("player");
+  const levelText = (l: string | number) => splitLevel(t(`levels.${l}` as never));
   const router = useRouter();
   const vi = i18n.language === "vi";
   const [name, setName] = useState(profile?.display_name ?? "");
@@ -119,11 +131,15 @@ export function ProfileForm({
           <option value="">{t("selectPlaceholder")}</option>
           {SKILL_LEVELS.map((l) => (
             <option key={l} value={l}>
-              {l} – {t(`levels.${l}` as never)}
+              {l} – {levelText(l).name}
             </option>
           ))}
         </SelectField>
-        <span className="text-caption font-normal text-muted">{t("levelHint")}</span>
+        {/* The closed select shows "4 – Intermediate"; the long description reads here instead of
+            being cut by the chevron at 375 (audit E W8). */}
+        <span className="text-caption font-normal text-muted" data-testid="profile-level-hint">
+          {level ? levelText(level).description : t("levelHint")}
+        </span>
         {required("skill_level") ? (
           <span id="profile-level-error" role="alert" className="text-[14px] leading-5 text-danger">
             {required("skill_level")}
@@ -228,12 +244,10 @@ export function ProfileForm({
           </SelectField>
         </label>
         <label className="-mx-2 flex min-h-touch cursor-pointer items-center gap-3 px-2 text-body">
-          <input
-            type="checkbox"
+          <Checkbox
             checked={showDistrict}
             onChange={(e) => setShowDistrict(e.target.checked)}
             data-testid="profile-show-district"
-            className="h-5 w-5 shrink-0"
           />
           {t("showDistrict")}
         </label>

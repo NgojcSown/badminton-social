@@ -15,6 +15,7 @@ export const chat: Widen<typeof vi> = {
   attach: "Send a photo",
   image: "Photo",
   imageSent: "[Photo]",
+  noPreview: "No messages yet",
   you: "You: ",
   loadOlder: "Load older messages",
   unread: "{{count}} unread",

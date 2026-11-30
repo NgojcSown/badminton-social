@@ -17,6 +17,8 @@ import {
 import { useTranslation } from "@bsn/i18n";
 import { useFocusFirstInvalid } from "../../lib/focus-invalid";
 import { getBrowserClient } from "../../lib/supabase/browser";
+import { Checkbox } from "../ui/Checkbox";
+import { SelectField } from "../ui/SelectField";
 
 interface RegionRow {
   province_code: string;
@@ -125,13 +127,12 @@ export function CourtForm({ court, regions }: { court?: CourtRow; regions: Regio
       />
       <label className="flex flex-col gap-1 text-body font-medium">
         {t("field.district")}
-        <select
+        <SelectField
           value={district}
           onChange={(e) => setDistrict(e.target.value)}
           data-testid="court-district"
           aria-invalid={errors.district_code ? true : undefined}
           aria-describedby={errors.district_code ? "court-district-error" : undefined}
-          className="min-h-touch rounded-md border border-control bg-background px-3 text-body"
         >
           <option value="" />
           {provinces.map((p) => (
@@ -145,7 +146,7 @@ export function CourtForm({ court, regions }: { court?: CourtRow; regions: Regio
                 ))}
             </optgroup>
           ))}
-        </select>
+        </SelectField>
         {err("district_code") ? (
           <span
             id="court-district-error"
@@ -212,9 +213,8 @@ export function CourtForm({ court, regions }: { court?: CourtRow; regions: Regio
           return (
             <div key={day} className="flex flex-wrap items-center gap-2">
               <span className="w-20 text-body">{t(`day.${day}`)}</span>
-              <label className="flex items-center gap-1 text-caption">
-                <input
-                  type="checkbox"
+              <label className="flex min-h-touch items-center gap-2 text-body">
+                <Checkbox
                   checked={!h}
                   onChange={(e) => setDay(day, e.target.checked ? null : DEFAULT_DAY)}
                 />

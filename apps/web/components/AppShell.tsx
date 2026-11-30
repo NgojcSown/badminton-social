@@ -68,7 +68,9 @@ export async function AppShell({ children }: { children: ReactNode }) {
           <div aria-hidden="true" className="glass-regular absolute inset-0 -z-10 rounded-full" />
           {/*
            * Never truncate the brand (design direction §10): below lg the logo mark + short name,
-           * under 360 px the mark alone so the 44 px targets still fit. The link keeps the full name.
+           * the mark alone where the 44 px targets would not fit beside the name: under 360 px signed
+           * out, under sm signed in (message, bell, avatar and menu need 176 px + badge counts, so at
+           * 375 the menu button was pushed off screen, audit E W5). The link keeps the full name.
            */}
           <Link
             href="/feed"
@@ -82,7 +84,10 @@ export async function AppShell({ children }: { children: ReactNode }) {
             >
               <LogoIcon />
             </span>
-            <span data-testid="brand-name" className="hidden min-[360px]:inline lg:hidden">
+            <span
+              data-testid="brand-name"
+              className={`hidden lg:hidden ${user ? "sm:inline" : "min-[360px]:inline"}`}
+            >
               {t("common:appShortName")}
             </span>
             <span className="hidden lg:inline">{t("common:appName")}</span>

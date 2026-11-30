@@ -64,7 +64,9 @@ export function ClubsView() {
             </button>
           ))}
         </div>
-        <div className="ml-auto flex gap-2">
+        {/* Below sm a full-width row of two equal buttons under the tabs, not two floating right
+            (audit E W12); both secondary so neither outweighs the other. */}
+        <div className="grid w-full grid-cols-2 gap-2 sm:ml-auto sm:flex sm:w-auto">
           <Button
             variant="secondary"
             onPress={() => setForm("session")}
@@ -72,7 +74,7 @@ export function ClubsView() {
           >
             {t("createSession")}
           </Button>
-          <Button onPress={() => setForm("club")} testID="open-create-club">
+          <Button variant="secondary" onPress={() => setForm("club")} testID="open-create-club">
             {t("create")}
           </Button>
         </div>

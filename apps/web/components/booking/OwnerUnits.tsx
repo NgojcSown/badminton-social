@@ -8,6 +8,7 @@ import { getBrowserClient } from "../../lib/supabase/browser";
 import { cardClass, type T } from "./format";
 import type { OwnerData } from "./OwnerVenue";
 import { fieldClass } from "../ui/SelectField";
+import { Checkbox } from "../ui/Checkbox";
 
 export function OwnerUnits({ data, reload }: { data: OwnerData; reload: () => Promise<void> }) {
   const { t } = useTranslation("booking");
@@ -47,8 +48,7 @@ export function OwnerUnits({ data, reload }: { data: OwnerData; reload: () => Pr
               />
             </label>
             <label className="flex min-h-touch items-center gap-2 text-body">
-              <input
-                type="checkbox"
+              <Checkbox
                 checked={u.active}
                 onChange={(e) => void save(u.id, u.name, e.target.checked)}
               />
