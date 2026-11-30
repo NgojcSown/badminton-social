@@ -68,7 +68,6 @@ export type PaymentOutcome = PaymentStatus | "unknown";
  */
 export function resolvePaymentOutcome(
   row: { status: string } | null | undefined,
-  _hint?: PaymentStatus | null,
 ): PaymentOutcome {
   if (row) return isStatus(row.status) ? row.status : "unknown";
   return "unknown";

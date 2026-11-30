@@ -44,13 +44,13 @@ test("parsePaymentReturn rejects links without a valid payment id", () => {
 });
 
 test("resolvePaymentOutcome trusts the database over the link", () => {
-  assert.equal(resolvePaymentOutcome({ status: "failed" }, "succeeded"), "failed");
-  assert.equal(resolvePaymentOutcome({ status: "pending" }, "succeeded"), "pending");
-  assert.equal(resolvePaymentOutcome(null, "cancelled"), "unknown");
-  assert.equal(resolvePaymentOutcome(null, "succeeded"), "unknown");
-  assert.equal(resolvePaymentOutcome(undefined, "succeeded"), "unknown");
-  assert.equal(resolvePaymentOutcome(null, null), "unknown");
-  assert.equal(resolvePaymentOutcome({ status: "weird" }, "succeeded"), "unknown");
+  assert.equal(resolvePaymentOutcome({ status: "failed" }), "failed");
+  assert.equal(resolvePaymentOutcome({ status: "pending" }), "pending");
+  assert.equal(resolvePaymentOutcome(null), "unknown");
+  assert.equal(resolvePaymentOutcome(null), "unknown");
+  assert.equal(resolvePaymentOutcome(undefined), "unknown");
+  assert.equal(resolvePaymentOutcome(null), "unknown");
+  assert.equal(resolvePaymentOutcome({ status: "weird" }), "unknown");
 });
 
 test("outcome message keys, finality and slot release follow ITA-37 rules", () => {

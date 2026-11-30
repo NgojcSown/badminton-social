@@ -41,7 +41,6 @@ import {
   PAY_RESULT_PATH,
   isFinalOutcome,
   outcomeMessageKey,
-  parsePaymentReturn,
   resolvePaymentOutcome,
   slotReleased,
   webBaseUrl,
@@ -198,18 +197,13 @@ export function BookingSection({
   /** Opens the sandbox checkout in the in-app browser, then re-reads the payment when it closes. */
   async function openCheckout(c: { paymentId: string; url: string }) {
     const returnTo = Linking.createURL(PAY_RESULT_PATH);
-    let hint = null as ReturnType<typeof parsePaymentReturn>;
     try {
-      const res = await WebBrowser.openAuthSessionAsync(c.url, returnTo);
-      if (res.type === "success") hint = parsePaymentReturn(res.url);
+      await WebBrowser.openAuthSessionAsync(c.url, returnTo);
     } catch {
       // Browser unavailable or closed abnormally: the database still tells what happened.
     }
     const row = await fetchPayment(supabase, c.paymentId);
-    const outcome = resolvePaymentOutcome(
-      row,
-      hint?.paymentId === c.paymentId ? hint.status : null,
-    );
+    const outcome = resolvePaymentOutcome(row);
     setPayOutcome(outcome);
     if (!isFinalOutcome(outcome)) return;
     setCheckout(null);

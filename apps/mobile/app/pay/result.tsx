@@ -31,7 +31,7 @@ export default function PayResultScreen() {
     const ret = parsePaymentReturn(`x://y?payment=${payment ?? ""}&status=${status ?? ""}`);
     if (!ret) return setOutcome("unknown");
     void fetchPayment(supabase, ret.paymentId).then((row) =>
-      setOutcome(resolvePaymentOutcome(row, ret.status)),
+      setOutcome(resolvePaymentOutcome(row)),
     );
   }, [payment, status]);
 
