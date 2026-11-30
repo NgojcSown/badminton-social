@@ -16,7 +16,11 @@ interface Province {
   province_name_en: string;
 }
 
-const field = "min-h-touch rounded-md border border-control bg-background px-2 text-body";
+const field =
+  "min-h-touch max-w-full rounded-md border border-control bg-background px-2 text-body";
+// max-w-full on the label too: a flex item is as wide as its content, so the field alone cannot
+// shrink below w-64 (16rem = 512 px at 200 % text) and the page scrolls sideways at 320 px.
+const filterLabel = "flex max-w-full flex-col gap-1 text-caption text-muted";
 
 /** Case/diacritic-insensitive match so "ha noi" finds "Hà Nội Arena". */
 const fold = (s: string) =>
@@ -78,17 +82,17 @@ export function AdminCourtList({
   return (
     <>
       <div className="flex flex-wrap items-end gap-2" role="search">
-        <label className="flex flex-col gap-1 text-caption text-muted">
+        <label className={filterLabel}>
           {tm("courts.search")}
           <input
             type="search"
             value={query}
             onChange={(e) => filterChange(setQuery)(e.target.value)}
-            className={`${field} w-64 max-w-full`}
+            className={`${field} w-64`}
             data-testid="admin-court-search"
           />
         </label>
-        <label className="flex flex-col gap-1 text-caption text-muted">
+        <label className={filterLabel}>
           {tm("courts.province")}
           <select
             value={province}
@@ -104,7 +108,7 @@ export function AdminCourtList({
             ))}
           </select>
         </label>
-        <label className="flex flex-col gap-1 text-caption text-muted">
+        <label className={filterLabel}>
           {tm("courts.status")}
           <select
             value={status}

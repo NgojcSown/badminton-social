@@ -18,7 +18,7 @@ export default async function Page() {
   }
   return (
     <Screen>
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <Heading level={1}>{t("courts:adminTitle")}</Heading>
         <Link
           href="/admin/court-submissions"

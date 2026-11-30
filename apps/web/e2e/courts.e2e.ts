@@ -66,3 +66,21 @@ test("admin court list shows at most 25 rows per page and filters by status", as
   await expect(page.getByTestId("admin-court-count")).toBeVisible();
   for (const r of await rows.all()) await expect(r).toContainText("Bản nháp");
 });
+
+// LG-2 (ITA-189): WCAG 1.4.10 reflow. At 320 px the admin court list must not scroll sideways,
+// in vi and en, at normal text size and with the root font size at 200 %.
+for (const locale of ["vi", "en"] as const) {
+  test(`admin court list reflows at 320 px without horizontal scroll (${locale})`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await signInAndWait(page, "admin@test.local", SEED_PASSWORD);
+    await page.context().addCookies([{ name: "bsn_locale", value: locale, url: page.url() }]);
+    await open(page, "/admin/courts");
+    await expect(page.getByTestId("admin-court-item").first()).toBeVisible();
+    const scrollWidth = () => page.evaluate(() => document.documentElement.scrollWidth);
+    expect(await scrollWidth()).toBeLessThanOrEqual(320);
+    await page.evaluate(() => (document.documentElement.style.fontSize = "200%"));
+    expect(await scrollWidth()).toBeLessThanOrEqual(320);
+  });
+}
