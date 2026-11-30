@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ActivityIndicator, Pressable, Text, View } from "react-native";
+import { ActivityIndicator, Pressable, Text, useWindowDimensions, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import Constants from "expo-constants";
 import * as Linking from "expo-linking";
@@ -49,6 +49,7 @@ import {
 import { supabase } from "../../lib/supabase";
 import { useThemeColors } from "../../lib/theme";
 import { ChipRow } from "../Chip";
+import { slotRowFade } from "../../lib/large-text";
 import { QrCard } from "./QrCard";
 
 const slotStyle: Record<string, string> = {
@@ -96,6 +97,7 @@ export function BookingSection({
   /** Total of the selected slots and whether the panel (summary or hold) already has the primary action. */
   onSelectionChange?: (total: number, panelOpen: boolean) => void;
 }) {
+  const { fontScale } = useWindowDimensions();
   const theme = useThemeColors();
   const { t, i18n } = useTranslation("booking");
   const { t: tCommon } = useTranslation("common");
@@ -364,7 +366,7 @@ export function BookingSection({
             <View key={u.unitId} className="gap-1">
               <Text className="text-body font-semibold text-foreground">{u.name}</Text>
               <ChipRow
-                fade
+                fade={slotRowFade(fontScale)}
                 snapToOffsets={chipOffsets(
                   u.unitId,
                   u.slots.map((s) => s.slot_start),

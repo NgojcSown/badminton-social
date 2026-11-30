@@ -3,9 +3,11 @@ import test from "node:test";
 import {
   collapsedComposerLayout,
   courtHeroLayout,
+  COURT_TITLE_MAX_FONT_SCALE,
   COMPOSER_PROMPT_MAX_FONT_SCALE,
   feedFabVisible,
   isLargeText,
+  slotRowFade,
   LARGE_TEXT_SCALE,
 } from "./large-text.ts";
 
@@ -71,4 +73,17 @@ test("court hero keeps both chips visible at every size: in the hero by default,
   assert.deepEqual(courtHeroLayout(1.353), { chipsInHero: true, chipsInSheet: false });
   assert.deepEqual(courtHeroLayout(LARGE_TEXT_SCALE), { chipsInHero: false, chipsInSheet: true });
   assert.deepEqual(courtHeroLayout(3.12), { chipsInHero: false, chipsInSheet: true });
+});
+
+test("court title is capped at the card scale so the first screen keeps address, chips and Call (R3-1)", () => {
+  assert.equal(COURT_TITLE_MAX_FONT_SCALE, 1.6);
+  // A 5-line title at the uncapped 3.12x leaves no room; at 1.6x the 28 pt title is 45 pt a line.
+  assert.ok(COURT_TITLE_MAX_FONT_SCALE < 3.12);
+  assert.ok(COURT_TITLE_MAX_FONT_SCALE <= LARGE_TEXT_SCALE);
+});
+
+test("slot row fade is hidden at large text (R3-4)", () => {
+  assert.equal(slotRowFade(1), true);
+  assert.equal(slotRowFade(1.353), true);
+  assert.equal(slotRowFade(LARGE_TEXT_SCALE), false);
 });

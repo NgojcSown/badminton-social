@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { Image, ScrollView, Text, View } from "react-native";
+import { Image, ScrollView, Text, TextInput as RNTextInput, View } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
+import { useThemeColors } from "../../lib/theme";
 import { Avatar, Button, Heading, TextInput } from "@bsn/ui/native";
 import {
   BIO_MAX,
@@ -67,6 +69,7 @@ export function ProfileEditor({
 }) {
   const { t, i18n } = useTranslation("player");
   const vi = i18n.language === "vi";
+  const theme = useThemeColors();
   const session = useSession();
   const { markOnboarded } = useOnboarding();
   const userId = session?.user.id;
@@ -211,12 +214,19 @@ export function ProfileEditor({
         </Text>
       ) : null}
       <Text className="text-body font-medium text-foreground">{t("district")}</Text>
-      <TextInput
-        value={districtQuery}
-        onChangeText={setDistrictQuery}
-        label={t("districtSearch")}
-        testID="profile-district-search"
-      />
+      <View className="min-h-touch flex-row items-center gap-2 rounded-md border border-control bg-background px-3">
+        <Ionicons name="search-outline" size={20} color={theme.muted} />
+        <RNTextInput
+          value={districtQuery}
+          onChangeText={setDistrictQuery}
+          placeholder={t("districtSearch")}
+          placeholderTextColor={theme.muted}
+          accessibilityLabel={t("districtSearch")}
+          autoCorrect={false}
+          testID="profile-district-search"
+          className="min-h-touch flex-1 text-body text-foreground"
+        />
+      </View>
       <View className="gap-3" testID="profile-district">
         {districtGroups.map((g) => (
           <View key={g.code} className="gap-2" testID={`profile-province-${g.code}`}>

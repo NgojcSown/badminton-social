@@ -56,3 +56,17 @@ export function courtHeroLayout(fontScale: number): {
   const large = isLargeText(fontScale);
   return { chipsInHero: !large, chipsInSheet: large };
 }
+
+/**
+ * Court detail title (R3-1, ITA-425). Uncapped it scaled ~3x and a long name filled the first screen,
+ * pushing address, chips and Call/Zalo below the fold. Capped at the same 1.6x as the court cards.
+ */
+export const COURT_TITLE_MAX_FONT_SCALE = 1.6;
+
+/**
+ * Booking slot rows peek the next chip at the right edge. At accessibility sizes the chips are wide and the
+ * peek shows ~40 pt of cut text, which reads as a clipping error, so the fade cue is dropped there (R3-4).
+ */
+export function slotRowFade(fontScale: number): boolean {
+  return !isLargeText(fontScale);
+}

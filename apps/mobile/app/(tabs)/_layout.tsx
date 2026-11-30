@@ -31,7 +31,7 @@ function BellButton() {
         {text ? (
           <View
             testID="header-bell-count"
-            className="absolute right-1 top-1 min-h-[18px] min-w-[18px] items-center justify-center rounded-full bg-danger px-1"
+            className="absolute -right-2 -top-2 min-h-[18px] min-w-[18px] items-center justify-center rounded-full bg-danger px-1"
           >
             <Text
               maxFontSizeMultiplier={CHROME_MAX_FONT_SCALE}

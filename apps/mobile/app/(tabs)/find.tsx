@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { FlatList, Pressable, Text, View } from "react-native";
+import { FlatList, Pressable, Text, useWindowDimensions, View } from "react-native";
 import {
   DEFAULT_RADIUS_KM,
   PLAY_STYLES,
@@ -31,6 +31,7 @@ import { useTranslation } from "@bsn/i18n";
 import { InviteModal } from "../../components/partners/InviteModal";
 import { useSession } from "../../lib/auth";
 import { supabase } from "../../lib/supabase";
+import { isLargeText } from "../../lib/large-text";
 import { useTabBarInset } from "../../lib/tab-bar-inset";
 
 type Tab = "search" | "availability" | "invites";
@@ -47,13 +48,16 @@ function Chip({
   onPress: () => void;
   testID?: string;
 }) {
+  // R3-5: a label that wraps to two lines gets a smaller radius and more padding, so the first letter
+  // never touches the curve.
+  const wraps = isLargeText(useWindowDimensions().fontScale);
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityState={{ selected }}
       testID={testID}
       onPress={onPress}
-      className={`min-h-touch justify-center rounded-full border px-4 ${selected ? "border-primary bg-primary" : "border-control bg-card"}`}
+      className={`min-h-touch justify-center border ${wraps ? "rounded-2xl px-5 py-2" : "rounded-full px-4"} ${selected ? "border-primary bg-primary" : "border-control bg-card"}`}
     >
       <Text
         className={`text-body font-semibold ${selected ? "text-primary-foreground" : "text-foreground"}`}

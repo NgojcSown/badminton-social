@@ -52,8 +52,13 @@ import { useTranslation } from "@bsn/i18n";
 import { ReportAction } from "../../components/feed/ReportAction";
 import { BookingSection } from "../../components/booking/BookingSection";
 import { useSession } from "../../lib/auth";
-import { COURT_HERO_HEIGHT, courtHeaderPinned, stickyBarStacked } from "../../lib/court-header";
-import { courtHeroLayout } from "../../lib/large-text";
+import {
+  COURT_HEADER_ROW,
+  COURT_HERO_HEIGHT,
+  courtHeaderPinned,
+  stickyBarStacked,
+} from "../../lib/court-header";
+import { COURT_TITLE_MAX_FONT_SCALE, courtHeroLayout } from "../../lib/large-text";
 import { formatVnd, stickyPrice } from "../../lib/booking-format";
 import { useThemeColors } from "../../lib/theme";
 import { photoToJpeg } from "../../lib/photo-to-jpeg";
@@ -122,8 +127,8 @@ function HeroBackdrop({ insetTop, hasPhoto }: { insetTop: number; hasPhoto: bool
           <View className="absolute inset-0 bg-card" />
           <View className="absolute inset-0" style={{ backgroundColor: rgba(c["wash-a"], 0.22) }} />
           <View
-            className="absolute inset-x-6 bottom-4 top-20 border-2"
-            style={{ borderColor: line }}
+            className="absolute inset-x-6 bottom-4 border-2"
+            style={{ borderColor: line, top: insetTop + COURT_HEADER_ROW + 12 }}
             testID="court-hero-lines"
           >
             <View className="absolute inset-x-0 top-1/2 h-0.5" style={{ backgroundColor: line }} />
@@ -317,7 +322,12 @@ export default function CourtScreen() {
         </View>
         <View className="-mt-6 gap-4 rounded-t-sheet bg-canvas px-4 pt-6">
           <View className="gap-1">
-            <Text className="text-h2 font-bold text-foreground" accessibilityRole="header">
+            <Text
+              className="text-h2 font-bold leading-tight text-foreground"
+              accessibilityRole="header"
+              maxFontSizeMultiplier={COURT_TITLE_MAX_FONT_SCALE}
+              testID="court-title"
+            >
               {court.name}
             </Text>
             <Text className="text-body text-muted">{court.address}</Text>

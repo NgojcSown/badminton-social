@@ -100,7 +100,7 @@ function StackBackButton({ canGoBack }: { canGoBack?: boolean }) {
       accessibilityLabel={t("back")}
       testID="header-back"
       onPress={() => router.back()}
-      className="min-h-touch min-w-touch items-center justify-center rounded-full border border-border bg-card"
+      className="min-h-touch min-w-touch items-center justify-center"
     >
       <Ionicons name="chevron-back" size={22} color={theme.foreground} />
     </Pressable>
