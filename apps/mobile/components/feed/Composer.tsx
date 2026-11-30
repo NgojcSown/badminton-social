@@ -54,7 +54,7 @@ export function Composer({ userId, onPosted }: { userId: string; onPosted: () =>
   }
 
   return (
-    <View className="gap-2 rounded-md border border-border bg-surface p-3" testID="composer">
+    <View className="gap-2 rounded-card border border-border bg-card p-4" testID="composer">
       <TextInput
         value={body}
         onChangeText={setBody}

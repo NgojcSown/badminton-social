@@ -30,21 +30,21 @@ export default function MessagesScreen() {
   const state = listState(rows);
   if (state === "loading") {
     return (
-      <View className="flex-1 items-center justify-center bg-background">
+      <View className="flex-1 items-center justify-center bg-canvas">
         <ActivityIndicator />
       </View>
     );
   }
   if (state === "empty") {
     return (
-      <View className="flex-1 bg-background p-4">
+      <View className="flex-1 bg-canvas p-4">
         <EmptyState title={t("empty")} description={t("emptyHint")} />
       </View>
     );
   }
   return (
     <FlatList
-      className="flex-1 bg-background"
+      className="flex-1 bg-canvas"
       contentContainerStyle={{ paddingBottom: tabInset }}
       contentContainerClassName="gap-2 p-4"
       data={rows ?? []}
@@ -57,7 +57,7 @@ export default function MessagesScreen() {
             testID="conversation-item"
             accessibilityRole="button"
             onPress={() => router.push(`/chat/${c.id}`)}
-            className="min-h-touch flex-row items-center gap-3 rounded-md border border-border p-3"
+            className="min-h-touch flex-row items-center gap-3 rounded-card border border-border bg-card p-3"
           >
             {src ? (
               <Image source={{ uri: src }} className="h-11 w-11 rounded-full" />

@@ -106,7 +106,7 @@ export default function NotificationsScreen() {
 
   if (items === null) {
     return (
-      <View className="flex-1 items-center justify-center bg-background">
+      <View className="flex-1 items-center justify-center bg-canvas">
         <ActivityIndicator />
       </View>
     );
@@ -114,7 +114,7 @@ export default function NotificationsScreen() {
 
   return (
     <SectionList
-      className="flex-1 bg-background"
+      className="flex-1 bg-canvas"
       contentContainerClassName="gap-2 p-4"
       testID="notification-list"
       sections={days.map((d) => ({ title: dayLabel(d.day, d.bucket), data: d.groups }))}
@@ -191,7 +191,7 @@ function Row({
       accessibilityLabel={label}
       onPress={onPress}
       testID="notification-row"
-      className={`min-h-touch flex-row items-center gap-3 rounded-md border border-border p-3 ${unread ? "bg-secondary" : "bg-background"}`}
+      className={`min-h-touch flex-row items-center gap-3 rounded-card border border-border bg-card p-3`}
     >
       {actor?.avatarUrl ? (
         <Image
@@ -214,7 +214,17 @@ function Row({
         </Text>
         <Text className="text-caption text-muted">{time}</Text>
       </View>
-      {unread ? <View testID="unread-dot" className="h-2.5 w-2.5 rounded-full bg-primary" /> : null}
+      {unread ? (
+        <View
+          testID="unread-dot"
+          accessibilityLabel={t("notifications:unreadDot")}
+          className="rounded-full border border-info px-3"
+        >
+          <Text className="text-caption font-semibold text-info">
+            {t("notifications:unreadNew")}
+          </Text>
+        </View>
+      ) : null}
     </Pressable>
   );
 }

@@ -83,7 +83,7 @@ export function PostCard({
   }
 
   return (
-    <View className="gap-2 rounded-md border border-border bg-surface p-3" testID="post-card">
+    <View className="gap-2 rounded-card border border-border bg-card p-4" testID="post-card">
       <Pressable
         className="flex-row items-center gap-2"
         onPress={() => router.push({ pathname: "/player/[id]", params: { id: post.author_id } })}

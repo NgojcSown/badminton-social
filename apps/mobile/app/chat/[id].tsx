@@ -38,7 +38,7 @@ import {
   type OutgoingMessage,
 } from "@bsn/core";
 import { newId } from "@bsn/core";
-import { Button } from "@bsn/ui/native";
+import { Button, GlassView } from "@bsn/ui/native";
 import { useTranslation } from "@bsn/i18n";
 import { useSession } from "../../lib/auth";
 import { pickAndUploadChatImage } from "../../lib/chat-images";
@@ -255,7 +255,7 @@ export default function ChatScreen() {
   ];
 
   return (
-    <View className="flex-1 bg-background" style={{ paddingBottom: keyboardHeight }}>
+    <View className="flex-1 bg-canvas" style={{ paddingBottom: keyboardHeight }}>
       <Stack.Screen
         options={{
           headerRight: () => (
@@ -289,7 +289,7 @@ export default function ChatScreen() {
             return (
               <View
                 testID="message-queued"
-                className="max-w-[80%] self-end rounded-lg bg-primary px-3 py-2 opacity-60"
+                className="max-w-[80%] self-end rounded-card bg-primary px-3 py-2 opacity-60"
               >
                 <Text className="text-primary-foreground">
                   {item.queued.body || t("imageSent")}
@@ -303,11 +303,11 @@ export default function ChatScreen() {
           return (
             <View
               testID="message"
-              className={`max-w-[80%] gap-1 rounded-lg px-3 py-2 ${mine ? "self-end bg-primary" : "self-start bg-secondary"}`}
+              className={`max-w-[80%] gap-1 rounded-card px-3 py-2 ${mine ? "self-end bg-primary" : "self-start border border-border bg-card"}`}
             >
               {m.image_path ? <ChatImage path={m.image_path} /> : null}
               {m.body ? (
-                <Text className={mine ? "text-primary-foreground" : "text-secondary-foreground"}>
+                <Text className={mine ? "text-primary-foreground" : "text-foreground"}>
                   {m.body}
                 </Text>
               ) : null}
@@ -342,31 +342,33 @@ export default function ChatScreen() {
           ) : null}
         </View>
       ) : (
-        <View className="flex-row items-end gap-2 border-t border-border p-3">
-          <Button
-            variant="secondary"
-            loading={uploading}
-            loadingLabel={t("sending")}
-            accessibilityLabel={t("attach")}
-            onPress={() => void onAttach()}
-            testID="chat-attach"
-          >
-            📎
-          </Button>
-          <TextInput
-            testID="chat-input"
-            value={text}
-            onChangeText={setText}
-            maxLength={MAX_MESSAGE_BODY}
-            multiline
-            placeholder={t("placeholder")}
-            accessibilityLabel={t("placeholder")}
-            className="min-h-touch flex-1 rounded-md border border-border bg-background px-3 text-body text-foreground"
-          />
-          <Button testID="chat-send" disabled={!text.trim()} onPress={() => void onSend()}>
-            {t("send")}
-          </Button>
-        </View>
+        <GlassView level="strong" radius="none" style={{ borderTopWidth: 1 }}>
+          <View className="flex-row items-end gap-2 p-3">
+            <Button
+              variant="secondary"
+              loading={uploading}
+              loadingLabel={t("sending")}
+              accessibilityLabel={t("attach")}
+              onPress={() => void onAttach()}
+              testID="chat-attach"
+            >
+              📎
+            </Button>
+            <TextInput
+              testID="chat-input"
+              value={text}
+              onChangeText={setText}
+              maxLength={MAX_MESSAGE_BODY}
+              multiline
+              placeholder={t("placeholder")}
+              accessibilityLabel={t("placeholder")}
+              className="min-h-touch flex-1 rounded-input border border-control bg-card px-3 text-body text-foreground"
+            />
+            <Button testID="chat-send" disabled={!text.trim()} onPress={() => void onSend()}>
+              {t("send")}
+            </Button>
+          </View>
+        </GlassView>
       )}
     </View>
   );

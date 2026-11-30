@@ -2,7 +2,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { FlatList, Pressable, Text, View } from "react-native";
 import { FEED_TABS, fetchFeed, type FeedCursor, type FeedPost, type FeedTab } from "@bsn/core";
 import { Button, EmptyState } from "@bsn/ui/native";
+import { Ionicons } from "@expo/vector-icons";
 import { useTranslation } from "@bsn/i18n";
+import { useThemeColors } from "../../lib/theme";
 import { Composer } from "../../components/feed/Composer";
 import { PostCard } from "../../components/feed/PostCard";
 import { useSession } from "../../lib/auth";
@@ -11,6 +13,7 @@ import { useTabBarInset } from "../../lib/tab-bar-inset";
 
 export default function FeedScreen() {
   const tabInset = useTabBarInset();
+  const theme = useThemeColors();
   const { t } = useTranslation("feed");
   const session = useSession();
   const userId = session?.user.id ?? null;
@@ -21,6 +24,7 @@ export default function FeedScreen() {
   const [failed, setFailed] = useState(false);
   // Guards against a slow response of a previous tab/refresh overwriting the current one.
   const generation = useRef(0);
+  const list = useRef<FlatList<FeedPost>>(null);
 
   const load = useCallback(async (target: FeedTab, cursor: FeedCursor | null) => {
     const gen = cursor ? generation.current : ++generation.current;
@@ -46,65 +50,78 @@ export default function FeedScreen() {
 
   if (!userId) return null;
   return (
-    <FlatList
-      className="flex-1 bg-background"
-      contentContainerStyle={{ paddingBottom: tabInset }}
-      contentContainerClassName="gap-3 p-4"
-      data={posts}
-      keyExtractor={(p) => p.id}
-      renderItem={({ item }) => (
-        <PostCard
-          post={item}
-          userId={userId}
-          onDeleted={(id) => setPosts((all) => all.filter((x) => x.id !== id))}
-        />
-      )}
-      refreshing={loading && posts.length === 0}
-      onRefresh={() => void load(tab, null)}
-      onEndReached={() => {
-        if (next && !loading) void load(tab, next);
-      }}
-      onEndReachedThreshold={0.5}
-      ListHeaderComponent={
-        <View className="gap-3">
-          <Composer userId={userId} onPosted={() => void load(tab, null)} />
-          <View className="flex-row gap-2" accessibilityRole="tablist">
-            {FEED_TABS.map((k) => (
-              <Pressable
-                key={k}
-                accessibilityRole="tab"
-                accessibilityState={{ selected: tab === k }}
-                testID={`tab-${k}`}
-                onPress={() => setTab(k)}
-                className={`min-h-touch justify-center rounded-md px-4 ${tab === k ? "bg-primary" : "bg-secondary"}`}
-              >
-                <Text
-                  className={`text-body font-semibold ${tab === k ? "text-primary-foreground" : "text-secondary-foreground"}`}
-                >
-                  {t(k === "following" ? "tabFollowing" : "tabNear")}
-                </Text>
-              </Pressable>
-            ))}
-          </View>
-        </View>
-      }
-      ListEmptyComponent={
-        failed ? (
-          <View className="gap-2">
-            <Text className="text-body text-danger">{t("loadFailed")}</Text>
-            <Button variant="secondary" onPress={() => void load(tab, null)}>
-              {t("retry")}
-            </Button>
-          </View>
-        ) : loading ? (
-          <View />
-        ) : (
-          <EmptyState
-            title={t("empty")}
-            description={t(tab === "following" ? "emptyFollowing" : "emptyNear")}
+    <View className="flex-1 bg-canvas">
+      <FlatList
+        ref={list}
+        className="flex-1"
+        contentContainerStyle={{ paddingBottom: tabInset }}
+        contentContainerClassName="gap-3 p-4"
+        data={posts}
+        keyExtractor={(p) => p.id}
+        renderItem={({ item }) => (
+          <PostCard
+            post={item}
+            userId={userId}
+            onDeleted={(id) => setPosts((all) => all.filter((x) => x.id !== id))}
           />
-        )
-      }
-    />
+        )}
+        refreshing={loading && posts.length === 0}
+        onRefresh={() => void load(tab, null)}
+        onEndReached={() => {
+          if (next && !loading) void load(tab, next);
+        }}
+        onEndReachedThreshold={0.5}
+        ListHeaderComponent={
+          <View className="gap-3">
+            <Composer userId={userId} onPosted={() => void load(tab, null)} />
+            <View className="flex-row gap-2" accessibilityRole="tablist">
+              {FEED_TABS.map((k) => (
+                <Pressable
+                  key={k}
+                  accessibilityRole="tab"
+                  accessibilityState={{ selected: tab === k }}
+                  testID={`tab-${k}`}
+                  onPress={() => setTab(k)}
+                  className={`min-h-touch justify-center rounded-full px-4 ${tab === k ? "bg-primary" : "border border-control bg-card"}`}
+                >
+                  <Text
+                    className={`text-body font-semibold ${tab === k ? "text-primary-foreground" : "text-foreground"}`}
+                  >
+                    {t(k === "following" ? "tabFollowing" : "tabNear")}
+                  </Text>
+                </Pressable>
+              ))}
+            </View>
+          </View>
+        }
+        ListEmptyComponent={
+          failed ? (
+            <View className="gap-2">
+              <Text className="text-body text-danger">{t("loadFailed")}</Text>
+              <Button variant="secondary" onPress={() => void load(tab, null)}>
+                {t("retry")}
+              </Button>
+            </View>
+          ) : loading ? (
+            <View />
+          ) : (
+            <EmptyState
+              title={t("empty")}
+              description={t(tab === "following" ? "emptyFollowing" : "emptyNear")}
+            />
+          )
+        }
+      />
+      <Pressable
+        testID="feed-fab"
+        accessibilityRole="button"
+        accessibilityLabel={t("composerLabel")}
+        onPress={() => list.current?.scrollToOffset({ offset: 0, animated: true })}
+        style={{ bottom: tabInset + 8 }}
+        className="absolute right-4 h-14 w-14 items-center justify-center rounded-full bg-primary"
+      >
+        <Ionicons name="add" size={28} color={theme.primaryForeground} />
+      </Pressable>
+    </View>
   );
 }
