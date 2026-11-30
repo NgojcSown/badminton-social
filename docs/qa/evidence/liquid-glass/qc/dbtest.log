@@ -1,0 +1,81 @@
+$ supabase test db
+Target: local stack (127.0.0.1:54322)
+/private/tmp/qc/ita143/supabase/tests/booking.test.sql ......... 
+# Failed test 29: "player gets a booking_confirmed notification"
+#         have: 14
+#         want: 1
+# Failed test 30: "owner is notified of the booking and the transfer"
+#         have: 21
+#         want: 2
+# Failed test 34: "cancel notifies the player"
+#         have: 14
+#         want: 1
+# Looks like you failed 3 tests of 55
+Failed 3/55 subtests 
+/private/tmp/qc/ita143/supabase/tests/chat.test.sql ............ ok
+psql:/private/tmp/qc/ita143/supabase/tests/clubs_sessions.test.sql:31: ERROR:  club limit reached (5 owned clubs)
+CONTEXT:  PL/pgSQL function public.create_club(text,text,text,text,text) line 7 at RAISE
+/private/tmp/qc/ita143/supabase/tests/clubs_sessions.test.sql .. 
+Dubious, test returned 3 (wstat 768, 0x300)
+Failed 46/51 subtests 
+/private/tmp/qc/ita143/supabase/tests/court_reviews.test.sql ... 
+# Failed test 28: "review report is open in the moderation queue"
+#         have: 7
+#         want: 1
+# Looks like you failed 1 test of 28
+Failed 1/28 subtests 
+/private/tmp/qc/ita143/supabase/tests/courts.test.sql .......... 
+# Failed test 3: "every seeded court is flagged is_sample"
+#         have: 11
+#         want: 0
+# Failed test 6: "seed rows are complete"
+#         have: 11
+#         want: 0
+# Looks like you failed 2 tests of 16
+Failed 2/16 subtests 
+/private/tmp/qc/ita143/supabase/tests/feed.test.sql ............ ok
+/private/tmp/qc/ita143/supabase/tests/partners.test.sql ........ 
+# Failed test 30: "sender is at 20 invites today"
+#         have: 16
+#         want: 20
+# Failed test 31: "the 21st invite in a day is rejected"
+#       caught: no exception
+#       wanted: P0429
+# Looks like you failed 2 tests of 31
+Failed 2/31 subtests 
+/private/tmp/qc/ita143/supabase/tests/payments.test.sql ........ 
+# Failed test 29: "player notified once"
+#         have: 14
+#         want: 1
+# Failed test 44: "player notified of the refund"
+#         have: 8
+#         want: 1
+# Looks like you failed 2 tests of 61
+Failed 2/61 subtests 
+/private/tmp/qc/ita143/supabase/tests/player_profile.test.sql .. ok
+/private/tmp/qc/ita143/supabase/tests/profiles.test.sql ........ ok
+/private/tmp/qc/ita143/supabase/tests/ratings.test.sql ......... ok
+/private/tmp/qc/ita143/supabase/tests/regions.test.sql ......... ok
+/private/tmp/qc/ita143/supabase/tests/safety.test.sql .......... ok
+/private/tmp/qc/ita143/supabase/tests/seed_accounts.test.sql ... ok
+/private/tmp/qc/ita143/supabase/tests/tournaments.test.sql ..... ok
+
+Test Summary Report
+-------------------
+/private/tmp/qc/ita143/supabase/tests/booking.test.sql       (Wstat: 0 Tests: 55 Failed: 3)
+  Failed tests:  29-30, 34
+/private/tmp/qc/ita143/supabase/tests/clubs_sessions.test.sql (Wstat: 768 (exited 3) Tests: 5 Failed: 0)
+  Non-zero exit status: 3
+  Parse errors: Bad plan.  You planned 51 tests but ran 5.
+/private/tmp/qc/ita143/supabase/tests/court_reviews.test.sql (Wstat: 0 Tests: 28 Failed: 1)
+  Failed test:  28
+/private/tmp/qc/ita143/supabase/tests/courts.test.sql        (Wstat: 0 Tests: 16 Failed: 2)
+  Failed tests:  3, 6
+/private/tmp/qc/ita143/supabase/tests/partners.test.sql      (Wstat: 0 Tests: 31 Failed: 2)
+  Failed tests:  30-31
+/private/tmp/qc/ita143/supabase/tests/payments.test.sql      (Wstat: 0 Tests: 61 Failed: 2)
+  Failed tests:  29, 44
+Files=15, Tests=450,  1 wallclock secs ( 0.03 usr  0.02 sys +  0.05 cusr  0.03 csys =  0.13 CPU)
+Result: FAIL
+error running container: exit 1
+[ELIFECYCLE] Command failed with exit code 1.

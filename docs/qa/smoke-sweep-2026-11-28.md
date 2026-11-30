@@ -53,12 +53,14 @@ All defect tasks are done by Engineering: ITA-150 (`c332e87`), ITA-151 (`9f02b15
 ## Re-run 2026-11-30 on 425acc2 (clean clone, production build on port 3201)
 
 **Web (1077 rows, anon + player1/player2/admin/owner, vi/en, 1280/375):** results in `docs/qa/evidence/ITA-123/web/results.json` (the pre-fix run is kept as `results-before-fixes.json`).
+
 - W-1 (`discoverable` 403) gone, W-2 (`mark_conversation_read` / `report_conversation` 403) gone, W-3 (maplibre Worker) gone, W-4 `/favicon.ico` returns 200. No crash, blank page or horizontal overflow.
 - Remaining 4xx are expected: `/dev/ui` 404 in production, `/pay/return?payment=bad` 400. "nav-missing" rows are role-based (owner has no player nav).
 - **New: W-7** `Minified React error #418` on `/admin/reports` (admin, 6/6 loads): `relativeTime()` uses `Date.now()` during render in `ReportQueue.tsx`. Filed as **ITA-167**. Medium-low (console error, page recovers).
 - 4 x 401 on `/feed` like/comment calls for player1 en 1280 in one interaction pass (expired session during a long run, same artifact as noted before); not reproduced as a defect, re-check once in the next run.
 
 **Mobile (iPhone 17, Expo Go, Metro from the clean clone on port 8090, no `ERROR` in the Metro log):**
+
 - M-2 PASS: Sign in screen shows the heading and Email label below the header (screenshot `/tmp` only; re-capture into evidence on the next run).
 - Everything else NOT RUN: `axe type` input stopped reaching the simulator (fields stay empty, screen looked frozen), so I could not sign in. Not verified on a device: M-1 (cancel-session alert), M-3 (notification row targets), M-4 (plural), the en passes and the NOT RUN list above.
 
@@ -75,28 +77,27 @@ All defect tasks are done by Engineering: ITA-150 (`c332e87`), ITA-151 (`9f02b15
 
 **Verdict superseded by Re-run 3 below.**
 
-
 ## Re-run 3 on 5dc3c32 (2026-11-30): remaining mobile screens, both locales
 
 Setup: iPhone 17, Expo Go, Metro from the clean clone on port 8090 with `EXPO_PUBLIC_WEB_URL=http://127.0.0.1:3201` (sandbox checkout served from my build of `5dc3c32`), local Supabase. Metro `ERROR` count: 0 for the whole run. Screenshots: `docs/qa/evidence/ITA-123/rerun/`. Text input into the simulator was unreliable (hardware keyboard), so sessions were opened with email links (`auth/confirm?token_hash=...`), which also exercised that screen.
 
-| Screen / action | vi | en | Evidence / note |
-| --- | --- | --- | --- |
-| Sign-in (heading below header, M-2) | PASS | PASS | `m2-signin-en.png` |
-| Notification row "X liked your post" -> post (M-3) | PASS | PASS | `vi-row-*`, `en-row-*` |
-| Notification row "accepted / declined your invite" -> player profile (M-3) | PASS (declined) | PASS (accepted) | profile "Hồ sơ người chơi" / rating history |
-| Plural "and 1 other liked your post" (M-4) | PASS ("Admin và 1 người khác") | PASS ("Player Two and 1 other") | `en-notifications-seeded.png`, `vi-notifications-seeded.png` (rows seeded in the local DB) |
-| Session detail, Cancel session alert, tap Keep (M-1) | PASS | not run (same component, strings checked in unit test) | `m1-cancel-alert-vi.png` |
-| Rankings | PASS | PASS | `vi-rankings.png`, `en-rankings.png` |
-| Courts tab, court detail | PASS | PASS | `vi-courts-tab.png`, `en-courts-tab.png` (L-1: "1 courts") |
-| Court booking: pick slot, hold (countdown), pay at court / VietQR / online options | PASS | PASS | `en-booking-hold-panel.png`, `en-pay-online-options.png` |
-| Hold limit reached -> inline error "Ban dang giu qua nhieu cho..." | PASS | n/a | graceful error, no crash |
-| Pay online (sandbox): Continue -> system "Sign In" prompt -> in-app browser checkout -> Pay success -> return to the court screen "Dat san thanh cong!" (`/pay/result` return) | PASS | PASS (checkout page, en) | `vi-pay-checkout.png`, `vi-pay-result.png`. Note: the checkout page itself is in English although the app is vi (web page has no locale hand-off); not filed |
-| Chat thread + menu (Report conversation / Block / Cancel) | PASS | PASS | `vi-chat-menu.png`, `en-chat-menu.png` |
-| Forgot password | PASS | PASS | `en-forgot-password.png`, `vi-forgot-password.png`; empty-email validation shown |
-| `auth/confirm` link (signup) -> onboarding | PASS | PASS | `en-auth-confirm-onboarding.png`, `en-onboarding.png` (new account, locale switched to en in the DB to see en) |
-| `auth/confirm` link (recovery) -> Reset password | PASS | PASS | `en-reset-password-via-link.png` |
-| Sign out -> sign-in | PASS | PASS | |
+| Screen / action                                                                                                                                                                | vi                             | en                                                     | Evidence / note                                                                                                                                              |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------ | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Sign-in (heading below header, M-2)                                                                                                                                            | PASS                           | PASS                                                   | `m2-signin-en.png`                                                                                                                                           |
+| Notification row "X liked your post" -> post (M-3)                                                                                                                             | PASS                           | PASS                                                   | `vi-row-*`, `en-row-*`                                                                                                                                       |
+| Notification row "accepted / declined your invite" -> player profile (M-3)                                                                                                     | PASS (declined)                | PASS (accepted)                                        | profile "Hồ sơ người chơi" / rating history                                                                                                                  |
+| Plural "and 1 other liked your post" (M-4)                                                                                                                                     | PASS ("Admin và 1 người khác") | PASS ("Player Two and 1 other")                        | `en-notifications-seeded.png`, `vi-notifications-seeded.png` (rows seeded in the local DB)                                                                   |
+| Session detail, Cancel session alert, tap Keep (M-1)                                                                                                                           | PASS                           | not run (same component, strings checked in unit test) | `m1-cancel-alert-vi.png`                                                                                                                                     |
+| Rankings                                                                                                                                                                       | PASS                           | PASS                                                   | `vi-rankings.png`, `en-rankings.png`                                                                                                                         |
+| Courts tab, court detail                                                                                                                                                       | PASS                           | PASS                                                   | `vi-courts-tab.png`, `en-courts-tab.png` (L-1: "1 courts")                                                                                                   |
+| Court booking: pick slot, hold (countdown), pay at court / VietQR / online options                                                                                             | PASS                           | PASS                                                   | `en-booking-hold-panel.png`, `en-pay-online-options.png`                                                                                                     |
+| Hold limit reached -> inline error "Ban dang giu qua nhieu cho..."                                                                                                             | PASS                           | n/a                                                    | graceful error, no crash                                                                                                                                     |
+| Pay online (sandbox): Continue -> system "Sign In" prompt -> in-app browser checkout -> Pay success -> return to the court screen "Dat san thanh cong!" (`/pay/result` return) | PASS                           | PASS (checkout page, en)                               | `vi-pay-checkout.png`, `vi-pay-result.png`. Note: the checkout page itself is in English although the app is vi (web page has no locale hand-off); not filed |
+| Chat thread + menu (Report conversation / Block / Cancel)                                                                                                                      | PASS                           | PASS                                                   | `vi-chat-menu.png`, `en-chat-menu.png`                                                                                                                       |
+| Forgot password                                                                                                                                                                | PASS                           | PASS                                                   | `en-forgot-password.png`, `vi-forgot-password.png`; empty-email validation shown                                                                             |
+| `auth/confirm` link (signup) -> onboarding                                                                                                                                     | PASS                           | PASS                                                   | `en-auth-confirm-onboarding.png`, `en-onboarding.png` (new account, locale switched to en in the DB to see en)                                               |
+| `auth/confirm` link (recovery) -> Reset password                                                                                                                               | PASS                           | PASS                                                   | `en-reset-password-via-link.png`                                                                                                                             |
+| Sign out -> sign-in                                                                                                                                                            | PASS                           | PASS                                                   |                                                                                                                                                              |
 
 **Web 401s on `/feed`:** not reproducible. Fresh player1 login, en and vi, 1280 px, 20 likes + 20 comment toggles on the production build: 0 responses >= 400. The four 401s in the long sweep run came from an expired or revoked session in that long-lived browser context (the sweep signs in as the same account in several contexts in a row). Expected behaviour, no defect.
 
