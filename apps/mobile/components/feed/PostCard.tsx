@@ -183,7 +183,7 @@ export function PostCard({
       <Text className="text-caption text-muted" testID="post-counts">
         {postCountsLine(t, post.like_count, post.comment_count)}
       </Text>
-      <View className="flex-row items-center gap-2">
+      <View className="flex-row flex-wrap items-center gap-2">
         <Pressable
           className="min-h-touch flex-row items-center justify-center gap-2 rounded-full bg-secondary px-4"
           accessibilityRole="button"
