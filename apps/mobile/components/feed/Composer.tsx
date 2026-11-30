@@ -8,8 +8,9 @@ import {
   postImageUrl,
   validatePost,
 } from "@bsn/core";
-import { Button } from "@bsn/ui/native";
+import { Avatar, Button } from "@bsn/ui/native";
 import { useTranslation } from "@bsn/i18n";
+import { useSession } from "../../lib/auth";
 import { pickAndUploadPostImages } from "../../lib/post-images";
 import { supabase } from "../../lib/supabase";
 
@@ -20,6 +21,11 @@ export function Composer({ userId, onPosted }: { userId: string; onPosted: () =>
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [uploading, setUploading] = useState(false);
+  // Collapsed: avatar + one-line prompt + Post. Tapping either opens the full editor.
+  const [open, setOpen] = useState(false);
+  const session = useSession();
+  const name =
+    (session?.user.user_metadata?.display_name as string | undefined) ?? session?.user.email ?? "";
 
   async function addImages() {
     setError(null);
@@ -50,7 +56,33 @@ export function Composer({ userId, onPosted }: { userId: string; onPosted: () =>
     setBody("");
     setImages([]);
     setError(null);
+    setOpen(false);
     onPosted();
+  }
+
+  if (!open && !body && images.length === 0) {
+    return (
+      <View
+        className="flex-row items-center gap-3 rounded-card border border-border bg-card p-3"
+        testID="composer"
+      >
+        <Avatar name={name} size="sm" />
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t("composerLabel")}
+          onPress={() => setOpen(true)}
+          testID="composer-collapsed"
+          className="min-h-touch flex-1 justify-center rounded-full border border-control bg-background px-4"
+        >
+          <Text numberOfLines={1} className="text-body text-muted">
+            {t("composerPlaceholder")}
+          </Text>
+        </Pressable>
+        <Button onPress={() => setOpen(true)} testID="composer-submit">
+          {t("post")}
+        </Button>
+      </View>
+    );
   }
 
   return (
@@ -59,6 +91,7 @@ export function Composer({ userId, onPosted }: { userId: string; onPosted: () =>
         value={body}
         onChangeText={setBody}
         multiline
+        autoFocus={open}
         maxLength={MAX_POST_BODY}
         placeholder={t("composerPlaceholder")}
         accessibilityLabel={t("composerLabel")}

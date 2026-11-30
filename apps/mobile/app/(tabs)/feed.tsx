@@ -89,7 +89,10 @@ export default function FeedScreen() {
             >
               <Composer userId={userId} onPosted={() => void load(tab, null)} />
             </View>
-            <View className="flex-row gap-2" accessibilityRole="tablist">
+            <View
+              className="flex-row gap-1 rounded-full border border-border bg-secondary p-1"
+              accessibilityRole="tablist"
+            >
               {FEED_TABS.map((k) => (
                 <Pressable
                   key={k}
@@ -97,12 +100,12 @@ export default function FeedScreen() {
                   accessibilityState={{ selected: tab === k }}
                   testID={`tab-${k}`}
                   onPress={() => setTab(k)}
-                  className={`min-h-touch justify-center rounded-full px-4 ${tab === k ? "bg-primary" : "border border-control bg-card"}`}
+                  className={`min-h-touch flex-1 items-center justify-center rounded-full px-4 ${tab === k ? "bg-primary" : "bg-transparent"}`}
                 >
                   <Text
                     numberOfLines={1}
                     maxFontSizeMultiplier={CHIP_MAX_FONT_SCALE}
-                    className={`text-body font-semibold ${tab === k ? "text-primary-foreground" : "text-foreground"}`}
+                    className={`text-body font-semibold ${tab === k ? "text-primary-foreground" : "text-secondary-foreground"}`}
                   >
                     {t(k === "following" ? "tabFollowing" : "tabNear")}
                   </Text>
