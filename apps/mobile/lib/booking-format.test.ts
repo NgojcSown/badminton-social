@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   addDays,
+  bookingStatusKeys,
   formatVnd,
   groupByUnit,
   mmss,
@@ -86,4 +87,19 @@ test("parseQrCells reads the dark modules of a core QR svg", () => {
       { x: 2, y: 3 },
     ],
   });
+});
+
+test("bookingStatusKeys skips the payment method while a hold has none (LG-5)", () => {
+  assert.deepEqual(
+    bookingStatusKeys({ status: "held", payment_method: null, payment_status: "unpaid" } as never),
+    ["status.held", "payment.unpaid"],
+  );
+  assert.deepEqual(
+    bookingStatusKeys({
+      status: "confirmed",
+      payment_method: "cash",
+      payment_status: "unpaid",
+    } as never),
+    ["status.confirmed", "payment.cash", "payment.unpaid"],
+  );
 });

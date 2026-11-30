@@ -80,6 +80,17 @@ export function splitBookings(
   };
 }
 
+/** i18n keys for the card's status line; a hold has no payment method yet, so it is left out (as on web). */
+export function bookingStatusKeys(
+  b: Pick<MyBooking, "status" | "payment_status"> & { payment_method: string | null },
+): string[] {
+  return [
+    `status.${b.status}`,
+    ...(b.payment_method ? [`payment.${b.payment_method}`] : []),
+    `payment.${b.payment_status}`,
+  ];
+}
+
 export interface QrCells {
   size: number;
   cells: { x: number; y: number }[];

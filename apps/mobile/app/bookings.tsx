@@ -11,7 +11,7 @@ import {
 import { Button } from "@bsn/ui/native";
 import { useTranslation } from "@bsn/i18n";
 import { QrCard } from "../components/booking/QrCard";
-import { dayLabel, formatVnd, hhmm, splitBookings } from "../lib/booking-format";
+import { bookingStatusKeys, dayLabel, formatVnd, hhmm, splitBookings } from "../lib/booking-format";
 import { refundsByBooking } from "../lib/payment-return";
 import { supabase } from "../lib/supabase";
 
@@ -67,8 +67,9 @@ export default function BookingsScreen() {
         </Text>
         <Text className="text-body text-foreground">{formatVnd(b.price_vnd)}</Text>
         <Text className="text-caption text-muted" testID="booking-status">
-          {tt(`status.${b.status}`)} · {tt(`payment.${b.payment_method}`)} ·{" "}
-          {tt(`payment.${b.payment_status}`)}
+          {bookingStatusKeys(b)
+            .map((k) => tt(k))
+            .join(" · ")}
         </Text>
         {refunds.has(b.id) ? (
           <Text className="text-caption font-semibold text-foreground" testID="booking-refunded">
