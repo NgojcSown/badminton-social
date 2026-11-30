@@ -33,6 +33,13 @@ export const player = {
     public: "Công khai: ai cũng xem được",
     members: "Chỉ thành viên: phải đăng nhập mới xem được",
   },
+  visibilityChip: { public: "Công khai", members: "Chỉ thành viên" },
+  visibilityHelp: {
+    public: "Ai cũng xem được hồ sơ của bạn.",
+    members: "Chỉ người đã đăng nhập mới xem được hồ sơ của bạn.",
+  },
+  districtSearch: "Tìm quận / huyện",
+  districtNone: "Không có quận / huyện phù hợp.",
   showDistrict: "Hiện quận / huyện trên hồ sơ",
   locationNote: "Chúng tôi chỉ lưu quận / huyện, không bao giờ lưu vị trí chính xác của bạn.",
   save: "Lưu hồ sơ",

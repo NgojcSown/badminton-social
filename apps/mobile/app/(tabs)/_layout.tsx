@@ -125,38 +125,42 @@ function TabsInner() {
   const [inset, setInset] = useState(DEFAULT_TAB_BAR_INSET);
   return (
     <TabBarInsetContext.Provider value={inset}>
-      <Tabs
-        tabBar={(props) => <GlassTabBar {...props} onHeight={setInset} />}
-        screenOptions={{
-          headerRight: () => <HeaderRight />,
-          headerBackground: () => <GlassHeaderBackground />,
-          headerTitle: ({ children }) => <GlassHeaderTitle>{children}</GlassHeaderTitle>,
-          headerStyle: { backgroundColor: "transparent" },
-          headerTintColor: theme.foreground,
-          headerShadowVisible: false,
-        }}
-      >
-        {TABS.map((tab) => (
-          <Tabs.Screen
-            key={tab.name}
-            name={tab.name}
-            options={{
-              title: t(tab.title),
-              tabBarLabel: t(tab.label),
-              tabBarButtonTestID: `tab-${tab.name}`,
-              tabBarIcon: ({ color, size, focused }) => (
-                <Ionicons
-                  name={focused ? tab.iconActive : tab.icon}
-                  size={size}
-                  color={String(color)}
-                />
-              ),
-              tabBarBadge:
-                tab.name === "messages" && messages > 0 ? badgeText(messages) : undefined,
-            }}
-          />
-        ))}
-      </Tabs>
+      <View style={{ flex: 1, backgroundColor: theme.canvas }}>
+        <Tabs
+          tabBar={(props) => <GlassTabBar {...props} onHeight={setInset} />}
+          screenOptions={{
+            headerRight: () => <HeaderRight />,
+            headerBackground: () => <GlassHeaderBackground />,
+            headerTitle: ({ children }) => <GlassHeaderTitle>{children}</GlassHeaderTitle>,
+            headerStyle: { backgroundColor: "transparent" },
+            headerTintColor: theme.foreground,
+            headerShadowVisible: false,
+            // Canvas behind the header sheet, so its rounded corners never show the navigator's default light layer (R2-1).
+            sceneStyle: { backgroundColor: theme.canvas },
+          }}
+        >
+          {TABS.map((tab) => (
+            <Tabs.Screen
+              key={tab.name}
+              name={tab.name}
+              options={{
+                title: t(tab.title),
+                tabBarLabel: t(tab.label),
+                tabBarButtonTestID: `tab-${tab.name}`,
+                tabBarIcon: ({ color, size, focused }) => (
+                  <Ionicons
+                    name={focused ? tab.iconActive : tab.icon}
+                    size={size}
+                    color={String(color)}
+                  />
+                ),
+                tabBarBadge:
+                  tab.name === "messages" && messages > 0 ? badgeText(messages) : undefined,
+              }}
+            />
+          ))}
+        </Tabs>
+      </View>
     </TabBarInsetContext.Provider>
   );
 }

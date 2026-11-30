@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Pressable, ScrollView, Text, useColorScheme, View } from "react-native";
 import { colors } from "@bsn/ui";
 import { CHIP_MAX_FONT_SCALE } from "@bsn/ui/native";
@@ -38,7 +38,9 @@ export function Chip({
   );
 }
 
-const FADE_STEPS = [0.2, 0.4, 0.6, 0.8, 1];
+// A 6 pt edge: wide enough to read as "more to the right", narrow enough to stay clear of the clipped chip's label (R2-4).
+const FADE_STEPS = [0.4, 0.7, 1];
+const FADE_STEP_WIDTH = 2;
 
 /** Trailing edge fade in the canvas colour (opacity steps; no gradient dependency) hinting that the row scrolls. */
 function TrailingFade() {
@@ -52,7 +54,11 @@ function TrailingFade() {
       {FADE_STEPS.map((opacity) => (
         <View
           key={opacity}
-          style={{ width: 6, opacity, backgroundColor: `rgb(${colors[scheme].canvas})` }}
+          style={{
+            width: FADE_STEP_WIDTH,
+            opacity,
+            backgroundColor: `rgb(${colors[scheme].canvas})`,
+          }}
         />
       ))}
     </View>
@@ -64,14 +70,28 @@ export function ChipRow({
   children,
   testID,
   fade = false,
+  snapToOffsets,
 }: {
   children: ReactNode;
   testID?: string;
   fade?: boolean;
+  /** Start offsets of the items: the row settles with an item flush left, so no chip is cut on the left (R2-7). */
+  snapToOffsets?: number[];
 }) {
+  const [layoutWidth, setLayoutWidth] = useState(0);
+  const [contentWidth, setContentWidth] = useState(0);
+  const [offset, setOffset] = useState(0);
+  // R2-4: the fade is a "more to the right" cue, so it shows only while the row can still scroll.
+  const more = contentWidth - layoutWidth - offset > 1;
   return (
     <View>
       <ScrollView
+        onLayout={(e) => setLayoutWidth(e.nativeEvent.layout.width)}
+        onContentSizeChange={(w) => setContentWidth(w)}
+        onScroll={(e) => setOffset(e.nativeEvent.contentOffset.x)}
+        scrollEventThrottle={32}
+        snapToOffsets={snapToOffsets}
+        decelerationRate={snapToOffsets ? "fast" : undefined}
         horizontal
         showsHorizontalScrollIndicator={false}
         testID={testID}
@@ -80,7 +100,7 @@ export function ChipRow({
       >
         {children}
       </ScrollView>
-      {fade ? <TrailingFade /> : null}
+      {fade && more ? <TrailingFade /> : null}
     </View>
   );
 }

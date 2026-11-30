@@ -1,4 +1,5 @@
 import { Ionicons } from "@expo/vector-icons";
+import { MoreIcon } from "../MoreIcon";
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import { Alert, Image, Pressable, Text, TextInput, View } from "react-native";
@@ -231,7 +232,7 @@ export function PostCard({
             onPress={openMenu}
             className="min-h-touch min-w-touch items-center justify-center"
           >
-            <Text className="text-heading font-bold text-foreground">⋯</Text>
+            <MoreIcon />
           </Pressable>
         )}
       </View>

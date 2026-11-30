@@ -19,6 +19,8 @@ export const booking = {
   summary: "{{unit}} · {{from}}–{{to}}",
   total: "Tổng: {{amount}}",
   selectHint: "Chọn tối đa {{max}} khung giờ liền nhau trên cùng một sân.",
+  stickyPickSlot: "Chọn một khung giờ để đặt sân",
+  stickyContinue: "Giữ chỗ khung giờ đã chọn ở phần Đặt sân",
   holdButton: "Giữ chỗ {{minutes}} phút",
   holding: "Đang giữ chỗ — còn {{time}}",
   holdExpired: "Hết thời gian giữ chỗ. Hãy chọn lại.",

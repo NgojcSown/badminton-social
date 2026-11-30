@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { MoreIcon } from "../MoreIcon";
 import { Modal, Pressable, Text, View } from "react-native";
 import { useRouter } from "expo-router";
 import { Button } from "@bsn/ui/native";
@@ -49,7 +50,7 @@ export function ProfileActions({
           onPress={() => setOpen(true)}
           className="min-h-touch min-w-touch items-center justify-center rounded-full border border-control bg-card"
         >
-          <Text className="text-h3 font-bold text-foreground">⋯</Text>
+          <MoreIcon />
         </Pressable>
       </View>
       <Modal transparent animationType="fade" visible={open} onRequestClose={() => setOpen(false)}>

@@ -187,6 +187,7 @@ export default function CourtScreen() {
   const [bookingY, setBookingY] = useState(0);
   const [barHeight, setBarHeight] = useState(0);
   const [selected, setSelected] = useState({ total: 0, panelOpen: false });
+  const [bookable, setBookable] = useState(false);
   const { fontScale } = useWindowDimensions();
   const stacked = stickyBarStacked(fontScale);
   const onSelectionChange = useCallback(
@@ -383,7 +384,11 @@ export default function CourtScreen() {
 
           {userId ? (
             <View onLayout={(e) => setBookingY(e.nativeEvent.layout.y)}>
-              <BookingSection courtId={id} onSelectionChange={onSelectionChange} />
+              <BookingSection
+                courtId={id}
+                onSelectionChange={onSelectionChange}
+                onBookableChange={setBookable}
+              />
             </View>
           ) : null}
 
@@ -597,33 +602,46 @@ export default function CourtScreen() {
           testID="court-book-bar"
         >
           <View
-            className={`gap-2 px-4 pt-3 ${stacked ? "" : "flex-row items-center justify-between gap-3"}`}
+            className="gap-2 px-4 pt-3"
             style={{ paddingBottom: Math.max(insets.bottom, 12) }}
             onLayout={(e) => setBarHeight(e.nativeEvent.layout.height)}
             testID="court-book-bar-content"
           >
-            <Text
-              className={`text-body font-semibold text-foreground ${stacked ? "" : "flex-1"}`}
-              numberOfLines={stacked ? 2 : 1}
-              maxFontSizeMultiplier={CHROME_MAX_FONT_SCALE}
-              testID="court-book-price"
-            >
-              {price != null ? formatVnd(price) : t("mapNoPrice")}
-            </Text>
-            <Button
-              variant={selected.panelOpen ? "secondary" : "primary"}
-              onPress={() => scrollRef.current?.scrollTo({ y: bookingY, animated: true })}
-              testID="court-book-cta"
-              accessibilityLabel={tBooking("panelTitle")}
+            <View
+              className={`gap-2 ${stacked ? "" : "flex-row items-center justify-between gap-3"}`}
             >
               <Text
-                numberOfLines={1}
+                className={`text-body font-semibold text-foreground ${stacked ? "" : "flex-1"}`}
+                numberOfLines={stacked ? 2 : 1}
                 maxFontSizeMultiplier={CHROME_MAX_FONT_SCALE}
-                className={`text-body font-semibold ${selected.panelOpen ? "text-secondary-foreground" : "text-primary-foreground"}`}
+                testID="court-book-price"
               >
-                {tBooking("panelTitle")}
+                {price != null ? formatVnd(price) : t("mapNoPrice")}
               </Text>
-            </Button>
+              <Button
+                variant={selected.panelOpen ? "secondary" : "primary"}
+                onPress={() => scrollRef.current?.scrollTo({ y: bookingY, animated: true })}
+                testID="court-book-cta"
+                accessibilityLabel={tBooking("panelTitle")}
+              >
+                <Text
+                  numberOfLines={1}
+                  maxFontSizeMultiplier={CHROME_MAX_FONT_SCALE}
+                  className={`text-body font-semibold ${selected.panelOpen ? "text-secondary-foreground" : "text-primary-foreground"}`}
+                >
+                  {tBooking("panelTitle")}
+                </Text>
+              </Button>
+            </View>
+            {bookable ? (
+              <Text
+                className="text-caption text-muted"
+                maxFontSizeMultiplier={CHROME_MAX_FONT_SCALE}
+                testID="court-book-hint"
+              >
+                {tBooking(selected.panelOpen ? "stickyContinue" : "stickyPickSlot")}
+              </Text>
+            ) : null}
           </View>
         </GlassView>
       ) : null}

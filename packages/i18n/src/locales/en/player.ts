@@ -36,6 +36,13 @@ export const player: Widen<typeof vi> = {
     public: "Public: anyone can view it",
     members: "Members only: signed-in users only",
   },
+  visibilityChip: { public: "Public", members: "Members only" },
+  visibilityHelp: {
+    public: "Anyone can view your profile.",
+    members: "Only signed-in users can view your profile.",
+  },
+  districtSearch: "Search district",
+  districtNone: "No matching district.",
   showDistrict: "Show my district on my profile",
   locationNote: "We only store your district, never your exact location.",
   save: "Save profile",

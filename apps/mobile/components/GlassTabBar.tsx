@@ -33,7 +33,7 @@ export function GlassTabBar({
       onLayout={(e) => onHeight(e.nativeEvent.layout.height + bottom + spacing[2])}
     >
       <GlassView level="strong" radius="panel" testID="glass-tab-bar">
-        <View accessibilityRole="tablist" className="flex-row items-stretch px-2 py-1">
+        <View accessibilityRole="tablist" className="flex-row items-stretch gap-1 px-3 py-1">
           {state.routes.map((route, index) => {
             const { options } = descriptors[route.key]!;
             const focused = state.index === index;

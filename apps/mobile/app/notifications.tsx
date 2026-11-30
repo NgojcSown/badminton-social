@@ -206,9 +206,11 @@ function Row({
     <View
       testID="unread-dot"
       accessibilityLabel={t("notifications:unreadDot")}
-      className={`rounded-full border border-info px-3 ${stacked ? "mt-1 self-start" : ""}`}
+      className={`rounded-full border border-success px-3 ${stacked ? "mt-1 self-start" : ""}`}
     >
-      <Text className="text-caption font-semibold text-info">{t("notifications:unreadNew")}</Text>
+      <Text className="text-caption font-semibold text-success">
+        {t("notifications:unreadNew")}
+      </Text>
     </View>
   ) : null;
   return (
@@ -217,7 +219,7 @@ function Row({
       accessibilityLabel={label}
       onPress={onPress}
       testID="notification-row"
-      className={`min-h-touch flex-row items-center gap-3 rounded-card border border-border bg-card p-3`}
+      className={`min-h-touch flex-row items-center gap-3 rounded-card border p-3 ${unread ? "border-primary bg-primary/10" : "border-border bg-card"}`}
     >
       {actor?.avatarUrl ? (
         <Image
@@ -242,10 +244,12 @@ function Row({
           className={unread ? "text-body font-semibold text-foreground" : "text-body text-muted"}
         >
           {text}
-          {display.title ? (
-            <Text className="font-normal text-muted"> · {display.title}</Text>
-          ) : null}
         </Text>
+        {display.title ? (
+          <Text numberOfLines={stacked ? undefined : 2} className="text-caption text-muted">
+            {display.title}
+          </Text>
+        ) : null}
         <Text className="text-caption text-muted">{time}</Text>
         {stacked ? newChip : null}
       </View>

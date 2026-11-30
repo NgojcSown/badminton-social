@@ -23,6 +23,8 @@ export const booking: Widen<typeof vi> = {
   summary: "{{unit}} · {{from}}–{{to}}",
   total: "Total: {{amount}}",
   selectHint: "Pick up to {{max}} back-to-back slots on one court.",
+  stickyPickSlot: "Select a slot to book",
+  stickyContinue: "Hold your selected slot in the booking section",
   holdButton: "Hold for {{minutes}} min",
   holding: "Slot held — {{time}} left",
   holdExpired: "The hold expired. Please pick again.",

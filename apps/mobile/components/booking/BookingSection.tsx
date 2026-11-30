@@ -88,7 +88,10 @@ type T = (k: string, o?: Record<string, unknown>) => string;
 export function BookingSection({
   courtId,
   onSelectionChange,
+  onBookableChange,
 }: {
+  /** Whether the court takes online bookings, so the sticky bar only explains a slot step when there is one. */
+  onBookableChange?: (bookable: boolean) => void;
   courtId: string;
   /** Total of the selected slots and whether the panel (summary or hold) already has the primary action. */
   onSelectionChange?: (total: number, panelOpen: boolean) => void;
@@ -109,6 +112,9 @@ export function BookingSection({
       .maybeSingle()
       .then(({ data }) => setBookingEnabled(data?.booking_enabled ?? false));
   }, [courtId]);
+  useEffect(() => {
+    if (bookingEnabled !== null) onBookableChange?.(bookingEnabled);
+  }, [bookingEnabled, onBookableChange]);
   const [day, setDay] = useState(today);
   const [slots, setSlots] = useState<CourtSlot[] | null>(null);
   const [sel, setSel] = useState<SlotRef[]>([]);
@@ -124,6 +130,10 @@ export function BookingSection({
   const [now, setNow] = useState(() => Date.now());
   // One idempotency key per hold and payment type, so a retry after a flaky network returns the same payment.
   const payKeys = useRef(new Map<string, string>());
+
+  // Slot chip start offsets for snapping (R2-7): chips differ in width at large text.
+  const chipX = useRef(new Map<string, number>());
+  const [, setChipLayoutTick] = useState(0);
 
   // Only the latest request may set the grid, so a slow answer for a previous day cannot overwrite it.
   const loadSeq = useRef(0);
@@ -289,6 +299,11 @@ export function BookingSection({
     setSlots(null);
   }
 
+  const chipOffsets = (unitId: string, starts: string[]) =>
+    starts.flatMap((st) => {
+      const x = chipX.current.get(`${unitId}:${st}`);
+      return x === undefined ? [] : [x];
+    });
   const dayIso = `${day}T12:00:00+07:00`;
 
   return (
@@ -348,7 +363,13 @@ export function BookingSection({
           {units.map((u) => (
             <View key={u.unitId} className="gap-1">
               <Text className="text-body font-semibold text-foreground">{u.name}</Text>
-              <ChipRow fade>
+              <ChipRow
+                fade
+                snapToOffsets={chipOffsets(
+                  u.unitId,
+                  u.slots.map((s) => s.slot_start),
+                )}
+              >
                 <View className="flex-row gap-2">
                   {u.slots.map((s) => {
                     const picked = sel.some(
@@ -359,6 +380,12 @@ export function BookingSection({
                     return (
                       <Pressable
                         key={s.slot_start}
+                        onLayout={(e) => {
+                          const x = e.nativeEvent.layout.x;
+                          if (chipX.current.get(`${u.unitId}:${s.slot_start}`) === x) return;
+                          chipX.current.set(`${u.unitId}:${s.slot_start}`, x);
+                          setChipLayoutTick((n) => n + 1);
+                        }}
                         disabled={!free}
                         testID={`slot-${u.name}-${hhmm(s.slot_start)}`}
                         accessibilityRole="button"

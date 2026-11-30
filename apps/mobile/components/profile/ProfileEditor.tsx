@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Image, ScrollView, Text, View } from "react-native";
 import { Avatar, Button, Heading, TextInput } from "@bsn/ui/native";
 import {
@@ -26,7 +26,9 @@ function Choice<T extends string | number>({
   options,
   onChange,
   testID,
+  help,
 }: {
+  help?: string;
   label: string;
   value: T | null;
   options: { value: T; label: string }[];
@@ -48,6 +50,7 @@ function Choice<T extends string | number>({
           </Button>
         ))}
       </View>
+      {help ? <Text className="text-caption text-muted">{help}</Text> : null}
     </View>
   );
 }
@@ -75,11 +78,30 @@ export function ProfileEditor({
   const [hand, setHand] = useState<(typeof HANDEDNESS)[number] | null>(null);
   const [bio, setBio] = useState("");
   const [visibility, setVisibility] = useState<(typeof VISIBILITIES)[number]>("public");
+  const [districtQuery, setDistrictQuery] = useState("");
   const [showDistrict, setShowDistrict] = useState(true);
   const [invalid, setInvalid] = useState<string[]>([]);
   const [status, setStatus] = useState<"idle" | "busy" | "saved" | "failed">("idle");
   const [avatarPath, setAvatarPath] = useState<string | null>(null);
   const [avatarError, setAvatarError] = useState<string | null>(null);
+
+  // R2-18: ~50 districts grouped under their province, filtered by the search field.
+  const districtGroups = useMemo(() => {
+    const needle = districtQuery.trim().toLowerCase();
+    const groups = new Map<string, { code: string; name: string; districts: Region[] }>();
+    for (const r of regions) {
+      const name = vi ? r.district_name_vi : r.district_name_en;
+      if (needle && !name.toLowerCase().includes(needle)) continue;
+      const g = groups.get(r.province_code) ?? {
+        code: r.province_code,
+        name: vi ? r.province_name_vi : r.province_name_en,
+        districts: [],
+      };
+      g.districts.push(r);
+      groups.set(r.province_code, g);
+    }
+    return [...groups.values()];
+  }, [regions, districtQuery, vi]);
 
   useEffect(() => {
     void Promise.all([fetchMyProfile(supabase), fetchRegions(supabase)]).then(([p, r]) => {
@@ -189,19 +211,38 @@ export function ProfileEditor({
         </Text>
       ) : null}
       <Text className="text-body font-medium text-foreground">{t("district")}</Text>
-      <View>
-        <View className="flex-row flex-wrap gap-2" testID="profile-district">
-          {regions.map((r) => (
-            <Button
-              key={r.district_code}
-              variant={district?.district_code === r.district_code ? "primary" : "secondary"}
-              onPress={() => setDistrict(r)}
-              testID={`profile-district-${r.district_code}`}
+      <TextInput
+        value={districtQuery}
+        onChangeText={setDistrictQuery}
+        label={t("districtSearch")}
+        testID="profile-district-search"
+      />
+      <View className="gap-3" testID="profile-district">
+        {districtGroups.map((g) => (
+          <View key={g.code} className="gap-2" testID={`profile-province-${g.code}`}>
+            <Text
+              accessibilityRole="header"
+              className="text-caption font-semibold uppercase text-muted"
             >
-              {`${vi ? r.district_name_vi : r.district_name_en} (${vi ? r.province_name_vi : r.province_name_en})`}
-            </Button>
-          ))}
-        </View>
+              {g.name}
+            </Text>
+            <View className="flex-row flex-wrap gap-2">
+              {g.districts.map((r) => (
+                <Button
+                  key={r.district_code}
+                  variant={district?.district_code === r.district_code ? "primary" : "secondary"}
+                  onPress={() => setDistrict(r)}
+                  testID={`profile-district-${r.district_code}`}
+                >
+                  {vi ? r.district_name_vi : r.district_name_en}
+                </Button>
+              ))}
+            </View>
+          </View>
+        ))}
+        {districtGroups.length === 0 ? (
+          <Text className="text-body text-muted">{t("districtNone")}</Text>
+        ) : null}
       </View>
       <Text className="text-caption text-muted">{t("locationNote")}</Text>
       {req("district_code") ? (
@@ -233,7 +274,8 @@ export function ProfileEditor({
       <Choice
         label={t("visibility")}
         value={visibility}
-        options={VISIBILITIES.map((v) => ({ value: v, label: t(`visibilityOptions.${v}`) }))}
+        options={VISIBILITIES.map((v) => ({ value: v, label: t(`visibilityChip.${v}`) }))}
+        help={t(`visibilityHelp.${visibility}`)}
         onChange={setVisibility}
         testID="profile-visibility"
       />

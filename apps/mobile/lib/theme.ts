@@ -6,6 +6,7 @@ export function useThemeColors() {
   const scheme = useColorScheme() === "dark" ? "dark" : "light";
   const c = colors[scheme];
   return {
+    canvas: rgb(c.canvas),
     background: rgb(c.background),
     surface: rgb(c.surface),
     foreground: rgb(c.foreground),

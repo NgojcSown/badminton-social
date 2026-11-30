@@ -69,7 +69,7 @@ export default function MessagesScreen() {
       data={shown}
       keyboardShouldPersistTaps="handled"
       ListHeaderComponent={
-        <View className="min-h-touch flex-row items-center gap-2 rounded-md border border-control bg-background px-3">
+        <View className="min-h-touch flex-row items-center gap-2 rounded-md border border-border bg-card px-3">
           <Ionicons name="search" size={18} color={theme.muted} />
           <TextInput
             testID="conversation-search"
@@ -121,12 +121,14 @@ export default function MessagesScreen() {
               >
                 {c.other_name}
               </Text>
-              <Text
-                className={`text-caption ${c.unread_count > 0 ? "font-bold text-foreground" : "text-muted"}`}
-                numberOfLines={stacked ? 2 : 1}
-              >
-                {(c.last_sender === userId ? t("you") : "") + preview}
-              </Text>
+              {preview ? (
+                <Text
+                  className={`text-caption ${c.unread_count > 0 ? "font-bold text-foreground" : "text-muted"}`}
+                  numberOfLines={stacked ? 2 : 1}
+                >
+                  {(c.last_sender === userId ? t("you") : "") + preview}
+                </Text>
+              ) : null}
               {stacked ? meta : null}
             </View>
             {stacked ? null : meta}

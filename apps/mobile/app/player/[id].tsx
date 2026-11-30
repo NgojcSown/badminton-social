@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { MoreIcon } from "../../components/MoreIcon";
 import { Alert, Pressable, ScrollView, Text, View } from "react-native";
 import { Image } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
@@ -162,7 +163,7 @@ export default function PlayerScreen() {
             onPress={() => openMenu(viewerId, profile.id!)}
             className="ml-2 min-h-touch min-w-touch items-center justify-center rounded-full border border-control bg-card"
           >
-            <Text className="text-heading font-bold text-foreground">⋯</Text>
+            <MoreIcon />
           </Pressable>
         </View>
       ) : null}

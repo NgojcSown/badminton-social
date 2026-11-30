@@ -195,7 +195,7 @@ export function StatusChip({ tone, label }: { tone: StatusTone; label: string })
   const t = TONE[tone];
   return (
     <View
-      className={`flex-row items-center gap-1 self-start rounded-full border bg-card px-3 py-0.5 ${t.cls}`}
+      className={`flex-row items-center gap-2 self-start rounded-full border bg-card px-3 py-0.5 ${t.cls}`}
     >
       <RNText accessibilityElementsHidden className={`text-caption font-bold ${TONE_ICON[tone]}`}>
         {t.icon}

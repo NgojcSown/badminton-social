@@ -3,7 +3,7 @@ import type { StatusTone } from "@bsn/ui/native";
 const TOURNAMENT: Record<string, StatusTone> = {
   draft: "warning",
   registration_open: "success",
-  in_progress: "info",
+  in_progress: "success",
   finished: "info",
 };
 const ENTRY: Record<string, StatusTone> = {

@@ -9,7 +9,9 @@ import {
   type TournamentListItem,
   type TournamentStatus,
 } from "@bsn/core";
+import { Ionicons } from "@expo/vector-icons";
 import { Button, EmptyState, StatusChip } from "@bsn/ui/native";
+import { useThemeColors } from "../lib/theme";
 import { entryTone, matchTone, tournamentTone } from "../lib/status-tone";
 import { useTranslation } from "@bsn/i18n";
 import { formatStartsOn } from "../lib/tournament-format";
@@ -28,6 +30,7 @@ export default function TournamentsScreen() {
   const locale = i18n.language === "vi" ? "vi" : "en";
   const router = useRouter();
   const userId = useSession()?.user.id ?? null;
+  const theme = useThemeColors();
   const largeText = isLargeText(useWindowDimensions().fontScale);
   const [filtersToggled, setFiltersToggled] = useState<boolean | null>(null);
   const [tab, setTab] = useState<Tab>("all");
@@ -84,9 +87,13 @@ export default function TournamentsScreen() {
         <Text numberOfLines={1} className="flex-1 text-caption text-muted">
           {summary}
         </Text>
-        <Text accessibilityElementsHidden className="text-body text-muted">
-          {filtersOpen ? "▲" : "▼"}
-        </Text>
+        <Ionicons
+          name={filtersOpen ? "chevron-up" : "chevron-down"}
+          size={20}
+          color={theme.muted}
+          accessibilityElementsHidden
+          importantForAccessibility="no"
+        />
       </Pressable>
       {filtersOpen ? (
         <View className="gap-3" testID="tournaments-filters">

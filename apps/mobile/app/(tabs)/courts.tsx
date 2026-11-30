@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { FlatList, Pressable, Text, TextInput, View } from "react-native";
+import { FlatList, Pressable, Text, TextInput, useWindowDimensions, View } from "react-native";
 import { useFocusEffect, useRouter } from "expo-router";
 import {
   fetchCourts,
@@ -19,13 +19,17 @@ import { Segmented } from "../../components/Segmented";
 import { CourtMapView } from "../../components/courts/CourtMapView";
 import { supabase } from "../../lib/supabase";
 import { useThemeColors } from "../../lib/theme";
+import { isLargeText } from "../../lib/large-text";
 import { useTabBarInset } from "../../lib/tab-bar-inset";
 
 type Region = Awaited<ReturnType<typeof fetchRegions>>[number];
+/** R2-5: the 24/16 token leading is ~1.5x; at accessibility sizes it scales into 4-line titles, so tighten it (20/16 = 1.25x). */
+const CARD_TEXT_TIGHT = { lineHeight: 20 } as const;
 const PRICE_STEPS = [80000, 120000, 200000];
 
 export default function CourtsScreen() {
   const tabInset = useTabBarInset();
+  const largeText = isLargeText(useWindowDimensions().fontScale);
   const theme = useThemeColors();
   const { t, i18n } = useTranslation("courts");
   const router = useRouter();
@@ -193,8 +197,15 @@ export default function CourtsScreen() {
             accessibilityRole="link"
             className={`rounded-card border bg-card p-4 ${selected === c.id ? "border-primary" : "border-border"}`}
           >
-            <Text className="text-body font-semibold text-foreground">{c.name}</Text>
-            <Text className="text-body text-muted">{c.address}</Text>
+            <Text
+              style={largeText ? CARD_TEXT_TIGHT : undefined}
+              className="text-body font-semibold text-foreground"
+            >
+              {c.name}
+            </Text>
+            <Text style={largeText ? CARD_TEXT_TIGHT : undefined} className="text-body text-muted">
+              {c.address}
+            </Text>
             <Text className="text-caption text-muted">
               {t("courtCount", { count: c.court_count })}
               {rating ? ` · ★ ${rating} (${c.rating_count})` : ""}

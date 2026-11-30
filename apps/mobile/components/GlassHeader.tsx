@@ -1,4 +1,7 @@
-import { StyleSheet, Text, useColorScheme, View } from "react-native";
+import { Pressable, StyleSheet, Text, useColorScheme, View } from "react-native";
+import { useRouter } from "expo-router";
+import { Ionicons } from "@expo/vector-icons";
+import { useTranslation } from "@bsn/i18n";
 import { colors, glass, radius } from "@bsn/ui";
 import {
   CHROME_MAX_FONT_SCALE,
@@ -83,6 +86,28 @@ export function GlassHeaderTitle({ children }: { children?: string }) {
 }
 
 /**
+ * Arrow-only back button with a token ring, so in light mode the circle stays visible on the near-white
+ * header like it does in dark (R2-14). Shows only when there is a screen to go back to.
+ */
+function StackBackButton({ canGoBack }: { canGoBack?: boolean }) {
+  const router = useRouter();
+  const theme = useThemeColors();
+  const { t } = useTranslation("chat");
+  if (!canGoBack) return null;
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={t("back")}
+      testID="header-back"
+      onPress={() => router.back()}
+      className="min-h-touch min-w-touch items-center justify-center rounded-full border border-border bg-card"
+    >
+      <Ionicons name="chevron-back" size={22} color={theme.foreground} />
+    </Pressable>
+  );
+}
+
+/**
  * Stack headers (native): opaque token surface (a transparent native header would put screen content
  * under it on iOS 26), arrow-only back, no route names, title capped like the tab headers.
  */
@@ -93,6 +118,9 @@ export function useStackScreenOptions() {
     headerStyle: { backgroundColor: theme.background },
     headerTintColor: theme.foreground,
     headerBackButtonDisplayMode: "minimal" as const,
+    headerLeft: ({ canGoBack }: { canGoBack?: boolean }) => (
+      <StackBackButton canGoBack={canGoBack} />
+    ),
     headerShadowVisible: false,
     headerTitle: ({ children }: { children: string }) => (
       <GlassHeaderTitle>{children}</GlassHeaderTitle>

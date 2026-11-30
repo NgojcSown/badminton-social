@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { MoreIcon } from "../../components/MoreIcon";
 import {
   Alert,
   AppState,
@@ -266,7 +267,7 @@ export default function ChatScreen() {
               onPress={openMenu}
               className="min-h-touch min-w-touch items-center justify-center"
             >
-              <Text className="text-heading font-bold text-foreground">⋯</Text>
+              <MoreIcon />
             </Pressable>
           ),
         }}
