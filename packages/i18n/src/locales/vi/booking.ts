@@ -3,6 +3,8 @@ export const booking = {
   signInToBook: "Đăng nhập để đặt sân",
   notBookable: "Sân này chưa nhận đặt online.",
   pickDate: "Chọn ngày",
+  prevDay: "Ngày trước",
+  nextDay: "Ngày sau",
   closed: "Sân đóng cửa ngày này.",
   gridLabel: "Lịch trống theo sân và giờ",
   legend: {

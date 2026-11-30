@@ -9,6 +9,7 @@ import {
   Text,
   TextInput,
   View,
+  useWindowDimensions,
 } from "react-native";
 import { Stack, useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -41,7 +42,8 @@ import { useTranslation } from "@bsn/i18n";
 import { ReportAction } from "../../components/feed/ReportAction";
 import { BookingSection } from "../../components/booking/BookingSection";
 import { useSession } from "../../lib/auth";
-import { COURT_HERO_HEIGHT, courtHeaderPinned } from "../../lib/court-header";
+import { COURT_HERO_HEIGHT, courtHeaderPinned, stickyBarStacked } from "../../lib/court-header";
+import { formatVnd, stickyPrice } from "../../lib/booking-format";
 import { useThemeColors } from "../../lib/theme";
 import { photoToJpeg } from "../../lib/photo-to-jpeg";
 import { supabase } from "../../lib/supabase";
@@ -110,6 +112,17 @@ export default function CourtScreen() {
   const [hoursOpen, setHoursOpen] = useState(false);
   const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
   const [bookingY, setBookingY] = useState(0);
+  const [barHeight, setBarHeight] = useState(0);
+  const [selected, setSelected] = useState({ total: 0, panelOpen: false });
+  const { fontScale } = useWindowDimensions();
+  const stacked = stickyBarStacked(fontScale);
+  const onSelectionChange = useCallback(
+    (total: number, panelOpen: boolean) =>
+      setSelected((cur) =>
+        cur.total === total && cur.panelOpen === panelOpen ? cur : { total, panelOpen },
+      ),
+    [],
+  );
   const mine = reviews.find((r) => r.user_id === userId);
 
   const load = useCallback(async () => {
@@ -173,7 +186,7 @@ export default function CourtScreen() {
   const showForm = userId && (!mine || editing);
 
   const lowest = court.price_min_vnd ?? court.price_max_vnd;
-  const vi = i18n.language === "vi";
+  const price = stickyPrice(lowest, selected.total);
   const share = () =>
     void Share.share({ message: `${court.name} · ${court.address}` }).catch(() => {});
 
@@ -183,7 +196,8 @@ export default function CourtScreen() {
       <ScrollView
         ref={scrollRef}
         className="flex-1"
-        contentContainerClassName="gap-3 pb-6"
+        contentContainerClassName="gap-3"
+        contentContainerStyle={{ paddingBottom: userId ? barHeight + 24 : 24 }}
         scrollEventThrottle={16}
         onScroll={(e) => {
           const next = courtHeaderPinned(e.nativeEvent.contentOffset.y, insets.top);
@@ -191,14 +205,13 @@ export default function CourtScreen() {
         }}
       >
         <View
-          className="justify-start bg-primary px-4"
-          style={{ height: COURT_HERO_HEIGHT, paddingTop: insets.top + 4 }}
+          className="justify-start bg-primary px-4 pb-8"
+          style={{ minHeight: COURT_HERO_HEIGHT, paddingTop: insets.top + 4 }}
         >
           {court.photos[0] ? (
             <Image
               source={{ uri: court.photos[0] }}
-              className="absolute inset-0 w-full"
-              style={{ height: COURT_HERO_HEIGHT }}
+              className="absolute inset-0 h-full w-full"
               accessibilityIgnoresInvertColors
             />
           ) : null}
@@ -260,7 +273,7 @@ export default function CourtScreen() {
                 testID="hours-toggle"
                 accessibilityRole="button"
                 accessibilityState={{ expanded: hoursOpen }}
-                className="min-h-touch flex-row items-center justify-between"
+                className="min-h-touch flex-row flex-wrap items-center justify-between gap-x-3"
               >
                 <Text className="text-body text-foreground">
                   {today
@@ -284,7 +297,7 @@ export default function CourtScreen() {
 
           {userId ? (
             <View onLayout={(e) => setBookingY(e.nativeEvent.layout.y)}>
-              <BookingSection courtId={id} />
+              <BookingSection courtId={id} onSelectionChange={onSelectionChange} />
             </View>
           ) : null}
 
@@ -487,19 +500,21 @@ export default function CourtScreen() {
           testID="court-book-bar"
         >
           <View
-            className="flex-row items-center justify-between gap-3 px-4 pt-3"
+            className={`gap-2 px-4 pt-3 ${stacked ? "" : "flex-row items-center justify-between gap-3"}`}
             style={{ paddingBottom: Math.max(insets.bottom, 12) }}
+            onLayout={(e) => setBarHeight(e.nativeEvent.layout.height)}
+            testID="court-book-bar-content"
           >
             <Text
-              className="flex-1 text-body font-semibold text-foreground"
-              numberOfLines={1}
+              className={`text-body font-semibold text-foreground ${stacked ? "" : "flex-1"}`}
+              numberOfLines={stacked ? 2 : 1}
               maxFontSizeMultiplier={CHROME_MAX_FONT_SCALE}
+              testID="court-book-price"
             >
-              {lowest != null
-                ? `${lowest.toLocaleString(vi ? "vi-VN" : "en-US")} VND`
-                : t("mapNoPrice")}
+              {price != null ? formatVnd(price) : t("mapNoPrice")}
             </Text>
             <Button
+              variant={selected.panelOpen ? "secondary" : "primary"}
               onPress={() => scrollRef.current?.scrollTo({ y: bookingY, animated: true })}
               testID="court-book-cta"
               accessibilityLabel={tBooking("panelTitle")}
@@ -507,7 +522,7 @@ export default function CourtScreen() {
               <Text
                 numberOfLines={1}
                 maxFontSizeMultiplier={CHROME_MAX_FONT_SCALE}
-                className="text-body font-semibold text-primary-foreground"
+                className={`text-body font-semibold ${selected.panelOpen ? "text-secondary-foreground" : "text-primary-foreground"}`}
               >
                 {tBooking("panelTitle")}
               </Text>

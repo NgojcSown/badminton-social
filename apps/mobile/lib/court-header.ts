@@ -1,4 +1,4 @@
-/** Height of the court photo hero (h-56). */
+/** Minimum height of the court photo hero (min-h-56); it grows with the safe-area inset and the buttons. */
 export const COURT_HERO_HEIGHT = 224;
 /** Row height of the pinned header (one 44 pt touch target). */
 export const COURT_HEADER_ROW = 44;
@@ -9,4 +9,11 @@ export const COURT_HEADER_ROW = 44;
  */
 export function courtHeaderPinned(scrollY: number, insetTop: number): boolean {
   return scrollY >= COURT_HERO_HEIGHT - insetTop - COURT_HEADER_ROW;
+}
+
+/** Above this text scale the sticky bar stacks the price above the Book button instead of side by side. */
+export const STICKY_STACK_SCALE = 1.5;
+
+export function stickyBarStacked(fontScale: number): boolean {
+  return fontScale > STICKY_STACK_SCALE;
 }

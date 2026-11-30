@@ -6,6 +6,8 @@ export const booking: Widen<typeof vi> = {
   signInToBook: "Sign in to book",
   notBookable: "This venue does not take online bookings yet.",
   pickDate: "Pick a date",
+  prevDay: "Previous day",
+  nextDay: "Next day",
   closed: "The venue is closed on this day.",
   gridLabel: "Availability by court and time",
   legend: {

@@ -9,6 +9,7 @@ import {
   parseQrCells,
   selectionTotal,
   splitBookings,
+  stickyPrice,
 } from "./booking-format.ts";
 
 const slot = (unit: string, start: string, price: number) =>
@@ -102,4 +103,16 @@ test("bookingStatusKeys skips the payment method while a hold has none (LG-5)", 
     } as never),
     ["status.confirmed", "payment.cash", "payment.unpaid"],
   );
+});
+
+test("formatVnd is the one price format: vi grouping and the đ sign", () => {
+  assert.equal(formatVnd(70000).replace(/\s/g, " "), "70.000 ₫");
+  assert.equal(formatVnd(0).replace(/\s/g, " "), "0 ₫");
+});
+
+test("stickyPrice follows the selection, else the lowest court price", () => {
+  assert.equal(stickyPrice(70000, 0), 70000);
+  assert.equal(stickyPrice(70000, 140000), 140000);
+  assert.equal(stickyPrice(null, 0), null);
+  assert.equal(stickyPrice(null, 90000), 90000);
 });

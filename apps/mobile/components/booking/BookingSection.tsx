@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ActivityIndicator, Pressable, Text, View, ScrollView } from "react-native";
+import { ActivityIndicator, Pressable, Text, View } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 import Constants from "expo-constants";
 import * as Linking from "expo-linking";
 import { useRouter } from "expo-router";
@@ -24,7 +25,7 @@ import {
   type PaymentType,
   type SlotRef,
 } from "@bsn/core";
-import { Button, GlassView } from "@bsn/ui/native";
+import { Button, CHROME_MAX_FONT_SCALE, GlassView } from "@bsn/ui/native";
 import { useTranslation } from "@bsn/i18n";
 import {
   addDays,
@@ -46,6 +47,8 @@ import {
   type PaymentOutcome,
 } from "../../lib/payment-return";
 import { supabase } from "../../lib/supabase";
+import { useThemeColors } from "../../lib/theme";
+import { ChipRow } from "../Chip";
 import { QrCard } from "./QrCard";
 
 const slotStyle: Record<string, string> = {
@@ -82,7 +85,15 @@ type Method = PaymentMethod | "online";
 type T = (k: string, o?: Record<string, unknown>) => string;
 
 /** Player booking flow on the court screen: date, availability grid, price, hold, pay option, QR. */
-export function BookingSection({ courtId }: { courtId: string }) {
+export function BookingSection({
+  courtId,
+  onSelectionChange,
+}: {
+  courtId: string;
+  /** Total of the selected slots and whether the panel (summary or hold) already has the primary action. */
+  onSelectionChange?: (total: number, panelOpen: boolean) => void;
+}) {
+  const theme = useThemeColors();
   const { t, i18n } = useTranslation("booking");
   const { t: tCommon } = useTranslation("common");
   const tt = t as unknown as T;
@@ -136,6 +147,10 @@ export function BookingSection({ courtId }: { courtId: string }) {
   const total = selectionTotal(slots ?? [], sel);
   const unitName = range ? units.find((u) => u.unitId === range.unit_id)?.name : "";
   const holdLeft = hold ? hold.expiresAt - now : 0;
+  const panelOpen = hold !== null || range !== null;
+  useEffect(() => {
+    onSelectionChange?.(hold ? hold.total : total, panelOpen);
+  }, [onSelectionChange, hold, total, panelOpen]);
 
   // An expired hold is gone on the server; drop it locally and refresh the grid.
   useEffect(() => {
@@ -285,24 +300,38 @@ export function BookingSection({ courtId }: { courtId: string }) {
           onPress={() => changeDay(-1)}
           disabled={day <= today || hold !== null}
           accessibilityRole="button"
-          accessibilityLabel="‹"
+          accessibilityLabel={tt("prevDay")}
           testID="day-prev"
-          className="min-h-touch min-w-touch items-center justify-center"
+          className="h-11 w-11 items-center justify-center"
         >
-          <Text className={`text-heading ${day <= today ? "text-muted" : "text-primary"}`}>‹</Text>
+          <Ionicons
+            name="chevron-back"
+            size={24}
+            color={day <= today || hold !== null ? theme.muted : theme.primary}
+          />
         </Pressable>
-        <Text className="text-body font-semibold text-foreground" testID="booking-day">
-          {tt("pickDate")}: {dayLabel(dayIso, i18n.language)}
+        <Text
+          className="flex-1 text-center text-body font-semibold text-foreground"
+          numberOfLines={2}
+          maxFontSizeMultiplier={CHROME_MAX_FONT_SCALE}
+          accessibilityLabel={`${tt("pickDate")}: ${dayLabel(dayIso, i18n.language)}`}
+          testID="booking-day"
+        >
+          {dayLabel(dayIso, i18n.language)}
         </Text>
         <Pressable
           onPress={() => changeDay(1)}
           disabled={hold !== null}
           accessibilityRole="button"
-          accessibilityLabel="›"
+          accessibilityLabel={tt("nextDay")}
           testID="day-next"
-          className="min-h-touch min-w-touch items-center justify-center"
+          className="h-11 w-11 items-center justify-center"
         >
-          <Text className="text-heading text-primary">›</Text>
+          <Ionicons
+            name="chevron-forward"
+            size={24}
+            color={hold !== null ? theme.muted : theme.primary}
+          />
         </Pressable>
       </View>
 
@@ -317,7 +346,7 @@ export function BookingSection({ courtId }: { courtId: string }) {
           {units.map((u) => (
             <View key={u.unitId} className="gap-1">
               <Text className="text-body font-semibold text-foreground">{u.name}</Text>
-              <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+              <ChipRow fade>
                 <View className="flex-row gap-2">
                   {u.slots.map((s) => {
                     const picked = sel.some(
@@ -353,7 +382,7 @@ export function BookingSection({ courtId }: { courtId: string }) {
                         <Text
                           className={`text-caption ${picked ? "text-primary-foreground" : "text-muted"}`}
                         >
-                          {s.price_vnd !== null ? `${Math.round(s.price_vnd / 1000)}k` : "–"}
+                          {s.price_vnd !== null ? formatVnd(s.price_vnd) : "–"}
                         </Text>
                         <Text
                           className={`text-caption ${picked ? "text-primary-foreground" : "text-muted"}`}
@@ -364,14 +393,18 @@ export function BookingSection({ courtId }: { courtId: string }) {
                     );
                   })}
                 </View>
-              </ScrollView>
+              </ChipRow>
             </View>
           ))}
           <View className="flex-row flex-wrap gap-3">
             {(["free", "taken", "blocked", "mine"] as const).map((k) => (
-              <View key={k} className="flex-row items-center gap-1">
-                <View className={`h-3 w-3 rounded-sm border ${slotStyle[k]}`} />
-                <Text className="text-caption text-muted">{tt(`legend.${k}`)}</Text>
+              <View
+                key={k}
+                className={`flex-row items-center gap-1 rounded-input border px-2 py-1 ${slotStyle[k]}`}
+              >
+                <Text className="text-caption text-foreground">
+                  {slotIcon[k]} {tt(`legend.${k}`)}
+                </Text>
               </View>
             ))}
           </View>
@@ -429,9 +462,13 @@ export function BookingSection({ courtId }: { courtId: string }) {
                   testID={`pay-${m}`}
                   accessibilityRole="radio"
                   accessibilityState={{ checked: method === m }}
-                  className={`min-h-touch flex-row items-center gap-2 rounded-card border px-3 ${method === m ? "border-primary bg-card" : "border-border bg-card"}`}
+                  className={`min-h-touch flex-row items-center gap-2 rounded-card border px-3 py-1 ${method === m ? "border-primary bg-card" : "border-border bg-card"}`}
                 >
-                  <Text className="text-heading text-primary">{method === m ? "◉" : "○"}</Text>
+                  <Ionicons
+                    name={method === m ? "radio-button-on" : "radio-button-off"}
+                    size={24}
+                    color={theme.primary}
+                  />
                   <Text className="text-body text-foreground">
                     {m === "cash"
                       ? tt("payAtCourt")
@@ -455,7 +492,11 @@ export function BookingSection({ courtId }: { courtId: string }) {
                       accessibilityState={{ checked: payType === k }}
                       className="min-h-touch flex-row items-center gap-2 pl-6"
                     >
-                      <Text className="text-heading text-primary">{payType === k ? "◉" : "○"}</Text>
+                      <Ionicons
+                        name={payType === k ? "radio-button-on" : "radio-button-off"}
+                        size={24}
+                        color={theme.primary}
+                      />
                       <Text className="text-body text-foreground">
                         {tt(k === "deposit" ? "payDeposit" : "payFull", {
                           amount: formatVnd(paymentAmount(hold.total, k)),

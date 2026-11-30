@@ -36,6 +36,11 @@ export function formatVnd(amount: number): string {
   return `${new Intl.NumberFormat("vi-VN").format(amount)} ₫`;
 }
 
+/** Price shown in the court's sticky bar: the selected slots' total once there is one, else the lowest court price. */
+export function stickyPrice(lowest: number | null, selected: number): number | null {
+  return selected > 0 ? selected : lowest;
+}
+
 export function hhmm(iso: string): string {
   return new Intl.DateTimeFormat("en-GB", {
     timeZone: tz,
