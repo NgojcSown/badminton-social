@@ -250,3 +250,43 @@ Reviewed `mobile-gaps/ITA-389/` (en light/dark, default and DTmax) and `mobile-g
 | Notifications, Messages, Player, Profile | **Sign-off** (R3-7, R3-8; R2-15 and player ellipsis pending capture)                         |
 
 Mobile sign-off: no
+
+## Round 4 (ITA-426, 2026-12-01)
+
+Reviewed `mobile-gaps/R3-fixes/` (ITA-425, commits ae5bbee, 5cb1e90) and the board captures `mobile-gaps/round4-board/` (ITA-427, build 5cb1e90, iPhone 17, player2): feed en light/vi dark at default and DTmax, composer at DTmax, post media and pills, messages row without preview, player "..." button, court at DTmax (top, and scrolled one screen, light and dark), booking slots at DTmax, profile district search, and vi light for feed, courts, court, booking, tournaments, notifications, messages, profile (spot-checked feed and the others for layout).
+
+### Closed (seen in a capture)
+
+- **R3-1 (major, closed).** Court title is capped at two lines at DTmax (`round4-board/court-en-light-DTmax.png`). After one scroll the address, "3 courts", the rating and status chips, Call and Message are visible (`court-scrolled-en-dark-DTmax.png`). The chips-in-the-sheet part of R2-10 is now seen. See R4-1 for a leftover hierarchy issue.
+- **R2-20 (major, closed).** Edited-post meta line wraps inside the card at DTmax in en light and vi dark (`feed-edited-en-light-DTmax.png`, `feed-edited-vi-dark-DTmax.png`); at default it is one line in en and vi (`post-media-en-light.png`, `feed-vi-light.png`).
+- **R2-21 composer (closed).** Composer avatar is centred with the Post button at DTmax (`composer-en-light-DTmax.png`); the badge half is R3-3 below.
+- **R2-22 (closed).** Media placeholders are grey rounded tiles with a 2-up layout (`post-media-en-light.png`).
+- **R2-23 (closed).** Comment uses the outline bubble, same set and size as the Like heart, en and vi.
+- **R2-15 (closed).** Row without a preview: name is centred against the avatar, time right-aligned (`messages-nopreview-en-light.png`). **R2-17 (closed).** The player "..." is a 44 pt outlined circle with centred dots, spaced like the other buttons (`player-menu-en-light.png`).
+- **R3-2 (closed).** Court lines start below the back/share row in light and dark.
+- **R3-5 (closed).** Wrapped pill has room at the left edge (`R3-fixes/find-en-light-DTmax.png`).
+- **R3-7 (closed).** Single ring on the dark back button (`R3-fixes/notifications-en-dark-DTmax.png`).
+- **R3-8 (closed).** District search has the search icon and a placeholder, province group headers are visible (`profile-district-search-en-light.png`).
+- **R3-9 (closed).** vi light is now captured for all listed screens; no layout break seen.
+
+### Remaining findings (all minor, none blocks sign-off)
+
+- R4-1 (minor, largest text). Court detail DTmax: the address (about 3x) is visibly larger than the capped title (1.6x), so the hierarchy is inverted (`court-en-light-DTmax.png`, `court-scrolled-en-dark-DTmax.png`). Cap address and "3 courts" at the same scale as the title (or lower).
+- R4-2 (minor). R3-6 regressed: with autoshrink removed, the vi tab label reads "Câu lạc..." at default size and at DTmax (`feed-vi-light.png`, `feed-edited-vi-dark-DTmax.png`). "…" appears where the text would fit with a smaller label or the slot sharing the width; the other four labels fit. Use `adjustsFontSizeToFit` on that label only with a min scale, or give the five slots width by content, or the short label "CLB".
+- R4-3 (minor). R3-3 still open: the "9+" badge overlaps the top right of the bell icon and nearly touches the avatar ring, at every size and mode (`feed-vi-light.png`, `messages-nopreview-en-light.png`). Move the badge about 4 pt up and right and give the avatar 4 pt gap. Title centring is accepted as native behaviour.
+- R4-4 (minor, largest text). Feed post header at DTmax: the avatar sits above the name, not centred with the name block, and the name/meta column is indented from the card text (`feed-edited-en-light-DTmax.png`). Let the avatar share the first row with the name.
+- R4-5 (minor). R3-4: booking slot chip still peeks half-cut at the right edge at DTmax (`booking-slots-en-light-DTmax.png`). The fade is gone, so it now reads as a horizontally scrolling row, which is acceptable; the clipped "70.000 ₫" text inside the chip is not ideal. Left as a ticket.
+
+### Verdict per screen
+
+| Screen                                   | Verdict                                                       |
+| ---------------------------------------- | ------------------------------------------------------------- |
+| Shell: header sheet, tab bar             | **Sign-off** (R4-2, R4-3 minors)                              |
+| Feed                                     | **Sign-off**, default and DTmax (R2-20 to R2-23 closed; R4-4) |
+| Courts list and map                      | **Sign-off**                                                  |
+| Court detail                             | **Sign-off**, default and DTmax (R3-1 closed; R4-1)           |
+| Booking                                  | **Sign-off** (R4-5)                                           |
+| Tournaments                              | **Sign-off**                                                  |
+| Notifications, Messages, Player, Profile | **Sign-off** (R2-15, R2-17, R3-7, R3-8 closed)                |
+
+Mobile sign-off: yes
