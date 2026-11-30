@@ -53,14 +53,13 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
             className="absolute inset-0 h-full w-full object-cover"
           />
         ) : null}
-        <GlassSurface level="strong" className="relative rounded-full">
-          <Link
-            href="/courts"
-            className="inline-flex min-h-touch items-center rounded-full px-4 text-body font-semibold text-foreground"
-          >
-            {t("courts:back")}
-          </Link>
-        </GlassSurface>
+        {/* Hero chips sit on an image, not content: solid, so the page stays at 3 blurred layers. */}
+        <Link
+          href="/courts"
+          className="relative inline-flex min-h-touch items-center rounded-full border border-border bg-card px-4 text-body font-semibold text-foreground shadow-e1"
+        >
+          {t("courts:back")}
+        </Link>
         <span className="relative">
           <ShareButton title={court.name} />
         </span>
@@ -133,7 +132,8 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         <GlassSurface
           level="strong"
           data-testid="booking-bar"
-          className="sticky bottom-3 z-10 flex items-center justify-between gap-3 rounded-panel p-3"
+          // The hold summary replaces this bar while a slot is selected or held (one sticky glass bar).
+          className="sticky bottom-3 z-10 [body:has([data-booking-active])_&]:hidden flex items-center justify-between gap-3 rounded-panel p-3"
         >
           <span className="text-body font-semibold">{price ?? court.name}</span>
           <a

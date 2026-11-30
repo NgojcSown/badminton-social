@@ -211,6 +211,8 @@ export function BookingPanel({ courtId, signedIn }: { courtId: string; signedIn:
       aria-labelledby="booking-heading"
       className="flex flex-col gap-3"
       data-testid="booking-panel"
+      // Hides the court page's sticky "book" bar: the summary below takes its place.
+      data-booking-active={range || hold ? "" : undefined}
     >
       <Heading level={2}>
         <span id="booking-heading">{t("panelTitle")}</span>
@@ -330,7 +332,7 @@ export function BookingPanel({ courtId, signedIn }: { courtId: string; signedIn:
       {!hold && range ? (
         <GlassSurface
           level="strong"
-          className="sticky bottom-24 z-10 flex flex-col gap-2 rounded-panel p-4"
+          className="sticky bottom-3 z-10 flex flex-col gap-2 rounded-panel p-4"
           data-testid="booking-summary"
         >
           <Text>

@@ -2,9 +2,8 @@
 
 import { useState } from "react";
 import { useTranslation } from "@bsn/i18n";
-import { GlassSurface } from "../ui/GlassSurface";
 
-/** Glass share chip for the court hero: Web Share API, falling back to copying the link. */
+/** Solid share chip for the court hero: Web Share API, falling back to copying the link. */
 export function ShareButton({ title }: { title: string }) {
   const { t } = useTranslation("courts");
   const [copied, setCopied] = useState(false);
@@ -19,15 +18,13 @@ export function ShareButton({ title }: { title: string }) {
     setTimeout(() => setCopied(false), 2000);
   }
   return (
-    <GlassSurface level="strong" className="rounded-full">
-      <button
-        type="button"
-        data-testid="court-share"
-        onClick={() => void share()}
-        className="inline-flex min-h-touch items-center rounded-full px-4 text-body font-semibold text-foreground"
-      >
-        <span role="status">{copied ? t("shareCopied") : t("share")}</span>
-      </button>
-    </GlassSurface>
+    <button
+      type="button"
+      data-testid="court-share"
+      onClick={() => void share()}
+      className="inline-flex min-h-touch items-center rounded-full border border-border bg-card px-4 text-body font-semibold text-foreground shadow-e1"
+    >
+      <span role="status">{copied ? t("shareCopied") : t("share")}</span>
+    </button>
   );
 }

@@ -109,3 +109,39 @@ test("a non-owner cannot open the owner console of a venue", async ({ browser })
   await expect(page.getByText(/does not manage any venue|chưa quản lý cơ sở nào/)).toBeVisible();
   await ctx.close();
 });
+
+test("one sticky booking bar at a time and at most 3 blurred layers on a court page", async ({
+  browser,
+}) => {
+  const ctx = await browser.newContext({ locale: "vi-VN", viewport: { width: 375, height: 812 } });
+  const page = await ctx.newPage();
+  await signInAndWait(page, "player2@test.local", SEED_PASSWORD);
+  await open(page, `/courts/${COURT}`);
+  const blurred = () =>
+    page.evaluate(
+      () =>
+        [...document.querySelectorAll("body *")].filter((el) => {
+          const s = getComputedStyle(el);
+          const f = s.backdropFilter || s.getPropertyValue("-webkit-backdrop-filter");
+          return f && f !== "none" && (el as HTMLElement).offsetParent !== null;
+        }).length,
+    );
+  await expect(page.getByTestId("booking-bar")).toBeVisible();
+  // The hero Back and Share chips sit on an image: solid, not glass.
+  await expect(page.getByTestId("court-share")).toBeVisible();
+  expect(await blurred()).toBeLessThanOrEqual(3);
+
+  await page.getByTestId("booking-date").fill(vnDay(13));
+  await expect(page.locator('[data-state="past"]')).toHaveCount(0);
+  await page.locator('[data-testid="slot"][data-state="free"]').first().click();
+  // The hold summary replaces the "Đặt sân" bar while a slot is selected.
+  await expect(page.getByTestId("booking-summary")).toBeVisible();
+  await expect(page.getByTestId("booking-bar")).toBeHidden();
+  expect(await blurred()).toBeLessThanOrEqual(3);
+
+  // Deselecting brings the bar back.
+  await page.locator('[data-testid="slot"][data-state="selected"]').first().click();
+  await expect(page.getByTestId("booking-summary")).toHaveCount(0);
+  await expect(page.getByTestId("booking-bar")).toBeVisible();
+  await ctx.close();
+});
