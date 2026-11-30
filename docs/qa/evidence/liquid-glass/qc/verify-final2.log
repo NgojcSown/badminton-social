@@ -1,0 +1,397 @@
+$ pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build
+$ prettier --check .
+Checking formatting...
+All matched files use Prettier code style!
+$ turbo run lint
+
+Attention:
+Turborepo now collects completely anonymous telemetry regarding usage.
+This information is used to shape the Turborepo roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://turborepo.dev/docs/telemetry
+
+
+   • turbo 2.11.13
+   • Packages in scope: @bsn/config, @bsn/core, @bsn/i18n, @bsn/ui, mobile, web
+   • Running lint in 6 packages
+   • Remote caching disabled
+
+web:lint: cache miss, executing de4e1584dbef8590
+mobile:lint: cache miss, executing e6054e96e7e06253
+@bsn/i18n:lint: cache miss, executing b57c2ae110ec75aa
+@bsn/ui:lint: cache miss, executing daaa79ee7a87e512
+@bsn/core:lint: cache hit, replaying logs 84b8fa9e3f284717
+@bsn/core:lint: $ eslint .
+@bsn/ui:lint: $ eslint .
+web:lint: $ eslint .
+@bsn/i18n:lint: $ eslint .
+mobile:lint: $ eslint .
+
+ Tasks:    5 successful, 5 total
+Cached:    1 cached, 5 total
+  Time:    3.6s 
+
+$ turbo run typecheck
+
+   • turbo 2.11.13
+   • Packages in scope: @bsn/config, @bsn/core, @bsn/i18n, @bsn/ui, mobile, web
+   • Running typecheck in 6 packages
+   • Remote caching disabled
+
+web:typecheck: cache miss, executing 36b611d0f8de6255
+@bsn/i18n:typecheck: cache miss, executing 33f7dedfc7ad125c
+@bsn/ui:typecheck: cache miss, executing ebe1efab05de71e0
+mobile:typecheck: cache miss, executing c373f07fd415c05f
+@bsn/core:typecheck: cache hit, replaying logs 2d84054a59ff1b80
+@bsn/core:typecheck: $ tsc --noEmit
+web:typecheck: $ tsc --noEmit
+@bsn/ui:typecheck: $ tsc --noEmit
+mobile:typecheck: $ tsc --noEmit
+@bsn/i18n:typecheck: $ tsc --noEmit
+
+ Tasks:    5 successful, 5 total
+Cached:    1 cached, 5 total
+  Time:    7.92s 
+
+$ turbo run test
+
+   • turbo 2.11.13
+   • Packages in scope: @bsn/config, @bsn/core, @bsn/i18n, @bsn/ui, mobile, web
+   • Running test in 6 packages
+   • Remote caching disabled
+
+@bsn/ui:test: cache miss, executing 3a46ef74a2514962
+web:test: cache miss, executing cebd95f6b078aba1
+mobile:test: cache miss, executing df95b9fd5e1ddaeb
+@bsn/i18n:test: cache miss, executing d4b575e60a0cf84c
+@bsn/core:test: cache hit, replaying logs ab9fae05b4a69ab2
+@bsn/core:test: $ vitest run --passWithNoTests
+@bsn/core:test: 
+@bsn/core:test: [1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/private/tmp/qc/ita143b/packages/core[39m
+@bsn/core:test: 
+@bsn/core:test:  [32m✓[39m src/clubs.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+@bsn/core:test:  [32m✓[39m src/booking.test.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 38[2mms[22m[39m
+@bsn/core:test:  [2m[90m↓[39m[22m src/booking.integration.test.ts [2m([22m[2m3 tests[22m[2m | [22m[33m3 skipped[39m[2m)[22m
+@bsn/core:test:  [2m[90m↓[39m[22m src/safety.integration.test.ts [2m([22m[2m3 tests[22m[2m | [22m[33m3 skipped[39m[2m)[22m
+@bsn/core:test:  [32m✓[39m src/chat.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 62[2mms[22m[39m
+@bsn/core:test:  [2m[90m↓[39m[22m src/payments.integration.test.ts [2m([22m[2m5 tests[22m[2m | [22m[33m5 skipped[39m[2m)[22m
+@bsn/core:test:  [32m✓[39m src/tournament-bracket.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 31[2mms[22m[39m
+@bsn/core:test:  [32m✓[39m src/tournaments.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+@bsn/core:test:  [32m✓[39m src/payments.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+@bsn/core:test:  [32m✓[39m src/content-filter.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+@bsn/core:test:  [32m✓[39m src/feed.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+@bsn/core:test:  [32m✓[39m src/safety.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+@bsn/core:test:  [32m✓[39m src/partners.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+@bsn/core:test:  [32m✓[39m src/court-discovery.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+@bsn/core:test:  [32m✓[39m src/glicko2.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+@bsn/core:test:  [2m[90m↓[39m[22m src/notifications.integration.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+@bsn/core:test:  [32m✓[39m src/realtime.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+@bsn/core:test:  [32m✓[39m src/courts.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+@bsn/core:test:  [32m✓[39m src/ratings.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+@bsn/core:test:  [32m✓[39m src/auth.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 24[2mms[22m[39m
+@bsn/core:test:  [32m✓[39m src/player-profile.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+@bsn/core:test:  [32m✓[39m src/notifications.test.ts [2m([22m[2m26 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+@bsn/core:test:  [32m✓[39m src/route-decision.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+@bsn/core:test:  [32m✓[39m src/ids.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+@bsn/core:test:  [32m✓[39m src/db/client.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+@bsn/core:test:  [32m✓[39m src/core.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+@bsn/core:test: 
+@bsn/core:test: [2m Test Files [22m [1m[32m22 passed[39m[22m[2m | [22m[33m4 skipped[39m[90m (26)[39m
+@bsn/core:test: [2m      Tests [22m [1m[32m182 passed[39m[22m[2m | [22m[33m12 skipped[39m[90m (194)[39m
+@bsn/core:test: [2m   Start at [22m 13:48:51
+@bsn/core:test: [2m   Duration [22m 2.38s[2m (transform 67%, import 25%, worker 4%, tests 3%)[22m
+@bsn/core:test: 
+@bsn/core:test: [2m    Isolate [22m [33m26 workers spawned[39m[2m · ~313ms startup each (spawn + environment, per file)[22m
+@bsn/core:test: [2m            [22m [2mat least ~591ms faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+@bsn/core:test: 
+web:test: $ vitest run
+mobile:test: $ node --test lib/*.test.ts
+@bsn/ui:test: $ vitest run --passWithNoTests
+@bsn/i18n:test: $ vitest run --passWithNoTests
+mobile:test: (node:17468) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/qc/ita143b/apps/mobile/lib/auth-screen-scroll.test.ts is not specified and it doesn't parse as CommonJS.
+mobile:test: Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+mobile:test: To eliminate this warning, add "type": "module" to /private/tmp/qc/ita143b/apps/mobile/package.json.
+mobile:test: (Use `node --trace-warnings ...` to show where the warning was created)
+mobile:test: ✔ auth scroll view insets its content by the safe area so the heading clears the header (M-2) (0.842125ms)
+mobile:test: ✔ auth scroll view keeps taps on buttons while the keyboard is open (0.13725ms)
+mobile:test: (node:17470) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/qc/ita143b/apps/mobile/lib/booking-format.test.ts is not specified and it doesn't parse as CommonJS.
+mobile:test: Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+mobile:test: To eliminate this warning, add "type": "module" to /private/tmp/qc/ita143b/apps/mobile/package.json.
+mobile:test: (Use `node --trace-warnings ...` to show where the warning was created)
+mobile:test: ✔ groupByUnit keeps one row per unit in server order (1.605208ms)
+mobile:test: ✔ selectionTotal sums server prices and ignores unknown slots (0.122833ms)
+mobile:test: ✔ formatVnd, mmss and addDays (69.361375ms)
+mobile:test: ✔ splitBookings separates upcoming from past and sorts both (2.33525ms)
+mobile:test: ✔ parseQrCells reads the dark modules of a core QR svg (0.483084ms)
+mobile:test: ✔ bookingStatusKeys skips the payment method while a hold has none (LG-5) (2.046458ms)
+mobile:test: (node:17471) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/qc/ita143b/apps/mobile/lib/cancel-session-confirm.test.ts is not specified and it doesn't parse as CommonJS.
+mobile:test: Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+mobile:test: To eliminate this warning, add "type": "module" to /private/tmp/qc/ita143b/apps/mobile/package.json.
+mobile:test: (Use `node --trace-warnings ...` to show where the warning was created)
+mobile:test: ✔ asks before cancelling: title names the session, Keep first, destructive Cancel second (1.741542ms)
+mobile:test: (node:17472) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/qc/ita143b/apps/mobile/lib/club-format.test.ts is not specified and it doesn't parse as CommonJS.
+mobile:test: Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+mobile:test: To eliminate this warning, add "type": "module" to /private/tmp/qc/ita143b/apps/mobile/package.json.
+mobile:test: (Use `node --trace-warnings ...` to show where the warning was created)
+mobile:test: ✔ activeMembersByRole drops pending and orders owner, admin, member stably (26.0055ms)
+mobile:test: ✔ clubViewerAction (1.640583ms)
+mobile:test: ✔ regionLabel picks language and tolerates unknown regions (0.519708ms)
+mobile:test: (node:17473) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/qc/ita143b/apps/mobile/lib/court-header.test.ts is not specified and it doesn't parse as CommonJS.
+mobile:test: Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+mobile:test: To eliminate this warning, add "type": "module" to /private/tmp/qc/ita143b/apps/mobile/package.json.
+mobile:test: (Use `node --trace-warnings ...` to show where the warning was created)
+mobile:test: ✔ courtHeaderPinned stays hidden while the hero buttons are still on screen (1.047417ms)
+mobile:test: ✔ courtHeaderPinned shows once the hero scrolls under the pinned bar (0.135792ms)
+mobile:test: ✔ courtHeaderPinned follows the safe-area inset (0.759333ms)
+mobile:test: (node:17474) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/qc/ita143b/apps/mobile/lib/css-interop-image-background.test.ts is not specified and it doesn't parse as CommonJS.
+mobile:test: Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+mobile:test: To eliminate this warning, add "type": "module" to /private/tmp/qc/ita143b/apps/mobile/package.json.
+mobile:test: (Use `node --trace-warnings ...` to show where the warning was created)
+mobile:test: ✔ css-interop runtime registers components without reading ImageBackground (2.868333ms)
+mobile:test: (node:17475) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/qc/ita143b/apps/mobile/lib/image-accept.test.ts is not specified and it doesn't parse as CommonJS.
+mobile:test: Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+mobile:test: To eliminate this warning, add "type": "module" to /private/tmp/qc/ita143b/apps/mobile/package.json.
+mobile:test: (Use `node --trace-warnings ...` to show where the warning was created)
+mobile:test: ✔ HEIC/HEIF and common photo types are converted to JPEG (0.765375ms)
+mobile:test: ✔ missing mime type is treated as a photo (0.122625ms)
+mobile:test: ✔ gif and non-image types are rejected (0.138167ms)
+mobile:test: (node:17476) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/qc/ita143b/apps/mobile/lib/large-text.test.ts is not specified and it doesn't parse as CommonJS.
+mobile:test: Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+mobile:test: To eliminate this warning, add "type": "module" to /private/tmp/qc/ita143b/apps/mobile/package.json.
+mobile:test: (Use `node --trace-warnings ...` to show where the warning was created)
+mobile:test: ✔ isLargeText is off up to the largest standard size (xxxL, ~1.35x) (2.836583ms)
+mobile:test: ✔ isLargeText is on from the first accessibility size (AX1, ~1.65x) to AX5 (0.102584ms)
+mobile:test: ✔ feedFabVisible hides the FAB while any part of the composer is on screen (0.074ms)
+mobile:test: ✔ feedFabVisible stays hidden until the composer has been measured (0.066042ms)
+mobile:test: (node:17477) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/qc/ita143b/apps/mobile/lib/list-state.test.ts is not specified and it doesn't parse as CommonJS.
+mobile:test: Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+mobile:test: To eliminate this warning, add "type": "module" to /private/tmp/qc/ita143b/apps/mobile/package.json.
+mobile:test: (Use `node --trace-warnings ...` to show where the warning was created)
+mobile:test: ✔ loading until the first fetch resolves (0.861083ms)
+mobile:test: ✔ empty only after a loaded result with 0 rows (0.149625ms)
+mobile:test: ✔ rows show the list (5.794ms)
+mobile:test: (node:17481) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/qc/ita143b/apps/mobile/lib/map-cluster.test.ts is not specified and it doesn't parse as CommonJS.
+mobile:test: Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+mobile:test: To eliminate this warning, add "type": "module" to /private/tmp/qc/ita143b/apps/mobile/package.json.
+mobile:test: (Use `node --trace-warnings ...` to show where the warning was created)
+mobile:test: ✔ regionForPoints: empty falls back to the default region (2.284958ms)
+mobile:test: ✔ regionForPoints: one point gets a neighbourhood zoom centred on it (0.482125ms)
+mobile:test: ✔ regionForPoints: frames all points with padding (0.521875ms)
+mobile:test: ✔ clusterPoints: far-zoomed overlapping points merge with a centroid and count (1.252792ms)
+mobile:test: ✔ clusterPoints: zoomed in, points separate into singletons keyed by id (0.215125ms)
+mobile:test: ✔ clusterPoints: degenerate region and empty input (0.150791ms)
+mobile:test: ✔ regionForCluster: zooms in at least one step (0.1595ms)
+mobile:test: (node:17482) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/qc/ita143b/apps/mobile/lib/mark-all-read.test.ts is not specified and it doesn't parse as CommonJS.
+mobile:test: Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+mobile:test: To eliminate this warning, add "type": "module" to /private/tmp/qc/ita143b/apps/mobile/package.json.
+mobile:test: (Use `node --trace-warnings ...` to show where the warning was created)
+mobile:test: ✔ success fills read_at on unread rows and keeps existing timestamps (3.565958ms)
+mobile:test: ✔ failure leaves the list untouched (0.111333ms)
+mobile:test: (node:17483) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/qc/ita143b/apps/mobile/lib/nav-badge.test.ts is not specified and it doesn't parse as CommonJS.
+mobile:test: Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+mobile:test: To eliminate this warning, add "type": "module" to /private/tmp/qc/ita143b/apps/mobile/package.json.
+mobile:test: (Use `node --trace-warnings ...` to show where the warning was created)
+mobile:test: ✔ badgeText is empty for zero or negative (0.359292ms)
+mobile:test: ✔ badgeText shows the count up to 9 and 9+ beyond (0.07525ms)
+mobile:test: ✔ labelWithCount appends the unread count only when there is one (0.0695ms)
+mobile:test: ✔ emitUnreadChanged notifies listeners until they unsubscribe (0.321667ms)
+mobile:test: (node:17484) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/qc/ita143b/apps/mobile/lib/notification-route.test.ts is not specified and it doesn't parse as CommonJS.
+mobile:test: Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+mobile:test: To eliminate this warning, add "type": "module" to /private/tmp/qc/ita143b/apps/mobile/package.json.
+mobile:test: (Use `node --trace-warnings ...` to show where the warning was created)
+mobile:test: ✔ maps web routes to mobile routes (2.185ms)
+mobile:test: (node:17485) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/qc/ita143b/apps/mobile/lib/payment-return.test.ts is not specified and it doesn't parse as CommonJS.
+mobile:test: Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+mobile:test: To eliminate this warning, add "type": "module" to /private/tmp/qc/ita143b/apps/mobile/package.json.
+mobile:test: (Use `node --trace-warnings ...` to show where the warning was created)
+mobile:test: ✔ webBaseUrl: explicit env wins, else the Metro host on port 3000, else loopback (1.036208ms)
+mobile:test: ✔ parsePaymentReturn reads payment and status from the deep link (1.054792ms)
+mobile:test: ✔ parsePaymentReturn rejects links without a valid payment id (0.092667ms)
+mobile:test: ✔ resolvePaymentOutcome trusts the database over the link (0.183458ms)
+mobile:test: ✔ outcome message keys, finality and slot release follow ITA-37 rules (0.240792ms)
+mobile:test: ✔ refundsByBooking keeps refunded payments only, latest per booking (0.272333ms)
+mobile:test: (node:17486) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/qc/ita143b/apps/mobile/lib/pin-location.test.ts is not specified and it doesn't parse as CommonJS.
+mobile:test: Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+mobile:test: To eliminate this warning, add "type": "module" to /private/tmp/qc/ita143b/apps/mobile/package.json.
+mobile:test: (Use `node --trace-warnings ...` to show where the warning was created)
+mobile:test: ✔ rounds to 6 decimals (0.739ms)
+mobile:test: ✔ fields round-trip a pin (0.834792ms)
+mobile:test: ✔ blank, non-numeric or out-of-range fields give no pin (0.136792ms)
+mobile:test: (node:17487) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/qc/ita143b/apps/mobile/lib/plural-key.test.ts is not specified and it doesn't parse as CommonJS.
+mobile:test: Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+mobile:test: To eliminate this warning, add "type": "module" to /private/tmp/qc/ita143b/apps/mobile/package.json.
+mobile:test: (Use `node --trace-warnings ...` to show where the warning was created)
+mobile:test: ✔ singular only at 1 (1.307125ms)
+mobile:test: (node:17488) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/qc/ita143b/apps/mobile/lib/ratings-format.test.ts is not specified and it doesn't parse as CommonJS.
+mobile:test: Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+mobile:test: To eliminate this warning, add "type": "module" to /private/tmp/qc/ita143b/apps/mobile/package.json.
+mobile:test: (Use `node --trace-warnings ...` to show where the warning was created)
+mobile:test: ✔ formatDelta signs positives and zero (1.503625ms)
+mobile:test: ✔ matchesLeft counts down to the 5-match threshold and stops at 0 (0.203458ms)
+mobile:test: ✔ chartBars scales to 0.1..1 and handles empty and flat history (10.43375ms)
+mobile:test: (node:17489) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/qc/ita143b/apps/mobile/lib/switch-colors.test.ts is not specified and it doesn't parse as CommonJS.
+mobile:test: Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+mobile:test: To eliminate this warning, add "type": "module" to /private/tmp/qc/ita143b/apps/mobile/package.json.
+mobile:test: (Use `node --trace-warnings ...` to show where the warning was created)
+mobile:test: ✔ switchColors (light) sets the off track, thumb and iOS background from tokens (1.549542ms)
+mobile:test: ✔ switchColors (light): the thumb stands out from both tracks (3:1, WCAG 1.4.11) (0.476417ms)
+mobile:test: ✔ switchColors (dark) sets the off track, thumb and iOS background from tokens (0.124375ms)
+mobile:test: ✔ switchColors (dark): the thumb stands out from both tracks (3:1, WCAG 1.4.11) (0.1165ms)
+mobile:test: ✔ switchColors (dark) never falls back to the default white thumb (0.128833ms)
+mobile:test: (node:17490) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/qc/ita143b/apps/mobile/lib/tournament-format.test.ts is not specified and it doesn't parse as CommonJS.
+mobile:test: Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+mobile:test: To eliminate this warning, add "type": "module" to /private/tmp/qc/ita143b/apps/mobile/package.json.
+mobile:test: (Use `node --trace-warnings ...` to show where the warning was created)
+mobile:test: ✔ date-only values are not shown as ISO (15.882416ms)
+mobile:test: ✔ the day does not shift with the host zone (0.235583ms)
+mobile:test: ℹ tests 60
+mobile:test: ℹ suites 0
+mobile:test: ℹ pass 60
+mobile:test: ℹ fail 0
+mobile:test: ℹ cancelled 0
+mobile:test: ℹ skipped 0
+mobile:test: ℹ todo 0
+mobile:test: ℹ duration_ms 830.88975
+@bsn/i18n:test: 
+@bsn/i18n:test: [1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/private/tmp/qc/ita143b/packages/i18n[39m
+@bsn/i18n:test: 
+@bsn/ui:test: 
+@bsn/ui:test: [1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/private/tmp/qc/ita143b/packages/ui[39m
+@bsn/ui:test: 
+web:test: 
+web:test: [1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/private/tmp/qc/ita143b/apps/web[39m
+web:test: 
+@bsn/ui:test:  [32m✓[39m test/native-glass.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+@bsn/ui:test:  [32m✓[39m test/tokens.test.ts [2m([22m[2m81 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+@bsn/ui:test: 
+@bsn/ui:test: [2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+@bsn/ui:test: [2m      Tests [22m [1m[32m91 passed[39m[22m[90m (91)[39m
+@bsn/ui:test: [2m   Start at [22m 15:31:11
+@bsn/ui:test: [2m   Duration [22m 351ms[2m (transform 65%, import 15%, tests 14%, worker 6%)[22m
+@bsn/ui:test: 
+@bsn/i18n:test:  [32m✓[39m test/parity.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+@bsn/i18n:test:  [32m✓[39m test/plural.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+@bsn/i18n:test:  [32m✓[39m test/format.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 54[2mms[22m[39m
+@bsn/i18n:test: 
+@bsn/i18n:test: [2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+@bsn/i18n:test: [2m      Tests [22m [1m[32m22 passed[39m[22m[90m (22)[39m
+@bsn/i18n:test: [2m   Start at [22m 15:31:11
+@bsn/i18n:test: [2m   Duration [22m 568ms[2m (transform 67%, import 22%, tests 8%, worker 3%)[22m
+@bsn/i18n:test: 
+web:test:  [32m✓[39m test/components.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[32m 259[2mms[22m[39m
+web:test:  [32m✓[39m test/display-prefs.test.tsx [2m([22m[2m10 tests[22m[2m)[22m[32m 80[2mms[22m[39m
+web:test:  [32m✓[39m components/ui/SelectField.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 145[2mms[22m[39m
+web:test:  [32m✓[39m components/ui/ConfirmDialog.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 395[2mms[22m[39m
+web:test: [90mstderr[2m | test/shell-glass.test.tsx[2m > [22m[2mUserMenu reduce transparency row[2m > [22m[2mtoggles the persisted setting and the <html> attribute
+web:test: [22m[39mreact-i18next:: useTranslation: You will need to pass in an i18next instance by using initReactI18next or by passing it via props or context. In monorepo setups, make sure there is only one instance of react-i18next. { code: [32m'NO_I18NEXT_INSTANCE'[39m }
+web:test: 
+web:test:  [32m✓[39m test/route-states.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 163[2mms[22m[39m
+web:test:  [32m✓[39m test/shell-glass.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 267[2mms[22m[39m
+web:test:  [32m✓[39m test/court-price.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+web:test:  [32m✓[39m components/ui/Checkbox.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 124[2mms[22m[39m
+web:test:  [32m✓[39m test/booking-panel.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 111[2mms[22m[39m
+web:test:  [32m✓[39m test/payment-link.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+web:test:  [32m✓[39m test/auth-paths.test.ts [2m([22m[2m24 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+web:test:  [32m✓[39m test/post-card.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 188[2mms[22m[39m
+web:test:  [32m✓[39m test/mobile-link.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+web:test:  [32m✓[39m test/home.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 2[2mms[22m[39m
+web:test:  [32m✓[39m test/sign-in-form.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 622[2mms[22m[39m
+web:test: 
+web:test: [2m Test Files [22m [1m[32m15 passed[39m[22m[90m (15)[39m
+web:test: [2m      Tests [22m [1m[32m96 passed[39m[22m[90m (96)[39m
+web:test: [2m   Start at [22m 15:31:11
+web:test: [2m   Duration [22m 5.24s[2m (environment 52%, transform 18%, setup 14%, import 9%, tests 7%)[22m
+web:test: 
+web:test: [2mEnvironment [22m [33mjsdom was created 15 times[39m[2m · 18.48s total, 52% of tracked time[22m
+web:test: [2m            [22m [2mcreate it once per worker with [22m[33mpool: 'vmThreads'[39m[2m (keeps per-file isolation) or [22m[33misolate: false[39m[2m (shares it across files)[22m
+web:test: [2m            [22m [2mlearn more: https://vitest.dev/guide/improving-performance#test-environments[22m
+web:test: 
+
+ Tasks:    5 successful, 5 total
+Cached:    1 cached, 5 total
+  Time:    6.698s 
+
+$ turbo run build
+
+   • turbo 2.11.13
+   • Packages in scope: @bsn/config, @bsn/core, @bsn/i18n, @bsn/ui, mobile, web
+   • Running build in 6 packages
+   • Remote caching disabled
+
+web:build: cache miss, executing 7f8e7ba00332f6f1
+web:build: $ next build
+web:build: ▲ Next.js 16.4.6 (Turbopack)
+web:build: - Environments: .env.local
+web:build: ✓ Running next.config.mjs took 11ms
+web:build: Attention: Next.js now collects completely anonymous telemetry regarding usage.
+web:build: This information is used to shape Next.js' roadmap and prioritize features.
+web:build: You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+web:build: https://nextjs.org/telemetry
+web:build: 
+web:build: 
+web:build:   Creating an optimized production build ...
+web:build: ✓ Compiled successfully in 1428ms
+web:build:   Running TypeScript ...
+web:build:   Finished TypeScript in 4.8s ...
+web:build:   Collecting page data using 9 workers ...
+web:build:   Generating static pages using 9 workers (0/34) ...
+web:build:   Generating static pages using 9 workers (8/34) 
+web:build:   Generating static pages using 9 workers (16/34) 
+web:build:   Generating static pages using 9 workers (25/34) 
+web:build: ✓ Generating static pages using 9 workers (34/34) in 117ms
+web:build:   Finalizing page optimization ...
+web:build: 
+web:build: Route (app)
+web:build: ┌ ƒ /
+web:build: ├ ƒ /_not-found
+web:build: ├ ƒ /admin
+web:build: ├ ƒ /admin/court-submissions
+web:build: ├ ƒ /admin/courts
+web:build: ├ ƒ /admin/courts/[id]
+web:build: ├ ƒ /admin/courts/new
+web:build: ├ ƒ /admin/payments
+web:build: ├ ƒ /admin/reports
+web:build: ├ ƒ /auth/confirm
+web:build: ├ ƒ /auth/mobile
+web:build: ├ ƒ /bookings
+web:build: ├ ƒ /clubs
+web:build: ├ ƒ /clubs/[id]
+web:build: ├ ƒ /courts
+web:build: ├ ƒ /courts/[id]
+web:build: ├ ƒ /courts/suggest
+web:build: ├ ƒ /dev/ui
+web:build: ├ ƒ /feed
+web:build: ├ ƒ /forgot-password
+web:build: ├ ○ /icon.svg
+web:build: ├ ƒ /messages
+web:build: ├ ƒ /messages/[id]
+web:build: ├ ƒ /notifications
+web:build: ├ ƒ /onboarding
+web:build: ├ ƒ /owner
+web:build: ├ ƒ /owner/[courtId]
+web:build: ├ ƒ /partners
+web:build: ├ ƒ /pay/action
+web:build: ├ ƒ /pay/checkout
+web:build: ├ ƒ /pay/return
+web:build: ├ ƒ /players/[id]
+web:build: ├ ƒ /posts/[id]
+web:build: ├ ƒ /profile
+web:build: ├ ƒ /rankings
+web:build: ├ ƒ /reset-password
+web:build: ├ ƒ /sessions/[id]
+web:build: ├ ƒ /sign-in
+web:build: ├ ƒ /sign-up
+web:build: ├ ƒ /tournaments
+web:build: └ ƒ /tournaments/[id]
+web:build: 
+web:build: 
+web:build: ƒ Proxy (Middleware)
+web:build: 
+web:build: ○  (Static)   prerendered as static content
+web:build: ƒ  (Dynamic)  server-rendered on demand
+web:build: 
+
+ Tasks:    1 successful, 1 total
+Cached:    0 cached, 1 total
+  Time:    9.099s 
+

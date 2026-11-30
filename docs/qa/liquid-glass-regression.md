@@ -2,7 +2,24 @@
 
 **Verdict: FAIL.** Build under test: `c696f8b` (clean clone, production build on port 3200). Seven defects are open (ITA-188, ITA-190 to ITA-193, ITA-201; ITA-189 is already done in the working tree). Nothing crashes and no screen is blank; all open defects are low to medium.
 
-## Results
+## Re-run 2 on 23e8a1a (after the fixes ITA-185, 189 to 193, 201, 207)
+
+**Verdict: FAIL.** Seven earlier defects are verified fixed; two new regressions are open: ITA-209 (touch targets) and ITA-221 (`/rankings` at 320 px).
+
+| Check                                                                                                   | Result                                                                                                                                                                                                                                                                                                   |
+| ------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm verify` (lint, typecheck, unit, build, format)                                                    | PASS (`verify-final2.log`)                                                                                                                                                                                                                                                                               |
+| `pnpm db:test` on the throwaway DB (no supabase changes since the first run)                            | PASS, 496 tests                                                                                                                                                                                                                                                                                          |
+| Web sweep, 1216 loads, 4 accounts                                                                       | no console error, no 4xx/5xx; no more W-LG-1 blur note (ITA-207 fixed); `/admin/courts` fixed (ITA-189); `/courts`, `/bookings`, `/players/[id]` at 200% fixed (ITA-190); new: `/rankings` en 349 px at 320 px (ITA-221) (`rerun/*.json`)                                                                |
+| Contrast, header row over black and white backdrops                                                     | PASS, 216 samples, lowest 5.47:1. The script now ignores page content and samples the middle of each chip (the first pass counted chip corners and feed text). The avatar menu could not be opened at 375 px (avatar sits in the Menu panel there), so that menu is covered at 1280 only                 |
+| Mobile, iOS simulator, en, dark, Reduce Transparency, AX5 (tabs, notifications, More and 4 sub-screens) | PASS for ITA-191 (names wrap, pickers stack, chips stay pills), ITA-185; Metro log has 0 WARN and 0 ERROR (ITA-193). Minor, not filed: the Courts search placeholder sits low in a tall field. vi and the other combinations were covered in the first pass; not repeated (pending board check, ITA-183) |
+| e2e                                                                                                     | 108 pass, 6 fail: `touch-targets` vi and en are a real regression (ITA-209); `booking`, `clubs-sessions`, `court-discovery` and `ratings-rest` are the same shared-DB leftover failures as before (not confirmed on a clean DB)                                                                          |
+
+Fixes verified: ITA-188/207, 189, 190, 191, 192 (code path; bookings list not re-opened), 193, 201 (two-digit badges: `header.e2e` 375 px now passes).
+
+New defects: ITA-209 (LG-8 touch targets 18 px court links and 20 px checkbox on /courts and /partners), ITA-221 (LG-9).
+
+## Results (first pass, c696f8b)
 
 | Area                                                                                                                 | Result                                                                                       | Evidence                                    |
 | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | ------------------------------------------- |

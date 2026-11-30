@@ -16,7 +16,11 @@ for r in rows:
         m = re.match(r"rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?\)", b["color"])
         if not m: continue
         fg = tuple(int(m[i]) for i in (1, 2, 3)); a = float(m[4]) if m[4] else 1.0
-        x0, y0 = max(0, int(b["x"])), max(0, int(b["y"])); x1, y1 = min(im.width, int(b["x"] + b["w"])), min(im.height, int(b["y"] + b["h"]))
+        # header row only, or the avatar menu panel (right-aligned, below the bar); page content text is not under test
+        if not (b["y"] < 80 or (r["key"].endswith("-avatar") and b["x"] > im.width - 360 and b["y"] < 420)): continue
+        # sample the central 60 % of the box so rounded chips (nav pill, badges) do not pull in the glass around them
+        cx, cy, cw, ch = b["x"] + b["w"] * 0.2, b["y"] + b["h"] * 0.2, b["w"] * 0.6, b["h"] * 0.6
+        x0, y0 = max(0, int(cx)), max(0, int(cy)); x1, y1 = min(im.width, int(cx + cw) + 1), min(im.height, int(cy + ch) + 1)
         if x1 <= x0 or y1 <= y0: continue
         px = [im.getpixel((x, y)) for x in range(x0, x1, max(1, (x1 - x0) // 12)) for y in range(y0, y1, max(1, (y1 - y0) // 6))]
         # worst pixel for this text colour

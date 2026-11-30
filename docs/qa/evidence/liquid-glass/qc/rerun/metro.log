@@ -1,0 +1,12 @@
+env: load .env.local
+env: export EXPO_PUBLIC_SUPABASE_ANON_KEY EXPO_PUBLIC_SUPABASE_URL
+Starting project at /private/tmp/qc/ita143b/apps/mobile
+Expo Autolinking module resolution enabled
+Metro is running in CI mode, reloads are disabled. Remove CI=true to enable watch mode.
+Starting Metro Bundler
+
+Waiting on http://localhost:8090
+
+3 packages may need updating. Run npx expo install --check for details.
+Logs for your project will appear below.
+iOS Bundled 49933ms node_modules/.pnpm/expo-router@58.0.33_99b764d967b81ddaafab61666d65509f/node_modules/expo-router/entry.js (2146 modules)
