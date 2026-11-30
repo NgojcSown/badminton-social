@@ -21,3 +21,8 @@ iPhone 17 simulator, iOS 26.2, Expo Go, Metro 8085, accessibility-extra-extra-ex
 - ITA-402: feed edited post at default size, and vi dark (Profile > Language > Tiếng Việt); composer row, image placeholder, Comment icon (scroll feed).
 - R2-15: Messages row without a preview (needs a conversation with no messages). R2-17: Find > open a player, the "..." button.
 - vi light for every item.
+
+## Scope change (board, comment on ITA-425)
+The board takes the R3-9 captures itself on the final code after approval: ITA-402 feed (edited post, en light and vi dark, default and largest text), composer row, image placeholder, Comment icon, R2-15, R2-17 and vi light for every item. The one ITA-402 capture taken here (`ITA-402/feed-edited-en-light-DTmax`) is a bonus.
+
+Own-fix captures not taken (no scroll or tap available to the agent), for the board task: court detail at largest text scrolled one screen (en light, dark), profile district field (R3-8), booking slot peek (R3-4).
