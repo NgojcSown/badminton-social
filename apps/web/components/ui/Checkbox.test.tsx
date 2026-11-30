@@ -24,6 +24,9 @@ describe("Checkbox", () => {
       "disabled:opacity-50",
     ])
       expect(box.className).toContain(c);
+    // WCAG 2.5.8 / ITA-87: the box itself is at least 24 px (ITA-209); the label row carries the 44 px aim.
+    expect(box.className).toContain("size-6");
+    expect(box.parentElement!.className).toContain("size-6");
     const check = box.parentElement!.querySelector("svg")!;
     expect(check.getAttribute("aria-hidden")).toBe("true");
     expect(check.getAttribute("class")).toContain("peer-checked:block");

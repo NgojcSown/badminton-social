@@ -28,6 +28,20 @@ async function measure(page: Page): Promise<Small[]> {
         // The control itself must be >= 24 px; the 44 px aim is judged on the label.
         if (lbl && r.width >= 24 && r.height >= 24) r = lbl.getBoundingClientRect();
       }
+      // A stretched link (W11: `after:absolute after:inset-0` on a card title) is hit anywhere on its
+      // positioned ancestor, so the card is the target, not the text box.
+      const after = getComputedStyle(el, "::after");
+      if (
+        el instanceof HTMLAnchorElement &&
+        after.content !== "none" &&
+        after.position === "absolute" &&
+        after.top === "0px" &&
+        after.left === "0px" &&
+        after.right === "0px" &&
+        after.bottom === "0px" &&
+        el.offsetParent
+      )
+        r = el.offsetParent.getBoundingClientRect();
       if (r.width === 0 || r.height === 0) continue;
       // Skip links are visually hidden until focused.
       if (el instanceof HTMLAnchorElement && el.getAttribute("href")?.startsWith("#")) continue;
