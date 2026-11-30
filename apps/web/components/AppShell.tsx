@@ -69,8 +69,9 @@ export async function AppShell({ children }: { children: ReactNode }) {
           {/*
            * Never truncate the brand (design direction §10): below lg the logo mark + short name,
            * the mark alone where the 44 px targets would not fit beside the name: under 360 px signed
-           * out, under sm signed in (message, bell, avatar and menu need 176 px + badge counts, so at
-           * 375 the menu button was pushed off screen, audit E W5). The link keeps the full name.
+           * out, under sm signed in (message, bell, avatar and menu need 176 px, so at 375 the menu
+           * button was pushed off screen, audit E W5). Unread counts sit on the icon corner, capped at
+           * "99+", so they never widen the bar (LG-7). The link keeps the full name.
            */}
           <Link
             href="/feed"

@@ -127,6 +127,46 @@ for (const width of [375, 320, 640]) {
   });
 }
 
+// LG-7 (ITA-201): on a real account with 47 unread notifications the bell count widened the bar and
+// pushed the menu button to 395 px at 375. Counts sit on the icon corner, capped at "99+", so the
+// links stay 44 px wide whatever the count. Counts are mocked so the test does not depend on DB state.
+for (const width of [320, 375, 640]) {
+  test(`two- and three-digit unread badges keep the menu button on screen (${width} px)`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await signInAndWait(page, "player1@test.local", SEED_PASSWORD);
+    await page.route("**/rest/v1/rpc/unread_message_total*", (route) =>
+      route.fulfill({ status: 200, contentType: "application/json", body: "47" }),
+    );
+    await page.route("**/rest/v1/notifications*", (route) =>
+      route.request().method() === "HEAD"
+        ? route.fulfill({
+            status: 200,
+            headers: {
+              "access-control-allow-origin": "*",
+              "access-control-expose-headers": "content-range",
+              "content-range": "*/147",
+            },
+          })
+        : route.continue(),
+    );
+    await open(page, "/feed");
+    const messages = page.getByTestId("message-badge");
+    const bell = page.getByTestId("notification-badge");
+    await expect(messages.getByTestId("message-badge-count")).toHaveText("47");
+    await expect(bell.getByTestId("notification-badge-count")).toHaveText("99+");
+    await expect(bell).toHaveAttribute("aria-label", /\(147\)/);
+    for (const link of [messages, bell])
+      expect(Math.round((await link.boundingBox())!.width)).toBe(44);
+    const menu = (await page.getByTestId("menu-button").boundingBox())!;
+    expect(menu.x + menu.width).toBeLessThanOrEqual(width - 16);
+    expect(await scrollWidth(page)).toBeLessThanOrEqual(width);
+    if (width === 375)
+      await page.screenshot({ path: "../../docs/qa/evidence/ITA-201/header-375-badges.png" });
+  });
+}
+
 test("signed out at 375 px the brand shows the short name", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });
   await open(page, "/sign-in");
