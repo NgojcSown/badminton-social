@@ -11,6 +11,7 @@ export const nav = {
   admin: "Quản trị",
   adminReports: "Báo cáo vi phạm",
   adminCourts: "Quản lý sân (admin)",
+  adminPayments: "Thanh toán (admin)",
   adminSubmissions: "Sân chờ duyệt",
   adminMenu: "Quản trị",
   courts: "Sân cầu",

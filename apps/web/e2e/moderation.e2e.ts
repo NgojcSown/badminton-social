@@ -19,6 +19,15 @@ test("a player does not see the Admin entry", async ({ browser }) => {
   await player.context().close();
 });
 
+test("admin opens payment reconciliation from the admin menu", async ({ browser }) => {
+  const admin = await loginAs(browser, "admin@test.local");
+  await open(admin, "/admin");
+  await admin.locator('a[href="/admin/payments"]').click();
+  await admin.waitForURL(/\/admin\/payments/);
+  await expect(admin.getByTestId("reconciliation")).toBeVisible();
+  await admin.context().close();
+});
+
 test("admin reaches the report queue from the nav, hides a reported post, and gates destructive actions", async ({
   browser,
 }) => {

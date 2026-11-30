@@ -14,6 +14,7 @@ export const nav: Widen<typeof vi> = {
   admin: "Admin",
   adminReports: "Reports",
   adminCourts: "Courts (admin)",
+  adminPayments: "Payments (admin)",
   adminSubmissions: "Court submissions",
   adminMenu: "Admin",
   courts: "Courts",

@@ -23,6 +23,7 @@ export default async function Page() {
       ? [
           { href: "/admin/courts", label: t("nav:adminCourts"), badge: 0 },
           { href: "/admin/court-submissions", label: t("nav:adminSubmissions"), badge: 0 },
+          { href: "/admin/payments", label: t("nav:adminPayments"), badge: 0 },
         ]
       : []),
   ];
