@@ -58,6 +58,7 @@ export const manage: Widen<typeof vi> = {
     status: "Status",
     allStatuses: "All statuses",
     results: "{{count}} courts",
+    results_one: "{{count}} court",
     none: "No courts match.",
     page: "Page {{page}} of {{pages}}",
     prev: "Previous",

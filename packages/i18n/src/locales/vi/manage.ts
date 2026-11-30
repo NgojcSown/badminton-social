@@ -55,6 +55,7 @@ export const manage = {
     status: "Trạng thái",
     allStatuses: "Tất cả trạng thái",
     results: "{{count}} sân",
+    results_one: "{{count}} sân",
     none: "Không có sân phù hợp.",
     page: "Trang {{page}} / {{pages}}",
     prev: "Trước",
