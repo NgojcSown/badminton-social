@@ -203,6 +203,7 @@ function SearchTab({ userId }: { userId: string }) {
 
   return (
     <>
+      <DiscoverableToggle userId={userId} t={tt} />
       <form
         className="flex flex-col gap-3"
         onSubmit={(e) => {
@@ -210,7 +211,7 @@ function SearchTab({ userId }: { userId: string }) {
           void run(0);
         }}
       >
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <label className="flex flex-col gap-1 text-body">
             {t("radius")}
             <SelectField
@@ -329,7 +330,7 @@ function SearchTab({ userId }: { userId: string }) {
         </div>
       ) : null}
 
-      <ul className="flex flex-col gap-3" data-testid="partners-list">
+      <ul className="grid gap-3 lg:grid-cols-2" data-testid="partners-list">
         {results.map((p) => (
           <li key={p.id} className="rounded-card border border-border bg-card shadow-e1 p-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -381,30 +382,42 @@ function SearchTab({ userId }: { userId: string }) {
           {t("loadMore")}
         </Button>
       ) : null}
-      <DiscoverableToggle userId={userId} t={tt} />
     </>
   );
 }
 
 function DiscoverableToggle({ userId, t }: { userId: string; t: T }) {
   const client = getBrowserClient();
-  const [on, setOn] = useState(true);
+  // Unknown until loaded: the status line never claims a privacy state it has not read.
+  // A failed read leaves it unknown (no status line) but still lets the player choose.
+  const [on, setOn] = useState<boolean | null>(null);
+  const [loaded, setLoaded] = useState(false);
   useEffect(() => {
-    void getDiscoverable(client).then((stored) => stored !== null && setOn(stored));
+    void getDiscoverable(client).then((stored) => {
+      setOn((cur) => cur ?? stored);
+      setLoaded(true);
+    });
   }, [client, userId]);
+  // UX-030: shown at the top as a status line, not after the 20th result.
   return (
-    <label className="flex min-h-touch items-center gap-2 text-body">
-      <Checkbox
-        checked={on}
-        data-testid="discoverable"
-        onChange={async (e) => {
-          const next = e.target.checked;
-          setOn(next);
-          if (!(await setDiscoverable(client, userId, next))) setOn(!next);
-        }}
-      />
-      {t("discoverable")}
-    </label>
+    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-card border border-border bg-card px-4 py-2">
+      <p className="text-body font-semibold" data-testid="discoverable-status">
+        {on === null ? "\u00a0" : on ? t("discoverableOn") : t("discoverableOff")}
+      </p>
+      <label className="flex min-h-touch items-center gap-2 text-body">
+        <Checkbox
+          checked={on ?? false}
+          disabled={!loaded}
+          data-testid="discoverable"
+          onChange={async (e) => {
+            const next = e.target.checked;
+            setOn(next);
+            if (!(await setDiscoverable(client, userId, next))) setOn(!next);
+          }}
+        />
+        {t("discoverable")}
+      </label>
+    </div>
   );
 }
 

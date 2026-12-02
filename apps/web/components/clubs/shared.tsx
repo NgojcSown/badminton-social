@@ -31,18 +31,37 @@ export function formatVnd(amount: number): string {
   return `${new Intl.NumberFormat("vi-VN").format(amount)} ₫`;
 }
 
+/** One cost line; "when full" is added only when the full share differs from today's (UX-024). */
+export function costLine(
+  s: {
+    total_cost_vnd: number;
+    cost_per_person_vnd: number;
+    cost_if_full_vnd: number;
+    max_slots: number;
+  },
+  t: T,
+): string {
+  if (s.total_cost_vnd === 0) return t("free");
+  const now = t("perPerson", { amount: formatVnd(s.cost_per_person_vnd) });
+  if (s.cost_if_full_vnd === s.cost_per_person_vnd) return now;
+  return `${now} · ${t("perPersonFull", { amount: formatVnd(s.cost_if_full_vnd), max: s.max_slots })}`;
+}
+
+/** The viewer's status on a session (cancelled wins), shared by the list card and the detail page. */
+export function sessionStatusBadge(
+  s: { status: string; my_status: string | null },
+  t: T,
+): { tone: StatusTone; label: string } | null {
+  if (s.status === "cancelled") return { tone: "danger", label: t("cancelled") };
+  if (s.my_status === "joined") return { tone: "success", label: t("statusJoined") };
+  if (s.my_status === "waitlist") return { tone: "warning", label: t("statusWaitlist") };
+  return null;
+}
+
 export function SessionCard({ s, locale, t }: { s: SessionListItem; locale: string; t: T }) {
-  const action = sessionAction(s);
-  const badge: { tone: StatusTone; label: string } | null =
-    s.status === "cancelled"
-      ? { tone: "danger", label: t("cancelled") }
-      : s.my_status === "joined"
-        ? { tone: "success", label: t("statusJoined") }
-        : s.my_status === "waitlist"
-          ? { tone: "warning", label: t("statusWaitlist") }
-          : action === "closed"
-            ? { tone: "info", label: t("closed") }
-            : null;
+  const badge =
+    sessionStatusBadge(s, t) ??
+    (sessionAction(s) === "closed" ? { tone: "info" as const, label: t("closed") } : null);
   return (
     <li className={cardClass} data-testid="session-card">
       <Link href={`/sessions/${s.id}`} className="text-h3 font-bold text-primary">

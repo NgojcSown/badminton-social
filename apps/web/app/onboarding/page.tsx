@@ -16,9 +16,12 @@ export default async function Page() {
   if (isOnboarded(profile)) redirect("/feed");
   return (
     <Screen>
-      <Heading level={1}>{t("player:onboardingTitle")}</Heading>
-      <p className="text-body text-muted">{t("player:onboardingIntro")}</p>
-      <ProfileForm userId={user.id} profile={profile} regions={regions} mode="onboarding" />
+      {/* UX-035: the form sits centred instead of leaving half the width empty. */}
+      <div className="mx-auto flex w-full max-w-xl flex-col gap-4" data-testid="onboarding">
+        <Heading level={1}>{t("player:onboardingTitle")}</Heading>
+        <p className="text-body text-muted">{t("player:onboardingIntro")}</p>
+        <ProfileForm userId={user.id} profile={profile} regions={regions} mode="onboarding" />
+      </div>
     </Screen>
   );
 }

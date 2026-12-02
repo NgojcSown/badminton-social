@@ -179,11 +179,24 @@ export function PostCard({
 
       {post.images.length > 0 ? (
         <div
-          className={`grid gap-1 ${post.images.length === 1 ? "grid-cols-1" : "grid-cols-2"}`}
+          className={`grid gap-1 ${
+            post.images.length === 1
+              ? "grid-cols-1"
+              : post.images.length === 3
+                ? "h-80 grid-cols-2 grid-rows-2"
+                : "grid-cols-2"
+          }`}
           data-testid="post-images"
         >
-          {post.images.map((p) => (
-            <PostImage key={p} src={postImageUrl(client, p)} alt={t("imageAlt")} />
+          {post.images.map((p, i) => (
+            <PostImage
+              key={p}
+              src={postImageUrl(client, p)}
+              alt={t("imageAlt")}
+              // UX-033: three photos are one large on the left and two small stacked on the right.
+              fill={post.images.length === 3}
+              className={post.images.length === 3 && i === 0 ? "row-span-2" : ""}
+            />
           ))}
         </div>
       ) : null}
@@ -260,7 +273,18 @@ export function PostCard({
 }
 
 /** A photo that falls back to a quiet tile when the file cannot be loaded (no broken-image alt text). */
-function PostImage({ src, alt }: { src: string; alt: string }) {
+function PostImage({
+  src,
+  alt,
+  fill = false,
+  className = "",
+}: {
+  src: string;
+  alt: string;
+  /** Fill the grid cell (fixed-height layouts) instead of the 3:2 / max-h-96 default. */
+  fill?: boolean;
+  className?: string;
+}) {
   const [failed, setFailed] = useState(false);
   if (failed)
     return (
@@ -268,7 +292,7 @@ function PostImage({ src, alt }: { src: string; alt: string }) {
         role="img"
         aria-label={alt}
         data-testid="post-image-fallback"
-        className="flex aspect-[3/2] w-full items-center justify-center rounded-md bg-secondary text-muted"
+        className={`flex w-full items-center justify-center rounded-md bg-secondary text-muted ${fill ? "h-full" : "aspect-[3/2]"} ${className}`}
       >
         <svg
           width={32}
@@ -293,7 +317,7 @@ function PostImage({ src, alt }: { src: string; alt: string }) {
       alt={alt}
       loading="lazy"
       onError={() => setFailed(true)}
-      className="max-h-96 w-full rounded-md object-cover"
+      className={`w-full rounded-md object-cover ${fill ? "h-full min-h-0" : "max-h-96"} ${className}`}
     />
   );
 }

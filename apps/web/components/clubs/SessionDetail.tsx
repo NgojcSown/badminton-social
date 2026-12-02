@@ -24,8 +24,15 @@ import { Button, EmptyState, Heading, Screen, Text } from "@bsn/ui/web";
 import { useTranslation } from "@bsn/i18n";
 import { getBrowserClient } from "../../lib/supabase/browser";
 import { ConfirmDialog, dangerOutlineClass } from "../ui/ConfirmDialog";
-import { cardClass, formatVnd, formatWhen, type T } from "./shared";
+import { cardClass, costLine, formatWhen, sessionStatusBadge, type T } from "./shared";
+import { StatusChip, type StatusTone } from "../ui/Chip";
 import { SelectField, fieldClass } from "../ui/SelectField";
+
+const MATCH_TONE: Record<string, StatusTone> = {
+  pending: "warning",
+  confirmed: "success",
+  disputed: "danger",
+};
 
 export function SessionDetail({ sessionId, userId }: { sessionId: string; userId: string }) {
   const { t, i18n } = useTranslation("clubs");
@@ -60,6 +67,7 @@ export function SessionDetail({ sessionId, userId }: { sessionId: string; userId
   }
 
   const action = sessionAction(s);
+  const myStatus = sessionStatusBadge(s, tt);
   const started = Date.parse(s.starts_at) <= Date.now();
   const joined = people.filter((p) => p.status === "joined");
   const waiting = people.filter((p) => p.status === "waitlist");
@@ -89,19 +97,15 @@ export function SessionDetail({ sessionId, userId }: { sessionId: string; userId
           : ""}
       </Text>
       <div data-testid="cost">
-        <Text>
-          {s.total_cost_vnd === 0
-            ? t("free")
-            : `${t("perPerson", { amount: formatVnd(s.cost_per_person_vnd) })} · ${t(
-                "perPersonFull",
-                {
-                  amount: formatVnd(s.cost_if_full_vnd),
-                  max: s.max_slots,
-                },
-              )}`}
-        </Text>
+        <Text>{costLine(s, tt)}</Text>
       </div>
-      {s.status === "cancelled" ? <Text>{t("cancelled")}</Text> : null}
+      {myStatus ? (
+        <div>
+          <StatusChip tone={myStatus.tone} size="md" testID="session-status">
+            {myStatus.label}
+          </StatusChip>
+        </div>
+      ) : null}
       {error ? (
         <p role="alert" className="text-caption text-danger">
           {tt(`error.${error}`)}
@@ -124,13 +128,6 @@ export function SessionDetail({ sessionId, userId }: { sessionId: string; userId
           </Button>
         ) : null}
       </div>
-      <Text variant="caption">
-        {s.my_status === "joined"
-          ? t("statusJoined")
-          : s.my_status === "waitlist"
-            ? t("statusWaitlist")
-            : ""}
-      </Text>
       {s.can_manage && s.status === "open" ? (
         <div className="flex flex-col gap-1 border-t border-border pt-3" data-testid="host-zone">
           <button
@@ -192,7 +189,11 @@ export function SessionDetail({ sessionId, userId }: { sessionId: string; userId
                 .join(" + ")}
             </Text>
             <Text>{m.games.map((g) => `${g.a}-${g.b}`).join(", ")}</Text>
-            <Text variant="caption">{tt(`status.${m.status}`)}</Text>
+            <div>
+              <StatusChip tone={MATCH_TONE[m.status] ?? "info"} testID="match-status">
+                {tt(`status.${m.status}`)}
+              </StatusChip>
+            </div>
             <div className="flex gap-2">
               {canResolveMatch(m, userId) ? (
                 <>

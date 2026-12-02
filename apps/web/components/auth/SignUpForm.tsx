@@ -4,13 +4,12 @@ import Link from "next/link";
 import { useRef, useState, type FormEvent } from "react";
 import { Button, TextInput } from "@bsn/ui/web";
 import { authErrorKey, fieldErrors, signUpSchema } from "@bsn/core";
-import { LOCALES, isLocale, type Locale } from "@bsn/i18n";
+import { isLocale, type Locale } from "@bsn/i18n";
 import { getBrowserClient } from "../../lib/supabase/browser";
 import { FormMessage, linkClass } from "./AuthCard";
 import { useFocusFirstInvalid } from "../../lib/focus-invalid";
 import { useAuthI18n } from "./useAuthI18n";
 import { useHydrated } from "../../lib/use-hydrated";
-import { SelectField } from "../ui/SelectField";
 
 export function SignUpForm() {
   const { t, i18n, validation, error: errorText } = useAuthI18n();
@@ -18,8 +17,6 @@ export function SignUpForm() {
   const [displayName, setDisplayName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  // Prefilled from the current UI language; the user may change it.
-  const [locale, setLocale] = useState<Locale>(isLocale(i18n.language) ? i18n.language : "vi");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -31,6 +28,8 @@ export function SignUpForm() {
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
     setFormError(null);
+    // UX-036: the account language is the one picked in the header, not a second form field.
+    const locale: Locale = isLocale(i18n.language) ? i18n.language : "vi";
     const parsed = signUpSchema.safeParse({ displayName, email, password, locale });
     if (!parsed.success) return setErrors(fieldErrors(parsed.error));
     setErrors({});
@@ -111,20 +110,6 @@ export function SignUpForm() {
         autoComplete="new-password"
         error={errors.password ? validation(errors.password) : undefined}
       />
-      <label className="flex flex-col gap-1 text-body font-medium text-foreground">
-        {t("language")}
-        <SelectField
-          data-testid="locale"
-          value={locale}
-          onChange={(e) => isLocale(e.target.value) && setLocale(e.target.value)}
-        >
-          {LOCALES.map((l) => (
-            <option key={l} value={l}>
-              {i18n.t(`common:language.${l}`)}
-            </option>
-          ))}
-        </SelectField>
-      </label>
       <div data-testid="form-error-slot">
         {formError ? (
           <FormMessage kind="error" testID="form-error">

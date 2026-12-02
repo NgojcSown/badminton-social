@@ -39,6 +39,9 @@ test("new user is sent to onboarding, must give level + district, and the data p
 
   await page.getByTestId("profile-level").selectOption("3");
   await page.getByTestId("profile-district").selectOption("005");
+  // UX-035: optional fields are folded on onboarding; the player opens them to fill them.
+  await expect(page.getByTestId("profile-style")).toBeHidden();
+  await page.getByTestId("profile-optional").locator("summary").click();
   await page.getByTestId("profile-style").selectOption("doubles");
   await page.getByTestId("profile-bio").fill("Plays on weekends");
   await page.getByTestId("profile-save").click({ force: true });

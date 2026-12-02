@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   MAX_REVIEW_PHOTOS,
@@ -38,6 +38,24 @@ export function ReviewSection({
   const [message, setMessage] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+  const actionsRef = useRef<HTMLDivElement>(null);
+  const wasEditing = useRef(false);
+
+  // Keyboard focus follows the form: into it when it opens, back to its opener when it closes.
+  useEffect(() => {
+    if (editing) formRef.current?.focus();
+    else if (wasEditing.current) actionsRef.current?.querySelector("button")?.focus();
+    wasEditing.current = editing;
+  }, [editing]);
+
+  function cancelEdit() {
+    setRating(mine?.rating ?? 0);
+    setBody(mine?.body ?? "");
+    setPhotos(mine?.photos ?? []);
+    setMessage(null);
+    setEditing(false);
+  }
   const [reported, setReported] = useState<Set<string>>(new Set());
 
   async function submit() {
@@ -85,7 +103,7 @@ export function ReviewSection({
     if (ok) setReported((s) => new Set(s).add(r.id));
   }
 
-  const showForm = userId && (!mine || editing);
+  const showForm = Boolean(userId) && editing;
   return (
     <section aria-labelledby="reviews-heading" className="flex flex-col gap-3">
       <h2 id="reviews-heading" className="text-heading font-semibold">
@@ -105,8 +123,67 @@ export function ReviewSection({
         </p>
       ) : null}
 
+      {reviews.length === 0 ? (
+        <p className="text-body text-muted">{t("noReviews")}</p>
+      ) : (
+        <ul className="flex flex-col gap-2" data-testid="review-list">
+          {reviews.map((r) => (
+            <li
+              key={r.id}
+              className="rounded-card border border-border bg-card p-4 shadow-e1"
+              data-testid="review-item"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-body font-semibold">
+                  {r.user_id === userId ? t("yourReview") : (r.author_name ?? t("anonymous"))}
+                </p>
+                <Stars value={r.rating} label={t("star", { count: r.rating })} />
+              </div>
+              {r.body ? <p className="whitespace-pre-line text-body">{r.body}</p> : null}
+              {r.photos.length > 0 ? (
+                <div className="mt-1 flex gap-2">
+                  {r.photos.map((p) => (
+                    <img
+                      key={p}
+                      src={reviewPhotoUrl(client, p)}
+                      alt=""
+                      className="h-20 w-20 rounded-input object-cover"
+                    />
+                  ))}
+                </div>
+              ) : null}
+              <p className="text-caption text-muted">
+                {new Date(r.created_at).toLocaleDateString(
+                  i18n.language === "vi" ? "vi-VN" : "en-US",
+                  { timeZone: "Asia/Ho_Chi_Minh" },
+                )}
+              </p>
+              {userId && r.user_id !== userId ? (
+                <button
+                  type="button"
+                  disabled={reported.has(r.id)}
+                  onClick={() => void report(r)}
+                  data-testid="report-review"
+                  className="min-h-touch text-caption font-semibold text-primary disabled:opacity-50"
+                >
+                  {reported.has(r.id) ? t("reportSent") : t("reportReview")}
+                </button>
+              ) : null}
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {userId && !mine && !editing ? (
+        <div ref={actionsRef}>
+          <Button variant="secondary" onPress={() => setEditing(true)} testID="write-review">
+            {t("writeReview")}
+          </Button>
+        </div>
+      ) : null}
+
       {userId && mine && !editing ? (
-        <div className="flex gap-2">
+        <div ref={actionsRef} className="flex gap-2">
           <Button variant="secondary" onPress={() => setEditing(true)} testID="edit-review">
             {t("editReview")}
           </Button>
@@ -118,6 +195,9 @@ export function ReviewSection({
 
       {showForm ? (
         <form
+          ref={formRef}
+          tabIndex={-1}
+          aria-label={mine ? t("editReview") : t("writeReview")}
           className="flex flex-col gap-2 rounded-card border border-border bg-card p-4 shadow-e1"
           onSubmit={(e) => {
             e.preventDefault();
@@ -193,65 +273,12 @@ export function ReviewSection({
             <Button submit loading={busy} loadingLabel={t("submitReview")} testID="review-submit">
               {t("submitReview")}
             </Button>
-            {mine ? (
-              <Button variant="ghost" onPress={() => setEditing(false)}>
-                {t("back")}
-              </Button>
-            ) : null}
+            <Button variant="ghost" onPress={cancelEdit} testID="review-cancel">
+              {t("cancelReview")}
+            </Button>
           </div>
         </form>
       ) : null}
-
-      {reviews.length === 0 ? (
-        <p className="text-body text-muted">{t("noReviews")}</p>
-      ) : (
-        <ul className="flex flex-col gap-2" data-testid="review-list">
-          {reviews.map((r) => (
-            <li
-              key={r.id}
-              className="rounded-card border border-border bg-card p-4 shadow-e1"
-              data-testid="review-item"
-            >
-              <div className="flex items-center justify-between gap-2">
-                <p className="text-body font-semibold">
-                  {r.user_id === userId ? t("yourReview") : (r.author_name ?? t("anonymous"))}
-                </p>
-                <Stars value={r.rating} label={t("star", { count: r.rating })} />
-              </div>
-              {r.body ? <p className="whitespace-pre-line text-body">{r.body}</p> : null}
-              {r.photos.length > 0 ? (
-                <div className="mt-1 flex gap-2">
-                  {r.photos.map((p) => (
-                    <img
-                      key={p}
-                      src={reviewPhotoUrl(client, p)}
-                      alt=""
-                      className="h-20 w-20 rounded-input object-cover"
-                    />
-                  ))}
-                </div>
-              ) : null}
-              <p className="text-caption text-muted">
-                {new Date(r.created_at).toLocaleDateString(
-                  i18n.language === "vi" ? "vi-VN" : "en-US",
-                  { timeZone: "Asia/Ho_Chi_Minh" },
-                )}
-              </p>
-              {userId && r.user_id !== userId ? (
-                <button
-                  type="button"
-                  disabled={reported.has(r.id)}
-                  onClick={() => void report(r)}
-                  data-testid="report-review"
-                  className="min-h-touch text-caption font-semibold text-primary disabled:opacity-50"
-                >
-                  {reported.has(r.id) ? t("reportSent") : t("reportReview")}
-                </button>
-              ) : null}
-            </li>
-          ))}
-        </ul>
-      )}
     </section>
   );
 }

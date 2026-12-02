@@ -60,7 +60,7 @@ for (const [name, width] of [
 ] as const) {
   for (const scheme of ["light", "dark"] as const) {
     for (const locale of ["vi", "en"] as const) {
-      test(`language picker and sign-up select: chevron 12 px clear, token colour (${name}, ${scheme}, ${locale})`, async ({
+      test(`language picker select: chevron 12 px clear, token colour, focus and disabled (${name}, ${scheme}, ${locale})`, async ({
         page,
       }) => {
         await page.emulateMedia({ colorScheme: scheme });
@@ -72,43 +72,43 @@ for (const [name, width] of [
         const c = await expectChevron(lang);
         // W4: the header picker keeps the capsule's 16 px right padding.
         expect(c.selectRight).toBeLessThanOrEqual(width - 16);
-        await expectChevron(page.getByTestId("locale"));
+        // UX-036: sign-up has no language field of its own; it follows the header picker.
+        await expect(page.getByTestId("locale")).toHaveCount(0);
 
         const header = page.getByRole("banner");
         await header.screenshot({ path: `${EVIDENCE}/header-${locale}-${scheme}-${name}.png` });
         await shot(
           page,
-          page.getByTestId("locale").locator("xpath=../.."),
-          `signup-locale-${locale}-${scheme}-${name}.png`,
+          lang.locator("xpath=../.."),
+          `header-locale-${locale}-${scheme}-${name}.png`,
         );
 
         // Focus ring: the global 3 px teal ring with 2 px offset, not cut by the wrapper.
-        await page.getByTestId("locale").focus();
+        await lang.focus();
         await page.keyboard.press("Shift+Tab");
         await page.keyboard.press("Tab");
-        const ring = await page
-          .getByTestId("locale")
-          .evaluate((el) => [getComputedStyle(el).outlineWidth, getComputedStyle(el).outlineColor]);
+        const ring = await lang.evaluate((el) => [
+          getComputedStyle(el).outlineWidth,
+          getComputedStyle(el).outlineColor,
+        ]);
         expect(ring).toEqual(["3px", PRIMARY[scheme]]);
         await shot(
           page,
-          page.getByTestId("locale").locator("xpath=../.."),
-          `signup-locale-focus-${locale}-${scheme}-${name}.png`,
+          lang.locator("xpath=../.."),
+          `header-locale-focus-${locale}-${scheme}-${name}.png`,
         );
 
         // Disabled: select and chevron dim together.
-        await page
-          .getByTestId("locale")
-          .evaluate((el) => ((el as HTMLSelectElement).disabled = true));
-        const dim = await page.getByTestId("locale").evaluate((el) => ({
+        await lang.evaluate((el) => ((el as HTMLSelectElement).disabled = true));
+        const dim = await lang.evaluate((el) => ({
           select: getComputedStyle(el).opacity,
           svg: getComputedStyle(el.parentElement!.querySelector("svg")!).opacity,
         }));
         expect(dim).toEqual({ select: "0.5", svg: "0.5" });
         await shot(
           page,
-          page.getByTestId("locale").locator("xpath=../.."),
-          `signup-locale-disabled-${locale}-${scheme}-${name}.png`,
+          lang.locator("xpath=../.."),
+          `header-locale-disabled-${locale}-${scheme}-${name}.png`,
         );
       });
     }
@@ -127,7 +127,22 @@ test("signed-in selects (clubs filters, profile) use the shared SelectField", as
     for (const s of await clubSelects.all()) await expectChevron(s);
     await form.screenshot({ path: `${EVIDENCE}/clubs-create-${width}.png` });
     await open(page, "/profile");
-    await expectChevron(page.getByTestId("profile-level"));
+    const level = page.getByTestId("profile-level");
+    await expectChevron(level);
+    // The in-form variant gets the same focus ring and disabled dimming as the header picker.
+    await level.focus();
+    await page.keyboard.press("Shift+Tab");
+    await page.keyboard.press("Tab");
+    expect(await level.evaluate((el) => getComputedStyle(el).outlineWidth)).toBe("3px");
+    const dim = await level.evaluate((el) => {
+      (el as HTMLSelectElement).disabled = true;
+      return {
+        select: getComputedStyle(el).opacity,
+        svg: getComputedStyle(el.parentElement!.querySelector("svg")!).opacity,
+      };
+    });
+    expect(dim).toEqual({ select: "0.5", svg: "0.5" });
+    await level.evaluate((el) => ((el as HTMLSelectElement).disabled = false));
     await page
       .getByTestId("profile-level")
       .locator("xpath=../..")

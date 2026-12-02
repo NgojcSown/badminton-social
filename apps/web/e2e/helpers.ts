@@ -66,10 +66,16 @@ export async function registerAndConfirm(
   opts: { email: string; password: string; name: string; locale: "vi" | "en"; onboard?: boolean },
 ) {
   await open(page, "/sign-up");
+  // The account language follows the header switcher (UX-036: no language field in the form).
+  const switcher = page.getByTestId("language-switcher");
+  if ((await switcher.inputValue()) !== opts.locale) {
+    await switcher.selectOption(opts.locale);
+    await expect(page.locator("html")).toHaveAttribute("lang", opts.locale);
+    await page.waitForLoadState("networkidle");
+  }
   await page.getByTestId("display-name").fill(opts.name);
   await page.getByTestId("email").fill(opts.email);
   await page.getByTestId("password").fill(opts.password);
-  await page.getByTestId("locale").selectOption(opts.locale);
   await page.getByTestId("submit").click({ force: true });
   await expect(page.getByTestId("check-email")).toBeVisible();
   const link = await linkFromMail(opts.email, "Xác nhận");

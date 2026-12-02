@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   CHAT_PAGE_SIZE,
   MAX_MESSAGE_BODY,
@@ -33,6 +33,7 @@ import { ConfirmDialog } from "../ui/ConfirmDialog";
 import { GlassSurface } from "../ui/GlassSurface";
 import { getBrowserClient } from "../../lib/supabase/browser";
 import { resizePostImage } from "../../lib/resize-image";
+import { dayKey, dayLabel, messageTime, messageTitle } from "../../lib/chat-time";
 
 const localStorageAdapter = {
   getItem: (k: string) => window.localStorage.getItem(k),
@@ -52,7 +53,7 @@ function ChatImage({ path }: { path: string }) {
 }
 
 export function ChatThread({ conversationId, userId }: { conversationId: string; userId: string }) {
-  const { t } = useTranslation("chat");
+  const { t, i18n } = useTranslation("chat");
   const { t: tm } = useTranslation("manage");
   const [confirmBlock, setConfirmBlock] = useState(false);
   const client = getBrowserClient();
@@ -236,6 +237,7 @@ export function ChatThread({ conversationId, userId }: { conversationId: string;
   }
 
   const lastMineSeq = [...messages].reverse().find((m) => m.sender_id === userId)?.seq;
+  const now = new Date();
 
   return (
     <div
@@ -288,26 +290,49 @@ export function ChatThread({ conversationId, userId }: { conversationId: string;
         {messages.length === 0 && queued.length === 0 ? (
           <p className="text-muted">{t("noMessages")}</p>
         ) : null}
-        {messages.map((m) => {
+        {messages.map((m, i) => {
           const mine = m.sender_id === userId;
+          const prev = messages[i - 1];
+          const newDay = !prev || dayKey(prev.created_at) !== dayKey(m.created_at);
+          const day = newDay ? dayLabel(m.created_at, now, i18n.language) : "";
           return (
-            <div
-              key={m.id}
-              data-testid="message"
-              className={`flex max-w-[80%] flex-col gap-1 rounded-lg px-3 py-2 ${
-                mine
-                  ? "self-end bg-primary text-primary-foreground"
-                  : "self-start bg-secondary text-secondary-foreground"
-              }`}
-            >
-              {m.image_path ? <ChatImage path={m.image_path} /> : null}
-              {m.body ? <span className="whitespace-pre-wrap break-words">{m.body}</span> : null}
-              {mine && m.seq === lastMineSeq ? (
-                <span className="self-end text-caption opacity-80" data-testid="receipt">
-                  {isReadByOther(m.seq, otherRead) ? t("read") : t("delivered")}
-                </span>
+            <Fragment key={m.id}>
+              {newDay ? (
+                <div
+                  role="separator"
+                  aria-label={day}
+                  data-testid="day-separator"
+                  className="my-1 self-center rounded-full bg-secondary px-3 py-0.5 text-label text-muted"
+                >
+                  {day}
+                </div>
               ) : null}
-            </div>
+              <div
+                data-testid="message"
+                className={`flex max-w-[80%] flex-col gap-1 rounded-lg px-3 py-2 ${
+                  mine
+                    ? "self-end bg-primary text-primary-foreground"
+                    : "self-start bg-secondary text-secondary-foreground"
+                }`}
+              >
+                {m.image_path ? <ChatImage path={m.image_path} /> : null}
+                {m.body ? <span className="whitespace-pre-wrap break-words">{m.body}</span> : null}
+                <span className="flex items-center gap-2 self-end text-caption opacity-80">
+                  <time
+                    dateTime={m.created_at}
+                    title={messageTitle(m.created_at, i18n.language)}
+                    data-testid="message-time"
+                  >
+                    {messageTime(m.created_at, i18n.language)}
+                  </time>
+                  {mine && m.seq === lastMineSeq ? (
+                    <span data-testid="receipt">
+                      {isReadByOther(m.seq, otherRead) ? t("read") : t("delivered")}
+                    </span>
+                  ) : null}
+                </span>
+              </div>
+            </Fragment>
           );
         })}
         {queued.map((m) => (

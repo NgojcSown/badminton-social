@@ -64,6 +64,7 @@ export function TextInput({
   secureTextEntry,
   inputType = "text",
   autoComplete,
+  required,
   testID,
 }: TextInputProps) {
   const id = testID ?? `input-${label.replace(/\W+/g, "-").toLowerCase()}`;
@@ -72,9 +73,15 @@ export function TextInput({
     <div className="flex flex-col gap-1">
       <label htmlFor={id} className="text-body font-medium text-foreground">
         {label}
+        {required ? (
+          <span aria-hidden="true" className="ml-1 text-danger">
+            *
+          </span>
+        ) : null}
       </label>
       <input
         id={id}
+        aria-required={required || undefined}
         data-testid={testID}
         type={secureTextEntry ? "password" : inputType}
         autoComplete={autoComplete}

@@ -147,6 +147,12 @@ export function CourtExplorer({ courts, regions }: { courts: CourtRow[]; regions
           </div>
         </div>
 
+        {visible.some((c) => c.is_sample) ? (
+          <p role="note" className="text-label text-muted" data-testid="sample-notice">
+            {t("sampleNotice")}
+          </p>
+        ) : null}
+
         {visible.length === 0 ? (
           <p className="text-body text-muted">{t("noResults")}</p>
         ) : (
@@ -184,7 +190,6 @@ export function CourtExplorer({ courts, regions }: { courts: CourtRow[]; regions
                       ? t("openStatus")
                       : t("closedStatus")}
                   </p>
-                  {c.is_sample ? <p className="text-caption text-muted">{t("sample")}</p> : null}
                 </li>
               );
             })}

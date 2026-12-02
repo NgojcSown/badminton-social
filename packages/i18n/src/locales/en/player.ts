@@ -49,6 +49,8 @@ export const player: Widen<typeof vi> = {
   saved: "Profile saved.",
   saveFailed: "Could not save your profile. Please try again.",
   required: "Please fill in this field.",
+  requiredNote: "* Required",
+  optionalSummary: "More about you (optional, you can skip this)",
   avatar: "Profile photo",
   avatarChange: "Change photo",
   avatarNoFile: "No file chosen",

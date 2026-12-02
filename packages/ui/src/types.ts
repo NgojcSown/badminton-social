@@ -30,6 +30,8 @@ export interface TextInputProps {
   inputType?: "text" | "email";
   /** Maps to `autocomplete` (web) and `autoComplete` (native), e.g. "email", "new-password". */
   autoComplete?: string;
+  /** Marks the field required: a visual "*" (hidden from screen readers) plus aria-required (web). */
+  required?: boolean;
   testID?: string;
 }
 

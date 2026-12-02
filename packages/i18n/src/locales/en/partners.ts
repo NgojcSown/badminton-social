@@ -43,6 +43,8 @@ export const partners: Widen<typeof vi> = {
   locationDenied: "Could not get your location. Use your district instead.",
   locationFailed: "Could not save your location. Set your area in your profile first.",
   discoverable: "Let other players find me",
+  discoverableOn: "You are visible to other players",
+  discoverableOff: "You are hidden from search",
   invite: "Invite to play",
   inviteTo: "Invite {{name}}",
   inviteMessage: "Message (optional)",

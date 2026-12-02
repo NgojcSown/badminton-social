@@ -46,6 +46,8 @@ export const player = {
   saved: "Đã lưu hồ sơ.",
   saveFailed: "Không thể lưu hồ sơ. Vui lòng thử lại.",
   required: "Vui lòng điền trường này.",
+  requiredNote: "* Bắt buộc",
+  optionalSummary: "Thông tin thêm (không bắt buộc, có thể bỏ qua)",
   avatar: "Ảnh đại diện",
   avatarChange: "Đổi ảnh",
   avatarNoFile: "Chưa chọn tệp",

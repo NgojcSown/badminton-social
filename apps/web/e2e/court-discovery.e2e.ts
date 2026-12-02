@@ -116,8 +116,11 @@ test("court page has Call/Zalo links and a rating summary; one review per user, 
   // Start clean in case a previous run left a review behind.
   if (await page.getByTestId("delete-review").isVisible()) {
     await page.getByTestId("delete-review").click();
-    await expect(page.getByTestId("review-form")).toBeVisible();
+    await expect(page.getByTestId("write-review")).toBeVisible();
   }
+  // UX-028: the review form opens from "Viết đánh giá", below the existing reviews.
+  await expect(page.getByTestId("review-form")).toHaveCount(0);
+  await page.getByTestId("write-review").click();
   await page.getByTestId("rating-4").click();
   await page.getByTestId("review-body").fill("Sàn tốt, đèn sáng.");
   await page.getByTestId("review-submit").click();

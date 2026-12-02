@@ -40,6 +40,8 @@ export const partners = {
   locationDenied: "Không lấy được vị trí. Hãy dùng quận/huyện của bạn.",
   locationFailed: "Không lưu được vị trí. Hãy cập nhật khu vực trong hồ sơ.",
   discoverable: "Cho phép người khác tìm thấy tôi",
+  discoverableOn: "Bạn đang hiển thị với người chơi khác",
+  discoverableOff: "Bạn đang ẩn khỏi tìm kiếm",
   invite: "Mời chơi",
   inviteTo: "Mời {{name}}",
   inviteMessage: "Lời nhắn (không bắt buộc)",

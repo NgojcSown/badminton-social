@@ -2,6 +2,7 @@ export const courts = {
   title: "Sân cầu lông",
   empty: "Chưa có sân nào.",
   sample: "Dữ liệu mẫu",
+  sampleNotice: "Một số sân là dữ liệu mẫu, chưa được xác minh.",
   courtCount: "{{count}} sân",
   // vi has no plural form; the *_one keys only mirror en for key parity (ITA-180).
   courtCount_one: "{{count}} sân",
@@ -97,6 +98,7 @@ export const courts = {
   reviews: "Đánh giá",
   noReviews: "Chưa có đánh giá nào. Hãy là người đầu tiên!",
   writeReview: "Viết đánh giá",
+  cancelReview: "Hủy",
   editReview: "Sửa đánh giá của bạn",
   yourReview: "Đánh giá của bạn",
   signInToReview: "Đăng nhập để viết đánh giá.",
