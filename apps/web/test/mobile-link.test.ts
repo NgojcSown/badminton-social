@@ -20,7 +20,9 @@ describe("mobileDeepLink", () => {
     "not a url",
   ])("rejects %s", (r) => expect(mobileDeepLink(r, "abc", "signup")).toBeNull());
   it("rejects exp:// when Expo links are disabled (production), keeps the app scheme", () => {
-    expect(mobileDeepLink("exp://127.0.0.1:8081/--/auth/confirm", "abc", "signup", false)).toBeNull();
+    expect(
+      mobileDeepLink("exp://127.0.0.1:8081/--/auth/confirm", "abc", "signup", false),
+    ).toBeNull();
     expect(mobileDeepLink("badminton-social://auth/confirm", "abc", "signup", false)).toBe(
       "badminton-social://auth/confirm?token_hash=abc&type=signup",
     );

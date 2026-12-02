@@ -66,9 +66,7 @@ export type PaymentOutcome = PaymentStatus | "unknown";
  * The database row is the truth. Without a row (read failed, or RLS hides someone else's or a nonexistent payment) the
  * outcome is "unknown" whatever the link says: the link's status is never proof of payment.
  */
-export function resolvePaymentOutcome(
-  row: { status: string } | null | undefined,
-): PaymentOutcome {
+export function resolvePaymentOutcome(row: { status: string } | null | undefined): PaymentOutcome {
   if (row) return isStatus(row.status) ? row.status : "unknown";
   return "unknown";
 }

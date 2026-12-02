@@ -11,7 +11,9 @@ export function isLocalHost(host: string): boolean {
 }
 
 /** Expo Go links are a dev convenience: off in production unless ALLOW_EXPO_LINKS=1 is set explicitly. */
-export function expoLinksAllowed(env: { NODE_ENV?: string; ALLOW_EXPO_LINKS?: string } = process.env): boolean {
+export function expoLinksAllowed(
+  env: { NODE_ENV?: string; ALLOW_EXPO_LINKS?: string } = process.env,
+): boolean {
   return env.ALLOW_EXPO_LINKS === "1" || env.NODE_ENV !== "production";
 }
 
@@ -37,7 +39,10 @@ export function mobileDeepLink(
   const okApp =
     url.protocol === "badminton-social:" && url.host === "auth" && url.pathname === "/confirm";
   const okExpo =
-    allowExpo && url.protocol === "exp:" && isLocalHost(url.hostname) && url.pathname === "/--/auth/confirm";
+    allowExpo &&
+    url.protocol === "exp:" &&
+    isLocalHost(url.hostname) &&
+    url.pathname === "/--/auth/confirm";
   if (!okApp && !okExpo) return null;
   const q = new URLSearchParams({ token_hash: tokenHash, type });
   return `${url.protocol}//${url.host}${url.pathname}?${q.toString()}`;

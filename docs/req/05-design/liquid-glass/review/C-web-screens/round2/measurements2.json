@@ -1,66 +1,50 @@
 {
- "map-vi-1280": [
-  "DIV.glass-regular absolute inset-0 -z-10 rou"
- ],
- "court-vi-1280": "/courts/b00c0000-0000-4000-8000-000000000001",
- "booking-vi-1280": [
-  "DIV.glass-regular absolute inset-0 -z-10 rou",
-  "DIV.glass-strong sticky bottom-3 z-10 flex f"
- ],
- "map-vi-375": [
-  "DIV.glass-regular absolute inset-0 -z-10 rou"
- ],
- "court-vi-375": "/courts/b00c0000-0000-4000-8000-000000000001",
- "booking-vi-375": [
-  "DIV.glass-regular absolute inset-0 -z-10 rou",
-  "DIV.glass-strong sticky bottom-3 z-10 flex f"
- ],
- "map-vi-1280-dark": [
-  "DIV.glass-regular absolute inset-0 -z-10 rou"
- ],
- "court-vi-1280-dark": "/courts/b00c0000-0000-4000-8000-000000000001",
- "booking-vi-1280-dark": [
-  "DIV.glass-regular absolute inset-0 -z-10 rou",
-  "DIV.glass-strong sticky bottom-3 z-10 flex f"
- ],
- "map-vi-375-dark": [
-  "DIV.glass-regular absolute inset-0 -z-10 rou"
- ],
- "court-vi-375-dark": "/courts/b00c0000-0000-4000-8000-000000000001",
- "booking-vi-375-dark": [
-  "DIV.glass-regular absolute inset-0 -z-10 rou",
-  "DIV.glass-strong sticky bottom-3 z-10 flex f"
- ],
- "map-en-1280": [
-  "DIV.glass-regular absolute inset-0 -z-10 rou"
- ],
- "court-en-1280": "/courts/b00c0000-0000-4000-8000-000000000001",
- "booking-en-1280": [
-  "DIV.glass-regular absolute inset-0 -z-10 rou",
-  "DIV.glass-strong sticky bottom-3 z-10 flex f"
- ],
- "map-en-375": [
-  "DIV.glass-regular absolute inset-0 -z-10 rou"
- ],
- "court-en-375": "/courts/b00c0000-0000-4000-8000-000000000001",
- "booking-en-375": [
-  "DIV.glass-regular absolute inset-0 -z-10 rou",
-  "DIV.glass-strong sticky bottom-3 z-10 flex f"
- ],
- "map-en-1280-dark": [
-  "DIV.glass-regular absolute inset-0 -z-10 rou"
- ],
- "court-en-1280-dark": "/courts/b00c0000-0000-4000-8000-000000000001",
- "booking-en-1280-dark": [
-  "DIV.glass-regular absolute inset-0 -z-10 rou",
-  "DIV.glass-strong sticky bottom-3 z-10 flex f"
- ],
- "map-en-375-dark": [
-  "DIV.glass-regular absolute inset-0 -z-10 rou"
- ],
- "court-en-375-dark": "/courts/b00c0000-0000-4000-8000-000000000001",
- "booking-en-375-dark": [
-  "DIV.glass-regular absolute inset-0 -z-10 rou",
-  "DIV.glass-strong sticky bottom-3 z-10 flex f"
- ]
+  "map-vi-1280": ["DIV.glass-regular absolute inset-0 -z-10 rou"],
+  "court-vi-1280": "/courts/b00c0000-0000-4000-8000-000000000001",
+  "booking-vi-1280": [
+    "DIV.glass-regular absolute inset-0 -z-10 rou",
+    "DIV.glass-strong sticky bottom-3 z-10 flex f"
+  ],
+  "map-vi-375": ["DIV.glass-regular absolute inset-0 -z-10 rou"],
+  "court-vi-375": "/courts/b00c0000-0000-4000-8000-000000000001",
+  "booking-vi-375": [
+    "DIV.glass-regular absolute inset-0 -z-10 rou",
+    "DIV.glass-strong sticky bottom-3 z-10 flex f"
+  ],
+  "map-vi-1280-dark": ["DIV.glass-regular absolute inset-0 -z-10 rou"],
+  "court-vi-1280-dark": "/courts/b00c0000-0000-4000-8000-000000000001",
+  "booking-vi-1280-dark": [
+    "DIV.glass-regular absolute inset-0 -z-10 rou",
+    "DIV.glass-strong sticky bottom-3 z-10 flex f"
+  ],
+  "map-vi-375-dark": ["DIV.glass-regular absolute inset-0 -z-10 rou"],
+  "court-vi-375-dark": "/courts/b00c0000-0000-4000-8000-000000000001",
+  "booking-vi-375-dark": [
+    "DIV.glass-regular absolute inset-0 -z-10 rou",
+    "DIV.glass-strong sticky bottom-3 z-10 flex f"
+  ],
+  "map-en-1280": ["DIV.glass-regular absolute inset-0 -z-10 rou"],
+  "court-en-1280": "/courts/b00c0000-0000-4000-8000-000000000001",
+  "booking-en-1280": [
+    "DIV.glass-regular absolute inset-0 -z-10 rou",
+    "DIV.glass-strong sticky bottom-3 z-10 flex f"
+  ],
+  "map-en-375": ["DIV.glass-regular absolute inset-0 -z-10 rou"],
+  "court-en-375": "/courts/b00c0000-0000-4000-8000-000000000001",
+  "booking-en-375": [
+    "DIV.glass-regular absolute inset-0 -z-10 rou",
+    "DIV.glass-strong sticky bottom-3 z-10 flex f"
+  ],
+  "map-en-1280-dark": ["DIV.glass-regular absolute inset-0 -z-10 rou"],
+  "court-en-1280-dark": "/courts/b00c0000-0000-4000-8000-000000000001",
+  "booking-en-1280-dark": [
+    "DIV.glass-regular absolute inset-0 -z-10 rou",
+    "DIV.glass-strong sticky bottom-3 z-10 flex f"
+  ],
+  "map-en-375-dark": ["DIV.glass-regular absolute inset-0 -z-10 rou"],
+  "court-en-375-dark": "/courts/b00c0000-0000-4000-8000-000000000001",
+  "booking-en-375-dark": [
+    "DIV.glass-regular absolute inset-0 -z-10 rou",
+    "DIV.glass-strong sticky bottom-3 z-10 flex f"
+  ]
 }
